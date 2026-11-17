@@ -20,9 +20,10 @@ def main() -> int:
     app.setApplicationName("Antenna Solver MoM")
     app.setOrganizationName("LEAT")
 
-    view3d_theme = apply_theme(app, "Light")
+    theme_name = "Light"
+    view3d_theme = apply_theme(app, theme_name)
 
-    window = MainWindow(view3d_theme=view3d_theme)
+    window = MainWindow(view3d_theme=view3d_theme, theme_name=theme_name)
     window.show()
 
     # Optional: a .msh path on the command line is opened at start-up.

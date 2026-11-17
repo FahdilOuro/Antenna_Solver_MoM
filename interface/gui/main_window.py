@@ -7,7 +7,7 @@ from datetime import datetime
 from pathlib import Path
 
 from PySide6.QtCore import Qt
-from PySide6.QtGui import QAction, QKeySequence
+from PySide6.QtGui import QAction, QActionGroup, QKeySequence
 from PySide6.QtWidgets import (
     QAbstractItemView, QApplication, QDockWidget, QFileDialog, QHeaderView, QMainWindow, QMessageBox,
     QPlainTextEdit, QTableWidget, QTableWidgetItem, QTreeWidget, QTreeWidgetItem,
@@ -16,6 +16,7 @@ from pyvistaqt import QtInteractor
 
 from interface.core import MeshImportError, SurfaceMesh, load_msh
 from interface.gui.mesh_view import to_polydata
+from interface.gui.theme import THEMES, apply_theme
 
 
 def _mm(value_m: float) -> str:
@@ -25,15 +26,18 @@ def _mm(value_m: float) -> str:
 
 class MainWindow(QMainWindow):
 
-    def __init__(self, view3d_theme: dict | None = None):
+    def __init__(self, view3d_theme: dict | None = None, theme_name: str = "Light"):
         """view3d_theme: colours of the 3-D view, as returned by
-        interface.gui.theme.apply_theme ("background", "edges")."""
+        interface.gui.theme.apply_theme ("background", "edges").
+        theme_name: name of the theme already applied (a key of THEMES),
+        checked in View > Theme."""
         super().__init__()
         self.setWindowTitle("Antenna Solver MoM")
         self.resize(1400, 850)
 
         self.mesh: SurfaceMesh | None = None
         self._show_edges = True
+        self.theme_name = theme_name
         self.view3d_theme = view3d_theme or {"background": "#f3f3f3", "edges": "#1a1a1a"}
 
         # Central widget: the 3-D view (a VTK render window inside Qt).
@@ -106,6 +110,19 @@ class MainWindow(QMainWindow):
         act_edges = QAction("Show mesh &edges", self, checkable=True, checked=True)
         act_edges.toggled.connect(self._on_toggle_edges)
         view_menu.addAction(act_edges)
+
+        # Theme sub-menu: one checkable action per theme, only one checked at
+        # a time (the group is exclusive). The group's `triggered` fires once
+        # per click with the chosen action; `toggled` would fire twice.
+        theme_menu = view_menu.addMenu("&Theme")
+        self.theme_group = QActionGroup(self)  # parent keeps it alive
+        for name in THEMES:
+            action = QAction(name, self, checkable=True, checked=(name == self.theme_name))
+            action.setData(name)  # the THEMES key, independent of the label
+            self.theme_group.addAction(action)
+            theme_menu.addAction(action)
+        self.theme_group.triggered.connect(self._on_theme_selected)
+
         view_menu.addSeparator()
         for dock in (self.dock_tree, self.dock_properties, self.dock_console):
             view_menu.addAction(dock.toggleViewAction())  # show/hide each panel
@@ -144,6 +161,21 @@ class MainWindow(QMainWindow):
         self._show_edges = checked
         if self.mesh is not None:
             self._display_mesh(keep_camera=True)
+
+    def _on_theme_selected(self, action):
+        """Apply the chosen theme at once: Qt palette, 3-D background, edges."""
+        name = action.data()
+        if name == self.theme_name:
+            return
+        self.theme_name = name
+        # Update view3d_theme first: _display_mesh reads the edge colour from it.
+        self.view3d_theme = apply_theme(QApplication.instance(), name)
+        self.plotter.set_background(self.view3d_theme["background"])
+        if self.mesh is not None:
+            self._display_mesh(keep_camera=True)
+        else:
+            self.plotter.render()
+        self.log(f"Theme: {name}.")
 
     # ----------------------------------------------------------------- display
 
