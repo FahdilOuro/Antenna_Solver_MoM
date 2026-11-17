@@ -10,9 +10,10 @@ import sys
 os.environ.setdefault("QT_API", "pyside6")
 
 from PySide6.QtWidgets import QApplication  # noqa: E402
+from PySide6.QtCore import QSettings  # noqa: E402
 
 from interface.gui.main_window import MainWindow  # noqa: E402
-from interface.gui.theme import apply_theme  # noqa: E402
+from interface.gui.theme import THEMES, apply_theme  # noqa: E402
 
 
 def main() -> int:
@@ -20,7 +21,11 @@ def main() -> int:
     app.setApplicationName("Antenna Solver MoM")
     app.setOrganizationName("LEAT")
 
-    theme_name = "Light"
+    # Theme chosen at the last run (saved by MainWindow._on_theme_selected).
+    theme_name = QSettings().value("theme", "Light", type=str)
+    if theme_name not in THEMES:  # unknown or corrupted value
+        theme_name = "Light"
+
     view3d_theme = apply_theme(app, theme_name)
 
     window = MainWindow(view3d_theme=view3d_theme, theme_name=theme_name)

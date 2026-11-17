@@ -6,7 +6,7 @@ Milestone 1: import a .msh file and display it. No solver call yet.
 from datetime import datetime
 from pathlib import Path
 
-from PySide6.QtCore import Qt
+from PySide6.QtCore import QSettings, Qt
 from PySide6.QtGui import QAction, QActionGroup, QKeySequence
 from PySide6.QtWidgets import (
     QAbstractItemView, QApplication, QDockWidget, QFileDialog, QHeaderView, QMainWindow, QMessageBox,
@@ -168,6 +168,7 @@ class MainWindow(QMainWindow):
         if name == self.theme_name:
             return
         self.theme_name = name
+        QSettings().setValue("theme", name)  # read back at the next start (__main__.py)
         # Update view3d_theme first: _display_mesh reads the edge colour from it.
         self.view3d_theme = apply_theme(QApplication.instance(), name)
         self.plotter.set_background(self.view3d_theme["background"])
