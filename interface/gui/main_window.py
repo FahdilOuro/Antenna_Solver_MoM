@@ -12,7 +12,7 @@ from datetime import datetime
 from pathlib import Path
 
 from PySide6.QtCore import QSettings, Qt
-from PySide6.QtGui import QAction, QActionGroup, QKeySequence
+from PySide6.QtGui import QAction, QActionGroup, QFont, QKeySequence
 from PySide6.QtWidgets import (
     QAbstractItemView, QApplication, QDockWidget, QFileDialog, QHeaderView, QInputDialog,
     QMainWindow, QMessageBox, QPlainTextEdit, QTableWidget, QTableWidgetItem, QTreeWidget,
@@ -45,12 +45,16 @@ def _busy():
 
 class MainWindow(QMainWindow):
 
-    def __init__(self, view3d_theme: dict | None = None, theme_name: str = "Light"):
+    def __init__(self, view3d_theme: dict | None = None, theme_name: str = "Light",
+                 console_font: QFont | None = None):
         """view3d_theme: colours of the 3-D view, as returned by
         interface.gui.theme.apply_theme ("background", "edges").
         theme_name: name of the theme already applied (a key of THEMES),
-        checked in View > Theme."""
+        checked in View > Theme.
+        console_font: fixed-width font of the console, as returned by
+        interface.gui.fonts.apply_fonts (None: the application font)."""
         super().__init__()
+        self._console_font = console_font
         self.setWindowTitle(APP_TITLE)
         self.resize(1400, 850)
 
@@ -101,6 +105,8 @@ class MainWindow(QMainWindow):
         # Console (bottom): messages of the application, later the solver log.
         self.console = QPlainTextEdit()
         self.console.setReadOnly(True)
+        if self._console_font is not None:
+            self.console.setFont(self._console_font)
         self.dock_console = self._add_dock("Console", self.console, Qt.DockWidgetArea.BottomDockWidgetArea)
 
     def _add_dock(self, title, widget, area) -> QDockWidget:

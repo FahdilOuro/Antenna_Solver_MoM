@@ -12,6 +12,7 @@ os.environ.setdefault("QT_API", "pyside6")
 from PySide6.QtWidgets import QApplication  # noqa: E402
 from PySide6.QtCore import QSettings  # noqa: E402
 
+from interface.gui.fonts import apply_fonts  # noqa: E402
 from interface.gui.main_window import MainWindow  # noqa: E402
 from interface.gui.theme import THEMES, apply_theme  # noqa: E402
 
@@ -27,8 +28,13 @@ def main() -> int:
         theme_name = "Light"
 
     view3d_theme = apply_theme(app, theme_name)
+    # Bundled fonts, before any window exists (widgets take the app font).
+    console_font, font_problems = apply_fonts(app)
 
-    window = MainWindow(view3d_theme=view3d_theme, theme_name=theme_name)
+    window = MainWindow(view3d_theme=view3d_theme, theme_name=theme_name,
+                        console_font=console_font)
+    for problem in font_problems:
+        window.log(f"Warning: {problem} (system font used instead)")
     window.show()
 
     # Optional: a project folder on the command line is opened at start-up.
