@@ -4,13 +4,16 @@ import numpy as np
 import pyvista as pv
 
 from interface.core import SurfaceMesh
+from interface.gui.brand import SURFACE_COLOURS as _BRAND_SURFACE_COLOURS
 
 
-# Muted RGB colours, one per Gmsh surface (cycled when there are more surfaces).
-SURFACE_COLOURS = np.array([
-    (0xB8, 0x7A, 0x3D), (0x5B, 0x8D, 0xB8), (0x8A, 0xA6, 0x5C), (0xB0, 0x6E, 0x8C),
-    (0xC9, 0xA2, 0x4A), (0x6E, 0x9E, 0x9A), (0x9A, 0x7E, 0xB8), (0xA8, 0x6A, 0x5A),
-], dtype=np.uint8)
+def _hex_to_rgb(colour: str) -> tuple[int, int, int]:
+    return tuple(int(colour[i:i + 2], 16) for i in (1, 3, 5))
+
+
+# RGB colours, one per Gmsh surface (cycled when there are more surfaces),
+# from the brand palette: the first two are the logo's T+ blue and T- amber.
+SURFACE_COLOURS = np.array([_hex_to_rgb(c) for c in _BRAND_SURFACE_COLOURS], dtype=np.uint8)
 
 
 def to_polydata(mesh: SurfaceMesh) -> pv.PolyData:

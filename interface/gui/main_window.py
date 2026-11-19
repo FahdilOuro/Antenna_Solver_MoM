@@ -7,6 +7,7 @@ Every action that changes the project saves it at once (import calls
 Project.save), so there is no "unsaved changes" state and no Save menu.
 """
 
+import html
 from contextlib import contextmanager
 from datetime import datetime
 from pathlib import Path
@@ -23,10 +24,14 @@ from pyvistaqt import QtInteractor
 from interface.core import Project, ProjectError, SurfaceMesh
 from interface.core.units import format_length
 from interface.gui.mesh_view import to_polydata
-from interface.gui.theme import THEMES, apply_theme
+from interface.gui.theme import THEMES, apply_theme, view3d_colours
 
 
 APP_TITLE = "Antenna Solver MoM"
+
+# Console message levels: the prefix keeps the level readable without colour.
+_LOG_PREFIX = {"info": "", "warning": "Warning: ", "error": "Error: "}
+_LOG_COLOUR_KEY = {"warning": "LogWarning", "error": "LogError"}  # keys of the theme
 
 
 @contextmanager
@@ -44,7 +49,7 @@ class MainWindow(QMainWindow):
     def __init__(self, view3d_theme: dict | None = None, theme_name: str = "Light",
                  console_font: QFont | None = None):
         """view3d_theme: colours of the 3-D view, as returned by
-        interface.gui.theme.apply_theme ("background", "edges").
+        interface.gui.theme.apply_theme ("background", "background_top", "edges").
         theme_name: name of the theme already applied (a key of THEMES),
         checked in View > Theme.
         console_font: fixed-width font of the console, as returned by
@@ -58,14 +63,17 @@ class MainWindow(QMainWindow):
         self.mesh: SurfaceMesh | None = None
         self._show_edges = True
         self.theme_name = theme_name
-        self.view3d_theme = view3d_theme or {"background": "#f3f3f3", "edges": "#1a1a1a"}
+        self.view3d_theme = view3d_theme or view3d_colours(theme_name)
         # Unit used to *show* lengths (a key of interface.core.units.LENGTH_UNITS).
         # Values stay in metres everywhere else; this is the only place to change.
         self.length_unit = "mm"
+        # Console history (time, level, message): kept so that the console can
+        # be redrawn with the colours of a new theme.
+        self._log_entries: list[tuple[datetime, str, str]] = []
 
         # Central widget: the 3-D view (a VTK render window inside Qt).
         self.plotter = QtInteractor(self)
-        self.plotter.set_background(self.view3d_theme["background"])
+        self._apply_view3d_background()
         self.plotter.add_axes()
         self.setCentralWidget(self.plotter.interactor)
 
@@ -96,6 +104,7 @@ class MainWindow(QMainWindow):
         self.properties.setHorizontalHeaderLabels(["Property", "Value"])
         self.properties.verticalHeader().setVisible(False)
         self.properties.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
+        self.properties.setAlternatingRowColors(True)  # AlternateBase of the theme
         header = self.properties.horizontalHeader()
         header.setSectionResizeMode(0, QHeaderView.ResizeMode.ResizeToContents)
         header.setSectionResizeMode(1, QHeaderView.ResizeMode.Stretch)
@@ -204,7 +213,7 @@ class MainWindow(QMainWindow):
             return False
         self._set_project(project)
         for warning in project.warnings:
-            self.log(f"Warning: {warning}")
+            self.log(warning, "warning")
         if project.warnings:
             self.statusBar().showMessage("Opened with warnings — see the console")
         return True
@@ -243,7 +252,7 @@ class MainWindow(QMainWindow):
             self._clear_mesh()
 
     def _report_error(self, title: str, error):
-        self.log(f"Error: {error}")
+        self.log(str(error), "error")
         QMessageBox.critical(self, title, str(error))
 
     def _on_toggle_edges(self, checked):
@@ -252,7 +261,7 @@ class MainWindow(QMainWindow):
             self._display_mesh(keep_camera=True)
 
     def _on_theme_selected(self, action):
-        """Apply the chosen theme at once: Qt palette, 3-D background, edges."""
+        """Apply the chosen theme at once: Qt palette, 3-D view, console."""
         name = action.data()
         if name == self.theme_name:
             return
@@ -260,11 +269,12 @@ class MainWindow(QMainWindow):
         QSettings().setValue("theme", name)  # read back at the next start (__main__.py)
         # Update view3d_theme first: _display_mesh reads the edge colour from it.
         self.view3d_theme = apply_theme(QApplication.instance(), name)
-        self.plotter.set_background(self.view3d_theme["background"])
+        self._apply_view3d_background()
         if self.mesh is not None:
             self._display_mesh(keep_camera=True)
         else:
             self.plotter.render()
+        self._redraw_console()  # message colours belong to the theme
         self.log(f"Theme: {name}.")
 
     # ----------------------------------------------------------------- display
@@ -288,6 +298,11 @@ class MainWindow(QMainWindow):
         self.properties.setRowCount(0)
         self.tree_items["Mesh"].takeChildren()
         self.statusBar().showMessage("No mesh in this project — File > Import mesh…")
+
+    def _apply_view3d_background(self):
+        """Vertical gradient of the theme behind the 3-D view."""
+        self.plotter.set_background(self.view3d_theme["background"],
+                                    top=self.view3d_theme["background_top"])
 
     def _display_mesh(self, keep_camera=False):
         camera = self.plotter.camera_position if keep_camera else None
@@ -336,8 +351,29 @@ class MainWindow(QMainWindow):
         item.addChild(QTreeWidgetItem([self.mesh.source.name]))
         item.setExpanded(True)
 
-    def log(self, message: str):
-        self.console.appendPlainText(f"[{datetime.now():%H:%M:%S}] {message}")
+    def log(self, message: str, level: str = "info"):
+        """Write a message in the console. level: "info", "warning" or "error"."""
+        if level not in _LOG_PREFIX:
+            raise ValueError(f"Unknown log level {level!r}")
+        entry = (datetime.now(), level, message)
+        self._log_entries.append(entry)
+        self.console.appendHtml(self._log_html(entry))
+
+    def _log_html(self, entry) -> str:
+        """One console line: muted time stamp, message coloured by level."""
+        time, level, message = entry
+        colours = THEMES[self.theme_name]
+        stamp = f'<span style="color:{colours["LogMuted"]}">[{time:%H:%M:%S}]</span>'
+        text = html.escape(_LOG_PREFIX[level] + message)  # paths may contain < > &
+        if level in _LOG_COLOUR_KEY:
+            text = f'<span style="color:{colours[_LOG_COLOUR_KEY[level]]}">{text}</span>'
+        return f"{stamp} {text}"
+
+    def _redraw_console(self):
+        """Rewrite the whole console with the colours of the current theme."""
+        self.console.clear()
+        for entry in self._log_entries:
+            self.console.appendHtml(self._log_html(entry))
 
     def closeEvent(self, event):
         self.plotter.close()  # release the VTK render window cleanly

@@ -1,54 +1,92 @@
 """Color theme definitions for the GUI of the application.
 
-This module defines the color themes used in the GUI. 
+This module defines the color themes used in the GUI. Every colour is a brand
+colour or a tint of one (interface/gui/brand.py), so the interface matches the
+logo and the documentation.
 """
 
 from PySide6.QtGui import QColor, QPalette
 from PySide6.QtWidgets import QApplication
 
+from interface.gui import brand
+
 #-----------------------------------------------------------------------
 # 1- Dictionary of color themes
 #
+# Text colours meet WCAG AA (contrast >= 4.5 with their background); this is
+# checked by test/interface/test_theme.py.
 #-----------------------------------------------------------------------
 LIGHT_THEME = {
     # Qt standard palette colors
-    "Window":            "#f5f5f5",
-    "WindowText":        "#1e1e1e",
-    "Base":              "#ffffff",
-    "AlternateBase":     "#f0f0f0",
-    "Text":              "#1e1e1e",
-    "Button":            "#e0e0e0",
-    "ButtonText":        "#1e1e1e",
-    "Highlight":         "#308cc6",
-    "HighlightedText":   "#ffffff",
-    "ToolTipBase":       "#ffffdc",
-    "ToolTipText":       "#1e1e1e",
-    "PlaceholderText":   "#808080",
+    "Window":            "#F4F7FB",          # very light tint of the logo blue
+    "WindowText":        brand.INK,
+    "Base":              "#FFFFFF",
+    "AlternateBase":     "#EEF3F9",
+    "Text":              brand.INK,
+    "Button":            brand.TPLUS_BG,
+    "ButtonText":        brand.INK,
+    "Highlight":         brand.TPLUS,        # selection, menus: logo blue
+    "HighlightedText":   "#FFFFFF",
+    "Accent":            brand.TPLUS,
+    "ToolTipBase":       brand.INK,
+    "ToolTipText":       "#FFFFFF",
+    "PlaceholderText":   "#56677E",
+    "Link":              brand.TPLUS,
+    "LinkVisited":       brand.TMINUS_TEXT,
+    # Relief (borders and bevels drawn by the Fusion style)
+    "Light":             "#FFFFFF",
+    "Midlight":          "#EEF3F9",
+    "Mid":               "#C3D2E4",
+    "Dark":              "#8FA5BF",
+    "Shadow":            "#56677E",
     # Disabled colors
-    "DisabledText":      "#a0a0a0",
-    # 3D View colors
-    "View3DBackground":  "#ffffff",
-    "View3DEdges":       "#303030",
+    "DisabledText":      "#8A9AB0",
+    # Brand accents (dock titles, table headers, see style_sheet())
+    "AccentBg":          brand.TPLUS_BG,
+    # Console messages
+    "LogMuted":          "#56677E",          # time stamps
+    "LogWarning":        brand.TMINUS_TEXT,  # logo amber, darkened for text
+    "LogError":          "#B42318",
+    # 3D View colors (vertical gradient, bottom -> top)
+    "View3DBackground":    "#FFFFFF",
+    "View3DBackgroundTop": brand.TPLUS_BG,
+    "View3DEdges":         brand.INK,
 }
 
 DARK_THEME = {
-    "Window":            "#2b2b2b",
-    "WindowText":        "#e0e0e0",
-    "Base":              "#1e1e1e",
-    "AlternateBase":     "#272727",
-    "Text":              "#e0e0e0",
-    "Button":            "#3c3c3c",
-    "ButtonText":        "#e0e0e0",
-    "Highlight":         "#4a90d9",
-    "HighlightedText":   "#ffffff",
-    "ToolTipBase":       "#3c3c3c",
-    "ToolTipText":       "#e0e0e0",
-    "PlaceholderText":   "#808080",
+    "Window":            brand.NIGHT,        # the arrow of the dark logo
+    "WindowText":        brand.INK_DARK,
+    "Base":              "#0B1522",
+    "AlternateBase":     "#13233A",
+    "Text":              brand.INK_DARK,
+    "Button":            "#1A2C45",
+    "ButtonText":        brand.INK_DARK,
+    "Highlight":         brand.TPLUS_DARK,
+    "HighlightedText":   brand.NIGHT,        # dark text on the light blue
+    "Accent":            brand.TPLUS_DARK,
+    "ToolTipBase":       brand.INK_DARK,
+    "ToolTipText":       brand.NIGHT,
+    "PlaceholderText":   "#8597AE",
+    "Link":              brand.TPLUS_DARK,
+    "LinkVisited":       brand.TMINUS_DARK,
+    # Relief
+    "Light":             "#3A5272",
+    "Midlight":          "#2A3F5C",
+    "Mid":               "#22354F",
+    "Dark":              "#0A1320",
+    "Shadow":            "#050A12",
     # Disabled colors
-    "DisabledText":      "#6b6b6b",
-    # 3D View colors
-    "View3DBackground":  "#1a1a1a",
-    "View3DEdges":       "#c0c0c0",
+    "DisabledText":      "#5A6B82",
+    # Brand accents
+    "AccentBg":          brand.TPLUS_BG_DARK,
+    # Console messages
+    "LogMuted":          "#8597AE",
+    "LogWarning":        brand.TMINUS_DARK,
+    "LogError":          "#FF8A80",
+    # 3D View colors (vertical gradient, bottom -> top)
+    "View3DBackground":    "#0B1522",
+    "View3DBackgroundTop": brand.TPLUS_BG_DARK,
+    "View3DEdges":         "#0B1522",
 }
 
 THEMES = {
@@ -60,8 +98,9 @@ THEMES = {
 # 2) Key mapping from dict to QPalette.ColorRole
 #
 # Only keys that are real QPalette.ColorRole values go here. "DisabledText"
-# is a colour of the Disabled *group* (set by hand in build_palette), and the
-# "View3D*" colours are for the PyVista view, returned by apply_theme.
+# is a colour of the Disabled *group* (set by hand in build_palette); the
+# "AccentBg", "Log*" and "View3D*" colours are not palette roles (style sheet,
+# console, PyVista view).
 #------------------------------------------------------------------------
 _ROLE_MAP = {
     "Window":          QPalette.ColorRole.Window,
@@ -73,9 +112,17 @@ _ROLE_MAP = {
     "ButtonText":      QPalette.ColorRole.ButtonText,
     "Highlight":       QPalette.ColorRole.Highlight,
     "HighlightedText": QPalette.ColorRole.HighlightedText,
+    "Accent":          QPalette.ColorRole.Accent,
     "ToolTipBase":     QPalette.ColorRole.ToolTipBase,
     "ToolTipText":     QPalette.ColorRole.ToolTipText,
     "PlaceholderText": QPalette.ColorRole.PlaceholderText,
+    "Link":            QPalette.ColorRole.Link,
+    "LinkVisited":     QPalette.ColorRole.LinkVisited,
+    "Light":           QPalette.ColorRole.Light,
+    "Midlight":        QPalette.ColorRole.Midlight,
+    "Mid":             QPalette.ColorRole.Mid,
+    "Dark":            QPalette.ColorRole.Dark,
+    "Shadow":          QPalette.ColorRole.Shadow,
 }
 
 def build_palette(colors: dict) -> QPalette:
@@ -89,33 +136,54 @@ def build_palette(colors: dict) -> QPalette:
     """
     palette = QPalette()
 
-    # Groupes Active + Inactive : same colors
+    # All three groups start with the same colors; Disabled then gets its
+    # own text colours below. (Setting every role in every group means no
+    # role is left to the system palette, which could be light in a dark theme.)
     for key, role in _ROLE_MAP.items():
         color = QColor(colors[key])
-        palette.setColor(QPalette.ColorGroup.Active, role, color)
-        palette.setColor(QPalette.ColorGroup.Inactive, role, color)
+        for group in (QPalette.ColorGroup.Active, QPalette.ColorGroup.Inactive,
+                      QPalette.ColorGroup.Disabled):
+            palette.setColor(group, role, color)
 
     # Disabled colors
     disabled_text = QColor(colors["DisabledText"])
-    palette.setColor(QPalette.ColorGroup.Disabled,
-                     QPalette.ColorRole.WindowText,      disabled_text)
-    palette.setColor(QPalette.ColorGroup.Disabled,
-                     QPalette.ColorRole.Text,            disabled_text)
-    palette.setColor(QPalette.ColorGroup.Disabled,
-                     QPalette.ColorRole.ButtonText,      disabled_text)
-    palette.setColor(QPalette.ColorGroup.Disabled,
-                     QPalette.ColorRole.HighlightedText, disabled_text)
-
-    palette.setColor(QPalette.ColorGroup.Disabled,
-                     QPalette.ColorRole.Window, QColor(colors["Window"]))
-    palette.setColor(QPalette.ColorGroup.Disabled,
-                     QPalette.ColorRole.Base,   QColor(colors["Base"]))
-    palette.setColor(QPalette.ColorGroup.Disabled,
-                     QPalette.ColorRole.Button, QColor(colors["Button"]))
+    for role in (QPalette.ColorRole.WindowText, QPalette.ColorRole.Text,
+                 QPalette.ColorRole.ButtonText, QPalette.ColorRole.HighlightedText,
+                 QPalette.ColorRole.PlaceholderText):
+        palette.setColor(QPalette.ColorGroup.Disabled, role, disabled_text)
     palette.setColor(QPalette.ColorGroup.Disabled,
                      QPalette.ColorRole.Highlight, QColor(colors["Button"]))
 
     return palette
+
+
+def style_sheet(colors: dict) -> str:
+    """Brand touches that a palette cannot express.
+
+    Kept small on purpose: a style sheet replaces the style's drawing for the
+    widgets it targets. No font here, so the application font (fonts.py) stays.
+    """
+    return f"""
+    QDockWidget::title {{
+        background: {colors["AccentBg"]};
+        border-left: 3px solid {colors["Highlight"]};
+        padding: 5px 8px;
+    }}
+    QDockWidget {{
+        color: {colors["WindowText"]};
+    }}
+    QHeaderView::section {{
+        background: {colors["AccentBg"]};
+        color: {colors["WindowText"]};
+        padding: 4px 6px;
+        border: none;
+        border-right: 1px solid {colors["Mid"]};
+        border-bottom: 2px solid {colors["Highlight"]};
+    }}
+    QStatusBar {{
+        border-top: 1px solid {colors["Mid"]};
+    }}
+    """
 
 #------------------------------------------------------------------------
 # 3) Function to apply a theme to the application
@@ -128,7 +196,8 @@ def apply_theme(app: QApplication, name: str) -> dict:
         name (str): The name of the theme to apply. Must be one of the keys in THEMES.
 
     Returns:
-        dict: The colours of the 3-D view, keys "background" and "edges".
+        dict: The colours of the 3-D view: "background" (bottom of the
+        gradient), "background_top" and "edges".
 
     Raises:
         ValueError: If the specified theme name is not found in THEMES.
@@ -137,10 +206,25 @@ def apply_theme(app: QApplication, name: str) -> dict:
         raise ValueError(f"Unknown theme {name!r}; available: {', '.join(THEMES)}")
     colors = THEMES[name]
 
-    app.setStyle("Fusion")
+    # The style is set once. Setting it again (at each theme switch) makes Qt
+    # re-apply the system fonts of item views (tree, table headers: Segoe UI
+    # on Windows), which replaced the bundled font (fonts.py). A dynamic
+    # property records it, because app.style().name() is empty once a style
+    # sheet wraps the style.
+    if not app.property("antenna_solver_style_set"):
+        app.setStyle("Fusion")
+        app.setProperty("antenna_solver_style_set", True)
     app.setPalette(build_palette(colors))
+    app.setStyleSheet(style_sheet(colors))
 
+    return view3d_colours(name)
+
+
+def view3d_colours(name: str) -> dict:
+    """Colours of the 3-D view for theme `name`, without applying anything."""
+    colors = THEMES[name]
     return {
-        "background": colors["View3DBackground"],
-        "edges":      colors["View3DEdges"],
+        "background":     colors["View3DBackground"],
+        "background_top": colors["View3DBackgroundTop"],
+        "edges":          colors["View3DEdges"],
     }
