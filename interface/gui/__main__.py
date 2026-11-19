@@ -1,4 +1,4 @@
-"""Entry point:  python -m interface.gui   (from the repository root)."""
+"""Entry point:  python -m interface.gui [project_folder]   (from the repository root)."""
 
 import os
 import sys
@@ -31,9 +31,9 @@ def main() -> int:
     window = MainWindow(view3d_theme=view3d_theme, theme_name=theme_name)
     window.show()
 
-    # Optional: a .msh path on the command line is opened at start-up.
+    # Optional: a project folder on the command line is opened at start-up.
     if len(sys.argv) > 1:
-        window.import_mesh(sys.argv[1])
+        window.open_project(sys.argv[1])
 
     return app.exec()
 

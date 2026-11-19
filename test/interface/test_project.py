@@ -17,6 +17,7 @@ from interface.core.project import FORMAT_VERSION, MeshInfo, Project, ProjectErr
 
 REPO = Path(__file__).resolve().parents[2]
 SAMPLE_MESH = REPO / "data" / "gmsh_files" / "phase7_plate_baseline.msh"
+OTHER_MESH = REPO / "data" / "gmsh_files" / "phase7_smoketest.msh"  # different content
 
 TIMESTAMP = re.compile(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}[+-]\d{2}:\d{2}")
 
@@ -324,3 +325,144 @@ def test_open_never_writes(project_with_mesh):
     before = (project_file.read_bytes(), project_file.stat().st_mtime_ns)
     Project.open(project_with_mesh)
     assert (project_file.read_bytes(), project_file.stat().st_mtime_ns) == before
+
+
+# ---------------------------------------------------------------- import mesh
+
+def sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def mesh_files(project: Project) -> list[str]:
+    return sorted(x.name for x in (project.path / "meshes").iterdir())
+
+
+@pytest.fixture
+def new_project(tmp_path):
+    pytest.importorskip("gmsh")
+    return Project.create(tmp_path / "proj", "P")
+
+
+@pytest.fixture
+def source_dir(tmp_path):
+    """Two different meshes with the SAME file name, in two source folders."""
+    a = tmp_path / "src_a" / "plate.msh"
+    b = tmp_path / "src_b" / "plate.msh"
+    a.parent.mkdir()
+    b.parent.mkdir()
+    shutil.copyfile(SAMPLE_MESH, a)
+    shutil.copyfile(OTHER_MESH, b)
+    assert sha256(a) != sha256(b)
+    return a, b
+
+
+def test_import_copies_and_records(new_project, source_dir):
+    source, _ = source_dir
+    mesh = new_project.import_mesh(source)
+
+    assert mesh_files(new_project) == ["plate.msh"]
+    copy = new_project.path / "meshes" / "plate.msh"
+    info = new_project.data.mesh
+    assert info.path == "meshes/plate.msh"  # "/" even on Windows
+    assert info.size == copy.stat().st_size == source.stat().st_size
+    assert info.sha256 == sha256(copy) == sha256(source)
+    assert mesh.source == copy.resolve()  # points to the copy, not the source
+    assert new_project.surface_mesh is mesh
+    assert mesh.n_triangles > 0
+
+    # Saved: a fresh open sees it, with no warning.
+    reopened = Project.open(new_project.path)
+    assert reopened.data.mesh == info
+    assert reopened.warnings == []
+    assert reopened.surface_mesh.n_triangles == mesh.n_triangles
+
+
+def test_import_invalid_file_changes_nothing(new_project, tmp_path):
+    bad = tmp_path / "bad.msh"
+    bad.write_text("this is not a mesh")
+    before = new_project.project_file.read_bytes()
+    with pytest.raises(ProjectError, match="Cannot import bad.msh"):
+        new_project.import_mesh(bad)
+    assert mesh_files(new_project) == []
+    assert new_project.data.mesh is None
+    assert new_project.project_file.read_bytes() == before
+
+
+def test_import_same_name_other_content_gets_suffix(new_project, source_dir):
+    a, b = source_dir
+    new_project.import_mesh(a)
+    new_project.import_mesh(b)
+    assert mesh_files(new_project) == ["plate.msh", "plate_2.msh"]
+    assert new_project.data.mesh.path == "meshes/plate_2.msh"
+    assert sha256(new_project.path / "meshes" / "plate.msh") == sha256(a)  # not overwritten
+
+    # A third, different file with the same name goes to _3.
+    c = a.parent.parent / "src_c" / "plate.msh"
+    c.parent.mkdir()
+    c.write_bytes(a.read_bytes() + b"\n")
+    new_project.import_mesh(c)
+    assert mesh_files(new_project) == ["plate.msh", "plate_2.msh", "plate_3.msh"]
+
+
+def test_import_same_content_is_reused(new_project, source_dir):
+    a, b = source_dir
+    new_project.import_mesh(a)
+    new_project.import_mesh(b)              # -> plate_2.msh
+    new_project.import_mesh(b)              # same content as plate_2: reused
+    assert mesh_files(new_project) == ["plate.msh", "plate_2.msh"]
+    assert new_project.data.mesh.path == "meshes/plate_2.msh"
+    new_project.import_mesh(a)              # same content as plate.msh: reused
+    assert mesh_files(new_project) == ["plate.msh", "plate_2.msh"]
+    assert new_project.data.mesh.path == "meshes/plate.msh"
+
+
+def test_second_import_replaces_entry_and_keeps_old_file(new_project, source_dir, tmp_path):
+    a, _ = source_dir
+    other = tmp_path / "other.msh"
+    shutil.copyfile(OTHER_MESH, other)
+    new_project.import_mesh(a)
+    new_project.import_mesh(other)
+    assert new_project.data.mesh.path == "meshes/other.msh"
+    assert mesh_files(new_project) == ["other.msh", "plate.msh"]
+
+
+def test_reimport_modified_mesh_accepts_it(new_project, source_dir):
+    a, _ = source_dir
+    new_project.import_mesh(a)
+    copy = new_project.path / "meshes" / "plate.msh"
+    with copy.open("a") as f:
+        f.write("\n")  # changed outside the application
+    opened = Project.open(new_project.path)
+    assert len(opened.warnings) == 1
+
+    opened.import_mesh(copy)  # the user imports the project's own file again
+    assert mesh_files(opened) == ["plate.msh"]  # no copy onto itself, no _2
+    assert opened.warnings == []
+    assert opened.data.mesh.size == copy.stat().st_size
+    assert opened.data.mesh.sha256 == sha256(copy)
+    assert Project.open(new_project.path).warnings == []
+
+
+def test_import_failed_save_restores_everything(new_project, source_dir, monkeypatch):
+    a, b = source_dir
+    new_project.import_mesh(a)
+    before_json = new_project.project_file.read_bytes()
+    before_info = new_project.data.mesh
+    before_mesh = new_project.surface_mesh
+
+    def fail(*args, **kwargs):
+        raise OSError("disk full")
+    monkeypatch.setattr(project_module, "_atomic_write_json", fail)
+    with pytest.raises(ProjectError, match="disk full"):
+        new_project.import_mesh(b)
+
+    assert new_project.data.mesh == before_info
+    assert new_project.surface_mesh is before_mesh
+    assert new_project.project_file.read_bytes() == before_json
+    assert mesh_files(new_project) == ["plate.msh"]  # the new copy was removed
+
+
+def test_import_recreates_deleted_meshes_dir(new_project, source_dir):
+    (new_project.path / "meshes").rmdir()
+    new_project.import_mesh(source_dir[0])
+    assert mesh_files(new_project) == ["plate.msh"]

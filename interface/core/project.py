@@ -1,4 +1,4 @@
-"""On-disk project model: create, open, save.
+"""On-disk project model: create, open, import a mesh, save.
 
 A "project" is a directory containing `project.json` and a `meshes/` folder.
 The file follows the v1 schema documented in `interface/README.md`, which is
@@ -9,6 +9,7 @@ writing that file.
 
 from __future__ import annotations
 
+import dataclasses
 import hashlib
 import json
 import os
@@ -246,6 +247,64 @@ class Project:
 
         return cls(directory, data, surface_mesh=surface_mesh, warnings=warnings)
 
+    # -- mesh ----------------------------------------------------------------
+
+    def import_mesh(self, source: Path | str) -> SurfaceMesh:
+        """Copy a .msh file into `meshes/`, make it the project's mesh, save.
+
+        Follows README "Importing a mesh":
+        - the source is read first; if it is not a valid mesh, nothing changes;
+        - the file is copied into `meshes/` under its own name; a file of the
+          same name is reused if it has the same SHA-256, otherwise the copy
+          gets a suffix (`plate_2.msh`, ...); an existing file is never
+          overwritten;
+        - `mesh.size` / `mesh.sha256` are computed from the copy;
+        - the previous mesh file stays in `meshes/`.
+
+        Re-importing the project's own (modified) mesh file is how the user
+        accepts a change made outside the application: the file is reused,
+        its new size / SHA-256 are recorded and the warning disappears.
+
+        If anything fails, the project is as before, in memory and on disk.
+        Returns the mesh, with `source` set to the copy inside the project.
+        """
+        source = Path(source).resolve()
+        # 1. Read the source first: an invalid file changes nothing.
+        try:
+            surface_mesh = load_msh(source)
+        except MeshImportError as exc:
+            raise ProjectError(f"Cannot import {source.name}: {exc}") from exc
+
+        # 2. Copy (or reuse) it in meshes/, then measure the copy.
+        mesh_dir = self._path / MESH_DIR
+        try:
+            mesh_dir.mkdir(exist_ok=True)  # in case it was deleted by hand
+            target, copied = _place_mesh_copy(source, _sha256_of_file(source), mesh_dir)
+            info = MeshInfo(
+                # Built with "/" on purpose: str(Path) would give "meshes\x.msh"
+                # on Windows, which open() refuses.
+                path=f"{MESH_DIR}/{target.name}",
+                size=target.stat().st_size,
+                sha256=_sha256_of_file(target),
+            )
+        except OSError as exc:
+            raise ProjectError(f"Cannot copy {source.name} into the project: {exc}") from exc
+
+        # 3. Record it and save, as one transaction.
+        previous = self._data.mesh
+        self._data.mesh = info
+        try:
+            self.save()
+        except BaseException:
+            self._data.mesh = previous
+            if copied:
+                target.unlink(missing_ok=True)
+            raise
+
+        self._surface_mesh = dataclasses.replace(surface_mesh, source=target)
+        self._warnings = []  # a "mesh changed outside" warning no longer applies
+        return self._surface_mesh
+
     # -- persistence ---------------------------------------------------------
 
     def save(self) -> None:
@@ -422,6 +481,50 @@ def _sha256_of_file(path: Path) -> str:
         for block in iter(lambda: f.read(1 << 20), b""):
             digest.update(block)
     return digest.hexdigest()
+
+
+def _place_mesh_copy(source: Path, source_sha256: str, mesh_dir: Path) -> tuple[Path, bool]:
+    """Find where `source` goes in `mesh_dir`, copying it if needed.
+
+    Returns (file in mesh_dir, True if a copy was made). Tries `name.msh`,
+    then `name_2.msh`, `name_3.msh`, ...: a free name gets the copy; a taken
+    name holding the same content (same SHA-256) is reused, which also covers
+    a source that is already inside `mesh_dir`. A taken name with other
+    content is never overwritten.
+    """
+    # "\" is a valid file-name character on Linux but not in mesh.path.
+    name = source.name.replace("\\", "_")
+    stem, suffix = Path(name).stem, Path(name).suffix
+    n = 1
+    while True:
+        candidate = mesh_dir / (name if n == 1 else f"{stem}_{n}{suffix}")
+        taken = candidate.exists() or candidate.is_symlink()  # a broken link is taken too
+        if not taken:
+            _atomic_copy(source, candidate)
+            return candidate, True
+        if (candidate.is_file() and not candidate.is_symlink()
+                and _sha256_of_file(candidate) == source_sha256):
+            return candidate, False
+        n += 1
+
+
+def _atomic_copy(source: Path, target: Path) -> None:
+    """Copy `source` to `target` through a temp file in the target directory.
+
+    An interrupted copy never leaves a truncated file under the final name.
+    """
+    fd, tmp_name = tempfile.mkstemp(prefix=target.name + ".", suffix=".tmp", dir=target.parent)
+    os.close(fd)
+    try:
+        shutil.copyfile(source, tmp_name)
+        os.chmod(tmp_name, 0o644)  # see _atomic_write_json
+        os.replace(tmp_name, target)
+    except BaseException:
+        try:
+            os.unlink(tmp_name)
+        except OSError:
+            pass
+        raise
 
 
 def _integrity_warnings(mesh_file: Path, info: MeshInfo) -> list[str]:
