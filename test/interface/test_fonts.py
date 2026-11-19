@@ -7,7 +7,7 @@ import pytest
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")  # no window needed
 QtWidgets = pytest.importorskip("PySide6.QtWidgets")
 
-from PySide6.QtGui import QFontInfo  # noqa: E402
+from PySide6.QtGui import QFont, QFontDatabase, QFontInfo  # noqa: E402
 
 from interface.gui import fonts  # noqa: E402
 
@@ -42,4 +42,11 @@ def test_missing_files_are_reported_not_raised(app, monkeypatch, tmp_path):
     console_font, problems = fonts.apply_fonts(app)
     assert len(problems) == 4 and all("not loaded" in p for p in problems)
     assert app.font() == before  # application font unchanged
-    assert QFontInfo(console_font).fixedPitch()  # system fixed-width font
+    # Fallback: the system's fixed-width font, with a monospace hint. (Whether
+    # it renders fixed-width depends on the platform: Courier New on Windows,
+    # but the "offscreen" platform of the tests has no real fixed font, so
+    # QFontInfo(...).fixedPitch() would only pass if an earlier test had
+    # registered Iosevka.)
+    system_fixed = QFontDatabase.systemFont(QFontDatabase.SystemFont.FixedFont)
+    assert console_font.family() == system_fixed.family()
+    assert console_font.styleHint() == QFont.StyleHint.Monospace

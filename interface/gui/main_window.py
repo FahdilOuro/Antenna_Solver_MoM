@@ -34,6 +34,21 @@ _LOG_PREFIX = {"info": "", "warning": "Warning: ", "error": "Error: "}
 _LOG_COLOUR_KEY = {"warning": "LogWarning", "error": "LogError"}  # keys of the theme
 
 
+# QSettings key of the folder shown by File > Import mesh (application
+# preference, like the theme: not part of the project).
+_IMPORT_MESH_DIR_KEY = "dialogs/import_mesh_dir"
+
+
+def _last_dir(key: str) -> str:
+    """Folder remembered under `key`, or "" (Qt's default) if none or gone."""
+    folder = QSettings().value(key, "", type=str)
+    return folder if folder and Path(folder).is_dir() else ""
+
+
+def _remember_dir(key: str, folder) -> None:
+    QSettings().setValue(key, str(folder))
+
+
 @contextmanager
 def _busy():
     """Wait cursor for the duration of a block, restored even on error."""
@@ -220,8 +235,11 @@ class MainWindow(QMainWindow):
 
     def _on_import_mesh(self):
         filename, _ = QFileDialog.getOpenFileName(
-            self, "Import mesh", "", "Gmsh mesh (*.msh);;All files (*)")
+            self, "Import mesh", _last_dir(_IMPORT_MESH_DIR_KEY),
+            "Gmsh mesh (*.msh);;All files (*)")
         if filename:
+            # Remembered even if the import then fails: the user navigated there.
+            _remember_dir(_IMPORT_MESH_DIR_KEY, Path(filename).parent)
             self.import_mesh(filename)
 
     def import_mesh(self, filename) -> bool:

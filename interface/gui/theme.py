@@ -50,7 +50,9 @@ LIGHT_THEME = {
     # 3D View colors (vertical gradient, bottom -> top)
     "View3DBackground":    "#FFFFFF",
     "View3DBackgroundTop": brand.TPLUS_BG,
-    "View3DEdges":         brand.INK,
+    # Edges: a slate blue between the ink and the surface colours, soft
+    # enough that a dense mesh keeps the colour of its surfaces.
+    "View3DEdges":         "#2E5584",
 }
 
 DARK_THEME = {
@@ -86,7 +88,7 @@ DARK_THEME = {
     # 3D View colors (vertical gradient, bottom -> top)
     "View3DBackground":    "#0B1522",
     "View3DBackgroundTop": brand.TPLUS_BG_DARK,
-    "View3DEdges":         "#0B1522",
+    "View3DEdges":         "#1C3452",    # soft, see the light theme
 }
 
 THEMES = {
