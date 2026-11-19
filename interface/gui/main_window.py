@@ -21,16 +21,12 @@ from PySide6.QtWidgets import (
 from pyvistaqt import QtInteractor
 
 from interface.core import Project, ProjectError, SurfaceMesh
+from interface.core.units import format_length
 from interface.gui.mesh_view import to_polydata
 from interface.gui.theme import THEMES, apply_theme
 
 
 APP_TITLE = "Antenna Solver MoM"
-
-
-def _mm(value_m: float) -> str:
-    """Format a length given in metres as millimetres."""
-    return f"{value_m * 1e3:.3g} mm"
 
 
 @contextmanager
@@ -63,6 +59,9 @@ class MainWindow(QMainWindow):
         self._show_edges = True
         self.theme_name = theme_name
         self.view3d_theme = view3d_theme or {"background": "#f3f3f3", "edges": "#1a1a1a"}
+        # Unit used to *show* lengths (a key of interface.core.units.LENGTH_UNITS).
+        # Values stay in metres everywhere else; this is the only place to change.
+        self.length_unit = "mm"
 
         # Central widget: the 3-D view (a VTK render window inside Qt).
         self.plotter = QtInteractor(self)
@@ -307,19 +306,24 @@ class MainWindow(QMainWindow):
         else:
             self.plotter.reset_camera()
 
+    def _length(self, value_m: float) -> str:
+        """A length in metres, shown in the display unit of the window."""
+        return format_length(value_m, self.length_unit)
+
     def _fill_properties(self):
         m = self.mesh
         lo, hi = m.bounding_box()
         size = hi - lo
         shortest, longest = m.edge_length_range()
+        length = self._length
         rows = [
             ("File", m.source.name),
             ("Nodes", f"{m.n_points}"),
             ("Triangles", f"{m.n_triangles}"),
             ("Surfaces", f"{m.n_surfaces}"),
             ("Shared edges (≈ unknowns)", f"{m.n_shared_edges()}"),
-            ("Size x × y × z", f"{_mm(size[0])} × {_mm(size[1])} × {_mm(size[2])}"),
-            ("Edge length min / max", f"{_mm(shortest)} / {_mm(longest)}"),
+            ("Size x × y × z", f"{length(size[0])} × {length(size[1])} × {length(size[2])}"),
+            ("Edge length min / max", f"{length(shortest)} / {length(longest)}"),
         ]
         self.properties.setRowCount(len(rows))
         for row, (name, value) in enumerate(rows):
