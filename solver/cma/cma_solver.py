@@ -148,7 +148,7 @@ class CharacteristicModeSolver:
         print(f"CMA: {self.params.n_modes} modes computed at f = {float(frequency)/1e9:.4f} GHz")
         # ASCII only: a bare Windows console is cp1252 and raises
         # UnicodeEncodeError on 'lambda' as a Greek letter (same trap as the
-        # 'Ohm' fix in rwg4.compute_port_results).
+        # 'Ohm' fix in the port printout of rwg4).
         print(f"  lambda range: [{eigenvalues.min():.4f}, {eigenvalues.max():.4f}]")
 
         return modal_data

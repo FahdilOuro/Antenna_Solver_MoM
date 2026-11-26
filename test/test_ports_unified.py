@@ -1,14 +1,18 @@
 """
-R2: every port model is a real vector b_p on the RWG edges (solver.utils.ports).
+Every port model is a real vector b_p on the RWG edges (solver.utils.ports).
 
-  * enhanced_gap_port gives exactly the excitation of multiple_gap_sources;
-  * port_results (Z_in = v / b^T I) agrees with rwg4.compute_port_results
-    (Z_in from the complex power over the feeding edges);
+  * the excitation of several ports is the superposition V = sum_p v_p b_p;
+  * port_results: Z_in = v / b^T I, and the port powers add up to the total
+    input power 1/2 Re(V . I*) (energy identity);
   * delta-gap and enhanced-gap ports go through the same formulas and can be
     mixed, overlapping ports are refused.
 
-The equivalences are algebraic (they hold for any I), so a random,
-well-conditioned complex matrix stands in for Z: no impedance assembly needed.
+(When R2 introduced these objects, they were checked against the former
+multiple_gap_sources and rwg4.compute_port_results: same V to 1 ulp, same
+Z_in and power to 1e-12. Both were removed in R3.)
+
+The checks are algebraic (they hold for any I), so a random, well-conditioned
+complex matrix stands in for Z: no impedance assembly needed.
 """
 
 import warnings
@@ -17,10 +21,9 @@ import numpy as np
 import pytest
 
 from solver.optim.geometries.planar import tensor_grid_mesh
-from solver.rwg.rwg4 import compute_port_results
 from solver.utils.ports import (
     EnhancedGapPort, GapSourceError, GapSourceWarning, PortDefinitionError, enhanced_gap_port,
-    excitation_vector, incidence_matrix, multiple_gap_sources, port_from_cut, port_results,
+    excitation_vector, incidence_matrix, port_from_cut, port_results,
 )
 
 GAP = 0.007            # gap width: cuts the 5 mm cells, so partial triangles are exercised
@@ -50,56 +53,48 @@ def m():
     return strip()
 
 
-# ------------------------------------------------- same excitation as before
+# ------------------------------------------------- excitation
 
-def test_single_port_vector_equals_multiple_gap_sources(m):
-    V_old, groups = multiple_gap_sources(m.triangles, m.edges, m.vecteurs_rho, 1.0,
-                                         [[0.0, 0.0, 0.0]], "x", GAP, points=m.points)
+def test_single_port_vector(m):
     port = gap_port(m, 0.0, "feed")
     b = port.incidence_vector(m.edges)
-    assert np.all(V_old.imag == 0)
-    # Equal to rounding: multiple_gap_sources multiplies by the complex voltage
-    # 1+0j, b_p is computed in real arithmetic; they differ by at most 1 ulp.
-    np.testing.assert_allclose(b, V_old.real, rtol=1e-15, atol=0)
-    np.testing.assert_array_equal(port.edge_indices, groups[0])
-    assert port.n_edges == groups[0].size
-    assert np.any(b != 0)
+    assert b.shape == (m.n_edges,) and b.dtype == np.float64
+    assert set(np.flatnonzero(b).tolist()) <= set(port.edge_indices.tolist())  # 0 off the port
+    assert port.n_edges > 0 and np.any(b != 0)
+    # V = v b: a 2 V gap doubles every entry
+    np.testing.assert_array_equal(excitation_vector([port], m.edges, [2.0]), 2.0 * b)
 
 
-def test_several_ports_with_amplitudes_and_phases(m):
-    feeds = [[-0.03, 0.0, 0.0], [0.02, 0.0, 0.0]]
+def test_several_ports_superpose(m):
     amplitudes, phases = np.array([1.0, 2.5]), np.array([0.3, -1.1])
-    V_old, groups = multiple_gap_sources(m.triangles, m.edges, m.vecteurs_rho, amplitudes, feeds,
-                                         "x", GAP, phases=phases, points=m.points)
+    v = amplitudes * np.exp(1j * phases)
     ports = [gap_port(m, -0.03, "p1"), gap_port(m, 0.02, "p2")]
-    V_new = excitation_vector(ports, m.edges, amplitudes * np.exp(1j * phases))
-    np.testing.assert_allclose(V_new, V_old, rtol=1e-14, atol=1e-15 * np.abs(V_old).max())
-    for port, group in zip(ports, groups):
-        np.testing.assert_array_equal(port.edge_indices, group)
+    V = excitation_vector(ports, m.edges, v)
+    expected = v[0] * ports[0].incidence_vector(m.edges) + v[1] * ports[1].incidence_vector(m.edges)
+    np.testing.assert_allclose(V, expected, rtol=1e-15, atol=0)
 
 
-# ------------------------------------------------- same port results as before
+# ------------------------------------------------- port results
 
 @pytest.mark.parametrize("phases", [[0.0, 0.0], [0.3, -1.1]])
-def test_port_results_match_compute_port_results(m, phases):
-    feeds = [[-0.03, 0.0, 0.0], [0.02, 0.0, 0.0]]
+def test_port_results_formulas_and_energy_identity(m, phases):
     amplitudes, phases = np.array([1.0, 2.5]), np.array(phases)
-    V, groups = multiple_gap_sources(m.triangles, m.edges, m.vecteurs_rho, amplitudes, feeds, "x",
-                                     GAP, phases=phases, points=m.points)
-    I = np.linalg.solve(random_z(m.n_edges), V)
-    old = compute_port_results(V, I, groups, amplitudes, feeds, verbose=False)
-
-    ports = [gap_port(m, -0.03, "p1"), gap_port(m, 0.02, "p2")]
     v = amplitudes * np.exp(1j * phases)
-    new = port_results(ports, m.edges, I, v)
+    ports = [gap_port(m, -0.03, "p1"), gap_port(m, 0.02, "p2")]
+    V = excitation_vector(ports, m.edges, v)
+    I = np.linalg.solve(random_z(m.n_edges), V)
+    results = port_results(ports, m.edges, I, v)
 
-    for o, n, port, v_p, amp in zip(old, new, ports, v, amplitudes):
-        np.testing.assert_allclose(n.impedance, o["impedance"], rtol=1e-12)
-        np.testing.assert_allclose(n.power, o["power"], rtol=1e-12)
-        # i_p is the physical b^T I; the former 'gap_current' carries e^{-j phase}
-        np.testing.assert_allclose(n.current, port.incidence_vector(m.edges) @ I, rtol=1e-14)
-        np.testing.assert_allclose(o["gap_current"], np.conj(v_p) / amp * n.current, rtol=1e-12)
-        assert n.voltage == v_p
+    for r, port, v_p in zip(results, ports, v):
+        i_p = port.incidence_vector(m.edges) @ I
+        assert r.name == port.name and r.voltage == v_p
+        np.testing.assert_allclose(r.current, i_p, rtol=1e-14)
+        np.testing.assert_allclose(r.impedance, v_p / i_p, rtol=1e-14)
+        s = 0.5 * v_p * np.conj(i_p)
+        np.testing.assert_allclose([r.power, r.reactive_power], [s.real, s.imag], rtol=1e-14)
+    # The ports share no edge, so their powers add up to 1/2 Re(V . I*).
+    total = 0.5 * np.real(V @ np.conj(I))
+    np.testing.assert_allclose(sum(r.power for r in results), total, rtol=1e-12)
 
 
 def test_delta_gap_port_uses_the_same_formula(m):
@@ -162,10 +157,6 @@ def test_warning_names_the_port_and_points_at_the_caller():
     wide = strip(width=0.02, n_width=4)                  # 20 mm strip, 7 mm gap
     with pytest.warns(GapSourceWarning, match="Port 'feed'") as record:
         gap_port(wide, 0.0, "feed")
-    assert record[0].filename == __file__
-    with pytest.warns(GapSourceWarning, match="Port 0") as record:
-        multiple_gap_sources(wide.triangles, wide.edges, wide.vecteurs_rho, 1.0, [[0.0, 0.0, 0.0]],
-                             "x", GAP, points=wide.points)
     assert record[0].filename == __file__
 
 

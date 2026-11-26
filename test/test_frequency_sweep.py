@@ -31,8 +31,15 @@ from solver.utils.file_path import setup_save_file_paths
 from solver.utils.gmsh_function import setup_performance_config, generate_and_save_mesh
 from solver.src.radiation_algorithm.radiation_algorithm import radiation_algorithm
 from solver.utils.frequency_sweep import frequency_sweep, load_freq_sweep_data, generate_freq_points
+from solver.utils.ports import DeltaGapEdge, EnhancedGap, GapSourceError, PortDefinitionError
 
 ANTENNA_NAME = "unittest_freq_sweep_strip"
+
+FEED_POINT = np.array([0.0, 0.0, 0.0])
+GAP_WIDTH = 15e-3
+PORTS = [EnhancedGap("feed", feed_point=FEED_POINT, axis="y", gap_width=GAP_WIDTH)]
+VOLTAGES = [1.0]
+FREQ_START, FREQ_STOP, N_POINTS = 60e6, 90e6, 4   # 60, 70, 80, 90 MHz
 
 
 # ---------------------------------------------------------------------------
@@ -75,14 +82,32 @@ def test_frequency_sweep_rejects_invalid_input_before_mesh_generation(monkeypatc
 
     fake_path = object()   # never touched if validation runs first
     with pytest.raises(ValueError, match="must be strictly greater"):
-        frequency_sweep(fake_path, 90e6, 60e6, np.array([0.0, 0.0, 0.0]), n_points=4)
+        frequency_sweep(fake_path, 90e6, 60e6, PORTS, VOLTAGES, n_points=4)
+    # ports / voltages are checked before the mesh too
+    with pytest.raises(PortDefinitionError, match="one complex voltage per port"):
+        frequency_sweep(fake_path, 60e6, 90e6, PORTS, [1.0, 2.0], n_points=4)
+    with pytest.raises(PortDefinitionError, match="not a port specification"):
+        frequency_sweep(fake_path, 60e6, 90e6, [FEED_POINT], VOLTAGES, n_points=4)
 
 
 def test_frequency_sweep_rejects_lossy_without_conductivity():
     fake_path = object()
     with pytest.raises(ValueError, match="conductivity_conductor"):
-        frequency_sweep(fake_path, 60e6, 90e6, np.array([0.0, 0.0, 0.0]), n_points=4,
+        frequency_sweep(fake_path, 60e6, 90e6, PORTS, VOLTAGES, n_points=4,
                          lossy_conductor=True)
+
+
+def test_radiation_algorithm_checks_ports_before_meshing(monkeypatch):
+    import solver.src.radiation_algorithm.radiation_algorithm as ra
+
+    def _boom(*args, **kwargs):
+        raise AssertionError("mesh generation must not run when ports are invalid")
+
+    monkeypatch.setattr(ra, "extract_msh_to_mat", _boom)
+    with pytest.raises(PortDefinitionError, match="At least one port"):
+        radiation_algorithm(object(), 75e6, [], [], show=False)
+    with pytest.raises(PortDefinitionError, match="one complex voltage per port"):
+        radiation_algorithm(object(), 75e6, PORTS, [], show=False)
 
 
 def _files_for(path):
@@ -114,10 +139,40 @@ def strip_path():
             os.remove(f)
 
 
-FEED_POINT = np.array([0.0, 0.0, 0.0])
-GAP_WIDTH = 15e-3
-EXCITATION = 'y'
-FREQ_START, FREQ_STOP, N_POINTS = 60e6, 90e6, 4   # 60, 70, 80, 90 MHz
+def _impedances(result):
+    return np.array([r.impedance for r in result.ports])
+
+
+def test_radiation_algorithm_result(strip_path):
+    result = radiation_algorithm(strip_path, 75e6, PORTS, VOLTAGES, show=False)
+    (port,) = result.ports
+    assert port.name == "feed" and result.port("feed") is port
+    assert result.current.shape == result.voltage.shape == (result.z_matrix.shape[0],)
+    assert np.isfinite(port.impedance) and port.power > 0
+    np.testing.assert_allclose(port.impedance, port.voltage / port.current, rtol=1e-14)
+    with pytest.raises(KeyError, match="No port named"):
+        result.port("other")
+
+
+def test_radiation_algorithm_delta_gap_edge(strip_path):
+    """A delta-gap port on one edge: Z_in = 1 / (a^T Z^-1 a), with the matrix used."""
+    ports = [DeltaGapEdge("edge", point=FEED_POINT, direction=(0.0, 1.0, 0.0))]
+    result = radiation_algorithm(strip_path, 75e6, ports, [1.0], show=False)
+    a = result.voltage.real                       # V = a v with v = 1
+    expected = 1.0 / (a @ np.linalg.solve(result.z_matrix, a))
+    np.testing.assert_allclose(result.ports[0].impedance, expected, rtol=1e-10)
+
+
+def test_port_without_edge_fails_before_the_z_assembly(strip_path, monkeypatch):
+    import solver.src.radiation_algorithm.radiation_algorithm as ra
+
+    def _boom(*args, **kwargs):
+        raise AssertionError("Z must not be assembled when a port finds no edge")
+
+    monkeypatch.setattr(ra, "calculate_z_matrice", _boom)
+    far = [EnhancedGap("far", feed_point=(1.0, 1.0, 1.0), axis="y", gap_width=GAP_WIDTH)]
+    with pytest.raises(GapSourceError, match="Port 'far'"):
+        radiation_algorithm(strip_path, 75e6, far, VOLTAGES, show=False)
 
 
 def test_fast_sweep_matches_per_frequency_radiation_algorithm(strip_path):
@@ -128,20 +183,13 @@ def test_fast_sweep_matches_per_frequency_radiation_algorithm(strip_path):
     ref_s11_db = []
     ref_impedances = []
     for freq in frequencies_ref:
-        results = radiation_algorithm(
-            path, freq, FEED_POINT,
-            excitation_unit_vector=EXCITATION, gap_width=GAP_WIDTH,
-            voltage_amplitude=1, show=False,
-        )
-        gap_Z = np.atleast_1d(results[6])
+        gap_Z = _impedances(radiation_algorithm(path, freq, PORTS, VOLTAGES, show=False))
         s11 = (gap_Z - 50) / (gap_Z + 50)
         ref_s11_db.append(20 * np.log10(np.abs(s11)))
         ref_impedances.append(gap_Z)
 
     # Fast path: one call covering the whole sweep.
-    frequency_sweep(path, FREQ_START, FREQ_STOP, FEED_POINT, n_points=N_POINTS,
-                     excitation_unit_vector=EXCITATION, gap_width=GAP_WIDTH,
-                     voltage_amplitude=1, show=False)
+    frequency_sweep(path, FREQ_START, FREQ_STOP, PORTS, VOLTAGES, n_points=N_POINTS, show=False)
 
     frequencies, impedances, s11_db, *_ = load_freq_sweep_data(path.mat_freq_sweep)
 
@@ -168,17 +216,11 @@ def test_fast_sweep_lossy_conductor_matches_per_frequency_radiation_algorithm(st
     frequencies_ref = list(np.linspace(FREQ_START, FREQ_STOP, N_POINTS))
     ref_impedances = []
     for freq in frequencies_ref:
-        results = radiation_algorithm(
-            path, freq, FEED_POINT,
-            excitation_unit_vector=EXCITATION, gap_width=GAP_WIDTH,
-            voltage_amplitude=1, show=False,
-            lossy_conductor=True, conductivity_conductor=conductivity,
-        )
-        ref_impedances.append(np.atleast_1d(results[6]))
+        result = radiation_algorithm(path, freq, PORTS, VOLTAGES, show=False,
+                                     lossy_conductor=True, conductivity_conductor=conductivity)
+        ref_impedances.append(_impedances(result))
 
-    frequency_sweep(path, FREQ_START, FREQ_STOP, FEED_POINT, n_points=N_POINTS,
-                     excitation_unit_vector=EXCITATION, gap_width=GAP_WIDTH,
-                     voltage_amplitude=1, show=False,
+    frequency_sweep(path, FREQ_START, FREQ_STOP, PORTS, VOLTAGES, n_points=N_POINTS, show=False,
                      lossy_conductor=True, conductivity_conductor=conductivity)
 
     _, impedances, _, *_ = load_freq_sweep_data(path.mat_freq_sweep)
@@ -194,12 +236,10 @@ def test_fast_sweep_lossy_conductor_matches_per_frequency_radiation_algorithm(st
 def test_fast_sweep_writes_expected_mat_schema(strip_path):
     """plot_s_parameters / plot_radiation_efficiency depend on this schema."""
     path = strip_path
-    frequency_sweep(path, FREQ_START, FREQ_STOP, FEED_POINT, n_points=N_POINTS,
-                     excitation_unit_vector=EXCITATION, gap_width=GAP_WIDTH,
-                     voltage_amplitude=1, show=False)
+    frequency_sweep(path, FREQ_START, FREQ_STOP, PORTS, VOLTAGES, n_points=N_POINTS, show=False)
 
     data = loadmat(path.mat_freq_sweep)
-    for key in ['frequencies', 'port_locations', 'num_ports', 'impedances',
+    for key in ['frequencies', 'port_names', 'port_locations', 'num_ports', 'impedances',
                 's11_db', 'gap_currents', 'feed_powers', 'current_vectors',
                 'efficiencies_total']:
         assert key in data, f"missing expected key '{key}' in mat_freq_sweep output"

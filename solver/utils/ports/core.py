@@ -42,10 +42,10 @@ is a port (PortLike), and for all of them
     V = B v,   i_p = b_p^T I,   Z_in,p = v_p / i_p,   S_p = 1/2 v_p i_p*.
 
 For an enhanced gap with non-overlapping ports, Z_in,p = v_p / i_p equals the
-impedance rwg4.compute_port_results derives from the complex power
-1/2 sum V_n I_n* over the feeding edges (b_p is real), so the two definitions
-agree; i_p itself is the physical current b_p^T I, without the phase factor
-e^{-j phase} of compute_port_results' 'gap_current'.
+impedance derived from the complex power 1/2 sum V_n I_n* over the feeding
+edges (b_p is real), the definition of the former rwg4.compute_port_results:
+the two agree. i_p itself is the physical current b_p^T I (the former
+'gap_current' carried an extra phase factor e^{-j phase}).
 """
 
 from __future__ import annotations
@@ -227,7 +227,7 @@ def port_results(ports: Sequence[PortLike], edges, current, voltages) -> list[Po
     voltages : one complex value per port, the v_p used to build V
 
     With several ports driven together, Z_in,p is the active impedance of port
-    p (the others driven too), as in rwg4.compute_port_results.
+    p (the others driven too).
     """
     ports = list(ports)
     v = _port_voltages(ports, voltages)
