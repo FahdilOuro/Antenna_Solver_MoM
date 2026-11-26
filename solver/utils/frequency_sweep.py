@@ -10,7 +10,7 @@ from solver.rwg.rwg1 import Points, Triangles, load_mesh_file, filter_complexes_
 from solver.rwg.rwg2 import Vecteurs_Rho, DataManager_rwg2
 from solver.rwg.rwg3 import calculate_z_matrice_sweep, DataManager_rwg3
 from solver.rwg.rwg4 import DataManager_rwg4, compute_port_results
-from solver.utils.gap_source import multiple_gap_sources
+from solver.utils.ports import multiple_gap_sources
 from solver.utils.gmsh_function import extract_msh_to_mat
 from solver.utils.impmet import rwg_gram_matrix
 from solver.utils.lossy_electric_conductor import calculate_normal_surface_impedance

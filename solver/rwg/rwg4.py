@@ -5,7 +5,10 @@ from scipy.io import savemat
 
 from solver.rwg.rwg2 import DataManager_rwg2
 from solver.rwg.rwg3 import DataManager_rwg3
-from solver.utils.gap_source import *
+# Explicit names (formerly `from solver.utils.gap_source import *`). The two
+# exception classes are kept in this namespace for code that does
+# `from solver.rwg.rwg4 import *` and catches them.
+from solver.utils.ports import GapSourceError, GapSourceWarning, multiple_gap_sources  # noqa: F401
 from solver.utils.impmet import rwg_gram_matrix
 from solver.utils.mesh_io import MeshDataError, load_matfile_or_raise, verify_mesh_fingerprint
 

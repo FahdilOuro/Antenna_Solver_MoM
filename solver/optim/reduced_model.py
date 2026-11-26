@@ -101,7 +101,7 @@ from typing import Dict, Optional, Sequence
 import numpy as np
 from scipy.linalg import lu_factor, lu_solve
 
-from solver.optim.ports import Port, incidence_matrix
+from solver.utils.ports import Port, incidence_matrix
 
 
 def terminated_input_impedance(Zp, z_loads, driven=0):

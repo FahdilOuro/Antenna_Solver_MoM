@@ -28,7 +28,7 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 
-from solver.utils.gap_source import multiple_gap_sources, GapSourceError
+from solver.utils.ports import multiple_gap_sources, GapSourceError
 
 
 def _make_mesh(tri_centers, edge_pairs, rho_plus, rho_minus, edge_lengths=None):

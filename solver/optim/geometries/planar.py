@@ -74,7 +74,7 @@ class PlanarMesh:
 
     def port(self, name="feed", tol=1e-9):
         """solver.optim.ports.Port for the named cut."""
-        from solver.optim.ports import port_from_cut
+        from solver.utils.ports import port_from_cut
         p0, p1, d = self.cuts[name]
         return port_from_cut(self.points, self.triangles, self.edges, p0, p1, d, name, tol=tol)
 

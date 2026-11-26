@@ -12,7 +12,11 @@ mesh ──► Z (rwg3), G (impmet), Zs ──► LU(Z_t) once ──► B, Y, M
                          any emf e, terminations Z_D ────┴──► v, i, Zin, Γ, P_rad, P_cond, P_loads
 ```
 
-## Ports (`ports.py`)
+## Ports (`solver/utils/ports/`)
+
+The port model now lives in `solver/utils/ports/` (`core.py`, `delta_gap.py`)
+so that the whole solver can use it; `solver.optim` and `solver.optim.ports`
+re-export the same objects.
 
 A port is a cut across a conductor: a set of RWG edges `S_p` and a unit vector
 `u_p` giving the positive current direction across the cut.

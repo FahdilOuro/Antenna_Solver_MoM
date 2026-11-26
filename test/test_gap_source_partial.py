@@ -16,7 +16,7 @@ import numpy as np
 import pytest
 
 from solver.optim.geometries.planar import tensor_grid_mesh
-from solver.utils.gap_source import GapSourceError, GapSourceWarning, multiple_gap_sources
+from solver.utils.ports import GapSourceError, GapSourceWarning, multiple_gap_sources
 
 
 def strip(xs, width, n_width=1):
