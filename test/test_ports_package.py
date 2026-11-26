@@ -15,7 +15,10 @@ import solver.utils.ports as ports
 from solver.utils.ports import core, delta_gap, enhanced_gap
 
 PUBLIC = [
-    "Port", "PortDefinitionError", "incidence_matrix", "port_from_cut", "port_from_edge",
+    "Port", "PortDefinitionError", "PortLike", "PortResult",
+    "incidence_matrix", "excitation_vector", "port_results",
+    "port_from_cut", "port_from_edge",
+    "EnhancedGapPort", "enhanced_gap_port",
     "GapSourceError", "GapSourceWarning", "multiple_gap_sources",
 ]
 
@@ -42,5 +45,6 @@ def test_optim_does_not_reexport_ports():
 
 def test_exceptions_keep_their_bases():
     assert issubclass(ports.PortDefinitionError, ValueError)
+    assert issubclass(ports.GapSourceError, ports.PortDefinitionError)  # one type for every model
     assert issubclass(ports.GapSourceError, ValueError)
     assert issubclass(ports.GapSourceWarning, UserWarning)
