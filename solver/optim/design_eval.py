@@ -28,7 +28,8 @@ from __future__ import annotations
 
 import numpy as np
 
-from solver.optim import ReducedMultiport, incidence_matrix
+from solver.optim import ReducedMultiport
+from solver.utils.ports import incidence_matrix
 from solver.optim.components import (
     IDEAL, JOHANSON_S603DS, PROVISIONAL_ESL_GRID, PROVISIONAL_ESR_GRID, Capacitor,
     ComponentModel, IdealReactance, series_impedance, snap_to_kit,

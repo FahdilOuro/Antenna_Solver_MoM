@@ -8,7 +8,7 @@ Every geometry here is a subset of the cells of one tensor-product grid
   * the mesh is conformal: two kept cells that touch share a full grid edge,
     so there is no T-junction and no edge has more than two triangles;
   * every grid line is a line of mesh edges, so a port cut placed on a grid
-    line (solver.optim.ports.port_from_cut) falls exactly on RWG edges.
+    line (solver.utils.ports.port_from_cut) falls exactly on RWG edges.
 
 The RWG data go through the production classes (Points, Triangles.get_edges,
 Edges.compute_edges_length, filter_complexes_jonctions, Vecteurs_Rho).
@@ -73,7 +73,7 @@ class PlanarMesh:
         return int(self.edges.total_number_of_edges)
 
     def port(self, name="feed", tol=1e-9):
-        """solver.optim.ports.Port for the named cut."""
+        """solver.utils.ports.Port for the named cut."""
         from solver.utils.ports import port_from_cut
         p0, p1, d = self.cuts[name]
         return port_from_cut(self.points, self.triangles, self.edges, p0, p1, d, name, tol=tol)

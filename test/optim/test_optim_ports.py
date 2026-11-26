@@ -1,12 +1,13 @@
 """
-Tests for solver.optim.ports: port geometry, orientation and error handling.
+Tests for the delta-gap ports (solver.utils.ports): port geometry, orientation
+and error handling.
 No Z assembly here -- these run in milliseconds.
 """
 
 import numpy as np
 import pytest
 
-from solver.optim import (
+from solver.utils.ports import (
     Port, PortDefinitionError, incidence_matrix, port_from_cut, port_from_edge,
 )
 from conftest import X_HAT

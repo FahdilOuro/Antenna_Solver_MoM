@@ -51,7 +51,8 @@ for p in (str(ROOT), str(HERE)):
         sys.path.insert(0, p)
 
 import v5_mom_runs as v5                                                          # noqa: E402
-from solver.optim import ReducedMultiport, incidence_matrix                     # noqa: E402
+from solver.optim import ReducedMultiport                                       # noqa: E402
+from solver.utils.ports import incidence_matrix                                 # noqa: E402
 from solver.optim.farfield import RadiationOperator                             # noqa: E402
 from solver.optim.geometries import parallel_strip_array, array_ports           # noqa: E402
 from solver.optim.inner import optimize_loads                                   # noqa: E402

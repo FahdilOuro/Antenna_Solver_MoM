@@ -2,8 +2,6 @@
 Enhanced gap source (Ding et al., 2013, eq. 7): a uniform field V/W over a
 gap of width W around a feed point, feeding every RWG function that has a
 triangle in the gap.
-
-Formerly solver/utils/gap_source.py (that module still re-exports these names).
 """
 
 import warnings

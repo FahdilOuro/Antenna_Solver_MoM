@@ -10,8 +10,9 @@ delta_gap     -- delta-gap ports on a cut of mesh edges: port_from_cut, port_fro
 enhanced_gap  -- enhanced gap source of Ding et al. 2013: multiple_gap_sources,
                  GapSourceError, GapSourceWarning
 
-Former locations, kept as thin re-exports so that existing code, notebooks and
-scripts still work: solver.optim.ports and solver.utils.gap_source.
+This is the only path: the former modules solver.optim.ports and
+solver.utils.gap_source were removed, and solver.optim no longer re-exports
+the port names.
 """
 
 from solver.utils.ports.core import Port, PortDefinitionError, incidence_matrix

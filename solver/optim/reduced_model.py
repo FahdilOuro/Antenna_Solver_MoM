@@ -15,7 +15,7 @@ Z        (N, N) PEC EFIE impedance matrix (rwg3.calculate_z_matrice); complex
 G        (N, N) RWG Gram matrix  G_mn = int f_m . f_n dS  (impmet.rwg_gram_matrix)
 Zs       surface impedance of the conductor (lossy_electric_conductor), Ohm
 alpha    zs_scale, see "Surface-impedance scaling" below
-A        (N, P) port incidence matrix (solver.optim.ports): V = A v, i = A^T I
+A        (N, P) port incidence matrix (solver.utils.ports): V = A v, i = A^T I
 
 Reduction
 ---------

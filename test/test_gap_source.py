@@ -1,5 +1,5 @@
 """
-Tests for multiple_gap_sources (solver/utils/gap_source.py).
+Tests for multiple_gap_sources (solver/utils/ports/enhanced_gap.py).
 
 Context
 -------
