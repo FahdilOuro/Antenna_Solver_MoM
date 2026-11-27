@@ -1,6 +1,6 @@
 """
 Guards on the quadrature-weight normalisation inside the impedance assembly
-(solver/utils/impmet.py).
+(solver/utils/impedance/impmet.py).
 
 Why this file exists
 --------------------
@@ -27,7 +27,7 @@ import numpy as np
 import pytest
 
 from solver.rwg.rwg1 import Points, Triangles
-from solver.utils.impmet import impedance_matrix_z, _duffy_weight_scale
+from solver.utils.impedance.impmet import impedance_matrix_z, _duffy_weight_scale
 from solver.utils.quadrature.gauss_dunavant import dunavant_rule
 from solver.utils.quadrature.duffy import duffy_source_nodes
 

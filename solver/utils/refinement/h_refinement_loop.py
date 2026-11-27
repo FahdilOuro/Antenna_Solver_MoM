@@ -1,8 +1,8 @@
 from solver.src.scattering_algorithm.scattering_algorithm import scattering_algorithm
 from solver.src.radiation_algorithm.radiation_algorithm import radiation_algorithm
-from solver.utils.error_estimator   import compute_error_estimation
-from solver.utils.gmsh_function import extract_ModelMsh_to_mat, extract_msh_to_mat
-from solver.utils.h_refinement_func import *
+from solver.utils.refinement.error_estimator   import compute_error_estimation
+from solver.utils.mesh.gmsh_function import extract_ModelMsh_to_mat, extract_msh_to_mat
+from solver.utils.refinement.h_refinement_func import *
 
 
 def _surface_current_density(out):

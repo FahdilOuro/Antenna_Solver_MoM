@@ -1,5 +1,5 @@
 """
-Tests for the Gauss-Dunavant-based rwg_gram_matrix (solver/utils/impmet.py).
+Tests for the Gauss-Dunavant-based rwg_gram_matrix (solver/utils/impedance/impmet.py).
 
 Context
 -------
@@ -39,7 +39,7 @@ import pytest
 
 from solver.rwg.rwg1 import Points, Triangles
 from solver.rwg.rwg2 import Vecteurs_Rho, DataManager_rwg2
-from solver.utils.impmet import rwg_gram_matrix
+from solver.utils.impedance.impmet import rwg_gram_matrix
 
 
 def _build_rwg_objects(raw_points, raw_triangles):

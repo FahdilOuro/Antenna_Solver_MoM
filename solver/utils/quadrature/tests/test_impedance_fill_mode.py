@@ -19,8 +19,8 @@ import pytest
 from scipy.linalg import null_space
 
 from solver.rwg.rwg1 import Points, Triangles
-from solver.utils.compute_backend import GPU_AVAILABLE
-from solver.utils.impmet import (
+from solver.utils.impedance.compute_backend import GPU_AVAILABLE
+from solver.utils.impedance.impmet import (
     FILL_MODES, impedance_matrix_z, impedance_matrix_z_sweep, impedance_matrix_z_sweep_gpu,
 )
 from solver.utils.quadrature.tests.test_impedance_matrix_regression import (

@@ -21,7 +21,7 @@ import solver.utils.ports as ports
 from solver.src.radiation_algorithm.radiation_algorithm import radiation_algorithm
 from solver.src.scattering_algorithm.scattering_algorithm import scattering_algorithm
 from solver.utils.frequency_sweep import frequency_sweep
-from solver.utils.h_refinement_loop import run_radiation_refinement, run_refinement_cycle
+from solver.utils.refinement.h_refinement_loop import run_radiation_refinement, run_refinement_cycle
 from solver.utils.ports import core, delta_gap, enhanced_gap, specs
 
 PUBLIC = [

@@ -59,7 +59,7 @@ class GeneralizedEigenSolver:
                     f"complex-symmetric whatever the geometry, so this is an assembly "
                     f"defect, not a conditioning problem -- symmetrising it here would "
                     f"hide the fault and yield modes for a matrix that does not exist. "
-                    f"Check the impedance assembly (solver.utils.impmet) before reading "
+                    f"Check the impedance assembly (solver.utils.impedance.impmet) before reading "
                     f"any result."
                 )
 

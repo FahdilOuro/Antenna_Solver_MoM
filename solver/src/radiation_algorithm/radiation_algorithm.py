@@ -6,8 +6,8 @@ from solver.rwg.rwg3 import *
 from solver.rwg.rwg4 import *
 from solver.rwg.rwg5 import *
 
-from solver.utils.gmsh_function import *
-from solver.utils.lossy_electric_conductor import calculate_normal_surface_impedance
+from solver.utils.mesh.gmsh_function import *
+from solver.utils.impedance.lossy_electric_conductor import calculate_normal_surface_impedance
 from solver.utils.ports import PortResult, check_ports_and_voltages, resolve_ports
 
 

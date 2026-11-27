@@ -7,7 +7,7 @@ import numpy as np
 
 from solver.rwg.rwg2 import DataManager_rwg2
 from solver.rwg.rwg4 import DataManager_rwg4
-from solver.utils.dipole_parameters import *
+from solver.utils.fields.dipole_parameters import *
 
 
 def compute_rcs(e_scattered, distance, polarization):

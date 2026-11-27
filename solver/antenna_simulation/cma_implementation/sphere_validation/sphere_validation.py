@@ -65,7 +65,7 @@ from solver.cma.cma_parameters import CMAParameters                     # noqa: 
 from solver.cma.cma_solver import CharacteristicModeSolver              # noqa: E402
 from solver.cma.eigen_solver import GeneralizedEigenSolver              # noqa: E402
 from solver.rwg.rwg3 import DataManager_rwg3                            # noqa: E402
-from solver.utils.impmet import impedance_matrix_z_sweep_gpu            # noqa: E402
+from solver.utils.impedance.impmet import impedance_matrix_z_sweep_gpu            # noqa: E402
 from solver.utils.file_path import setup_save_file_paths                # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))

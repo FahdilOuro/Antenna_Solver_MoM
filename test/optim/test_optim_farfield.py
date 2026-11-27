@@ -22,10 +22,10 @@ from solver.optim.objectives import (
     directivity_from_R, gain, intensity_from_functional, realized_gain,
 )
 from solver.optim.threads import limit_blas_threads
-from solver.utils.dipole_parameters import (
+from solver.utils.fields.dipole_parameters import (
     compute_dipole_center_moment, compute_e_h_field, compute_spherical_e_field,
 )
-from solver.utils.lossy_electric_conductor import calculate_normal_surface_impedance
+from solver.utils.impedance.lossy_electric_conductor import calculate_normal_surface_impedance
 from conftest import COPPER_SIGMA
 
 F0 = 3e8

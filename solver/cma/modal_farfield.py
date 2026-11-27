@@ -1,7 +1,7 @@
 import numpy as np
 
 from solver.efield.efield2 import load_or_create_hollow_sphere, compute_total_radiated_power
-from solver.utils.dipole_parameters import compute_dipole_center_moment, compute_e_h_field
+from solver.utils.fields.dipole_parameters import compute_dipole_center_moment, compute_e_h_field
 
 
 def compute_modal_farfield(triangles, edges, eigenvector, frequency, light_speed_c, eta):

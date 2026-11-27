@@ -4,7 +4,7 @@ import warnings
 import numpy as np
 
 from solver.rwg.rwg3 import calculate_z_matrice, DataManager_rwg3
-from solver.utils.mesh_io import MeshDataError
+from solver.utils.mesh.mesh_io import MeshDataError
 from solver.cma.cma_mesh import prepare_cma_mesh
 from solver.cma.cma_parameters import CMAParameters
 from solver.cma.cma_report import write_single_frequency_report

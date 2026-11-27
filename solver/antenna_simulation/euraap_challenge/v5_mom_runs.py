@@ -79,8 +79,8 @@ from solver.optim.objectives import to_dbi                                      
 from solver.optim.reduced_model import terminated_input_impedance               # noqa: E402
 from solver.optim.threads import limit_blas_threads, threads_for_size           # noqa: E402
 from solver.rwg.rwg3 import calculate_z_matrice_sweep                           # noqa: E402
-from solver.utils.impmet import rwg_gram_matrix, DEFAULT_FILL_MODE              # noqa: E402
-from solver.utils.lossy_electric_conductor import calculate_normal_surface_impedance  # noqa: E402
+from solver.utils.impedance.impmet import rwg_gram_matrix, DEFAULT_FILL_MODE              # noqa: E402
+from solver.utils.impedance.lossy_electric_conductor import calculate_normal_surface_impedance  # noqa: E402
 
 # =============================================================================
 # Parameters
@@ -236,7 +236,7 @@ def build_cases(profile="quick", cases=None, levels=None, gradings=None, widths_
 # =============================================================================
 def _gpu_available():
     try:
-        from solver.utils.compute_backend import GPU_AVAILABLE
+        from solver.utils.impedance.compute_backend import GPU_AVAILABLE
         return bool(GPU_AVAILABLE) and USE_GPU is not False
     except Exception:
         return False

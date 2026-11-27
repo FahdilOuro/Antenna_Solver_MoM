@@ -11,10 +11,10 @@ from solver.rwg.rwg2 import Vecteurs_Rho, DataManager_rwg2
 from solver.rwg.rwg3 import calculate_z_matrice_sweep, DataManager_rwg3
 from solver.rwg.rwg4 import DataManager_rwg4
 from solver.utils.ports import check_ports_and_voltages, excitation_vector, port_results, resolve_ports
-from solver.utils.gmsh_function import extract_msh_to_mat
-from solver.utils.impmet import rwg_gram_matrix
-from solver.utils.lossy_electric_conductor import calculate_normal_surface_impedance
-from solver.utils.compute_backend import describe_backend
+from solver.utils.mesh.gmsh_function import extract_msh_to_mat
+from solver.utils.impedance.impmet import rwg_gram_matrix
+from solver.utils.impedance.lossy_electric_conductor import calculate_normal_surface_impedance
+from solver.utils.impedance.compute_backend import describe_backend
 from solver.src.radiation_algorithm.radiation_algorithm import radiation_algorithm
 from solver.efield.efield2 import load_gain_power_data, radiation_intensity_distribution_over_sphere_surface
 
@@ -115,7 +115,7 @@ def frequency_sweep(path, freq_start, freq_stop, ports, voltages, n_points=41,
                   (default) auto-detects a usable CUDA GPU on this machine
                   and uses it, falling back to CPU (NumPy) if there isn't
                   one. True/False force GPU/CPU (True raises if no GPU is
-                  available). See solver.utils.compute_backend.
+                  available). See solver.utils.impedance.compute_backend.
         Z0 : float, reference impedance for S-parameter calculation (default 50 Ohm).
         (Other parameters same as radiation_algorithm)
 
@@ -191,7 +191,7 @@ def frequency_sweep(path, freq_start, freq_stop, ports, voltages, n_points=41,
     #    reusing all triangle-pair geometry across the whole sweep instead of
     #    recomputing it from scratch at each frequency, on whichever compute
     #    backend this machine actually has (GPU if usable, CPU otherwise --
-    #    see solver.utils.compute_backend).
+    #    see solver.utils.impedance.compute_backend).
     print(f"Assembling Z(f) for {nPoints} frequencies ({E}x{E} edges) on "
           f"{describe_backend()} -- geometry reused across the whole sweep...")
     t0 = time.time()

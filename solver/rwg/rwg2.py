@@ -2,7 +2,7 @@ import numpy as np
 from scipy.io import savemat, loadmat
 
 from solver.rwg.rwg1 import Points, Triangles, Edges
-from solver.utils.mesh_io import MeshDataError, load_matfile_or_raise
+from solver.utils.mesh.mesh_io import MeshDataError, load_matfile_or_raise
 
 
 class Vecteurs_Rho:

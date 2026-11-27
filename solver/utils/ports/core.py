@@ -10,7 +10,7 @@ Its incidence vector a_p in R^N is
 
 where l_n is the edge length and c_n^+/- the centroids of the triangles T_n^+/-.
 
-Why this is the right vector (conventions checked in solver.utils.impmet):
+Why this is the right vector (conventions checked in solver.utils.impedance.impmet):
 
   * The RWG function f_n carries current from T_n^+ to T_n^- across edge n,
     and its normal component on the edge is 1, so the total current crossing

@@ -1,7 +1,7 @@
 """
 Tests for the settable outer quadrature orders of the two singular branches:
 `near_order` (EDGE/VERTEX) and `self_outer_order` (SELF) of
-solver/utils/impmet.py.
+solver/utils/impedance/impmet.py.
 
 Two things need protecting here, and the existing regression suites cover
 neither, because every one of them calls the assemblers at their DEFAULTS:
@@ -21,7 +21,7 @@ neither, because every one of them calls the assemblers at their DEFAULTS:
      that moved Re(Z) by as much as Im(Z) would mean the extraction is no
      longer doing what its derivation says.
 
-See solver/utils/quadrature/outer_order_study.py for the convergence
+See solver/antenna_simulation/numerical_studies/outer_order_study.py for the convergence
 measurements that motivated making these settable.
 """
 
@@ -29,8 +29,8 @@ import numpy as np
 import pytest
 
 from solver.rwg.rwg1 import Points, Triangles
-from solver.utils.compute_backend import GPU_AVAILABLE
-from solver.utils.impmet import (
+from solver.utils.impedance.compute_backend import GPU_AVAILABLE
+from solver.utils.impedance.impmet import (
     _default_near_order, impedance_matrix_z, impedance_matrix_z_sweep,
     impedance_matrix_z_sweep_gpu,
 )

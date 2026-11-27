@@ -1,5 +1,5 @@
 """
-Tests for solver/utils/mesh_io.py and the error-handling / consistency-check
+Tests for solver/utils/mesh/mesh_io.py and the error-handling / consistency-check
 behaviour it brought to DataManager_rwg1..4 (solver/rwg/rwg1..4.py).
 
 Background
@@ -28,7 +28,7 @@ from solver.rwg.rwg1 import Points, Triangles, DataManager_rwg1
 from solver.rwg.rwg2 import Vecteurs_Rho, DataManager_rwg2
 from solver.rwg.rwg3 import DataManager_rwg3
 from solver.rwg.rwg4 import DataManager_rwg4
-from solver.utils.mesh_io import (
+from solver.utils.mesh.mesh_io import (
     MeshDataError, MeshConsistencyError,
     compute_mesh_fingerprint, read_mesh_fingerprint, verify_mesh_fingerprint,
 )

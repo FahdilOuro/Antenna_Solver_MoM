@@ -316,8 +316,8 @@ class ReducedMultiport:
         conductivity=None means PEC (no conductor loss).
         """
         from solver.rwg.rwg3 import calculate_z_matrice
-        from solver.utils.impmet import rwg_gram_matrix
-        from solver.utils.lossy_electric_conductor import calculate_normal_surface_impedance
+        from solver.utils.impedance.impmet import rwg_gram_matrix
+        from solver.utils.impedance.lossy_electric_conductor import calculate_normal_surface_impedance
 
         ports = list(ports)
         A = incidence_matrix(ports, edges)

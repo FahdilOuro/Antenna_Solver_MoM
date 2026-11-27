@@ -140,7 +140,7 @@ one. Wrap inner loops in `with limit_blas_threads(1):`. This needs
   (`fill_mode="full_sym"`: every pair filled, then (Z + Zᵀ)/2). That mode also
   keeps the scalar-potential term exactly charge-neutral on loop currents. The
   former mirrored fill (`fill_mode="mirror"`) leaked about 10% of Z_A into the
-  reactance of small loops (see `solver/utils/impmet.py`). The real reciprocity
+  reactance of small loops (see `solver/utils/impedance/impmet.py`). The real reciprocity
   error, measured with `impedance_matrix_z(..., full_fill=True)`, is about 1e-4
   (see `test_admittance_symmetry`).
 

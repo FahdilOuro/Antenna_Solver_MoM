@@ -3,7 +3,7 @@ from itertools import combinations
 from collections import defaultdict
 from scipy.io import savemat, loadmat
 
-from solver.utils.mesh_io import MeshDataError, load_matfile_or_raise, compute_mesh_fingerprint
+from solver.utils.mesh.mesh_io import MeshDataError, load_matfile_or_raise, compute_mesh_fingerprint
 
 
 class Points:

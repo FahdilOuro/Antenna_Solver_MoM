@@ -28,7 +28,7 @@ import pytest
 from scipy.io import loadmat
 
 from solver.utils.file_path import setup_save_file_paths
-from solver.utils.gmsh_function import setup_performance_config, generate_and_save_mesh
+from solver.utils.mesh.gmsh_function import setup_performance_config, generate_and_save_mesh
 from solver.src.radiation_algorithm.radiation_algorithm import radiation_algorithm
 from solver.utils.frequency_sweep import frequency_sweep, load_freq_sweep_data, generate_freq_points
 from solver.utils.ports import DeltaGapEdge, EnhancedGap, GapSourceError, PortDefinitionError

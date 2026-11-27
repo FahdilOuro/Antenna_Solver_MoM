@@ -29,7 +29,7 @@ from solver.rwg.rwg3 import *
 from solver.rwg.rwg4 import *
 from solver.rwg.rwg5 import *
 from solver.utils.file_path import setup_save_file_paths
-from solver.utils.gmsh_function import extract_msh_to_mat
+from solver.utils.mesh.gmsh_function import extract_msh_to_mat
 
 
 def _resolve_scattering_paths(mesh):

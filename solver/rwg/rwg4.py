@@ -8,8 +8,8 @@ from solver.rwg.rwg3 import DataManager_rwg3
 from solver.utils.ports import (
     check_ports_and_voltages, excitation_vector, port_results, resolve_ports,
 )
-from solver.utils.impmet import rwg_gram_matrix
-from solver.utils.mesh_io import MeshDataError, load_matfile_or_raise, verify_mesh_fingerprint
+from solver.utils.impedance.impmet import rwg_gram_matrix
+from solver.utils.mesh.mesh_io import MeshDataError, load_matfile_or_raise, verify_mesh_fingerprint
 
 
 # Definition of the incident field
