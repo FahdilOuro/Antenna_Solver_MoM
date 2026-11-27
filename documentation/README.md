@@ -19,11 +19,26 @@ documentation/.venv/Scripts/python -m pip install -r documentation/requirements-
 
 # every time
 documentation/.venv/Scripts/python -m sphinx -W --keep-going -b html documentation/source documentation/_build/html
+documentation/.venv/Scripts/python -m sphinx -W --keep-going -b html -D language=fr documentation/source documentation/_build/html/fr
 python -m http.server 8000 -d documentation/_build/html
 ```
 
-Then open <http://localhost:8000>. `-W` makes every warning (broken link, missing figure, unknown
-reference) an error.
+Then open <http://localhost:8000> (the French site is at <http://localhost:8000/fr/>; the button
+next to the light/dark switch goes from one to the other). `-W` makes every warning (broken link,
+missing figure, unknown reference) an error.
+
+## Translations
+
+The French site is built from the same pages with the translations of `locale/fr/LC_MESSAGES/`
+(one gettext `.po` file per page). After changing a page:
+
+```bash
+documentation/.venv/Scripts/python documentation/update_translations.py
+```
+
+adds the new paragraphs to the `.po` files, marks the changed ones as fuzzy (shown in English until
+re-translated), and prints what is left to translate. Details: *Developer guide → Writing
+documentation → Translations*.
 
 ## Where things are
 

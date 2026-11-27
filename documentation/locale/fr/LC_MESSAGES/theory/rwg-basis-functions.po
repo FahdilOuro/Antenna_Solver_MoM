@@ -1,0 +1,367 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2025-2026, FahdilOuro (MIT License)
+# This file is distributed under the same license as the Antenna Solver MoM package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Antenna Solver MoM 1.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-27 12:49+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: fr\n"
+"Language-Team: fr <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "RWG basis functions"
+msgstr "Fonctions de base RWG"
+
+#, python-brace-format
+msgid "{bdg-info}`Draft` Written from `solver/rwg/rwg1.py`, `solver/rwg/rwg2.py` and `solver/rwg/rwg5.py` at commit `7c348a7`; module paths updated at commit `72fb8c6`. Awaiting review."
+msgstr "{bdg-info}`Brouillon` Rédigé à partir de `solver/rwg/rwg1.py`, `solver/rwg/rwg2.py` et `solver/rwg/rwg5.py` au commit `7c348a7` ; chemins des modules mis à jour au commit `72fb8c6`. En attente de relecture."
+
+#, python-brace-format
+msgid "The Rao–Wilton–Glisson (RWG) functions {footcite:p}`rao1982` are the building blocks in which the solver writes the unknown surface current. Every other stage (the impedance matrix, the excitation vector, the currents and the fields) is expressed in them."
+msgstr "Les fonctions de Rao–Wilton–Glisson (RWG) {footcite:p}`rao1982` sont les briques dans lesquelles le solveur écrit le courant de surface inconnu. Toutes les autres étapes (la matrice d'impédance, le vecteur d'excitation, les courants et les champs) s'expriment avec elles."
+
+msgid "The idea"
+msgstr "L'idée"
+
+msgid "A triangulated metal surface carries a current that we do not know. Instead of looking for the current at every point, we look for **one number per interior edge**: how much current crosses that edge."
+msgstr "Une surface métallique triangulée porte un courant que nous ne connaissons pas. Au lieu de chercher le courant en chaque point, on cherche **un nombre par arête intérieure** : la quantité de courant qui traverse cette arête."
+
+msgid "Each interior edge $n$ is shared by two triangles. The basis function $\\mathbf f_n$ lives only on that pair: it flows out of one triangle, $T_n^+$, across the shared edge, and into the other one, $T_n^-$. Everywhere else it is zero."
+msgstr "Chaque arête intérieure $n$ est partagée par deux triangles. La fonction de base $\\mathbf f_n$ ne vit que sur cette paire : elle sort d'un triangle, $T_n^+$, traverse l'arête commune et entre dans l'autre, $T_n^-$. Partout ailleurs, elle est nulle."
+
+msgid "Two consequences make this choice work well:"
+msgstr "Deux conséquences rendent ce choix efficace :"
+
+msgid "the current crossing edge $n$ is the same seen from either triangle, so the expansion has **no jump of normal current** between triangles, hence no spurious line charge along the edges;"
+msgstr "le courant qui traverse l'arête $n$ est le même vu de l'un ou l'autre triangle, si bien que le développement n'a **aucun saut du courant normal** entre triangles, donc aucune charge linéique parasite le long des arêtes ;"
+
+msgid "what leaves $T_n^+$ arrives in $T_n^-$: each function carries **two equal and opposite charges**, spread uniformly over its two triangles."
+msgstr "ce qui quitte $T_n^+$ arrive dans $T_n^-$ : chaque fonction porte **deux charges égales et opposées**, réparties uniformément sur ses deux triangles."
+
+msgid "Definition"
+msgstr "Définition"
+
+#, python-brace-format
+msgid "Let $\\ell_n$ be the length of edge $n$, $A_n^\\pm$ the areas of $T_n^\\pm$ and $\\mathbf v_n^\\pm$ the vertex of $T_n^\\pm$ that is **not** on edge $n$ (its *free vertex*). Following {footcite:t}`rao1982`:"
+msgstr "Soit $\\ell_n$ la longueur de l'arête $n$, $A_n^\\pm$ les aires de $T_n^\\pm$ et $\\mathbf v_n^\\pm$ le sommet de $T_n^\\pm$ qui n'est **pas** sur l'arête $n$ (son *sommet libre*). D'après {footcite:t}`rao1982` :"
+
+#, python-brace-format
+msgid ""
+"\\mathbf f_n(\\mathbf r) =\n"
+"\\begin{cases}\n"
+"\\dfrac{\\ell_n}{2A_n^+}\\,\\boldsymbol\\rho_n^+(\\mathbf r), & \\mathbf r \\in T_n^+,\\\\[6pt]\n"
+"\\dfrac{\\ell_n}{2A_n^-}\\,\\boldsymbol\\rho_n^-(\\mathbf r), & \\mathbf r \\in T_n^-,\\\\[6pt]\n"
+"\\mathbf 0, & \\text{otherwise},\n"
+"\\end{cases}"
+msgstr ""
+"\\mathbf f_n(\\mathbf r) =\n"
+"\\begin{cases}\n"
+"\\dfrac{\\ell_n}{2A_n^+}\\,\\boldsymbol\\rho_n^+(\\mathbf r), & \\mathbf r \\in T_n^+,\\\\[6pt]\n"
+"\\dfrac{\\ell_n}{2A_n^-}\\,\\boldsymbol\\rho_n^-(\\mathbf r), & \\mathbf r \\in T_n^-,\\\\[6pt]\n"
+"\\mathbf 0, & \\text{otherwise},\n"
+"\\end{cases}"
+
+msgid "with $\\boldsymbol\\rho_n^+ = \\mathbf r - \\mathbf v_n^+$ and $\\boldsymbol\\rho_n^- = \\mathbf v_n^- - \\mathbf r$. Both point in the direction of the current, from $T_n^+$ towards $T_n^-$: away from $\\mathbf v_n^+$, towards $\\mathbf v_n^-$."
+msgstr "avec $\\boldsymbol\\rho_n^+ = \\mathbf r - \\mathbf v_n^+$ et $\\boldsymbol\\rho_n^- = \\mathbf v_n^- - \\mathbf r$. Les deux pointent dans la direction du courant, de $T_n^+$ vers $T_n^-$ : en s'éloignant de $\\mathbf v_n^+$, en se dirigeant vers $\\mathbf v_n^-$."
+
+msgid "The surface current is approximated by a weighted sum over the $N$ interior edges:"
+msgstr "Le courant de surface est approché par une somme pondérée sur les $N$ arêtes intérieures :"
+
+#, python-brace-format
+msgid "\\mathbf J(\\mathbf r) \\approx \\sum_{n=1}^{N} I_n\\,\\mathbf f_n(\\mathbf r)."
+msgstr "\\mathbf J(\\mathbf r) \\approx \\sum_{n=1}^{N} I_n\\,\\mathbf f_n(\\mathbf r)."
+
+#, python-brace-format
+msgid "Finding the $N$ coefficients $I_n$ is what the Method of Moments does (see {doc}`galerkin-mom`)."
+msgstr "Trouver les $N$ coefficients $I_n$ est ce que fait la méthode des moments (voir {doc}`galerkin-mom`)."
+
+msgid "Properties"
+msgstr "Propriétés"
+
+msgid "**Unit normal component across edge $n$.** On edge $n$, the component of $\\boldsymbol\\rho_n^+$ normal to the edge is the height $h_n^+$ of $T_n^+$ drawn from $\\mathbf v_n^+$, and $2A_n^+ = \\ell_n h_n^+$. The normal component of $\\mathbf f_n$ is therefore exactly 1 on both sides of the edge. The current is continuous across the edge, and $I_n$ is the normal component of $\\mathbf J$ there (in A/m). The total current crossing the edge is $I_n \\ell_n$ (in A)."
+msgstr "**Composante normale unité à travers l'arête $n$.** Sur l'arête $n$, la composante de $\\boldsymbol\\rho_n^+$ normale à l'arête est la hauteur $h_n^+$ de $T_n^+$ issue de $\\mathbf v_n^+$, et $2A_n^+ = \\ell_n h_n^+$. La composante normale de $\\mathbf f_n$ vaut donc exactement 1 des deux côtés de l'arête. Le courant est continu à travers l'arête, et $I_n$ y est la composante normale de $\\mathbf J$ (en A/m). Le courant total qui traverse l'arête vaut $I_n \\ell_n$ (en A)."
+
+msgid "**No normal component on the other four edges.** On an edge of $T_n^+$ that contains $\\mathbf v_n^+$, $\\boldsymbol\\rho_n^+$ is parallel to the edge. No current leaves the pair through its outer boundary."
+msgstr "**Aucune composante normale sur les quatre autres arêtes.** Sur une arête de $T_n^+$ qui contient $\\mathbf v_n^+$, $\\boldsymbol\\rho_n^+$ est parallèle à l'arête. Aucun courant ne quitte la paire par sa frontière extérieure."
+
+msgid "**Constant divergence.**"
+msgstr "**Divergence constante.**"
+
+#, python-brace-format
+msgid ""
+"\\nabla_s\\cdot\\mathbf f_n(\\mathbf r) =\n"
+"\\begin{cases}\n"
+"+\\ell_n / A_n^+, & \\mathbf r \\in T_n^+,\\\\\n"
+"-\\ell_n / A_n^-, & \\mathbf r \\in T_n^-,\\\\\n"
+"0, & \\text{otherwise}.\n"
+"\\end{cases}"
+msgstr ""
+"\\nabla_s\\cdot\\mathbf f_n(\\mathbf r) =\n"
+"\\begin{cases}\n"
+"+\\ell_n / A_n^+, & \\mathbf r \\in T_n^+,\\\\\n"
+"-\\ell_n / A_n^-, & \\mathbf r \\in T_n^-,\\\\\n"
+"0, & \\text{otherwise}.\n"
+"\\end{cases}"
+
+#, python-brace-format
+msgid "With the continuity equation $\\nabla_s\\cdot\\mathbf J = -j\\omega\\,\\rho_s$ (time convention $e^{j\\omega t}$, the one used throughout the solver), the charge carried by $T_n^+$ is $-I_n\\ell_n/(j\\omega)$ and the charge carried by $T_n^-$ is $+I_n\\ell_n/(j\\omega)$. Their sum is zero."
+msgstr "Avec l'équation de continuité $\\nabla_s\\cdot\\mathbf J = -j\\omega\\,\\rho_s$ (convention temporelle $e^{j\\omega t}$, celle de tout le solveur), la charge portée par $T_n^+$ vaut $-I_n\\ell_n/(j\\omega)$ et celle portée par $T_n^-$ vaut $+I_n\\ell_n/(j\\omega)$. Leur somme est nulle."
+
+msgid "Left, a rectangular plate meshed with 42 triangles, with one pair of adjacent triangles coloured blue and amber. Right, a close-up of that pair: black arrows show the RWG function radiating from the free vertex of the blue triangle, crossing the shared edge and converging to the free vertex of the amber triangle."
+msgstr "À gauche, une plaque rectangulaire maillée avec 42 triangles, dont une paire de triangles adjacents est colorée en bleu et en ambre. À droite, une vue rapprochée de cette paire : des flèches noires montrent la fonction RWG qui rayonne depuis le sommet libre du triangle bleu, traverse l'arête commune et converge vers le sommet libre du triangle ambre."
+
+#, python-brace-format
+msgid "One RWG function on a real mesh. (a) A 100 mm × 60 mm plate meshed by gmsh and processed by the solver: 42 triangles, 55 interior edges, hence 55 basis functions. The pair $T_n^+$ (blue) and $T_n^-$ (amber) of the edge closest to the centre is highlighted. (b) $\\mathbf f_n$ from {eq}`eq-rwg-def` (black arrows): it spreads out from $\\mathbf v_n^+$, crosses edge $n$ and converges to $\\mathbf v_n^-$. The coloured arrows are the vectors $\\boldsymbol\\rho_n^{c\\pm}$ computed by the solver at the centroids (squares). Click the figure to open it at full size. [Generated by `documentation/figure_notebooks/theory_rwg_basis_function.ipynb` on solver commit `7c348a7`. The notebook also checks the three properties above on this mesh: normal component 1 on edge $n$, at most 3×10⁻¹⁶ on the outer edges, divergence equal to ±ℓₙ/Aₙ± to 10 digits.]{.mom-provenance}"
+msgstr "Une fonction RWG sur un vrai maillage. (a) Une plaque de 100 mm × 60 mm maillée par gmsh et traitée par le solveur : 42 triangles, 55 arêtes intérieures, donc 55 fonctions de base. La paire $T_n^+$ (bleu) et $T_n^-$ (ambre) de l'arête la plus proche du centre est mise en évidence. (b) $\\mathbf f_n$ d'après {eq}`eq-rwg-def` (flèches noires) : elle s'étale depuis $\\mathbf v_n^+$, traverse l'arête $n$ et converge vers $\\mathbf v_n^-$. Les flèches colorées sont les vecteurs $\\boldsymbol\\rho_n^{c\\pm}$ calculés par le solveur aux centroïdes (carrés). Cliquez sur la figure pour l'ouvrir en taille réelle. [Généré par `documentation/figure_notebooks/theory_rwg_basis_function.ipynb` au commit du solveur `7c348a7`. Le notebook vérifie aussi les trois propriétés ci-dessus sur ce maillage : composante normale égale à 1 sur l'arête $n$, au plus 3×10⁻¹⁶ sur les arêtes extérieures, divergence égale à ±ℓₙ/Aₙ± à 10 chiffres près.]{.mom-provenance}"
+
+msgid "Symbols"
+msgstr "Symboles"
+
+msgid "Symbol"
+msgstr "Symbole"
+
+msgid "Meaning"
+msgstr "Signification"
+
+msgid "Unit"
+msgstr "Unité"
+
+msgid "In the code"
+msgstr "Dans le code"
+
+msgid "$N$"
+msgstr "$N$"
+
+msgid "number of basis functions = number of interior edges (after junction filtering)"
+msgstr "nombre de fonctions de base = nombre d'arêtes intérieures (après filtrage des jonctions)"
+
+msgid "–"
+msgstr "–"
+
+msgid "`edges.total_number_of_edges`"
+msgstr "`edges.total_number_of_edges`"
+
+msgid "$\\ell_n$"
+msgstr "$\\ell_n$"
+
+msgid "length of edge $n$"
+msgstr "longueur de l'arête $n$"
+
+msgid "m"
+msgstr "m"
+
+msgid "`edges.edges_length[n]`"
+msgstr "`edges.edges_length[n]`"
+
+msgid "$T_n^+,\\ T_n^-$"
+msgstr "$T_n^+,\\ T_n^-$"
+
+msgid "the two triangles sharing edge $n$"
+msgstr "les deux triangles qui partagent l'arête $n$"
+
+msgid "`triangles.triangles_plus[n]`, `triangles.triangles_minus[n]`"
+msgstr "`triangles.triangles_plus[n]`, `triangles.triangles_minus[n]`"
+
+msgid "$A_n^\\pm$"
+msgstr "$A_n^\\pm$"
+
+msgid "areas of $T_n^\\pm$"
+msgstr "aires de $T_n^\\pm$"
+
+msgid "m²"
+msgstr "m²"
+
+msgid "`triangles.triangles_area[...]`"
+msgstr "`triangles.triangles_area[...]`"
+
+#, python-brace-format
+msgid "$\\mathbf r_n^{c\\pm}$"
+msgstr "$\\mathbf r_n^{c\\pm}$"
+
+msgid "centroids of $T_n^\\pm$"
+msgstr "centroïdes de $T_n^\\pm$"
+
+msgid "`triangles.triangles_center[:, ...]`"
+msgstr "`triangles.triangles_center[:, ...]`"
+
+msgid "$\\mathbf v_n^\\pm$"
+msgstr "$\\mathbf v_n^\\pm$"
+
+msgid "free vertices of $T_n^\\pm$ (not on edge $n$)"
+msgstr "sommets libres de $T_n^\\pm$ (hors de l'arête $n$)"
+
+msgid "found in `Vecteurs_Rho.calculate_vecteurs_rho`"
+msgstr "déterminés dans `Vecteurs_Rho.calculate_vecteurs_rho`"
+
+#, python-brace-format
+msgid "$\\boldsymbol\\rho_n^{c+},\\ \\boldsymbol\\rho_n^{c-}$"
+msgstr "$\\boldsymbol\\rho_n^{c+},\\ \\boldsymbol\\rho_n^{c-}$"
+
+msgid "$\\boldsymbol\\rho_n^\\pm$ evaluated at the centroids"
+msgstr "$\\boldsymbol\\rho_n^\\pm$ évalués aux centroïdes"
+
+msgid "`vecteur_rho_plus[:, n]`, `vecteur_rho_minus[:, n]`"
+msgstr "`vecteur_rho_plus[:, n]`, `vecteur_rho_minus[:, n]`"
+
+msgid "$I_n$"
+msgstr "$I_n$"
+
+msgid "coefficient of $\\mathbf f_n$: normal current density across edge $n$"
+msgstr "coefficient de $\\mathbf f_n$ : densité de courant normale à travers l'arête $n$"
+
+msgid "A/m"
+msgstr "A/m"
+
+msgid "`current[n]`"
+msgstr "`current[n]`"
+
+msgid "In this solver"
+msgstr "Dans ce solveur"
+
+msgid "Theory vs. implementation"
+msgstr "Théorie et implémentation"
+
+msgid "Everything above is the general RWG theory. This section describes what the code actually does, including its own conventions and choices."
+msgstr "Tout ce qui précède est la théorie RWG générale. Cette section décrit ce que fait réellement le code, y compris ses propres conventions et choix."
+
+msgid "Building the basis"
+msgstr "Construire la base"
+
+#, python-brace-format
+msgid "`Triangles.get_edges()` ({mod}`solver.rwg.rwg1`) lists every edge of every triangle and groups the triangles that share it."
+msgstr "`Triangles.get_edges()` ({mod}`solver.rwg.rwg1`) liste chaque arête de chaque triangle et regroupe les triangles qui la partagent."
+
+msgid "**One basis function per pair of triangles sharing an edge.** An edge shared by $k$ triangles produces one function for each of the $k(k-1)/2$ pairs. This is how junctions between several surfaces are represented."
+msgstr "**Une fonction de base par paire de triangles partageant une arête.** Une arête partagée par $k$ triangles produit une fonction pour chacune des $k(k-1)/2$ paires. C'est ainsi que sont représentées les jonctions entre plusieurs surfaces."
+
+msgid "**Orientation.** In each pair, $T_n^+$ is the triangle that comes first in the triangle list (smaller index). The choice is arbitrary: reversing it only changes the sign of $I_n$."
+msgstr "**Orientation.** Dans chaque paire, $T_n^+$ est le triangle qui vient en premier dans la liste des triangles (plus petit indice). Le choix est arbitraire : l'inverser ne change que le signe de $I_n$."
+
+msgid "**Boundary edges** (one triangle) carry no basis function. The normal current is zero there, which is the correct condition on the free edge of a metal sheet."
+msgstr "**Les arêtes de bord** (un seul triangle) ne portent aucune fonction de base. Le courant normal y est nul, ce qui est la bonne condition sur le bord libre d'une feuille de métal."
+
+msgid "**Junction filter.** `filter_complexes_jonctions()` then looks at edges shared by exactly three triangles (three pairs). It removes the pairs whose two triangles carry the same label in the fourth row of the triangle array (`t[3]`, the surface tag written by `solver.utils.mesh.gmsh_function.extract_msh_to_mat`). Edges shared by four triangles or more are left as they are."
+msgstr "**Filtre des jonctions.** `filter_complexes_jonctions()` examine ensuite les arêtes partagées par exactement trois triangles (trois paires). Il supprime les paires dont les deux triangles portent la même étiquette dans la quatrième ligne du tableau des triangles (`t[3]`, l'étiquette de surface écrite par `solver.utils.mesh.gmsh_function.extract_msh_to_mat`). Les arêtes partagées par quatre triangles ou plus sont laissées telles quelles."
+
+msgid "The lengths and areas come from `Edges.compute_edges_length()` and `Triangles.calculate_triangles_area_and_center()`. `radiation_algorithm()` calls them in this order: `get_edges` → `filter_complexes_jonctions` → `compute_edges_length`."
+msgstr "Les longueurs et les aires viennent de `Edges.compute_edges_length()` et de `Triangles.calculate_triangles_area_and_center()`. `radiation_algorithm()` les appelle dans cet ordre : `get_edges` → `filter_complexes_jonctions` → `compute_edges_length`."
+
+msgid "The ρ vectors at the centroids"
+msgstr "Les vecteurs ρ aux centroïdes"
+
+#, python-brace-format
+msgid "{py:class}`solver.rwg.rwg2.Vecteurs_Rho` stores, for every edge, $\\boldsymbol\\rho$ at the centroids:"
+msgstr "{py:class}`solver.rwg.rwg2.Vecteurs_Rho` stocke, pour chaque arête, $\\boldsymbol\\rho$ aux centroïdes :"
+
+msgid "These centroid values are used wherever a one-point rule per triangle is enough:"
+msgstr "Ces valeurs aux centroïdes servent partout où une règle à un point par triangle suffit :"
+
+msgid "Where"
+msgstr "Où"
+
+msgid "What it computes with ρ at the centroids"
+msgstr "Ce qu'il calcule avec ρ aux centroïdes"
+
+msgid "`rwg5.calculate_current_density`"
+msgstr "`rwg5.calculate_current_density`"
+
+#, python-brace-format
+msgid "the current density at the centroid of each triangle, $\\mathbf J(\\mathbf r^c) = \\sum_n I_n\\,\\ell_n\\,\\boldsymbol\\rho_n^{c\\pm}/(2A_n^\\pm)$, i.e. {eq}`eq-rwg-expansion` evaluated at the centroids"
+msgstr "la densité de courant au centroïde de chaque triangle, $\\mathbf J(\\mathbf r^c) = \\sum_n I_n\\,\\ell_n\\,\\boldsymbol\\rho_n^{c\\pm}/(2A_n^\\pm)$, c'est-à-dire {eq}`eq-rwg-expansion` évaluée aux centroïdes"
+
+msgid "`rwg4.calculate_current_scattering`"
+msgstr "`rwg4.calculate_current_scattering`"
+
+msgid "the plane-wave right-hand side $V_m = \\tfrac{\\ell_m}{2}\\big[\\mathbf E^{\\mathrm{inc}}(\\mathbf r_m^{c+})\\cdot\\boldsymbol\\rho_m^{c+} + \\mathbf E^{\\mathrm{inc}}(\\mathbf r_m^{c-})\\cdot\\boldsymbol\\rho_m^{c-}\\big]$, the centroid rule applied to $\\int \\mathbf f_m\\cdot\\mathbf E^{\\mathrm{inc}}\\,dS$"
+msgstr "le second membre de l'onde plane $V_m = \\tfrac{\\ell_m}{2}\\big[\\mathbf E^{\\mathrm{inc}}(\\mathbf r_m^{c+})\\cdot\\boldsymbol\\rho_m^{c+} + \\mathbf E^{\\mathrm{inc}}(\\mathbf r_m^{c-})\\cdot\\boldsymbol\\rho_m^{c-}\\big]$, la règle du centroïde appliquée à $\\int \\mathbf f_m\\cdot\\mathbf E^{\\mathrm{inc}}\\,dS$"
+
+msgid "`ports.enhanced_gap_port`"
+msgstr "`ports.enhanced_gap_port`"
+
+#, python-brace-format
+msgid "the enhanced gap source, from the projection of $\\boldsymbol\\rho_m^{c\\pm}$ on the excitation axis, corrected by the shift of the centroid when only part of a triangle is in the gap (see {doc}`excitations`)"
+msgstr "la source à gap amélioré, à partir de la projection de $\\boldsymbol\\rho_m^{c\\pm}$ sur l'axe d'excitation, corrigée du déplacement du centroïde quand seule une partie d'un triangle est dans le gap (voir {doc}`excitations`)"
+
+#, python-brace-format
+msgid "The **impedance matrix does not use the centroid values.** `solver.utils.impedance.impmet` evaluates $\\mathbf r - \\mathbf v_n^\\pm$ at every Gauss–Dunavant node of every triangle, with the sign of $T_n^-$ carried by the product of edge signs (see {doc}`numerical-integration`)."
+msgstr "La **matrice d'impédance n'utilise pas les valeurs aux centroïdes.** `solver.utils.impedance.impmet` évalue $\\mathbf r - \\mathbf v_n^\\pm$ en chaque nœud de Gauss–Dunavant de chaque triangle, le signe de $T_n^-$ étant porté par le produit des signes d'arêtes (voir {doc}`numerical-integration`)."
+
+#, python-brace-format
+msgid "For the fields, `solver.utils.fields.dipole_parameters.compute_dipole_center_moment` replaces each basis function by a small dipole at the middle of its two centroids, with moment $\\mathbf m_n = \\ell_n I_n\\,(\\mathbf r_n^{c-} - \\mathbf r_n^{c+})$ (see {doc}`radiated-fields`)."
+msgstr "Pour les champs, `solver.utils.fields.dipole_parameters.compute_dipole_center_moment` remplace chaque fonction de base par un petit dipôle situé au milieu de ses deux centroïdes, de moment $\\mathbf m_n = \\ell_n I_n\\,(\\mathbf r_n^{c-} - \\mathbf r_n^{c+})$ (voir {doc}`radiated-fields`)."
+
+#, python-brace-format
+msgid "The preprocessing (edge list, search for $T_n^\\pm$, ρ vectors at the centroids) follows the MATLAB scripts of Makarov {footcite:p}`makarov2001,makarov2002`, from which `rwg1.py` and `rwg2.py` were translated."
+msgstr "Le prétraitement (liste des arêtes, recherche de $T_n^\\pm$, vecteurs ρ aux centroïdes) suit les scripts MATLAB de Makarov {footcite:p}`makarov2001,makarov2002`, dont `rwg1.py` et `rwg2.py` ont été traduits."
+
+msgid "Assumptions and limits"
+msgstr "Hypothèses et limites"
+
+msgid "**Infinitely thin conductors.** RWG functions on a triangulated surface model a current sheet of zero thickness. A thick conductor must be meshed as a closed surface."
+msgstr "**Conducteurs infiniment minces.** Les fonctions RWG sur une surface triangulée modélisent une nappe de courant d'épaisseur nulle. Un conducteur épais doit être maillé comme une surface fermée."
+
+msgid "**The mesh must be conforming.** Two triangles are connected only if they share both vertices of an edge, by index. A vertex lying in the middle of a neighbour's edge (a hanging node), or two surfaces meshed separately with duplicated nodes along their common line, give **no basis function** there: the current cannot cross, as if the metal were cut."
+msgstr "**Le maillage doit être conforme.** Deux triangles ne sont connectés que s'ils partagent les deux sommets d'une arête, par indice. Un sommet situé au milieu de l'arête d'un voisin (un nœud pendant), ou deux surfaces maillées séparément avec des nœuds dupliqués le long de leur ligne commune, ne donnent **aucune fonction de base** à cet endroit : le courant ne peut pas passer, comme si le métal était coupé."
+
+#, python-brace-format
+msgid "**Lowest order.** Inside a triangle the expansion {eq}`eq-rwg-expansion` is linear and its divergence {eq}`eq-rwg-div` is constant, so the charge is piecewise constant. Accuracy comes from mesh density. The solver's helper `mesh_and_gap_parameters` uses λ/20 by default (see {doc}`../user-guide/geometry-and-meshing`)."
+msgstr "**Ordre le plus bas.** À l'intérieur d'un triangle, le développement {eq}`eq-rwg-expansion` est linéaire et sa divergence {eq}`eq-rwg-div` est constante : la charge est donc constante par morceaux. La précision vient de la densité du maillage. La fonction utilitaire `mesh_and_gap_parameters` du solveur utilise λ/20 par défaut (voir {doc}`../user-guide/geometry-and-meshing`)."
+
+msgid "**Junction filter.** The removal rule above applies only to edges shared by exactly three triangles, and depends on the surface labels written in `t[3]`."
+msgstr "**Filtre des jonctions.** La règle de suppression ci-dessus ne s'applique qu'aux arêtes partagées par exactement trois triangles, et dépend des étiquettes de surface écrites dans `t[3]`."
+
+msgid "**Sign of $I_n$** depends on the arbitrary $T_n^\\pm$ choice. Compare edge currents only between runs on the same mesh."
+msgstr "**Le signe de $I_n$** dépend du choix arbitraire de $T_n^\\pm$. Ne comparez des courants d'arêtes qu'entre des calculs sur le même maillage."
+
+msgid "Where to look in the code"
+msgstr "Où regarder dans le code"
+
+#, python-brace-format
+msgid "{py:class}`solver.rwg.rwg1.Triangles` (`get_edges`, `calculate_triangles_area_and_center`), {py:class}`solver.rwg.rwg1.Edges`, {py:func}`solver.rwg.rwg1.filter_complexes_jonctions`"
+msgstr "{py:class}`solver.rwg.rwg1.Triangles` (`get_edges`, `calculate_triangles_area_and_center`), {py:class}`solver.rwg.rwg1.Edges`, {py:func}`solver.rwg.rwg1.filter_complexes_jonctions`"
+
+#, python-brace-format
+msgid "{py:class}`solver.rwg.rwg2.Vecteurs_Rho`"
+msgstr "{py:class}`solver.rwg.rwg2.Vecteurs_Rho`"
+
+#, python-brace-format
+msgid "{py:func}`solver.rwg.rwg5.calculate_current_density`"
+msgstr "{py:func}`solver.rwg.rwg5.calculate_current_density`"
+
+msgid "Tests that build RWG data on synthetic meshes: `test/test_mesh_io.py`, `test/test_scattering_algorithm.py`, `solver/utils/quadrature/tests/`"
+msgstr "Tests qui construisent des données RWG sur des maillages synthétiques : `test/test_mesh_io.py`, `test/test_scattering_algorithm.py`, `solver/utils/quadrature/tests/`"
+
+msgid "Continue"
+msgstr "Pour continuer"
+
+msgid "Next: the impedance matrix"
+msgstr "Suite : la matrice d'impédance"
+
+msgid "How the RWG functions turn the EFIE into the linear system $Z\\,I = V$"
+msgstr "Comment les fonctions RWG transforment l'EFIE en système linéaire $Z\\,I = V$"
+
+msgid "API of solver.rwg"
+msgstr "API de solver.rwg"
+
+msgid "`Triangles`, `Edges`, `Vecteurs_Rho`: signatures, docstrings and links to the source."
+msgstr "`Triangles`, `Edges`, `Vecteurs_Rho` : signatures, docstrings et liens vers le code source."
+
+msgid "Feature status"
+msgstr "État des fonctionnalités"
+
+msgid "What is tested, what is experimental, and the known issues."
+msgstr "Ce qui est testé, ce qui est expérimental, et les problèmes connus."
+
+msgid "References"
+msgstr "Références"
+

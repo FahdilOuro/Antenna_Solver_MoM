@@ -1,0 +1,20 @@
+{# Link to the same page in the other language. The English site is at the root of the
+   build, the French one in its fr/ folder (see "Languages" in conf.py), so the target is
+   found from content_root (the relative path to the root of the current site) and the
+   page name. _static/js/language-toggle.js keeps the section the reader is on (#anchor). #}
+{%- if language == "fr" %}
+  {%- set mom_other_href = content_root ~ "../" ~ pagename ~ file_suffix %}
+  {%- set mom_other_lang = "en" %}
+  {%- set mom_other_code = "EN" %}
+  {%- set mom_other_label = "Read this page in English" %}
+{%- else %}
+  {%- set mom_other_href = content_root ~ "fr/" ~ pagename ~ file_suffix %}
+  {%- set mom_other_lang = "fr" %}
+  {%- set mom_other_code = "FR" %}
+  {%- set mom_other_label = "Lire cette page en français" %}
+{%- endif %}
+<a class="btn btn-sm nav-link pst-navbar-icon mom-language-toggle" href="{{ mom_other_href }}"
+   hreflang="{{ mom_other_lang }}" lang="{{ mom_other_lang }}"
+   aria-label="{{ mom_other_label }}" title="{{ mom_other_label }}">
+  <i class="fa-solid fa-language fa-lg fa-fw" aria-hidden="true"></i><span class="mom-language-code">{{ mom_other_code }}</span>
+</a>

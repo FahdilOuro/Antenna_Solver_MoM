@@ -1,0 +1,331 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2025-2026, FahdilOuro (MIT License)
+# This file is distributed under the same license as the Antenna Solver MoM package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Antenna Solver MoM 1.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-27 13:02+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: fr\n"
+"Language-Team: fr <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "Choosing the mesh size"
+msgstr "Choisir la taille du maillage"
+
+#, python-brace-format
+msgid "{bdg-info}`Draft` Every number on this page comes from `documentation/figure_notebooks/guide_mesh_size.ipynb` (solver commit `72fb8c6`: the ports of `solver.utils.ports`, with the exact integration of the gap of commit `52b5eb6`), which runs the solver on the meshes described. Awaiting review."
+msgstr "{bdg-info}`Brouillon` Chaque nombre de cette page vient de `documentation/figure_notebooks/guide_mesh_size.ipynb` (commit du solveur `72fb8c6` : les ports de `solver.utils.ports`, avec l'intégration exacte du gap du commit `52b5eb6`), qui exécute le solveur sur les maillages décrits. En attente de relecture."
+
+#, python-brace-format
+msgid "How fine the mesh must be depends on what varies where: the current along the antenna, the current across a wide conductor, the field in the feed gap, and the coupling between conductors that are close together. This page gives rules for each, measured with the solver on strip antennas, and two gmsh recipes. The quantity watched is the input impedance $Z_\\mathrm{in}$, the most mesh-sensitive result of a radiation simulation; patterns and directivity converge faster."
+msgstr "La finesse nécessaire du maillage dépend de ce qui varie, et où : le courant le long de l'antenne, le courant en travers d'un conducteur large, le champ dans le gap d'alimentation et le couplage entre conducteurs proches. Cette page donne une règle pour chacun, mesurée avec le solveur sur des antennes ruban, et deux recettes gmsh. La grandeur surveillée est l'impédance d'entrée $Z_\\mathrm{in}$, le résultat d'une simulation de rayonnement le plus sensible au maillage ; diagrammes et directivité convergent plus vite."
+
+msgid "The rules"
+msgstr "Les règles"
+
+msgid "Rule"
+msgstr "Règle"
+
+msgid "Why (measured below)"
+msgstr "Pourquoi (mesuré plus bas)"
+
+msgid "**Make the gap at least as wide as the conductor**"
+msgstr "**Rendre le gap au moins aussi large que le conducteur**"
+
+#, python-brace-format
+msgid "The enhanced gap feeds a cube of side $W$ around the feed point. On a strip wider than $W$, only the part of the gap inside the cube is fed: with a 30 mm gap on a 40 mm strip, $R_\\mathrm{in}$ ranged from 140 Ω to 1.2 Ω with the number of cells across, instead of 79 Ω. The solver warns (`GapSourceWarning`)."
+msgstr "Le gap amélioré alimente un cube de côté $W$ autour du point d'alimentation. Sur un ruban plus large que $W$, seule la partie du gap située dans le cube est alimentée : avec un gap de 30 mm sur un ruban de 40 mm, $R_\\mathrm{in}$ a varié de 140 Ω à 1.2 Ω selon le nombre de mailles dans la largeur, au lieu de 79 Ω. Le solveur émet un avertissement (`GapSourceWarning`)."
+
+msgid "**Preferably, make the edges of the feed gap mesh lines**"
+msgstr "**De préférence, faire des bords du gap d'alimentation des lignes du maillage**"
+
+#, python-brace-format
+msgid "With gmsh, draw the gap as its own surface and glue it with `fragment`. Since commit `52b5eb6` the solver integrates the gap field exactly over the triangles the gap edges cut, and a gmsh dipole gives the same $R_\\mathrm{in}$ either way (within 0.25 Ω); before, it came out anywhere between 63 and 182 Ω. An aligned gap still keeps the excitation exactly where it is drawn."
+msgstr "Avec gmsh, dessinez le gap comme une surface à part et collez-le avec `fragment`. Depuis le commit `52b5eb6`, le solveur intègre exactement le champ du gap sur les triangles que coupent les bords du gap, et un dipôle maillé par gmsh donne le même $R_\\mathrm{in}$ dans les deux cas (à 0.25 Ω près) ; auparavant, on obtenait n'importe quelle valeur entre 63 et 182 Ω. Un gap aligné garde en outre l'excitation exactement là où elle est dessinée."
+
+msgid "**Put at least 3 cells in the gap**"
+msgstr "**Mettre au moins 3 mailles dans le gap**"
+
+#, python-brace-format
+msgid "The rule of `mesh_and_gap_parameters`. With aligned gap edges, 3, 6 or 12 cells in the gap give the same $Z_\\mathrm{in}$ (within 0.2 Ω)."
+msgstr "La règle de `mesh_and_gap_parameters`. Avec des bords de gap alignés, 3, 6 ou 12 mailles dans le gap donnent le même $Z_\\mathrm{in}$ (à 0.2 Ω près)."
+
+msgid "**Along the antenna, about λ/20 for a first look, λ/40 to λ/60 for numbers**"
+msgstr "**Le long de l'antenne, environ λ/20 pour un premier aperçu, λ/40 à λ/60 pour des valeurs chiffrées**"
+
+#, python-format
+msgid "The input impedance of a half-wave dipole is within 3.7 % of the finest mesh at λ/20, 1.7 % at λ/40, 0.8 % at λ/60. The difference roughly halves when the cell length halves."
+msgstr "L'impédance d'entrée d'un dipôle demi-onde est à 3.7 % de celle du maillage le plus fin à λ/20, à 1.7 % à λ/40, à 0.8 % à λ/60. L'écart est à peu près divisé par deux quand la longueur des mailles est divisée par deux."
+
+msgid "**Across a wide conductor, 4 cells graded towards the edges**"
+msgstr "**En travers d'un conducteur large, 4 mailles resserrées vers les bords**"
+
+#, python-brace-format
+msgid "On a 0.04 λ wide strip, 1 cell is already within 1.5 Ω of 8 cells, but 2 uniform cells are 6 Ω off; 4 graded cells are within 1.1 Ω. Conductor losses need the edge grading more (see {doc}`../theory/lossy-conductors`)."
+msgstr "Sur un ruban large de 0.04 λ, 1 maille est déjà à 1.5 Ω de 8 mailles, mais 2 mailles uniformes sont à 6 Ω ; 4 mailles resserrées sont à 1.1 Ω près. Les pertes dans le conducteur ont davantage besoin du resserrement aux bords (voir {doc}`../theory/lossy-conductors`)."
+
+msgid "**Near a conductor at distance $s$, cells of about $s/3$**"
+msgstr "**Près d'un conducteur à la distance $s$, des mailles d'environ $s/3$**"
+
+#, python-format
+msgid "With a parallel strip 5 mm away, the input impedance differs by 9 % from the finest mesh with cells as long as the spacing, and by 2 % with cells of $0.3\\,s$."
+msgstr "Avec un ruban parallèle à 5 mm, l'impédance d'entrée diffère de 9 % de celle du maillage le plus fin avec des mailles aussi longues que l'espacement, et de 2 % avec des mailles de $0.3\\,s$."
+
+msgid "**Refine locally, not everywhere**"
+msgstr "**Raffiner localement, pas partout**"
+
+#, python-brace-format
+msgid "Fine cells around the feed and λ/10 elsewhere gave $R_\\mathrm{in}$ within 2.4 Ω of the finest uniform mesh with 44 unknowns instead of 297."
+msgstr "Des mailles fines autour de l'alimentation et λ/10 ailleurs ont donné un $R_\\mathrm{in}$ à 2.4 Ω de celui du maillage uniforme le plus fin, avec 44 inconnues au lieu de 297."
+
+msgid "**Below λ/100, ask why**"
+msgstr "**En dessous de λ/100, se demander pourquoi**"
+
+#, python-brace-format
+msgid "The cost grows quickly and the matrix becomes less well conditioned ({doc}`../theory/numerical-limits`); the results above do not need it."
+msgstr "Le coût croît vite et la matrice devient moins bien conditionnée ({doc}`../theory/numerical-limits`) ; les résultats ci-dessus n'en ont pas besoin."
+
+msgid "**Check by halving**"
+msgstr "**Vérifier en divisant par deux**"
+
+msgid "Run once more with all cell sizes halved. With the slow, first-order convergence measured below, the change is about the remaining error of the finer run, and half that of the coarser one."
+msgstr "Relancez une fois avec toutes les tailles de mailles divisées par deux. Avec la convergence lente, du premier ordre, mesurée plus bas, la variation est à peu près l'erreur restante du calcul le plus fin, et la moitié de celle du plus grossier."
+
+msgid "These figures are for strip antennas at their first resonance. The rules carry over to other shapes, but the numbers will not be the same: check with the last rule."
+msgstr "Ces chiffres concernent des antennes ruban à leur première résonance. Les règles s'appliquent à d'autres formes, mais les valeurs ne seront pas les mêmes : vérifiez avec la dernière règle."
+
+msgid "What was measured"
+msgstr "Ce qui a été mesuré"
+
+msgid "Six panels. (a) error against cells per wavelength, falling from 12 percent at lambda over 8 to 0.4 percent at lambda over 80. (b) resistance and reactance against cells across a wide strip, nearly flat. (c) the same with a gap narrower than the strip, where the resistance goes from 140 ohms with 1 or 2 cells to 31 and 1.2 ohms with 4 and 8, and with a wider gap, flat near 79 ohms. (d) error against cell length over spacing for a strip alone and with a parallel strip, the coupled case converging more slowly. (e) and (f) resistance and reactance of a dipole meshed by gmsh: with the former one-point rule the resistance is erratic when the gap edges are not mesh lines; with exact integration, the aligned and non-aligned meshes agree and follow the structured reference."
+msgstr "Six panneaux. (a) erreur en fonction du nombre de mailles par longueur d'onde, qui tombe de 12 pour cent à lambda sur 8 à 0.4 pour cent à lambda sur 80. (b) résistance et réactance en fonction du nombre de mailles dans la largeur d'un ruban large, presque constantes. (c) la même chose avec un gap plus étroit que le ruban, où la résistance passe de 140 ohms avec 1 ou 2 mailles à 31 et 1.2 ohms avec 4 et 8, et avec un gap plus large, constante près de 79 ohms. (d) erreur en fonction du rapport longueur de maille sur espacement, pour un ruban seul et avec un ruban parallèle, le cas couplé convergeant plus lentement. (e) et (f) résistance et réactance d'un dipôle maillé par gmsh : avec l'ancienne règle à un point, la résistance est erratique quand les bords du gap ne sont pas des lignes du maillage ; avec l'intégration exacte, les maillages aligné et non aligné concordent et suivent la référence structurée."
+
+#, python-brace-format
+msgid "Input impedance of strip antennas against the mesh. (a) Half-wave dipole (300 MHz, 0.47 m × 10 mm, gap 30 mm in 3 cells), cell length elsewhere from λ/8 to λ/80, relative to λ/120. (b) A 40 mm wide strip, 1 to 8 cells across, fed by a delta gap over its whole cut (the model of `DeltaGapCut`). (c) The same strip with the enhanced gap source, gap 30 mm (narrower than the strip) or 50 mm (wider). (d) A strip alone and with a parallel strip 5 mm away (1 GHz), relative to the finest mesh ($h = 0.22\\,s$). (e), (f) The dipole of {doc}`../getting-started/first-simulation` (gap 50 mm) meshed by gmsh and solved with `radiation_algorithm`: gap edges cutting through triangles (exact integration, and the former one-point rule for comparison) or aligned with mesh lines, and the structured mesh as reference. [Generated by `documentation/figure_notebooks/guide_mesh_size.ipynb` on solver commit `72fb8c6`; all values in `mesh_size.json`. Click to enlarge.]{.mom-provenance}"
+msgstr "Impédance d'entrée d'antennes ruban en fonction du maillage. (a) Dipôle demi-onde (300 MHz, 0.47 m × 10 mm, gap de 30 mm en 3 mailles), longueur des mailles ailleurs de λ/8 à λ/80, par rapport à λ/120. (b) Un ruban large de 40 mm, 1 à 8 mailles dans la largeur, alimenté par un delta-gap sur toute sa coupe (le modèle de `DeltaGapCut`). (c) Le même ruban avec la source à gap amélioré, gap de 30 mm (plus étroit que le ruban) ou de 50 mm (plus large). (d) Un ruban seul et avec un ruban parallèle à 5 mm (1 GHz), par rapport au maillage le plus fin ($h = 0.22\\,s$). (e), (f) Le dipôle de {doc}`../getting-started/first-simulation` (gap de 50 mm) maillé par gmsh et résolu avec `radiation_algorithm` : bords du gap traversant des triangles (intégration exacte, et ancienne règle à un point pour comparaison) ou alignés sur des lignes du maillage, avec le maillage structuré comme référence. [Généré par `documentation/figure_notebooks/guide_mesh_size.ipynb` au commit du solveur `72fb8c6` ; toutes les valeurs dans `mesh_size.json`. Cliquez pour agrandir.]{.mom-provenance}"
+
+msgid "Along the antenna"
+msgstr "Le long de l'antenne"
+
+msgid "The current of a dipole varies along its length on the scale of the wavelength. On the structured half-wave dipole of panel (a), with the gap unchanged:"
+msgstr "Le courant d'un dipôle varie le long de l'antenne à l'échelle de la longueur d'onde. Sur le dipôle demi-onde structuré du panneau (a), avec le gap inchangé :"
+
+msgid "cells per wavelength"
+msgstr "mailles par longueur d'onde"
+
+msgid "10"
+msgstr "10"
+
+msgid "20"
+msgstr "20"
+
+msgid "40"
+msgstr "40"
+
+msgid "60"
+msgstr "60"
+
+msgid "80"
+msgstr "80"
+
+msgid "120 (reference)"
+msgstr "120 (référence)"
+
+#, python-brace-format
+msgid "$Z_\\mathrm{in}$ (Ω)"
+msgstr "$Z_\\mathrm{in}$ (Ω)"
+
+msgid "69.9 − 2.9j"
+msgstr "69.9 − 2.9j"
+
+msgid "71.1 − 0.9j"
+msgstr "71.1 − 0.9j"
+
+msgid "71.8 + 0.4j"
+msgstr "71.8 + 0.4j"
+
+msgid "72.1 + 1.0j"
+msgstr "72.1 + 1.0j"
+
+msgid "72.2 + 1.2j"
+msgstr "72.2 + 1.2j"
+
+msgid "72.3 + 1.5j"
+msgstr "72.3 + 1.5j"
+
+msgid "difference"
+msgstr "écart"
+
+msgid "6.9 %"
+msgstr "6.9 %"
+
+msgid "3.7 %"
+msgstr "3.7 %"
+
+msgid "1.7 %"
+msgstr "1.7 %"
+
+msgid "0.8 %"
+msgstr "0.8 %"
+
+msgid "0.4 %"
+msgstr "0.4 %"
+
+#, python-brace-format
+msgid "The resistance settles first; the reactance, which sets the resonant frequency, keeps moving by a few ohms. The convergence is slow, roughly first order: halving the cells halves the difference. The reference is therefore not exact either: going from λ/60 to λ/120 still changed $Z_\\mathrm{in}$ by 0.8 %, about its own remaining error, so the differences in the table understate the true errors by about that much. This is also why halving the cells is a usable check."
+msgstr "La résistance se stabilise d'abord ; la réactance, qui fixe la fréquence de résonance, bouge encore de quelques ohms. La convergence est lente, à peu près du premier ordre : diviser les mailles par deux divise l'écart par deux. La référence n'est donc pas exacte non plus : passer de λ/60 à λ/120 a encore changé $Z_\\mathrm{in}$ de 0.8 %, à peu près sa propre erreur restante, si bien que les écarts du tableau sous-estiment les vraies erreurs d'environ autant. C'est aussi pourquoi diviser les mailles par deux est une vérification utilisable."
+
+msgid "Across a wide conductor"
+msgstr "En travers d'un conducteur large"
+
+#, python-brace-format
+msgid "The current on a strip is largest at its edges. For the input impedance of a 40 mm strip fed over its whole width (panel b), the number of cells across matters little: 80.3 + 3.8j Ω with 1 cell, 81.0 + 2.5j Ω with 8 cells graded towards the edges (`edge_grading=\"cosine\"` in `solver.optim.geometries.planar`). 2 uniform cells are the worst case (82.9 + 8.0j Ω). Use 4 cells, graded. Losses are a different matter: the loss in the metal concentrates at the edges and keeps changing as the edge cells shrink, which is why the reduced multiport model calibrates its loss factor for one fixed rule, 4 graded cells ({doc}`../theory/reduced-multiport`)."
+msgstr "Le courant sur un ruban est maximal sur ses bords. Pour l'impédance d'entrée d'un ruban de 40 mm alimenté sur toute sa largeur (panneau b), le nombre de mailles dans la largeur compte peu : 80.3 + 3.8j Ω avec 1 maille, 81.0 + 2.5j Ω avec 8 mailles resserrées vers les bords (`edge_grading=\"cosine\"` dans `solver.optim.geometries.planar`). 2 mailles uniformes sont le pire cas (82.9 + 8.0j Ω). Utilisez 4 mailles, resserrées. Les pertes sont une autre affaire : la perte dans le métal se concentre sur les bords et continue de varier à mesure que les mailles du bord rétrécissent ; c'est pourquoi le modèle multiport réduit calibre son facteur de pertes pour une seule règle fixée, 4 mailles resserrées ({doc}`../theory/reduced-multiport`)."
+
+msgid "The feed gap"
+msgstr "Le gap d'alimentation"
+
+#, python-brace-format
+msgid "The enhanced gap source (`EnhancedGap`, {doc}`../theory/excitations`) applies the field $V/W$ in a cube of side $W$ centred on the feed point, integrated exactly over the part of each triangle inside it. Two consequences, measured:"
+msgstr "La source à gap amélioré (`EnhancedGap`, {doc}`../theory/excitations`) applique le champ $V/W$ dans un cube de côté $W$ centré sur le point d'alimentation, intégré exactement sur la partie de chaque triangle située dans ce cube. Deux conséquences, mesurées :"
+
+#, python-brace-format
+msgid "**On a conductor wider than $W$**, only the part of the gap inside the cube is fed. Panel (c): on a 40 mm strip, a 30 mm gap gives 139.9 + 19.2j, 138.9 + 33.2j, 30.9 + 69.9j and 1.2 + 18.9j Ω with 1, 2, 4 and 8 cells across; a 50 mm gap gives 78.5 + 12.5j to 79.6 + 16.9j Ω whatever the number of cells. With one cell, each triangle of the gap spans the strip and is fed in proportion to its part inside the cube; with more, the cells near the edges of the strip are fed in part or not at all. `GapSourceWarning` is emitted in all four cases ({doc}`../theory/ports`)."
+msgstr "**Sur un conducteur plus large que $W$**, seule la partie du gap située dans le cube est alimentée. Panneau (c) : sur un ruban de 40 mm, un gap de 30 mm donne 139.9 + 19.2j, 138.9 + 33.2j, 30.9 + 69.9j et 1.2 + 18.9j Ω avec 1, 2, 4 et 8 mailles dans la largeur ; un gap de 50 mm donne de 78.5 + 12.5j à 79.6 + 16.9j Ω quel que soit le nombre de mailles. Avec une maille, chaque triangle du gap couvre toute la largeur du ruban et est alimenté en proportion de sa partie située dans le cube ; avec davantage, les mailles proches des bords du ruban sont alimentées en partie ou pas du tout. `GapSourceWarning` est émis dans les quatre cas ({doc}`../theory/ports`)."
+
+#, python-brace-format
+msgid "**When the gap edges cut through triangles.** Before commit `52b5eb6`, a triangle was fed entirely or not at all according to where its centroid fell, so the fed length, and with it the applied voltage, changed from one mesh to the next. The solver now integrates the gap field over the part of each triangle inside the cube ({eq}`eq-gap-vm-exact` of {doc}`../theory/excitations`). Panels (e) and (f), the same dipole meshed by gmsh:"
+msgstr "**Quand les bords du gap traversent des triangles.** Avant le commit `52b5eb6`, un triangle était alimenté entièrement ou pas du tout selon la position de son centroïde, si bien que la longueur alimentée, et avec elle la tension appliquée, changeait d'un maillage à l'autre. Le solveur intègre désormais le champ du gap sur la partie de chaque triangle située dans le cube ({eq}`eq-gap-vm-exact` de {doc}`../theory/excitations`). Panneaux (e) et (f), le même dipôle maillé par gmsh :"
+
+msgid "element size"
+msgstr "taille des éléments"
+
+msgid "λ/20"
+msgstr "λ/20"
+
+msgid "λ/30"
+msgstr "λ/30"
+
+msgid "λ/60"
+msgstr "λ/60"
+
+msgid "λ/120"
+msgstr "λ/120"
+
+msgid "gap edges cut through triangles, former one-point rule (Ω)"
+msgstr "bords du gap traversant des triangles, ancienne règle à un point (Ω)"
+
+msgid "80.0 − 2.8j"
+msgstr "80.0 − 2.8j"
+
+msgid "181.8 − 2.7j"
+msgstr "181.8 − 2.7j"
+
+msgid "76.8 + 4.3j"
+msgstr "76.8 + 4.3j"
+
+msgid "63.5 + 4.8j"
+msgstr "63.5 + 4.8j"
+
+msgid "gap edges cut through triangles, exact integration (Ω)"
+msgstr "bords du gap traversant des triangles, intégration exacte (Ω)"
+
+msgid "71.4 − 1.9j"
+msgstr "71.4 − 1.9j"
+
+msgid "71.8 − 0.6j"
+msgstr "71.8 − 0.6j"
+
+msgid "72.7 + 4.1j"
+msgstr "72.7 + 4.1j"
+
+msgid "73.0 + 5.4j"
+msgstr "73.0 + 5.4j"
+
+msgid "gap drawn as its own surface (Ω)"
+msgstr "gap dessiné comme une surface à part (Ω)"
+
+msgid "71.6 − 0.9j"
+msgstr "71.6 − 0.9j"
+
+msgid "71.9 − 0.3j"
+msgstr "71.9 − 0.3j"
+
+msgid "73.0 + 5.5j"
+msgstr "73.0 + 5.5j"
+
+msgid "The former rule, removed from the solver, is re-implemented in the notebook (`centroid_rule_voltage`, as in `test/test_gap_source_partial.py`) and evaluated on the same meshes and matrices; it gives back the values measured with the solver of that time. With exact integration the two gmsh meshes agree within 0.25 Ω in resistance and 1 Ω in reactance, and the differences vanish as the mesh is refined. With an aligned gap both rules give the same values (the last row), and the number of cells in the gap no longer matters: 3, 6 and 12 cells gave 72.40 + 1.75j, 72.39 + 1.55j and 72.39 + 1.56j Ω on the structured mesh."
+msgstr "L'ancienne règle, retirée du solveur, est réimplémentée dans le notebook (`centroid_rule_voltage`, comme dans `test/test_gap_source_partial.py`) et évaluée sur les mêmes maillages et les mêmes matrices ; elle redonne les valeurs mesurées avec le solveur de l'époque. Avec l'intégration exacte, les deux maillages gmsh concordent à 0.25 Ω près en résistance et à 1 Ω près en réactance, et les écarts disparaissent quand le maillage est raffiné. Avec un gap aligné, les deux règles donnent les mêmes valeurs (dernière ligne), et le nombre de mailles dans le gap ne compte plus : 3, 6 et 12 mailles ont donné 72.40 + 1.75j, 72.39 + 1.55j et 72.39 + 1.56j Ω sur le maillage structuré."
+
+msgid "`check_simulation_stability` checks the ratio of the gap width to the element size, not where the gap edges fall nor whether the conductor is wider than the gap; the warning above covers the latter."
+msgstr "`check_simulation_stability` vérifie le rapport entre la largeur du gap et la taille des éléments, mais ni la position des bords du gap ni le fait que le conducteur soit plus large que le gap ; l'avertissement ci-dessus couvre ce dernier point."
+
+msgid "Conductors close together"
+msgstr "Conducteurs proches"
+
+#, python-format
+msgid "A conductor at distance $s$ changes the current on its neighbour over lengths of order $s$. Panel (d): a strip with a parallel strip 5 mm away (λ/60) converges more slowly than the same strip alone, and not monotonically. With cells as long as the spacing the input impedance differs by 9 % from the finest mesh tried, against 3 % for the strip alone; with cells of $0.3\\,s$, 2 % against 0.5 %. The finest mesh ($h = 0.22\\,s$) is the reference, so these differences understate the true error. Strongly coupled configurations with a small input resistance (here 4.7 Ω) are the most sensitive."
+msgstr "Un conducteur à la distance $s$ modifie le courant de son voisin sur des longueurs de l'ordre de $s$. Panneau (d) : un ruban avec un ruban parallèle à 5 mm (λ/60) converge plus lentement que le même ruban seul, et pas de façon monotone. Avec des mailles aussi longues que l'espacement, l'impédance d'entrée diffère de 9 % de celle du maillage le plus fin essayé, contre 3 % pour le ruban seul ; avec des mailles de $0.3\\,s$, 2 % contre 0.5 %. Le maillage le plus fin ($h = 0.22\\,s$) sert de référence : ces écarts sous-estiment donc l'erreur réelle. Les configurations fortement couplées à faible résistance d'entrée (ici 4.7 Ω) sont les plus sensibles."
+
+msgid "gmsh recipes"
+msgstr "Recettes gmsh"
+
+#, python-brace-format
+msgid "Both are taken from the notebook above, where they are run on the dipole of {doc}`../getting-started/first-simulation` (`WID4`, `LEN4`, `GAP4` are its width, length and gap)."
+msgstr "Les deux sont tirées du notebook ci-dessus, où elles sont exécutées sur le dipôle de {doc}`../getting-started/first-simulation` (`WID4`, `LEN4`, `GAP4` sont sa largeur, sa longueur et son gap)."
+
+msgid "**The gap as its own surface.** Draw the strip and the gap region, and glue them with `fragment`: the gap edges become mesh lines."
+msgstr "**Le gap comme surface à part.** Dessinez le ruban et la zone du gap, et collez-les avec `fragment` : les bords du gap deviennent des lignes du maillage."
+
+#, python-brace-format
+msgid "The mesh then has several surfaces, and the 4th row of `t` carries their gmsh tags. `radiation_algorithm` uses all of them. `scattering_algorithm` keeps only the triangles labelled 1 (see {doc}`scattering`)."
+msgstr "Le maillage a alors plusieurs surfaces, et la 4ᵉ ligne de `t` porte leurs étiquettes gmsh. `radiation_algorithm` les utilise toutes. `scattering_algorithm` ne garde que les triangles étiquetés 1 (voir {doc}`scattering`)."
+
+msgid "**Fine cells around the feed only.** A gmsh `Ball` size field sets the element size inside a sphere around the feed point; `generate_and_save_mesh` sets the size everywhere else:"
+msgstr "**Des mailles fines autour de l'alimentation seulement.** Un champ de taille gmsh `Ball` fixe la taille des éléments dans une sphère autour du point d'alimentation ; `generate_and_save_mesh` fixe la taille partout ailleurs :"
+
+#, python-brace-format
+msgid "With the gap aligned, λ/10 elsewhere and $W/3$ near the feed, the dipole has 44 unknowns and $Z_\\mathrm{in}$ = 70.6 − 5.2j Ω; λ/20 elsewhere, 60 unknowns, 71.0 − 3.7j Ω; uniform λ/120, 297 unknowns, 73.0 + 5.5j Ω. The resistance agrees within 2.4 Ω. The reactance differs by up to 10 Ω between these gmsh meshes: it depends on how the triangles are laid across the 10 mm width, which a single size does not control."
+msgstr "Avec le gap aligné, λ/10 ailleurs et $W/3$ près de l'alimentation, le dipôle a 44 inconnues et $Z_\\mathrm{in}$ = 70.6 − 5.2j Ω ; avec λ/20 ailleurs, 60 inconnues, 71.0 − 3.7j Ω ; avec λ/120 uniforme, 297 inconnues, 73.0 + 5.5j Ω. La résistance concorde à 2.4 Ω près. La réactance diffère jusqu'à 10 Ω entre ces maillages gmsh : elle dépend de la disposition des triangles sur les 10 mm de largeur, qu'une taille unique ne contrôle pas."
+
+#, python-brace-format
+msgid "The solver also has an adaptive refinement loop that refines where the solution asks for it ({bdg-warning-line}`Experimental`, `solver/utils/refinement/h_refinement_loop.py`); see {doc}`geometry-and-meshing`."
+msgstr "Le solveur a aussi une boucle de raffinement adaptatif qui raffine là où la solution le demande ({bdg-warning-line}`Expérimental`, `solver/utils/refinement/h_refinement_loop.py`) ; voir {doc}`geometry-and-meshing`."
+
+msgid "The helpers"
+msgstr "Les fonctions utilitaires"
+
+msgid "`gmsh_function.mesh_and_gap_parameters(frequency, resolution=20, gap_fraction=0.15, n_edges_min=3)` returns an element size of λ/`resolution` and a gap of `gap_fraction` × λ, and makes the element smaller if fewer than `n_edges_min` elements would fit in the gap. It does not make the gap edges mesh lines (draw the gap as above) and does not know the width of the conductor (keep $W$ at least as wide). `check_simulation_stability` checks, after a run, the input resistance range, the gap to element ratio and the element size against λ/10 and λ/100."
+msgstr "`gmsh_function.mesh_and_gap_parameters(frequency, resolution=20, gap_fraction=0.15, n_edges_min=3)` renvoie une taille d'éléments de λ/`resolution` et un gap de `gap_fraction` × λ, et réduit la taille des éléments si moins de `n_edges_min` éléments tiendraient dans le gap. Elle ne fait pas des bords du gap des lignes du maillage (dessinez le gap comme ci-dessus) et ne connaît pas la largeur du conducteur (gardez $W$ au moins aussi large). `check_simulation_stability` vérifie, après un calcul, la plage de la résistance d'entrée, le rapport gap sur élément et la taille des éléments par rapport à λ/10 et λ/100."
+
+msgid "Next"
+msgstr "Ensuite"
+
+msgid "Geometry and meshing"
+msgstr "Géométrie et maillage"
+
+msgid "Drawing antennas with gmsh"
+msgstr "Dessiner des antennes avec gmsh"
+
+msgid "Excitations"
+msgstr "Excitations"
+
+msgid "How the gap source is built"
+msgstr "Comment la source à gap est construite"
+
+msgid "Numerical limits"
+msgstr "Limites numériques"
+
+msgid "Cost and conditioning of fine meshes"
+msgstr "Coût et conditionnement des maillages fins"
+

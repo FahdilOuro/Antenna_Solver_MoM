@@ -1,0 +1,102 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2025-2026, FahdilOuro (MIT License)
+# This file is distributed under the same license as the Antenna Solver MoM package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Antenna Solver MoM 1.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-27 12:53+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: fr\n"
+"Language-Team: fr <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "Antenna Solver MoM"
+msgstr "Antenna Solver MoM"
+
+#, python-brace-format
+msgid "The solver began as a translation of the MATLAB code of S. N. Makarov's *Antenna and EM Modeling with MATLAB* {footcite:p}`makarov2002` and has since been extended: higher-order and singular quadrature for the impedance matrix, GPU assembly, multi-port gap sources, lossy conductors, characteristic mode analysis and a reduced multiport model for optimisation."
+msgstr "Le solveur est d'abord une traduction du code MATLAB du livre de S. N. Makarov, *Antenna and EM Modeling with MATLAB* {footcite:p}`makarov2002`. Il a depuis été étendu : quadratures d'ordre élevé et singulières pour la matrice d'impédance, assemblage sur GPU, sources à gap multiports, conducteurs à pertes, analyse en modes caractéristiques et modèle multiport réduit pour l'optimisation."
+
+msgid "How a simulation flows"
+msgstr "Déroulement d'une simulation"
+
+msgid "Every stage writes its result to disk, so a later stage can be re-run without recomputing the earlier ones. Click a box to open its page."
+msgstr "Chaque étape enregistre son résultat sur le disque : une étape ultérieure peut être relancée sans recalculer les précédentes. Cliquez sur une case pour ouvrir sa page."
+
+msgid "Find your way"
+msgstr "S'orienter"
+
+msgid "Understand"
+msgstr "Comprendre"
+
+msgid "How the solver works: from Maxwell's equations to the EFIE, RWG basis functions, the impedance matrix and its singular integrals, characteristic modes."
+msgstr "Le fonctionnement du solveur : des équations de Maxwell à l'EFIE, les fonctions de base RWG, la matrice d'impédance et ses intégrales singulières, les modes caractéristiques."
+
+msgid "Use"
+msgstr "Utiliser"
+
+msgid "Install, run a first antenna, then the user guide: meshing, feeds, frequency sweeps, port impedance, patterns, characteristic modes, GPU."
+msgstr "Installer, simuler une première antenne, puis le guide d'utilisation : maillage, alimentations, balayages en fréquence, impédance des ports, diagrammes, modes caractéristiques, GPU."
+
+msgid "Develop"
+msgstr "Développer"
+
+msgid "Architecture, data flow, which file to change for which evolution, the tests to run, and the API reference generated from the code."
+msgstr "L'architecture, le flux des données, le fichier à modifier pour chaque évolution, les tests à lancer et la référence de l'API générée à partir du code."
+
+msgid "What the solver computes"
+msgstr "Ce que calcule le solveur"
+
+msgid "Radiation"
+msgstr "Rayonnement"
+
+#, python-brace-format
+msgid "Feed one or several ports (enhanced gap or delta gaps, a complex voltage per port, see the {doc}`ports <user-guide/ports>`) and get the currents, the input impedance and the input power. Lumped R, L, C loads and lossy conductors are supported."
+msgstr "Alimenter un ou plusieurs ports (gap amélioré ou delta-gaps, une tension complexe par port, voir les {doc}`ports <user-guide/ports>`) et obtenir les courants, l'impédance d'entrée et la puissance d'entrée. Les charges localisées R, L, C et les conducteurs à pertes sont pris en charge."
+
+msgid "Scattering"
+msgstr "Diffraction"
+
+msgid "Illuminate a structure with a plane wave of given direction and polarisation and get the induced currents."
+msgstr "Éclairer une structure par une onde plane de direction et de polarisation données et obtenir les courants induits."
+
+msgid "Frequency sweeps"
+msgstr "Balayages en fréquence"
+
+msgid "Impedance matrices for a whole band assembled in one pass (CPU or CUDA GPU); input impedance and reflection coefficient of every port (all ports driven together), Smith charts, bandwidth."
+msgstr "Les matrices d'impédance de toute une bande assemblées en une seule passe (CPU ou GPU CUDA) ; impédance d'entrée et coefficient de réflexion de chaque port (tous les ports alimentés ensemble), abaques de Smith, bande passante."
+
+msgid "Fields and patterns"
+msgstr "Champs et diagrammes"
+
+msgid "Near and far fields, 3D directivity patterns, polar cuts, circular polarisation (RHCP/LHCP)."
+msgstr "Champs proches et lointains, diagrammes de directivité 3D, coupes polaires, polarisation circulaire (RHCP/LHCP)."
+
+msgid "Characteristic modes"
+msgstr "Modes caractéristiques"
+
+msgid "Eigenvalues, characteristic angles, modal significance, modal currents and far fields, mode tracking across frequency, numerical health reports."
+msgstr "Valeurs propres, angles caractéristiques, signification modale, courants et champs lointains modaux, suivi des modes en fréquence, rapports de santé numérique."
+
+msgid "Optimisation"
+msgstr "Optimisation"
+
+msgid "Exact reduction of the MoM system to its ports, gain bounds, optimal reactive loads, Bayesian search, matching networks with real components."
+msgstr "Réduction exacte du système MoM à ses ports, bornes de gain, charges réactives optimales, recherche bayésienne, réseaux d'adaptation à composants réels."
+
+msgid "About this documentation"
+msgstr "À propos de cette documentation"
+
+#, python-brace-format
+msgid "This is version 0.1 of the site: the structure is in place and pages are being written one by one. Each page shows its status at the top, {bdg-secondary-line}`Planned` pages contain the outline of what they will cover. The state of every solver feature, including the known issues, is listed in {doc}`validation/feature-status`."
+msgstr "Ceci est la version 0.1 du site : la structure est en place et les pages sont rédigées une à une. Chaque page indique son état en haut ; les pages {bdg-secondary-line}`Prévu` contiennent le plan de ce qu'elles couvriront. L'état de chaque fonctionnalité du solveur, problèmes connus compris, est donné dans {doc}`validation/feature-status`."
+

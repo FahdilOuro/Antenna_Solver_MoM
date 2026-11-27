@@ -1,0 +1,432 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2025-2026, FahdilOuro (MIT License)
+# This file is distributed under the same license as the Antenna Solver MoM package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Antenna Solver MoM 1.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-27 12:49+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: fr\n"
+"Language-Team: fr <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "Numerical integration and singularities"
+msgstr "Intégration numérique et singularités"
+
+#, python-brace-format
+msgid "{bdg-info}`Draft` Written from `solver/utils/impedance/impmet.py` and `solver/utils/quadrature/` at commit `1b6a6e2`; module paths updated at commit `72fb8c6`. Awaiting review."
+msgstr "{bdg-info}`Brouillon` Rédigé à partir de `solver/utils/impedance/impmet.py` et de `solver/utils/quadrature/` au commit `1b6a6e2` ; chemins des modules mis à jour au commit `72fb8c6`. En attente de relecture."
+
+#, python-brace-format
+msgid "Every entry of the impedance matrix is a sum of double surface integrals over pairs of triangles (see {eq}`eq-zmn-discrete`). Their kernel $e^{-jkR}/R$ becomes infinite when the two points meet, which happens only when the two triangles touch. The solver therefore sorts the pairs and integrates each kind with a dedicated scheme."
+msgstr "Chaque élément de la matrice d'impédance est une somme d'intégrales de surface doubles sur des paires de triangles (voir {eq}`eq-zmn-discrete`). Leur noyau $e^{-jkR}/R$ devient infini quand les deux points se rejoignent, ce qui n'arrive que lorsque les deux triangles se touchent. Le solveur trie donc les paires et intègre chaque type avec un schéma dédié."
+
+msgid "The idea"
+msgstr "L'idée"
+
+#, python-brace-format, python-format
+msgid "For two distant triangles the integrand is smooth and a few quadrature points per triangle give an accurate result. When the triangles share an edge, a vertex, or are the same triangle, $R$ goes to zero somewhere and a plain rule either loses accuracy or divides by zero. Those pairs are few (about 10 % on the mesh of {numref}`fig-ni-pairs`), so they can afford more careful, more expensive treatments without slowing the fill much."
+msgstr "Pour deux triangles éloignés, l'intégrande est régulière et quelques points de quadrature par triangle donnent un résultat précis. Quand les triangles partagent une arête, un sommet, ou sont le même triangle, $R$ s'annule quelque part, et une règle ordinaire perd en précision ou divise par zéro. Ces paires sont peu nombreuses (environ 10 % sur le maillage de la {numref}`fig-ni-pairs`) : elles peuvent se permettre des traitements plus soignés et plus coûteux sans beaucoup ralentir le remplissage."
+
+msgid "Four kinds of triangle pairs"
+msgstr "Quatre types de paires de triangles"
+
+msgid "`singularity_classifier.classify_triangle_pair` compares the vertex indices of the test and source triangles:"
+msgstr "`singularity_classifier.classify_triangle_pair` compare les indices des sommets des triangles de test et source :"
+
+msgid "Category"
+msgstr "Catégorie"
+
+msgid "Shared vertices"
+msgstr "Sommets partagés"
+
+msgid "Treatment in `impmet`"
+msgstr "Traitement dans `impmet`"
+
+msgid "**FAR**"
+msgstr "**FAR**"
+
+msgid "none"
+msgstr "aucun"
+
+msgid "the same Gauss rule on both triangles (default degree 6, 12 points)"
+msgstr "la même règle de Gauss sur les deux triangles (degré 6 par défaut, 12 points)"
+
+msgid "**VERTEX**"
+msgstr "**VERTEX**"
+
+msgid "one"
+msgstr "un"
+
+msgid "Gauss rule of degree 16 (81 points) on both triangles, $1/R$ part of the charge term in closed form on the source triangle"
+msgstr "règle de Gauss de degré 16 (81 points) sur les deux triangles, partie en $1/R$ du terme de charge sous forme analytique sur le triangle source"
+
+msgid "**EDGE**"
+msgstr "**EDGE**"
+
+msgid "two"
+msgstr "deux"
+
+msgid "same as VERTEX"
+msgstr "comme VERTEX"
+
+msgid "**SELF**"
+msgstr "**SELF**"
+
+msgid "three (same triangle)"
+msgstr "trois (même triangle)"
+
+msgid "Gauss rule on the test triangle (degree 6); around each of its nodes, Duffy transform on the source triangle (order 7, 147 nodes)"
+msgstr "règle de Gauss sur le triangle de test (degré 6) ; autour de chacun de ses nœuds, transformation de Duffy sur le triangle source (ordre 7, 147 nœuds)"
+
+msgid "Left, a plate mesh where one triangle is dark, its three edge neighbours blue and the triangles sharing only a vertex amber. Right, three copies of that triangle showing 12 quadrature points, 81 quadrature points, and the 147 Duffy nodes gathered around one point."
+msgstr "À gauche, un maillage de plaque où un triangle est foncé, ses trois voisins par arête en bleu et les triangles ne partageant qu'un sommet en ambre. À droite, trois copies de ce triangle montrant 12 points de quadrature, 81 points de quadrature, et les 147 nœuds de Duffy regroupés autour d'un point."
+
+#, python-brace-format, python-format
+msgid "(a) A 120 mm × 80 mm plate (114 triangles, 157 RWG functions) and the category of every triangle with respect to one test triangle. Over all the sub-pairs that enter $Z$, 89.7 % are FAR, 6.9 % VERTEX, 2.5 % EDGE and 0.9 % SELF. (b)–(d) The nodes used on that triangle by each scheme, with the solver's default orders. Marker size is proportional to the weight. In (d), the Duffy nodes (dots) are those used for one outer node (filled circle): the source triangle is split into three sub-triangles meeting at that node (dashed). [Generated by `documentation/figure_notebooks/theory_numerical_integration.ipynb` on solver commit `72fb8c6`, with the default orders read from `impmet.impedance_matrix_z`. Click to enlarge.]{.mom-provenance}"
+msgstr "(a) Une plaque de 120 mm × 80 mm (114 triangles, 157 fonctions RWG) et la catégorie de chaque triangle par rapport à un triangle de test. Sur l'ensemble des sous-paires qui entrent dans $Z$, 89.7 % sont FAR, 6.9 % VERTEX, 2.5 % EDGE et 0.9 % SELF. (b)–(d) Les nœuds utilisés sur ce triangle par chaque schéma, avec les ordres par défaut du solveur. La taille des marqueurs est proportionnelle au poids. En (d), les nœuds de Duffy (points) sont ceux utilisés pour un nœud extérieur (cercle plein) : le triangle source est découpé en trois sous-triangles qui se rejoignent en ce nœud (tirets). [Généré par `documentation/figure_notebooks/theory_numerical_integration.ipynb` au commit du solveur `72fb8c6`, avec les ordres par défaut lus dans `impmet.impedance_matrix_z`. Cliquez pour agrandir.]{.mom-provenance}"
+
+msgid "Gauss rules on triangles"
+msgstr "Règles de Gauss sur les triangles"
+
+msgid "A rule of degree $d$ integrates exactly every polynomial of total degree $\\le d$ on the triangle. The nodes are given in barycentric coordinates and the weights sum to ½, so that for a triangle of area $A$"
+msgstr "Une règle de degré $d$ intègre exactement tout polynôme de degré total $\\le d$ sur le triangle. Les nœuds sont donnés en coordonnées barycentriques et les poids ont pour somme ½, de sorte que pour un triangle d'aire $A$"
+
+#, python-brace-format
+msgid "\\int_T g\\,dS \\;\\approx\\; 2A\\sum_{q=1}^{N_q} w_q\\, g(\\mathbf r_q)."
+msgstr "\\int_T g\\,dS \\;\\approx\\; 2A\\sum_{q=1}^{N_q} w_q\\, g(\\mathbf r_q)."
+
+#, python-brace-format
+msgid "`gauss_dunavant.dunavant_rule(degree)` offers the degrees below. Degrees 1 to 6 are the symmetric rules of {footcite:t}`dunavant1985`. **Degrees 7 and above are not Dunavant rules**: they are Gauss–Legendre product rules mapped onto the triangle, because, as the module explains, the published symmetric coefficients above degree 6 could not be transcribed to full double precision."
+msgstr "`gauss_dunavant.dunavant_rule(degree)` propose les degrés ci-dessous. Les degrés 1 à 6 sont les règles symétriques de {footcite:t}`dunavant1985`. **Les degrés 7 et plus ne sont pas des règles de Dunavant** : ce sont des règles produits de Gauss–Legendre ramenées sur le triangle, parce que, comme l'explique le module, les coefficients symétriques publiés au-delà du degré 6 n'ont pas pu être transcrits en pleine double précision."
+
+msgid "Degree"
+msgstr "Degré"
+
+msgid "Points"
+msgstr "Points"
+
+msgid "Type"
+msgstr "Type"
+
+msgid "1, 3, 4, 5"
+msgstr "1, 3, 4, 5"
+
+msgid "1, 4, 6, 7"
+msgstr "1, 4, 6, 7"
+
+msgid "symmetric Dunavant rules"
+msgstr "règles symétriques de Dunavant"
+
+msgid "**6** (FAR, SELF outer)"
+msgstr "**6** (FAR, extérieur SELF)"
+
+msgid "**12**"
+msgstr "**12**"
+
+msgid "symmetric Dunavant rule"
+msgstr "règle symétrique de Dunavant"
+
+msgid "7, 11"
+msgstr "7, 11"
+
+msgid "25, 49"
+msgstr "25, 49"
+
+msgid "Gauss–Legendre product rules"
+msgstr "règles produits de Gauss–Legendre"
+
+msgid "**16** (EDGE/VERTEX)"
+msgstr "**16** (EDGE/VERTEX)"
+
+msgid "**81**"
+msgstr "**81**"
+
+msgid "Gauss–Legendre product rule"
+msgstr "règle produit de Gauss–Legendre"
+
+msgid "20, 24"
+msgstr "20, 24"
+
+msgid "121, 169"
+msgstr "121, 169"
+
+msgid "FAR pairs"
+msgstr "Paires FAR"
+
+#, python-brace-format
+msgid "The integrand of {eq}`eq-zmn-discrete` is smooth and the default degree-6 rule is applied on both triangles. Because the same rule is used on both sides, exchanging the test and source triangles gives exactly the same number: FAR entries are symmetric to machine precision."
+msgstr "L'intégrande de {eq}`eq-zmn-discrete` est régulière et la règle de degré 6 par défaut est appliquée sur les deux triangles. Comme la même règle est utilisée des deux côtés, échanger les triangles de test et source donne exactement le même nombre : les éléments FAR sont symétriques à la précision machine."
+
+msgid "SELF pairs: the Duffy transform"
+msgstr "Paires SELF : la transformation de Duffy"
+
+#, python-brace-format
+msgid "When the test and source triangles are the same, every test node $\\mathbf r_p$ lies inside the source triangle and $1/|\\mathbf r_p - \\mathbf r'|$ is infinite at $\\mathbf r' = \\mathbf r_p$. The solver keeps a Gauss rule on the test triangle and, for each of its nodes, integrates over the source triangle with the **Duffy transform** {footcite:p}`duffy1982`:"
+msgstr "Quand les triangles de test et source sont identiques, chaque nœud de test $\\mathbf r_p$ se trouve dans le triangle source et $1/|\\mathbf r_p - \\mathbf r'|$ est infini en $\\mathbf r' = \\mathbf r_p$. Le solveur garde une règle de Gauss sur le triangle de test et, pour chacun de ses nœuds, intègre sur le triangle source avec la **transformation de Duffy** {footcite:p}`duffy1982` :"
+
+#, python-brace-format
+msgid "the source triangle is split into three sub-triangles that share the singular point as a vertex (dashed lines in {numref}`fig-ni-pairs` d);"
+msgstr "le triangle source est découpé en trois sous-triangles qui ont le point singulier comme sommet commun (tirets sur la {numref}`fig-ni-pairs` d) ;"
+
+msgid "on each sub-triangle $(\\mathbf q_0, \\mathbf q_1, \\mathbf q_2)$, with the singular point at $\\mathbf q_0$, the coordinates are \"collapsed\":"
+msgstr "sur chaque sous-triangle $(\\mathbf q_0, \\mathbf q_1, \\mathbf q_2)$, avec le point singulier en $\\mathbf q_0$, les coordonnées sont « écrasées » :"
+
+msgid ""
+"\\mathbf r'(u,v) = \\mathbf q_0 + u(\\mathbf q_1 - \\mathbf q_0) + uv(\\mathbf q_2 - \\mathbf q_1),\n"
+"\\qquad dS' = 2A_{\\mathrm{sub}}\\,u\\,du\\,dv,\n"
+"\\qquad (u,v)\\in[0,1]^2 ."
+msgstr ""
+"\\mathbf r'(u,v) = \\mathbf q_0 + u(\\mathbf q_1 - \\mathbf q_0) + uv(\\mathbf q_2 - \\mathbf q_1),\n"
+"\\qquad dS' = 2A_{\\mathrm{sub}}\\,u\\,du\\,dv,\n"
+"\\qquad (u,v)\\in[0,1]^2 ."
+
+msgid "Since $|\\mathbf r' - \\mathbf q_0| = O(u)$, the factor $u$ of the area element cancels the $1/R$ singularity: the transformed integrand is bounded, and an ordinary Gauss–Legendre rule in $u$ and $v$ converges. The solver uses 7 points per direction (`duffy_order = 7`), that is 3 × 49 = 147 nodes per outer node."
+msgstr "Comme $|\\mathbf r' - \\mathbf q_0| = O(u)$, le facteur $u$ de l'élément de surface compense la singularité en $1/R$ : l'intégrande transformée est bornée, et une règle de Gauss–Legendre ordinaire en $u$ et $v$ converge. Le solveur utilise 7 points par direction (`duffy_order = 7`), soit 3 × 49 = 147 nœuds par nœud extérieur."
+
+#, python-brace-format
+msgid "**A detail that matters.** The Duffy nodes come with weights summing to the physical area $A$, while the rules of {eq}`eq-dunavant` sum to ½. The SELF branch mixes the two, so it rescales the Duffy weights by $1/(2A)$ (`impmet._duffy_weight_scale`). Its docstring explains what happened when that factor was missing: the SELF contributions were scaled by $2A$, i.e. almost removed, and $R = \\mathrm{Re}\\,Z$ lost its positive semi-definiteness. `test_impedance_quadrature_normalisation.py` now checks the invariant that would have caught it: scaling the geometry by $s$ and the frequency by $1/s$ must leave the spectrum of $R$ unchanged."
+msgstr "**Un détail qui compte.** Les nœuds de Duffy ont des poids dont la somme est l'aire physique $A$, alors que les règles de {eq}`eq-dunavant` ont une somme de ½. La branche SELF mélange les deux : elle remet donc à l'échelle les poids de Duffy par $1/(2A)$ (`impmet._duffy_weight_scale`). Sa docstring explique ce qui se passait quand ce facteur manquait : les contributions SELF étaient multipliées par $2A$, c'est-à-dire presque supprimées, et $R = \\mathrm{Re}\\,Z$ perdait son caractère semi-défini positif. `test_impedance_quadrature_normalisation.py` vérifie désormais l'invariant qui l'aurait détecté : multiplier la géométrie par $s$ et la fréquence par $1/s$ doit laisser le spectre de $R$ inchangé."
+
+msgid "EDGE and VERTEX pairs: the singularity in closed form"
+msgstr "Paires EDGE et VERTEX : la singularité sous forme analytique"
+
+msgid "When the triangles share an edge or a vertex, the Gauss nodes never coincide, but they come close to each other along the shared part and $1/R$ varies too fast for a moderate rule. The solver handles the dominant term, the charge term (larger than the current term by about $4/(kh)^2$), by splitting its kernel:"
+msgstr "Quand les triangles partagent une arête ou un sommet, les nœuds de Gauss ne coïncident jamais, mais ils se rapprochent les uns des autres le long de la partie commune et $1/R$ varie trop vite pour une règle d'ordre modéré. Le solveur traite le terme dominant, le terme de charge (plus grand que le terme de courant d'environ $4/(kh)^2$), en séparant son noyau :"
+
+msgid ""
+"\\frac{e^{-jkR}}{R} = \\underbrace{\\frac{e^{-jkR} - 1}{R}}_{\\text{bounded, }\\to\\,-jk}\n"
+"\\;+\\; \\underbrace{\\frac{1}{R}}_{\\text{singular}} ."
+msgstr ""
+"\\frac{e^{-jkR}}{R} = \\underbrace{\\frac{e^{-jkR} - 1}{R}}_{\\text{borné, }\\to\\,-jk}\n"
+"\\;+\\; \\underbrace{\\frac{1}{R}}_{\\text{singulier}} ."
+
+#, python-brace-format
+msgid "The bounded part is integrated with the degree-16 rule on both triangles. The singular part is integrated over the **source triangle in closed form**, with the formula of {footcite:t}`wilton1984`, and the result is integrated over the test triangle with the same rule. For an observation point $\\mathbf r_0$ at signed height $h$ above the plane of the source triangle:"
+msgstr "La partie bornée est intégrée avec la règle de degré 16 sur les deux triangles. La partie singulière est intégrée sur le **triangle source sous forme analytique**, avec la formule de {footcite:t}`wilton1984`, et le résultat est intégré sur le triangle de test avec la même règle. Pour un point d'observation $\\mathbf r_0$ à la hauteur signée $h$ au-dessus du plan du triangle source :"
+
+#, python-brace-format
+msgid ""
+"\\begin{aligned}\n"
+"\\int_T \\frac{dS'}{|\\mathbf r_0 - \\mathbf r'|}\n"
+"= \\sum_{i=1}^{3}\\Bigg[\\, & P_i^0 \\ln\\frac{R_i^+ + l_i^+}{R_i^- + l_i^-}\\\\\n"
+"& - |h|\\left(\\arctan\\frac{P_i^0\\, l_i^+}{(R_i^0)^2 + |h|R_i^+}\n"
+"- \\arctan\\frac{P_i^0\\, l_i^-}{(R_i^0)^2 + |h|R_i^-}\\right)\\Bigg],\n"
+"\\end{aligned}"
+msgstr ""
+"\\begin{aligned}\n"
+"\\int_T \\frac{dS'}{|\\mathbf r_0 - \\mathbf r'|}\n"
+"= \\sum_{i=1}^{3}\\Bigg[\\, & P_i^0 \\ln\\frac{R_i^+ + l_i^+}{R_i^- + l_i^-}\\\\\n"
+"& - |h|\\left(\\arctan\\frac{P_i^0\\, l_i^+}{(R_i^0)^2 + |h|R_i^+}\n"
+"- \\arctan\\frac{P_i^0\\, l_i^-}{(R_i^0)^2 + |h|R_i^-}\\right)\\Bigg],\n"
+"\\end{aligned}"
+
+msgid "where, for edge $i$ going from vertex $\\mathbf A$ to vertex $\\mathbf B$: $P_i^0$ is the signed distance from the projection of $\\mathbf r_0$ to the line of the edge, $l_i^\\mp$ the signed positions of $\\mathbf A$ and $\\mathbf B$ along it, $R_i^\\mp = |\\mathbf A - \\mathbf r_0|$, $|\\mathbf B - \\mathbf r_0|$, and $(R_i^0)^2 = (P_i^0)^2 + h^2$. Because $P_i^0$ is signed, the formula holds whether the projection falls inside the triangle or not. That is what EDGE and VERTEX pairs need, and what a Duffy subdivision cannot give: it only tiles the triangle when the point is inside it."
+msgstr "où, pour l'arête $i$ allant du sommet $\\mathbf A$ au sommet $\\mathbf B$ : $P_i^0$ est la distance signée de la projection de $\\mathbf r_0$ à la droite portant l'arête, $l_i^\\mp$ les positions signées de $\\mathbf A$ et $\\mathbf B$ le long de celle-ci, $R_i^\\mp = |\\mathbf A - \\mathbf r_0|$, $|\\mathbf B - \\mathbf r_0|$, et $(R_i^0)^2 = (P_i^0)^2 + h^2$. Comme $P_i^0$ est signée, la formule vaut que la projection tombe dans le triangle ou non. C'est ce dont les paires EDGE et VERTEX ont besoin, et ce qu'un découpage de Duffy ne peut pas donner : il ne pave le triangle que si le point est à l'intérieur."
+
+#, python-format
+msgid "The $|h|$ term vanishes for coplanar triangles but not at a junction between two surfaces. The module `analytic_singular` records what dropping it costs: on a 40 mm cell, 34 % error at a 90° junction. `test/test_impedance_non_coplanar.py` keeps a permanent three-dimensional case. The current term keeps the plain degree-16 rule: it is smaller by $(kh)^2/4$, so its residual error is negligible."
+msgstr "Le terme en $|h|$ s'annule pour des triangles coplanaires, mais pas à une jonction entre deux surfaces. Le module `analytic_singular` indique ce que coûte son omission : sur une maille de 40 mm, 34 % d'erreur à une jonction à 90°. `test/test_impedance_non_coplanar.py` garde en permanence un cas tridimensionnel. Le terme de courant garde la règle de degré 16 ordinaire : il est plus petit d'un facteur $(kh)^2/4$, son erreur résiduelle est donc négligeable."
+
+msgid "How accurate is each scheme?"
+msgstr "Quelle est la précision de chaque schéma ?"
+
+#, python-brace-format
+msgid "{numref}`fig-ni-convergence` isolates the static kernel $1/R$, the part that each special scheme exists for, on an EDGE pair and a SELF pair of the mesh above, and compares it with a reference accurate to about $10^{-6}$."
+msgstr "La {numref}`fig-ni-convergence` isole le noyau statique $1/R$, la partie pour laquelle chaque schéma spécial existe, sur une paire EDGE et une paire SELF du maillage ci-dessus, et le compare à une référence précise à environ $10^{-6}$."
+
+msgid "Two log-log plots of relative error against number of quadrature points. Left, for an edge pair, plain Gauss stalls near 0.4 percent while the closed-form inner integral keeps converging to about 3e-5. Right, for a self pair, Duffy stalls near 1e-3 with a spike at 49 points while the closed-form inner integral keeps converging."
+msgstr "Deux graphiques log-log de l'erreur relative en fonction du nombre de points de quadrature. À gauche, pour une paire EDGE, la règle de Gauss ordinaire plafonne près de 0.4 pour cent alors que l'intégrale intérieure analytique continue de converger jusqu'à environ 3e-5. À droite, pour une paire SELF, Duffy plafonne près de 1e-3 avec un pic à 49 points alors que l'intégrale intérieure analytique continue de converger."
+
+#, python-brace-format
+msgid "Relative error on $\\iint dS'\\,dS/R$ against the number of points of the rule on the test triangle. (a) EDGE pair: with the same Gauss rule on both triangles the error stalls (0.44 % at the solver's degree 16); with the inner integral in closed form it is 0.014 % at that degree and keeps decreasing. (b) SELF pair: at the solver's default (degree 6, Duffy order 7) the error is 0.36 %. Raising only the outer degree does not help: with Duffy at fixed order the error stalls near $10^{-3}$ and jumps at degree 11, where outer nodes come close to the edges and the Duffy sub-triangles degenerate. The closed form (blue) is what replacing the inner Duffy integral would give. The reference splits the test triangle into 256 sub-triangles with the inner integral in closed form; its own accuracy, measured against 64 sub-triangles, is about $10^{-6}$. [Generated by `documentation/figure_notebooks/theory_numerical_integration.ipynb` on solver commit `72fb8c6`; numbers in `numerical_integration.json`. Click to enlarge.]{.mom-provenance}"
+msgstr "Erreur relative sur $\\iint dS'\\,dS/R$ en fonction du nombre de points de la règle sur le triangle de test. (a) Paire EDGE : avec la même règle de Gauss sur les deux triangles, l'erreur plafonne (0.44 % au degré 16 du solveur) ; avec l'intégrale intérieure sous forme analytique, elle vaut 0.014 % à ce degré et continue de décroître. (b) Paire SELF : avec les valeurs par défaut du solveur (degré 6, ordre de Duffy 7), l'erreur est de 0.36 %. Augmenter seulement le degré extérieur n'aide pas : avec Duffy à ordre fixe, l'erreur plafonne près de $10^{-3}$ et fait un saut au degré 11, où des nœuds extérieurs s'approchent des arêtes et où les sous-triangles de Duffy dégénèrent. La forme analytique (en bleu) est ce que donnerait le remplacement de l'intégrale intérieure de Duffy. La référence découpe le triangle de test en 256 sous-triangles avec l'intégrale intérieure sous forme analytique ; sa propre précision, mesurée par rapport à 64 sous-triangles, est d'environ $10^{-6}$. [Généré par `documentation/figure_notebooks/theory_numerical_integration.ipynb` au commit du solveur `72fb8c6` ; nombres dans `numerical_integration.json`. Cliquez pour agrandir.]{.mom-provenance}"
+
+msgid "The same behaviour is documented in the code for complete matrix entries, measured during development (comments in `impmet.py`):"
+msgstr "Le même comportement est documenté dans le code pour des éléments de matrice complets, mesurés pendant le développement (commentaires de `impmet.py`) :"
+
+msgid "EDGE pairs: closed-form extraction took the error from +1.15 % (plain Gauss, degree 11) to −0.008 %;"
+msgstr "paires EDGE : l'extraction analytique a fait passer l'erreur de +1.15 % (Gauss ordinaire, degré 11) à −0.008 % ;"
+
+msgid "SELF pairs: 0.22 % at outer degree 6 on a 40 mm cell. Raising the outer degree alone makes the Duffy integral non-monotone (2.05 %, 0.008 %, 0.275 %, 0.005 % at Duffy orders 7, 10, 14, 25 with an outer degree 11), so `self_outer_order` and `duffy_order` must be raised **together** or not at all. The code comment names the way to lift this ceiling: replace the inner Duffy integral by the closed form, as the EDGE/VERTEX branch already does."
+msgstr "paires SELF : 0.22 % au degré extérieur 6 sur une maille de 40 mm. Augmenter seulement le degré extérieur rend l'intégrale de Duffy non monotone (2.05 %, 0.008 %, 0.275 %, 0.005 % aux ordres de Duffy 7, 10, 14, 25 avec un degré extérieur 11) : `self_outer_order` et `duffy_order` doivent donc être augmentés **ensemble** ou pas du tout. Le commentaire du code indique comment lever ce plafond : remplacer l'intégrale intérieure de Duffy par la forme analytique, comme le fait déjà la branche EDGE/VERTEX."
+
+msgid "Reciprocity as a health check"
+msgstr "La réciprocité comme indicateur de santé"
+
+msgid "Only FAR pairs use the same rule on both sides; SELF and EDGE/VERTEX are numerical on the test triangle and analytic (or Duffy) on the source. So a matrix filled with `fill_mode=\"full\"` is not exactly symmetric, and $\\max|Z - Z^\\mathsf T|/\\max|Z|$ measures the quadrature error of the singular branches. The docstring of `NEAR_ORDER_DEFAULT` gives that residual on the CubeSat mesh at 440 MHz ($N = 760$):"
+msgstr "Seules les paires FAR utilisent la même règle des deux côtés ; SELF et EDGE/VERTEX sont numériques sur le triangle de test et analytiques (ou Duffy) sur le triangle source. Une matrice remplie avec `fill_mode=\"full\"` n'est donc pas exactement symétrique, et $\\max|Z - Z^\\mathsf T|/\\max|Z|$ mesure l'erreur de quadrature des branches singulières. La docstring de `NEAR_ORDER_DEFAULT` donne ce résidu sur le maillage du CubeSat à 440 MHz ($N = 760$) :"
+
+msgid "EDGE/VERTEX degree"
+msgstr "degré EDGE/VERTEX"
+
+msgid "6"
+msgstr "6"
+
+msgid "7"
+msgstr "7"
+
+msgid "11"
+msgstr "11"
+
+msgid "16"
+msgstr "16"
+
+msgid "20"
+msgstr "20"
+
+msgid "24"
+msgstr "24"
+
+msgid "$\\max|Z - Z^\\mathsf T|/\\max|Z|$"
+msgstr "$\\max|Z - Z^\\mathsf T|/\\max|Z|$"
+
+msgid "5.2e-3"
+msgstr "5.2e-3"
+
+msgid "3.9e-3"
+msgstr "3.9e-3"
+
+msgid "1.3e-3"
+msgstr "1.3e-3"
+
+msgid "5.2e-4"
+msgstr "5.2e-4"
+
+msgid "2.5e-4"
+msgstr "2.5e-4"
+
+msgid "1.3e-4"
+msgstr "1.3e-4"
+
+#, python-brace-format
+msgid "Degree 16 is the lowest that brings it under $10^{-3}$, the tolerance `RECIPROCITY_TOL` of `solver/cma/z_matrix_diagnostics.py`. On that mesh the extra cost was measured as negligible (13.3 s against 13.0 s for the GPU fill), because EDGE/VERTEX pairs are few. The production default `\"full_sym\"` then symmetrises the matrix (see {doc}`galerkin-mom`)."
+msgstr "Le degré 16 est le plus bas qui le ramène sous $10^{-3}$, la tolérance `RECIPROCITY_TOL` de `solver/cma/z_matrix_diagnostics.py`. Sur ce maillage, le surcoût a été mesuré comme négligeable (13.3 s contre 13.0 s pour le remplissage sur GPU), car les paires EDGE/VERTEX sont peu nombreuses. La valeur par défaut de production `\"full_sym\"` symétrise ensuite la matrice (voir {doc}`galerkin-mom`)."
+
+msgid "In this solver"
+msgstr "Dans ce solveur"
+
+msgid "Theory vs. implementation"
+msgstr "Théorie et implémentation"
+
+msgid "The parameters of the scheme, where they live and how to change them."
+msgstr "Les paramètres du schéma, où ils se trouvent et comment les changer."
+
+msgid "Argument of `impmet.impedance_matrix_z`"
+msgstr "Argument de `impmet.impedance_matrix_z`"
+
+msgid "Default"
+msgstr "Défaut"
+
+msgid "Meaning"
+msgstr "Signification"
+
+msgid "`quad_order`"
+msgstr "`quad_order`"
+
+msgid "degree of the rule on both triangles of FAR pairs"
+msgstr "degré de la règle sur les deux triangles des paires FAR"
+
+msgid "`near_order`"
+msgstr "`near_order`"
+
+msgid "`None` → `max(quad_order, 16)`"
+msgstr "`None` → `max(quad_order, 16)`"
+
+msgid "degree on both triangles of EDGE/VERTEX pairs (`NEAR_ORDER_DEFAULT = 16`)"
+msgstr "degré sur les deux triangles des paires EDGE/VERTEX (`NEAR_ORDER_DEFAULT = 16`)"
+
+msgid "`self_outer_order`"
+msgstr "`self_outer_order`"
+
+msgid "`None` → `quad_order`"
+msgstr "`None` → `quad_order`"
+
+msgid "degree on the test triangle of SELF pairs"
+msgstr "degré sur le triangle de test des paires SELF"
+
+msgid "`duffy_order`"
+msgstr "`duffy_order`"
+
+msgid "Gauss–Legendre points per direction of the Duffy integral (3 sub-triangles)"
+msgstr "points de Gauss–Legendre par direction de l'intégrale de Duffy (3 sous-triangles)"
+
+msgid "`fill_mode`"
+msgstr "`fill_mode`"
+
+msgid "`\"full_sym\"`"
+msgstr "`\"full_sym\"`"
+
+#, python-brace-format
+msgid "see {doc}`galerkin-mom`"
+msgstr "voir {doc}`galerkin-mom`"
+
+msgid "`only_categories`"
+msgstr "`only_categories`"
+
+msgid "`None`"
+msgstr "`None`"
+
+msgid "diagnostic: keep only some categories, to attribute an error to one scheme"
+msgstr "diagnostic : ne garder que certaines catégories, pour attribuer une erreur à un schéma"
+
+msgid "`rwg3.calculate_z_matrice` and the high-level algorithms use these defaults; changing an order means calling the `impmet` assemblers directly. The same arguments exist on `impedance_matrix_z_sweep` and `impedance_matrix_z_sweep_gpu`, which must stay consistent with `impedance_matrix_z` (their regression tests check it). The script `solver/antenna_simulation/numerical_studies/outer_order_study.py` (`python -m solver.antenna_simulation.numerical_studies.outer_order_study`) reproduces the convergence measurements behind the defaults."
+msgstr "`rwg3.calculate_z_matrice` et les algorithmes de haut niveau utilisent ces valeurs par défaut ; changer un ordre suppose d'appeler directement les assembleurs de `impmet`. Les mêmes arguments existent sur `impedance_matrix_z_sweep` et `impedance_matrix_z_sweep_gpu`, qui doivent rester cohérents avec `impedance_matrix_z` (leurs tests de régression le vérifient). Le script `solver/antenna_simulation/numerical_studies/outer_order_study.py` (`python -m solver.antenna_simulation.numerical_studies.outer_order_study`) reproduit les mesures de convergence sur lesquelles reposent ces valeurs par défaut."
+
+#, python-brace-format
+msgid "**Modules.** `quadrature/singularity_classifier.py` (categories), `quadrature/gauss_dunavant.py` (rules and mapping), `quadrature/duffy.py` (Duffy nodes), `quadrature/analytic_singular.py` ({eq}`eq-wilton`, scalar and batched versions)."
+msgstr "**Modules.** `quadrature/singularity_classifier.py` (catégories), `quadrature/gauss_dunavant.py` (règles et transformation), `quadrature/duffy.py` (nœuds de Duffy), `quadrature/analytic_singular.py` ({eq}`eq-wilton`, versions scalaire et vectorisée)."
+
+msgid "**Tests.** `solver/utils/quadrature/tests/`: `test_gauss_dunavant.py`, `test_duffy.py`, `test_analytic_singular.py`, `test_singularity_classifier.py`, `test_impedance_outer_order.py`, `test_impedance_quadrature_normalisation.py`; and `test/test_impedance_non_coplanar.py`."
+msgstr "**Tests.** `solver/utils/quadrature/tests/`: `test_gauss_dunavant.py`, `test_duffy.py`, `test_analytic_singular.py`, `test_singularity_classifier.py`, `test_impedance_outer_order.py`, `test_impedance_quadrature_normalisation.py`; and `test/test_impedance_non_coplanar.py`."
+
+msgid "Assumptions and limits"
+msgstr "Hypothèses et limites"
+
+#, python-brace-format
+msgid "**SELF ceiling.** With Duffy at order 7 the SELF integrals stay around $10^{-3}$ relative accuracy; raising only one of the two orders can make it worse."
+msgstr "**Plafond SELF.** Avec Duffy à l'ordre 7, les intégrales SELF restent autour de $10^{-3}$ de précision relative ; augmenter un seul des deux ordres peut l'aggraver."
+
+msgid "**Current term near singular pairs** is integrated with the plain degree-16 rule (no extraction). The code comment justifies it by the factor $(kh)^2/4$, which holds only while the cells stay small compared with the wavelength."
+msgstr "**Le terme de courant près des paires singulières** est intégré avec la règle ordinaire de degré 16 (sans extraction). Le commentaire du code le justifie par le facteur $(kh)^2/4$, valable seulement tant que les mailles restent petites devant la longueur d'onde."
+
+#, python-brace-format
+msgid "**Flat triangles only.** The closed form {eq}`eq-wilton` and the rules assume planar triangles, which is what the mesh provides."
+msgstr "**Triangles plans uniquement.** La forme analytique {eq}`eq-wilton` et les règles supposent des triangles plans, ce que fournit le maillage."
+
+msgid "The categories are decided from vertex indices: two triangles that touch geometrically but do not share vertex indices (duplicated nodes) are treated as FAR."
+msgstr "Les catégories sont déterminées à partir des indices des sommets : deux triangles qui se touchent géométriquement sans partager d'indices de sommets (nœuds dupliqués) sont traités comme FAR."
+
+msgid "Continue"
+msgstr "Pour continuer"
+
+msgid "Method of Moments and Z"
+msgstr "Méthode des moments et Z"
+
+msgid "The formula these integrals belong to, and how the system is solved."
+msgstr "La formule à laquelle appartiennent ces intégrales, et comment le système est résolu."
+
+msgid "Next: excitations"
+msgstr "Suite : les excitations"
+
+msgid "How the gap source and the plane wave build the vector $V$"
+msgstr "Comment la source à gap et l'onde plane construisent le vecteur $V$"
+
+msgid "API of solver.rwg"
+msgstr "API de solver.rwg"
+
+msgid "`calculate_z_matrice` and the other entry points."
+msgstr "`calculate_z_matrice` et les autres points d'entrée."
+
+msgid "References"
+msgstr "Références"
+

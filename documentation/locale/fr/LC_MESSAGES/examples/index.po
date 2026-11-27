@@ -1,0 +1,55 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2025-2026, FahdilOuro (MIT License)
+# This file is distributed under the same license as the Antenna Solver MoM package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Antenna Solver MoM 1.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-27 12:49+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: fr\n"
+"Language-Team: fr <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "Examples"
+msgstr "Exemples"
+
+#, python-brace-format
+msgid "{bdg-secondary-line}`Planned` Outline of a future page."
+msgstr "{bdg-secondary-line}`Prévu` Plan d'une future page."
+
+msgid "A gallery of the example notebooks of `solver/antenna_simulation/`, one card per antenna, each with a figure regenerated from the current solver and a link to read the notebook online (Plotly figures do not render on GitHub; [nbviewer](https://nbviewer.org/) shows them)."
+msgstr "Une galerie des notebooks d'exemple de `solver/antenna_simulation/`, une carte par antenne, chacune avec une figure régénérée à partir du solveur actuel et un lien pour lire le notebook en ligne (les figures Plotly ne s'affichent pas sur GitHub ; [nbviewer](https://nbviewer.org/) les affiche)."
+
+msgid "Planned groups, following the folders of `solver/antenna_simulation/`:"
+msgstr "Groupes prévus, suivant les dossiers de `solver/antenna_simulation/` :"
+
+msgid "radiation: dipoles, bowtie, loops, IFA, monopole, arrays, lumped elements;"
+msgstr "rayonnement : dipôles, bowtie, boucles, IFA, monopôle, réseaux, éléments localisés ;"
+
+msgid "multi-port: the 4-port circularly polarised CubeSat (`Nice_Cube`);"
+msgstr "multiport : le CubeSat à 4 ports en polarisation circulaire (`Nice_Cube`) ;"
+
+msgid "gap-source studies (`gap_voltage_implementation`) and frequency sweeps;"
+msgstr "études de la source à gap (`gap_voltage_implementation`) et balayages en fréquence ;"
+
+msgid "scattering: plate, slot, bowtie, IFA;"
+msgstr "diffraction : plaque, fente, bowtie, IFA ;"
+
+msgid "characteristic modes: plate, rectangular loop, CubeSat;"
+msgstr "modes caractéristiques : plaque, boucle rectangulaire, CubeSat ;"
+
+msgid "optimisation: the parasitic-array study of `euraap_challenge`;"
+msgstr "optimisation : l'étude de réseau parasite de `euraap_challenge` ;"
+
+msgid "meshing: refinement studies."
+msgstr "maillage : études de raffinement."
+

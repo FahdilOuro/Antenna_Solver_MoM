@@ -1,0 +1,383 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2025-2026, FahdilOuro (MIT License)
+# This file is distributed under the same license as the Antenna Solver MoM package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Antenna Solver MoM 1.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-27 12:49+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: fr\n"
+"Language-Team: fr <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "Characteristic modes"
+msgstr "Modes caractéristiques"
+
+#, python-brace-format
+msgid "{bdg-info}`Draft` Written from `solver/cma/` at commit `2106e70`, awaiting review."
+msgstr "{bdg-info}`Brouillon` Rédigé à partir de `solver/cma/` au commit `2106e70`, en attente de relecture."
+
+msgid "Characteristic modes are the currents a conducting structure \"naturally\" supports, computed from its impedance matrix alone, before any feed is chosen. They tell how a shape wants to radiate, which is what makes characteristic mode analysis (CMA) a design tool rather than only an analysis tool."
+msgstr "Les modes caractéristiques sont les courants qu'une structure conductrice supporte « naturellement », calculés à partir de sa seule matrice d'impédance, avant tout choix d'alimentation. Ils indiquent comment une forme veut rayonner, ce qui fait de l'analyse en modes caractéristiques (CMA) un outil de conception et pas seulement d'analyse."
+
+msgid "The idea"
+msgstr "L'idée"
+
+msgid "A driven simulation answers \"what current flows for this feed?\". CMA asks a question about the geometry only: which current distributions radiate well at a given frequency, and which ones mostly store energy? It answers with a set of real current patterns, the **characteristic currents** $\\mathbf J_n$, each with a number $\\lambda_n$ saying how far it is from resonance. Any current the structure can carry is a combination of them, so placing a feed comes down to choosing which modes to excite."
+msgstr "Une simulation alimentée répond à la question « quel courant circule pour cette alimentation ? ». La CMA pose une question sur la seule géométrie : quelles distributions de courant rayonnent bien à une fréquence donnée, et lesquelles stockent surtout de l'énergie ? Elle y répond par un ensemble de distributions de courant réelles, les **courants caractéristiques** $\\mathbf J_n$, chacune avec un nombre $\\lambda_n$ qui dit à quelle distance elle est de la résonance. Tout courant que la structure peut porter est une combinaison de ces modes : placer une alimentation revient donc à choisir quels modes exciter."
+
+msgid "Origin and definition"
+msgstr "Origine et définition"
+
+#, python-brace-format
+msgid "The modes were introduced by {footcite:t}`garbacz1971` as the eigenfunctions that diagonalise the scattering operator of a body. {footcite:t}`harrington1971theory` reformulated them from the impedance operator of the EFIE, which is the form every MoM code uses {footcite:p}`harrington1971computation`. Split the impedance matrix of {doc}`galerkin-mom` into its real and imaginary parts,"
+msgstr "Les modes ont été introduits par {footcite:t}`garbacz1971` comme les fonctions propres qui diagonalisent l'opérateur de diffraction d'un objet. {footcite:t}`harrington1971theory` les ont reformulés à partir de l'opérateur d'impédance de l'EFIE, la forme qu'utilise tout code MoM {footcite:p}`harrington1971computation`. Séparons la matrice d'impédance de {doc}`galerkin-mom` en parties réelle et imaginaire,"
+
+#, python-brace-format
+msgid "Z = R + jX, \\qquad R = \\mathrm{Re}\\,Z, \\quad X = \\mathrm{Im}\\,Z,"
+msgstr "Z = R + jX, \\qquad R = \\mathrm{Re}\\,Z, \\quad X = \\mathrm{Im}\\,Z,"
+
+msgid "both real and symmetric. The characteristic modes are the solutions of the **generalised eigenvalue problem**"
+msgstr "toutes deux réelles et symétriques. Les modes caractéristiques sont les solutions du **problème aux valeurs propres généralisé**"
+
+msgid "X\\,\\mathbf J_n = \\lambda_n\\,R\\,\\mathbf J_n ."
+msgstr "X\\,\\mathbf J_n = \\lambda_n\\,R\\,\\mathbf J_n ."
+
+msgid "Because $R$ and $X$ are real symmetric and $R$ is positive semi-definite, the eigenvalues $\\lambda_n$ are real and the eigenvectors $\\mathbf J_n$ can be chosen real: each characteristic current has the same phase everywhere on the structure. They are orthogonal in the following sense:"
+msgstr "Comme $R$ et $X$ sont réelles symétriques et que $R$ est semi-définie positive, les valeurs propres $\\lambda_n$ sont réelles et les vecteurs propres $\\mathbf J_n$ peuvent être choisis réels : chaque courant caractéristique a la même phase partout sur la structure. Ils sont orthogonaux au sens suivant :"
+
+#, python-brace-format
+msgid ""
+"\\mathbf J_m^\\mathsf{T} R\\,\\mathbf J_n = \\delta_{mn},\n"
+"\\qquad\n"
+"\\mathbf J_m^\\mathsf{T} X\\,\\mathbf J_n = \\lambda_n\\,\\delta_{mn},\n"
+"\\qquad\n"
+"\\mathbf J_m^\\mathsf{T} Z\\,\\mathbf J_n = (1 + j\\lambda_n)\\,\\delta_{mn}."
+msgstr ""
+"\\mathbf J_m^\\mathsf{T} R\\,\\mathbf J_n = \\delta_{mn},\n"
+"\\qquad\n"
+"\\mathbf J_m^\\mathsf{T} X\\,\\mathbf J_n = \\lambda_n\\,\\delta_{mn},\n"
+"\\qquad\n"
+"\\mathbf J_m^\\mathsf{T} Z\\,\\mathbf J_n = (1 + j\\lambda_n)\\,\\delta_{mn}."
+
+msgid "What the eigenvalue means"
+msgstr "Ce que signifie la valeur propre"
+
+#, python-brace-format
+msgid "For a current $\\mathbf J$, $\\tfrac12\\mathbf J^\\mathsf{H} R\\,\\mathbf J$ is the radiated power and $\\tfrac12\\mathbf J^\\mathsf{H} X\\,\\mathbf J$ the reactive power, $2\\omega(W_m - W_e)$ (magnetic minus electric stored energy). For a characteristic current their ratio is the eigenvalue:"
+msgstr "Pour un courant $\\mathbf J$, $\\tfrac12\\mathbf J^\\mathsf{H} R\\,\\mathbf J$ est la puissance rayonnée et $\\tfrac12\\mathbf J^\\mathsf{H} X\\,\\mathbf J$ la puissance réactive, $2\\omega(W_m - W_e)$ (énergie magnétique moins énergie électrique stockées). Pour un courant caractéristique, leur rapport est la valeur propre :"
+
+msgid ""
+"\\lambda_n = \\frac{\\mathbf J_n^\\mathsf{T} X\\,\\mathbf J_n}{\\mathbf J_n^\\mathsf{T} R\\,\\mathbf J_n}\n"
+"= \\frac{2\\omega\\,(W_m - W_e)}{P_\\mathrm{rad}} ."
+msgstr ""
+"\\lambda_n = \\frac{\\mathbf J_n^\\mathsf{T} X\\,\\mathbf J_n}{\\mathbf J_n^\\mathsf{T} R\\,\\mathbf J_n}\n"
+"= \\frac{2\\omega\\,(W_m - W_e)}{P_\\mathrm{rad}} ."
+
+msgid "$\\lambda_n = 0$: the mode is **resonant**, it radiates without net stored energy;"
+msgstr "$\\lambda_n = 0$ : le mode est **résonant**, il rayonne sans énergie stockée nette ;"
+
+msgid "$\\lambda_n > 0$: magnetic energy dominates, the mode is **inductive**;"
+msgstr "$\\lambda_n > 0$ : l'énergie magnétique domine, le mode est **inductif** ;"
+
+msgid "$\\lambda_n < 0$: electric energy dominates, the mode is **capacitive**."
+msgstr "$\\lambda_n < 0$ : l'énergie électrique domine, le mode est **capacitif**."
+
+#, python-brace-format
+msgid "Since $\\lambda_n$ spans many orders of magnitude, two bounded quantities are read instead {footcite:p}`cabedo2007`:"
+msgstr "Comme $\\lambda_n$ s'étend sur de nombreux ordres de grandeur, on lit plutôt deux grandeurs bornées {footcite:p}`cabedo2007` :"
+
+msgid ""
+"\\mathrm{MS}_n = \\left|\\frac{1}{1 + j\\lambda_n}\\right| = \\frac{1}{\\sqrt{1+\\lambda_n^2}},\n"
+"\\qquad\n"
+"\\delta_n = 180^\\circ - \\arctan\\lambda_n ."
+msgstr ""
+"\\mathrm{MS}_n = \\left|\\frac{1}{1 + j\\lambda_n}\\right| = \\frac{1}{\\sqrt{1+\\lambda_n^2}},\n"
+"\\qquad\n"
+"\\delta_n = 180^\\circ - \\arctan\\lambda_n ."
+
+#, python-brace-format
+msgid "The **modal significance** $\\mathrm{MS}_n \\in (0, 1]$ is 1 at resonance; $\\mathrm{MS}_n \\ge 1/\\sqrt2$ (that is $|\\lambda_n| \\le 1$) is the usual criterion for a mode that radiates efficiently. The **characteristic angle** $\\delta_n \\in (90^\\circ, 270^\\circ)$ crosses $180^\\circ$ at resonance."
+msgstr "La **signification modale** $\\mathrm{MS}_n \\in (0, 1]$ vaut 1 à la résonance ; $\\mathrm{MS}_n \\ge 1/\\sqrt2$ (c'est-à-dire $|\\lambda_n| \\le 1$) est le critère habituel d'un mode qui rayonne efficacement. L'**angle caractéristique** $\\delta_n \\in (90^\\circ, 270^\\circ)$ passe par $180^\\circ$ à la résonance."
+
+#, python-brace-format
+msgid "**Why \"significance\".** Expand a driven current in the modes, $\\mathbf J = \\sum_n a_n \\mathbf J_n$, insert it in $Z\\,I = V$ and use {eq}`eq-cma-orthogonality`: each coefficient is $a_n = \\mathbf J_n^\\mathsf{T} V / (1 + j\\lambda_n)$. The factor $1/(1+j\\lambda_n)$, whose modulus is $\\mathrm{MS}_n$, is the part that depends on the structure only; $\\mathbf J_n^\\mathsf{T} V$ (the modal excitation coefficient) depends on the feed."
+msgstr "**Pourquoi « signification ».** Développons un courant alimenté sur les modes, $\\mathbf J = \\sum_n a_n \\mathbf J_n$, insérons-le dans $Z\\,I = V$ et utilisons {eq}`eq-cma-orthogonality` : chaque coefficient vaut $a_n = \\mathbf J_n^\\mathsf{T} V / (1 + j\\lambda_n)$. Le facteur $1/(1+j\\lambda_n)$, dont le module est $\\mathrm{MS}_n$, est la partie qui ne dépend que de la structure ; $\\mathbf J_n^\\mathsf{T} V$ (le coefficient d'excitation modale) dépend de l'alimentation."
+
+msgid "An example: a rectangular plate"
+msgstr "Un exemple : une plaque rectangulaire"
+
+msgid "Three plots for a 100 by 50 millimetre plate between 0.5 and 3.5 gigahertz. Left, eigenvalues on a symmetric logarithmic axis, with mode 1 crossing zero at 1.32 gigahertz and grey dots for the untracked values. Middle, modal significance, mode 1 reaching 1 at 1.32 gigahertz. Right, eigenvalues of R falling by twelve orders of magnitude within the first fifty indices."
+msgstr "Trois graphiques pour une plaque de 100 par 50 millimètres entre 0.5 et 3.5 gigahertz. À gauche, les valeurs propres sur un axe logarithmique symétrique, le mode 1 passant par zéro à 1.32 gigahertz et des points gris pour les valeurs non suivies. Au milieu, la signification modale, le mode 1 atteignant 1 à 1.32 gigahertz. À droite, les valeurs propres de R chutant de douze ordres de grandeur dans les cinquante premiers indices."
+
+#, python-brace-format
+msgid "A 100 mm × 50 mm plate (the plate of `cma_implementation/plate_cma.ipynb`, 403 RWG functions) from 0.5 to 3.5 GHz, with the default `CMAParameters` (regularised solver). (a) Eigenvalues: lines are the four first modes after tracking across frequency, grey dots the raw values sorted by $|\\lambda|$ at each frequency. Mode 1 crosses zero at 1.324 GHz. (b) Modal significance of the same modes. (c) Eigenvalues of $R$ normalised to the largest, at three frequencies: above $10^{-6}$ (the default `rank_tol`) only 12, 27 and 44 of the 403 directions remain. `mode_report` flags modes 3 and 4 as spurious at 3 of the 61 frequencies each; modes 1 and 2 are never flagged. [Generated by `documentation/figure_notebooks/theory_characteristic_modes.ipynb` on solver commit `2106e70`; numbers in `cma_plate.json`. Click to enlarge.]{.mom-provenance}"
+msgstr "Une plaque de 100 mm × 50 mm (la plaque de `cma_implementation/plate_cma.ipynb`, 403 fonctions RWG) de 0.5 à 3.5 GHz, avec les `CMAParameters` par défaut (solveur régularisé). (a) Valeurs propres : les lignes sont les quatre premiers modes après suivi en fréquence, les points gris les valeurs brutes triées par $|\\lambda|$ à chaque fréquence. Le mode 1 passe par zéro à 1.324 GHz. (b) Signification modale des mêmes modes. (c) Valeurs propres de $R$ normalisées par la plus grande, à trois fréquences : au-dessus de $10^{-6}$ (le `rank_tol` par défaut), seules 12, 27 et 44 des 403 directions subsistent. `mode_report` signale les modes 3 et 4 comme parasites à 3 des 61 fréquences chacun ; les modes 1 et 2 ne sont jamais signalés. [Généré par `documentation/figure_notebooks/theory_characteristic_modes.ipynb` au commit du solveur `2106e70` ; nombres dans `cma_plate.json`. Cliquez pour agrandir.]{.mom-provenance}"
+
+msgid "Three current maps on the plate. Mode 1 flows along the length, strongest on the two long edges. Mode 2 flows across the width, strongest on the two short edges. Mode 3 circulates around the edge of the plate like a loop."
+msgstr "Trois cartes de courant sur la plaque. Le mode 1 circule dans la longueur, plus fort sur les deux grands bords. Le mode 2 circule dans la largeur, plus fort sur les deux petits bords. Le mode 3 tourne autour du bord de la plaque comme une boucle."
+
+#, python-brace-format
+msgid "Characteristic currents of the three modes with the smallest $|\\lambda|$ at the first resonance (1.324 GHz): colour is $|\\mathbf J_n|$ per triangle, arrows its direction. Mode 1 ($\\lambda \\approx 0$) is the longitudinal dipole-like mode, carried by the two long edges. Mode 2 ($\\lambda = -4.24$, capacitive) is the transverse one. Mode 3 ($\\lambda = +9.68$, inductive) circulates around the plate like a loop. All three are classified `PHYSICAL` by `mode_report`. [Same notebook. Click to enlarge.]{.mom-provenance}"
+msgstr "Courants caractéristiques des trois modes de plus petit $|\\lambda|$ à la première résonance (1.324 GHz) : la couleur est $|\\mathbf J_n|$ par triangle, les flèches sa direction. Le mode 1 ($\\lambda \\approx 0$) est le mode longitudinal de type dipôle, porté par les deux grands bords. Le mode 2 ($\\lambda = -4.24$, capacitif) est le mode transverse. Le mode 3 ($\\lambda = +9.68$, inductif) tourne autour de la plaque comme une boucle. Les trois sont classés `PHYSICAL` par `mode_report`. [Même notebook. Cliquez pour agrandir.]{.mom-provenance}"
+
+msgid "The practical difficulty: $R$ is rank-deficient"
+msgstr "La difficulté pratique : $R$ est de rang déficient"
+
+#, python-brace-format
+msgid "$R$ is the radiation operator. On an electrically small or moderate structure, most current distributions radiate almost nothing, so most eigenvalues of $R$ are at the level of numerical noise ({numref}`fig-cma-sweep` c). Then {eq}`eq-cma-gep` is ill-posed on those directions: when $R\\,\\mathbf J = 0$, no finite $\\lambda$ satisfies it. The solver offers two ways to handle this, chosen with `CMAParameters.solver`:"
+msgstr "$R$ est l'opérateur de rayonnement. Sur une structure électriquement petite ou moyenne, la plupart des distributions de courant ne rayonnent presque rien : la plupart des valeurs propres de $R$ sont donc au niveau du bruit numérique ({numref}`fig-cma-sweep` c). {eq}`eq-cma-gep` est alors mal posé dans ces directions : quand $R\\,\\mathbf J = 0$, aucun $\\lambda$ fini ne le vérifie. Le solveur propose deux façons de traiter ce problème, choisies avec `CMAParameters.solver` :"
+
+msgid "`'regularized'` (default)"
+msgstr "`'regularized'` (par défaut)"
+
+#, python-brace-format
+msgid "Solve with $R + \\varepsilon I$ on the full space, where $\\varepsilon = \\max(\\varepsilon_0,\\ \\varepsilon_0 - \\mu_{\\min}(R))$ and $\\varepsilon_0 = $ `regularization_epsilon` $\\times \\|R\\|_F / N$, just enough to make the matrix positive definite. Every basis function then yields a mode, including those that radiate nothing: for them the equation becomes $X\\mathbf J = \\lambda\\varepsilon\\mathbf J$, so their $\\lambda$ is set by $\\varepsilon$, not by the structure, and can even show a large modal significance. A warning is issued when $\\varepsilon$ exceeds $10^{-4}\\|R\\|_F/N$."
+msgstr "Résoudre avec $R + \\varepsilon I$ sur tout l'espace, où $\\varepsilon = \\max(\\varepsilon_0,\\ \\varepsilon_0 - \\mu_{\\min}(R))$ et $\\varepsilon_0 = $ `regularization_epsilon` $\\times \\|R\\|_F / N$, juste assez pour rendre la matrice définie positive. Chaque fonction de base donne alors un mode, y compris celles qui ne rayonnent rien : pour elles, l'équation devient $X\\mathbf J = \\lambda\\varepsilon\\mathbf J$, si bien que leur $\\lambda$ est fixé par $\\varepsilon$ et non par la structure, et peut même afficher une grande signification modale. Un avertissement est émis quand $\\varepsilon$ dépasse $10^{-4}\\|R\\|_F/N$."
+
+msgid "`'rank_truncated'`"
+msgstr "`'rank_truncated'`"
+
+#, python-brace-format
+msgid "Project onto the subspace that $R$ actually spans. With $R = U\\,\\mathrm{diag}(\\mu)\\,U^\\mathsf{T}$, keep the directions where $\\mu > $ `rank_tol` $\\times \\mu_{\\max}$, set $W = U_r\\,\\mathrm{diag}(\\mu_r)^{-1/2}$ (so that $W^\\mathsf{T} R W = I$), solve the ordinary symmetric problem $W^\\mathsf{T} X W\\,\\mathbf y = \\lambda\\,\\mathbf y$ and return $\\mathbf J = W\\mathbf y$. No regularisation enters, and at most $\\mathrm{rank}(R)$ modes are returned."
+msgstr "Projeter sur le sous-espace qu'engendre réellement $R$. Avec $R = U\\,\\mathrm{diag}(\\mu)\\,U^\\mathsf{T}$, on garde les directions où $\\mu > $ `rank_tol` $\\times \\mu_{\\max}$, on pose $W = U_r\\,\\mathrm{diag}(\\mu_r)^{-1/2}$ (de sorte que $W^\\mathsf{T} R W = I$), on résout le problème symétrique ordinaire $W^\\mathsf{T} X W\\,\\mathbf y = \\lambda\\,\\mathbf y$ et on renvoie $\\mathbf J = W\\mathbf y$. Aucune régularisation n'intervient, et au plus $\\mathrm{rank}(R)$ modes sont renvoyés."
+
+#, python-brace-format
+msgid "Neither is free of judgement: the truncation threshold `rank_tol` is relative, and the spectrum of $R$ decays smoothly, without a gap where to cut ({numref}`fig-cma-sweep` c)."
+msgstr "Aucune des deux ne dispense de jugement : le seuil de troncature `rank_tol` est relatif, et le spectre de $R$ décroît régulièrement, sans saut où couper ({numref}`fig-cma-sweep` c)."
+
+msgid "**Telling physical modes from artefacts.** `cma.mode_diagnostics.mode_report` computes, for each mode, two quantities that do not depend on $\\lambda$:"
+msgstr "**Distinguer les modes physiques des artefacts.** `cma.mode_diagnostics.mode_report` calcule, pour chaque mode, deux grandeurs qui ne dépendent pas de $\\lambda$ :"
+
+#, python-brace-format
+msgid "the radiated power per unit current, the Rayleigh quotient $P_\\mathrm{rad} = \\mathbf J^\\mathsf{T} R\\mathbf J / \\mathbf J^\\mathsf{T}\\mathbf J$, relative to the strongest mode of the set (the raw $\\mathbf J^\\mathsf{T} R\\mathbf J$ is useless here: the eigensolver normalises it to 1 for every mode);"
+msgstr "la puissance rayonnée par unité de courant, le quotient de Rayleigh $P_\\mathrm{rad} = \\mathbf J^\\mathsf{T} R\\mathbf J / \\mathbf J^\\mathsf{T}\\mathbf J$, rapportée à celle du mode le plus fort de l'ensemble (le $\\mathbf J^\\mathsf{T} R\\mathbf J$ brut est inutile ici : le solveur aux valeurs propres le normalise à 1 pour chaque mode) ;"
+
+msgid "the leakage, the fraction of $\\mathbf J$ lying in the null space of $R$."
+msgstr "la fuite, la fraction de $\\mathbf J$ située dans le noyau de $R$."
+
+#, python-brace-format
+msgid "A mode is `SPURIOUS` when its relative power is below $10^{-6}$ or its leakage above 0.5. The report also gives the residual of {eq}`eq-cma-gep` projected on the range of $R$."
+msgstr "Un mode est `SPURIOUS` (parasite) quand sa puissance relative est inférieure à $10^{-6}$ ou que sa fuite dépasse 0.5. Le rapport donne aussi le résidu de {eq}`eq-cma-gep` projeté sur l'image de $R$."
+
+msgid "Following modes across frequency"
+msgstr "Suivre les modes en fréquence"
+
+#, python-brace-format
+msgid "At each frequency the solver sorts the modes by $|\\lambda|$. That index is a label, not an identity: where two curves cross, \"mode 2\" before and after the crossing are different currents. The grey dots of {numref}`fig-cma-sweep` a are those raw labels."
+msgstr "À chaque fréquence, le solveur trie les modes par $|\\lambda|$. Cet indice est une étiquette, pas une identité : là où deux courbes se croisent, le « mode 2 » avant et après le croisement sont des courants différents. Les points gris de la {numref}`fig-cma-sweep` a sont ces étiquettes brutes."
+
+msgid "`cma.mode_tracking` restores the identity by comparing currents at adjacent frequencies with the $R$-weighted correlation"
+msgstr "`cma.mode_tracking` rétablit l'identité en comparant les courants à des fréquences voisines avec la corrélation pondérée par $R$"
+
+msgid ""
+"C_{mn} = \\frac{|\\mathbf J_m^\\mathsf{H} R\\,\\mathbf J_n|}\n"
+"{\\sqrt{(\\mathbf J_m^\\mathsf{H} R\\,\\mathbf J_m)(\\mathbf J_n^\\mathsf{H} R\\,\\mathbf J_n)}},"
+msgstr ""
+"C_{mn} = \\frac{|\\mathbf J_m^\\mathsf{H} R\\,\\mathbf J_n|}\n"
+"{\\sqrt{(\\mathbf J_m^\\mathsf{H} R\\,\\mathbf J_m)(\\mathbf J_n^\\mathsf{H} R\\,\\mathbf J_n)}},"
+
+msgid "$R$ being the metric in which the modes are orthonormal (averaged between the two frequencies by default). The one-to-one assignment that maximises the total correlation is solved exactly (`scipy.optimize.linear_sum_assignment`), and the sign of each tracked mode is kept consistent."
+msgstr "$R$ étant la métrique dans laquelle les modes sont orthonormés (moyennée entre les deux fréquences par défaut). L'affectation un à un qui maximise la corrélation totale est résolue exactement (`scipy.optimize.linear_sum_assignment`), et le signe de chaque mode suivi est maintenu cohérent."
+
+msgid "Tracking reports what it cannot decide instead of hiding it: swaps, quasi-degenerate pairs, avoided crossings and steps with a weak accepted correlation (below 0.7) are returned as events. Two practical rules follow from the code and from the example above:"
+msgstr "Le suivi signale ce qu'il ne peut pas trancher au lieu de le cacher : échanges, paires quasi dégénérées, croisements évités et pas dont la corrélation acceptée est faible (inférieure à 0.7) sont renvoyés comme événements. Deux règles pratiques découlent du code et de l'exemple ci-dessus :"
+
+msgid "a mode can be followed only while it stays among the `n_modes` kept at each frequency. With 6 modes kept, one step of the plate sweep had a best correlation of 0.0098; with 12 modes kept (and 4 plotted) the minimum rose to 0.76. **Keep more modes than you plot.**"
+msgstr "un mode ne peut être suivi que tant qu'il reste parmi les `n_modes` conservés à chaque fréquence. Avec 6 modes conservés, un pas du balayage de la plaque avait une meilleure corrélation de 0.0098 ; avec 12 modes conservés (et 4 tracés), le minimum est monté à 0.76. **Conservez plus de modes que vous n'en tracez.**"
+
+#, python-brace-format
+msgid "where two eigenvalues are nearly equal, any rotation of the two currents is an equally valid pair of eigenvectors and no correlation can decide. The code reserves an extension point, `ModeTrackingCorrection`, for an eigenvalue-based correction; its `TECACorrection` entry cites {footcite:t}`chen2021` and is deliberately not implemented."
+msgstr "là où deux valeurs propres sont presque égales, toute rotation des deux courants est une paire de vecteurs propres tout aussi valable, et aucune corrélation ne peut trancher. Le code réserve un point d'extension, `ModeTrackingCorrection`, pour une correction fondée sur les valeurs propres ; son entrée `TECACorrection` cite {footcite:t}`chen2021` et n'est volontairement pas implémentée."
+
+msgid "In this solver"
+msgstr "Dans ce solveur"
+
+msgid "Theory vs. implementation"
+msgstr "Théorie et implémentation"
+
+msgid "What `solver/cma/` implements, and what it does not."
+msgstr "Ce que `solver/cma/` implémente, et ce qu'il n'implémente pas."
+
+msgid "Function"
+msgstr "Fonction"
+
+msgid "Role"
+msgstr "Rôle"
+
+msgid "`cma_algorithm(path, frequency, n_modes, cma_solver, rank_tol, ...)`"
+msgstr "`cma_algorithm(path, frequency, n_modes, cma_solver, rank_tol, ...)`"
+
+#, python-brace-format
+msgid "one frequency: rebuilds the mesh and $Z$, solves {eq}`eq-cma-gep`, saves `ModalData`, writes a Markdown report, plots the modal currents"
+msgstr "une fréquence : reconstruit le maillage et $Z$, résout {eq}`eq-cma-gep`, enregistre `ModalData`, écrit un rapport Markdown, trace les courants modaux"
+
+msgid "`cma_frequency_sweep(path, freq_start, freq_stop, n_points, n_modes, ..., track=True)`"
+msgstr "`cma_frequency_sweep(path, freq_start, freq_stop, n_points, n_modes, ..., track=True)`"
+
+msgid "a band: $Z(f)$ in one pass, eigenvalues **and** eigenvectors at every frequency, tracking; `sweep.tracked()` applies it, `sweep.tracking.summary()` describes it"
+msgstr "une bande : $Z(f)$ en une passe, valeurs propres **et** vecteurs propres à chaque fréquence, suivi ; `sweep.tracked()` l'applique, `sweep.tracking.summary()` le décrit"
+
+msgid "`GeneralizedEigenSolver.solve(R, X, params)`"
+msgstr "`GeneralizedEigenSolver.solve(R, X, params)`"
+
+msgid "the two solvers above, sorting (`sort_by='magnitude'` or `'value'`) and a sign convention (largest component positive)"
+msgstr "les deux solveurs ci-dessus, le tri (`sort_by='magnitude'` ou `'value'`) et une convention de signe (plus grande composante positive)"
+
+msgid "`modal_significance`, `characteristic_angle`"
+msgstr "`modal_significance`, `characteristic_angle`"
+
+#, python-brace-format
+msgid "{eq}`eq-cma-ms`"
+msgstr "{eq}`eq-cma-ms`"
+
+msgid "`ModalCurrent.reconstruct`, `compute_modal_farfield`, `ModalVisualizer`"
+msgstr "`ModalCurrent.reconstruct`, `compute_modal_farfield`, `ModalVisualizer`"
+
+msgid "modal currents, modal far field and plots ($\\lambda$, MS, $\\delta$ versus frequency)"
+msgstr "courants modaux, champ lointain modal et tracés ($\\lambda$, MS, $\\delta$ en fonction de la fréquence)"
+
+msgid "`mode_report`, `z_matrix_diagnostics.diagnose_z_matrix`"
+msgstr "`mode_report`, `z_matrix_diagnostics.diagnose_z_matrix`"
+
+msgid "the diagnostics above; reciprocity and positive semi-definiteness of $R$"
+msgstr "les diagnostics ci-dessus ; réciprocité et caractère semi-défini positif de $R$"
+
+msgid "CMAParameters"
+msgstr "CMAParameters"
+
+msgid "Field"
+msgstr "Champ"
+
+msgid "Default"
+msgstr "Défaut"
+
+msgid "Meaning"
+msgstr "Signification"
+
+msgid "`n_modes`"
+msgstr "`n_modes`"
+
+msgid "10"
+msgstr "10"
+
+msgid "modes returned per frequency (the smallest $|\\lambda|$ first with `sort_by='magnitude'`)"
+msgstr "modes renvoyés par fréquence (les plus petits $|\\lambda|$ d'abord avec `sort_by='magnitude'`)"
+
+msgid "`solver`"
+msgstr "`solver`"
+
+msgid "`'regularized'`"
+msgstr "`'regularized'`"
+
+msgid "`'regularized'` or `'rank_truncated'`"
+msgstr "`'regularized'` ou `'rank_truncated'`"
+
+msgid "`regularization_epsilon`"
+msgstr "`regularization_epsilon`"
+
+msgid "`1e-10`"
+msgstr "`1e-10`"
+
+msgid "relative floor of $\\varepsilon$ (regularised solver)"
+msgstr "plancher relatif de $\\varepsilon$ (solveur régularisé)"
+
+msgid "`rank_tol`"
+msgstr "`rank_tol`"
+
+msgid "`1e-6`"
+msgstr "`1e-6`"
+
+msgid "relative threshold on the eigenvalues of $R$ (truncated solver)"
+msgstr "seuil relatif sur les valeurs propres de $R$ (solveur tronqué)"
+
+msgid "`sort_by`, `normalize`"
+msgstr "`sort_by`, `normalize`"
+
+msgid "`'magnitude'`, `True`"
+msgstr "`'magnitude'`, `True`"
+
+msgid "ordering, sign convention"
+msgstr "ordre, convention de signe"
+
+#, python-brace-format
+msgid "**Checks done by the code.** Before symmetrising $R$ and $X$, `GeneralizedEigenSolver.solve` refuses a matrix whose asymmetry $\\max|M - M^\\mathsf T|/\\max|M|$ exceeds `RECIPROCITY_TOL` $= 10^{-3}$: a Galerkin matrix is symmetric, so a larger asymmetry is an assembly defect that symmetrising would hide."
+msgstr "**Vérifications faites par le code.** Avant de symétriser $R$ et $X$, `GeneralizedEigenSolver.solve` refuse une matrice dont l'asymétrie $\\max|M - M^\\mathsf T|/\\max|M|$ dépasse `RECIPROCITY_TOL` $= 10^{-3}$ : une matrice de Galerkin est symétrique, une asymétrie plus grande est donc un défaut d'assemblage que la symétrisation masquerait."
+
+#, python-brace-format
+msgid "**Not implemented.** The modal excitation coefficients $\\mathbf J_n^\\mathsf{T} V$ and the modal decomposition of a driven current are not computed by `solver/cma/`; they follow from {eq}`eq-cma-orthogonality` and the eigenvectors it returns."
+msgstr "**Non implémenté.** Les coefficients d'excitation modale $\\mathbf J_n^\\mathsf{T} V$ et la décomposition modale d'un courant alimenté ne sont pas calculés par `solver/cma/` ; ils découlent de {eq}`eq-cma-orthogonality` et des vecteurs propres qu'il renvoie."
+
+#, python-brace-format
+msgid "**Side effects to know.** `cma_algorithm` and `cma_frequency_sweep` write their results and reports under `data/antennas_cma/` (relative to the working directory). `compute_modal_farfield` evaluates the field with the dipole model of {doc}`radiated-fields` and returns a **directivity** (a mode has no input power); it reads, and creates if missing, the sphere mesh `data/gmsh_files/hollow_sphere.msh`."
+msgstr "**Effets de bord à connaître.** `cma_algorithm` et `cma_frequency_sweep` écrivent leurs résultats et rapports sous `data/antennas_cma/` (relativement au répertoire de travail). `compute_modal_farfield` évalue le champ avec le modèle dipolaire de {doc}`radiated-fields` et renvoie une **directivité** (un mode n'a pas de puissance d'entrée) ; il lit, et crée s'il manque, le maillage de sphère `data/gmsh_files/hollow_sphere.msh`."
+
+msgid "Validation"
+msgstr "Validation"
+
+msgid "**Rectangular loop against AToM.** As reported in the repository's README, on a 480 mm × 240 mm loop the matrix $R$ matches a MATLAB/AToM computation of the same mesh to 0.02 %, and the two resonances fall at 247.0 and 266.7 MHz against 247.5 and 266.1 MHz."
+msgstr "**Boucle rectangulaire comparée à AToM.** Comme l'indique le README du dépôt, sur une boucle de 480 mm × 240 mm, la matrice $R$ concorde à 0.02 % près avec un calcul MATLAB/AToM sur le même maillage, et les deux résonances tombent à 247.0 et 266.7 MHz contre 247.5 et 266.1 MHz."
+
+#, python-brace-format
+msgid "**PEC sphere against the analytic modes.** The characteristic numbers of a spherical shell are known in closed form {footcite:p}`capek2017`. The study in `solver/antenna_simulation/cma_implementation/sphere_validation/` (report of 2026-08-26, commit `be8036f`, before `fill_mode=\"full_sym\"` became the default) found:"
+msgstr "**Sphère PEC comparée aux modes analytiques.** Les nombres caractéristiques d'une coque sphérique sont connus sous forme analytique {footcite:p}`capek2017`. L'étude de `solver/antenna_simulation/cma_implementation/sphere_validation/` (rapport du 2026-08-26, commit `be8036f`, avant que `fill_mode=\"full_sym\"` ne devienne la valeur par défaut) a constaté que :"
+
+#, python-brace-format
+msgid "on a regular (geodesic) mesh of 750 RWG functions, the degeneracies $2p+1$ of the TM and TE families are reproduced exactly (multiplets of 3, 3, 5, 5, internal spread $3\\times10^{-5}$ to $1.3\\times10^{-3}$), with the right signs; on the gmsh mesh of the same sphere, whose triangles are less regular, they are not;"
+msgstr "sur un maillage régulier (géodésique) de 750 fonctions RWG, les dégénérescences $2p+1$ des familles TM et TE sont reproduites exactement (multiplets de 3, 3, 5, 5, dispersion interne de $3\\times10^{-5}$ à $1.3\\times10^{-3}$), avec les bons signes ; sur le maillage gmsh de la même sphère, dont les triangles sont moins réguliers, elles ne le sont pas ;"
+
+#, python-format
+msgid "without truncation, the eigenvalues of the first multiplets are within 0.3 % to 3.9 % of the analytic values at $ka$ = 0.5, 1 and 1.5, independently of $ka$, and the error decreases with mesh refinement (TM2: 2.95 %, 1.72 %, 0.75 % for 750, 1470, 3000 unknowns);"
+msgstr "sans troncature, les valeurs propres des premiers multiplets sont à 0.3 % à 3.9 % des valeurs analytiques pour $ka$ = 0.5, 1 et 1.5, indépendamment de $ka$, et l'erreur diminue avec le raffinement du maillage (TM2 : 2.95 %, 1.72 %, 0.75 % pour 750, 1470, 3000 inconnues) ;"
+
+msgid "with truncation, a relative `rank_tol` biases the eigenvalues at small $ka$ (TE2: 39 % at $ka = 0.5$ with `rank_tol = 1e-4`, 0.73 % at $ka = 1.5$), because the spectrum of $R$ decays faster at small $ka$. The report concludes that `rank_tol` cannot be fixed once for all and that the default is safe for $ka \\gtrsim 1.5$."
+msgstr "avec troncature, un `rank_tol` relatif biaise les valeurs propres aux petits $ka$ (TE2 : 39 % à $ka = 0.5$ avec `rank_tol = 1e-4`, 0.73 % à $ka = 1.5$), parce que le spectre de $R$ décroît plus vite aux petits $ka$. Le rapport conclut que `rank_tol` ne peut pas être fixé une fois pour toutes et que la valeur par défaut est sûre pour $ka \\gtrsim 1.5$."
+
+msgid "Assumptions and limits"
+msgstr "Hypothèses et limites"
+
+msgid "CMA here is defined for perfect conductors in free space, from the PEC impedance matrix."
+msgstr "La CMA est définie ici pour des conducteurs parfaits dans l'espace libre, à partir de la matrice d'impédance PEC."
+
+msgid "The weakly radiating modes are sensitive to the numerical treatment of $R$ (regularisation or truncation threshold); trust modes with $|\\lambda|$ up to a few units, and check the others with `mode_report`."
+msgstr "Les modes qui rayonnent peu sont sensibles au traitement numérique de $R$ (régularisation ou seuil de troncature) ; faites confiance aux modes dont $|\\lambda|$ ne dépasse pas quelques unités, et vérifiez les autres avec `mode_report`."
+
+msgid "Tracking is reliable only with enough modes kept and enough frequency points; its events say where it was not."
+msgstr "Le suivi n'est fiable qu'avec assez de modes conservés et assez de points en fréquence ; ses événements indiquent où il ne l'a pas été."
+
+msgid "The modal far field uses the dipole model, and the sphere mesh file it needs is written to `data/`."
+msgstr "Le champ lointain modal utilise le modèle dipolaire, et le fichier de maillage de la sphère dont il a besoin est écrit dans `data/`."
+
+msgid "Continue"
+msgstr "Pour continuer"
+
+msgid "Use it: CMA in practice"
+msgstr "En pratique : la CMA"
+
+msgid "Running `cma_algorithm` and `cma_frequency_sweep`, reading the reports"
+msgstr "Lancer `cma_algorithm` et `cma_frequency_sweep`, lire les rapports"
+
+msgid "The impedance matrix"
+msgstr "La matrice d'impédance"
+
+msgid "Where $R$ and $X$ come from, and why $Z$ is symmetric"
+msgstr "D'où viennent $R$ et $X$, et pourquoi $Z$ est symétrique"
+
+msgid "API of solver.cma"
+msgstr "API de solver.cma"
+
+msgid "Every function and class of the CMA package"
+msgstr "Toutes les fonctions et classes du paquet CMA"
+
+msgid "References"
+msgstr "Références"
+

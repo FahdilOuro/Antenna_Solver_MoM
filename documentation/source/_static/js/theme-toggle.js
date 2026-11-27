@@ -40,8 +40,13 @@
 
   // The icon (moon in light mode, sun in dark mode) is switched by custom.css
   // from data-theme; only the text for screen readers and the tooltip change here.
+  var LABELS = {
+    en: { toLight: "Switch to light mode", toDark: "Switch to dark mode" },
+    fr: { toLight: "Passer en mode clair", toDark: "Passer en mode sombre" }
+  };
   function updateButtons() {
-    var label = root.dataset.theme === "dark" ? "Switch to light mode" : "Switch to dark mode";
+    var text = LABELS[(root.lang || "en").slice(0, 2)] || LABELS.en;
+    var label = root.dataset.theme === "dark" ? text.toLight : text.toDark;
     document.querySelectorAll(".mom-theme-toggle").forEach(function (btn) {
       btn.setAttribute("aria-label", label);
       btn.setAttribute("title", label);

@@ -1,0 +1,195 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2025-2026, FahdilOuro (MIT License)
+# This file is distributed under the same license as the Antenna Solver MoM package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Antenna Solver MoM 1.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-27 12:49+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: fr\n"
+"Language-Team: fr <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "Lossy conductors"
+msgstr "Conducteurs à pertes"
+
+#, python-brace-format
+msgid "{bdg-info}`Draft` Written from `solver/utils/impedance/lossy_electric_conductor.py`, `solver/utils/impedance/impmet.py`, `solver/rwg/rwg4.py`, `solver/efield/efield2.py` and `solver/optim/reduced_model.py` at commit `935470d`; module paths updated at commit `72fb8c6`. Awaiting review."
+msgstr "{bdg-info}`Brouillon` Rédigé à partir de `solver/utils/impedance/lossy_electric_conductor.py`, `solver/utils/impedance/impmet.py`, `solver/rwg/rwg4.py`, `solver/efield/efield2.py` et `solver/optim/reduced_model.py` au commit `935470d` ; chemins des modules mis à jour au commit `72fb8c6`. En attente de relecture."
+
+msgid "How the solver models a real metal (copper, aluminium, ...) instead of a perfect conductor, and what it can and cannot say about the losses."
+msgstr "Comment le solveur modélise un métal réel (cuivre, aluminium, ...) au lieu d'un conducteur parfait, et ce qu'il peut et ne peut pas dire des pertes."
+
+msgid "The idea"
+msgstr "L'idée"
+
+#, python-brace-format
+msgid "In a good conductor the current does not flow on the surface only: it penetrates over a few skin depths $\\delta = \\sqrt{2/(\\omega\\mu\\sigma)}$, where it meets the finite conductivity $\\sigma$ and dissipates power. When $\\delta$ is much smaller than the thickness of the metal and its radii of curvature, the inside of the metal does not need to be modelled: its effect on the outside is a **surface impedance** $Z_s$ relating the tangential electric field on the surface to the surface current. The perfect conductor is the limit $Z_s \\to 0$."
+msgstr "Dans un bon conducteur, le courant ne circule pas seulement en surface : il pénètre sur quelques épaisseurs de peau $\\delta = \\sqrt{2/(\\omega\\mu\\sigma)}$, où il rencontre la conductivité finie $\\sigma$ et dissipe de la puissance. Quand $\\delta$ est très petite devant l'épaisseur du métal et ses rayons de courbure, l'intérieur du métal n'a pas besoin d'être modélisé : son effet sur l'extérieur est une **impédance de surface** $Z_s$ qui relie le champ électrique tangentiel sur la surface au courant de surface. Le conducteur parfait est la limite $Z_s \\to 0$."
+
+msgid "The surface impedance boundary condition"
+msgstr "La condition aux limites d'impédance de surface"
+
+#, python-brace-format
+msgid "For a good conductor of conductivity $\\sigma$ and permeability $\\mu = \\mu_0\\mu_r$ {footcite:p}`balanis2023`:"
+msgstr "Pour un bon conducteur de conductivité $\\sigma$ et de perméabilité $\\mu = \\mu_0\\mu_r$ {footcite:p}`balanis2023` :"
+
+msgid ""
+"Z_s = (1 + j)\\sqrt{\\frac{\\omega\\mu}{2\\sigma}} = \\frac{1 + j}{\\sigma\\,\\delta},\n"
+"\\qquad\n"
+"R_s = \\mathrm{Re}\\,Z_s ."
+msgstr ""
+"Z_s = (1 + j)\\sqrt{\\frac{\\omega\\mu}{2\\sigma}} = \\frac{1 + j}{\\sigma\\,\\delta},\n"
+"\\qquad\n"
+"R_s = \\mathrm{Re}\\,Z_s ."
+
+#, python-brace-format
+msgid "The PEC condition {eq}`eq-pec` becomes: the total tangential field equals $Z_s$ times the current,"
+msgstr "La condition PEC {eq}`eq-pec` devient : le champ tangentiel total est égal à $Z_s$ fois le courant,"
+
+#, python-brace-format
+msgid ""
+"\\hat{\\mathbf n}\\times\\left(\\mathbf E^i + \\mathbf E^s\\right) = Z_s\\,\\hat{\\mathbf n}\\times\\mathbf J\n"
+"\\qquad\\text{on } S ."
+msgstr ""
+"\\hat{\\mathbf n}\\times\\left(\\mathbf E^i + \\mathbf E^s\\right) = Z_s\\,\\hat{\\mathbf n}\\times\\mathbf J\n"
+"\\qquad\\text{on } S ."
+
+#, python-brace-format
+msgid "Testing it with the RWG functions, as in {doc}`galerkin-mom`, adds one term to the system:"
+msgstr "La tester avec les fonctions RWG, comme dans {doc}`galerkin-mom`, ajoute un terme au système :"
+
+#, python-brace-format
+msgid ""
+"\\big(Z + Z_s\\,\\mathsf G\\big)\\,I = V,\n"
+"\\qquad\n"
+"\\mathsf G_{mn} = \\int_S \\mathbf f_m\\cdot\\mathbf f_n\\,dS ,"
+msgstr ""
+"\\big(Z + Z_s\\,\\mathsf G\\big)\\,I = V,\n"
+"\\qquad\n"
+"\\mathsf G_{mn} = \\int_S \\mathbf f_m\\cdot\\mathbf f_n\\,dS ,"
+
+#, python-brace-format
+msgid "where $\\mathsf G$ is the **Gram matrix** of the RWG functions. Unlike $Z$, it has no Green's function: $\\mathsf G_{mn}$ is non-zero only when $\\mathbf f_m$ and $\\mathbf f_n$ share a triangle."
+msgstr "où $\\mathsf G$ est la **matrice de Gram** des fonctions RWG. Contrairement à $Z$, elle ne contient pas de fonction de Green : $\\mathsf G_{mn}$ n'est non nul que lorsque $\\mathbf f_m$ et $\\mathbf f_n$ partagent un triangle."
+
+msgid "The power balance"
+msgstr "Le bilan de puissance"
+
+msgid "With losses, the input power splits into radiated and dissipated parts:"
+msgstr "Avec des pertes, la puissance d'entrée se partage entre une partie rayonnée et une partie dissipée :"
+
+#, python-brace-format
+msgid ""
+"P_\\mathrm{in} = P_\\mathrm{rad} + P_\\mathrm{cond},\n"
+"\\qquad\n"
+"P_\\mathrm{rad} = \\tfrac12 I^\\mathsf{H} R\\, I,\n"
+"\\qquad\n"
+"P_\\mathrm{cond} = \\tfrac12\\,R_s\\, I^\\mathsf{H}\\mathsf G\\, I,"
+msgstr ""
+"P_\\mathrm{in} = P_\\mathrm{rad} + P_\\mathrm{cond},\n"
+"\\qquad\n"
+"P_\\mathrm{rad} = \\tfrac12 I^\\mathsf{H} R\\, I,\n"
+"\\qquad\n"
+"P_\\mathrm{cond} = \\tfrac12\\,R_s\\, I^\\mathsf{H}\\mathsf G\\, I,"
+
+#, python-brace-format
+msgid "with $R = \\mathrm{Re}\\,Z$ the PEC radiation matrix. The **radiation efficiency** is $\\eta = P_\\mathrm{rad}/P_\\mathrm{in}$."
+msgstr "avec $R = \\mathrm{Re}\\,Z$ la matrice de rayonnement PEC. Le **rendement de rayonnement** est $\\eta = P_\\mathrm{rad}/P_\\mathrm{in}$."
+
+msgid "In this solver"
+msgstr "Dans ce solveur"
+
+msgid "Theory vs. implementation"
+msgstr "Théorie et implémentation"
+
+msgid "Where the surface impedance enters, and which powers are actually computed."
+msgstr "Où l'impédance de surface intervient, et quelles puissances sont réellement calculées."
+
+#, python-brace-format
+msgid "**The surface impedance.** `lossy_electric_conductor.calculate_normal_surface_impedance(frequency, conductivity, mu_r=1)` implements {eq}`eq-zs`, with $\\mu_0 = 1.257\\times10^{-6}$ H/m. The same module has `calculate_superconductor_surface_impedance` ($Z_s = j\\omega\\mu\\lambda_L$, with $\\lambda_L$ the London depth), which no high-level function calls."
+msgstr "**L'impédance de surface.** `lossy_electric_conductor.calculate_normal_surface_impedance(frequency, conductivity, mu_r=1)` implémente {eq}`eq-zs`, avec $\\mu_0 = 1.257\\times10^{-6}$ H/m. Le même module contient `calculate_superconductor_surface_impedance` ($Z_s = j\\omega\\mu\\lambda_L$, avec $\\lambda_L$ la profondeur de London), qu'aucune fonction de haut niveau n'appelle."
+
+msgid "**The Gram matrix.** `impmet.rwg_gram_matrix(edges, triangles, points, quad_order=4)` assembles $\\mathsf G$ triangle by triangle. On a triangle shared by $\\mathbf f_m$ and $\\mathbf f_n$ the integrand $\\boldsymbol\\rho_m\\cdot\\boldsymbol\\rho_n$ is a polynomial of degree 2, so the degree-4 rule (6 points) integrates it exactly. It is pure geometry: in a frequency sweep it is built once."
+msgstr "**La matrice de Gram.** `impmet.rwg_gram_matrix(edges, triangles, points, quad_order=4)` assemble $\\mathsf G$ triangle par triangle. Sur un triangle partagé par $\\mathbf f_m$ et $\\mathbf f_n$, l'intégrande $\\boldsymbol\\rho_m\\cdot\\boldsymbol\\rho_n$ est un polynôme de degré 2, que la règle de degré 4 (6 points) intègre donc exactement. C'est de la géométrie pure : dans un balayage en fréquence, elle n'est construite qu'une fois."
+
+#, python-brace-format
+msgid "**The system.** With `lossy_conductor=True` and `conductivity_conductor=σ`, `radiation_algorithm` and `frequency_sweep` solve {eq}`eq-lossy-system` (`rwg4.calculate_current_radiation` forms `Z + impedance_zs * Gram_rwg`). In a sweep $Z_s$ is recomputed at every frequency. The same $Z_s$ is applied to the whole structure."
+msgstr "**Le système.** Avec `lossy_conductor=True` et `conductivity_conductor=σ`, `radiation_algorithm` et `frequency_sweep` résolvent {eq}`eq-lossy-system` (`rwg4.calculate_current_radiation` forme `Z + impedance_zs * Gram_rwg`). Dans un balayage, $Z_s$ est recalculée à chaque fréquence. La même $Z_s$ est appliquée à toute la structure."
+
+#, python-brace-format
+msgid "**The efficiency reported by `efield2`.** `efield2.compute_antenna_efficiency_metrics` computes $\\eta = P_\\mathrm{rad}/P_\\mathrm{in}$ with"
+msgstr "**Le rendement donné par `efield2`.** `efield2.compute_antenna_efficiency_metrics` calcule $\\eta = P_\\mathrm{rad}/P_\\mathrm{in}$ avec"
+
+#, python-brace-format
+msgid "$P_\\mathrm{in} = \\tfrac12\\mathrm{Re}\\{V^\\mathsf T I^*\\}$, from the port results;"
+msgstr "$P_\\mathrm{in} = \\tfrac12\\mathrm{Re}\\{V^\\mathsf T I^*\\}$, à partir des résultats des ports ;"
+
+#, python-brace-format
+msgid "$P_\\mathrm{rad}$ obtained by integrating the far field of the **dipole model** over a sphere (see {doc}`radiated-fields`), not from $\\tfrac12 I^\\mathsf H R I$;"
+msgstr "$P_\\mathrm{rad}$ obtenue en intégrant sur une sphère le champ lointain du **modèle dipolaire** (voir {doc}`radiated-fields`), et non à partir de $\\tfrac12 I^\\mathsf H R I$ ;"
+
+#, python-brace-format
+msgid "and then **caps the result at 100 %** (`min(efficiency, 1.0)`), printing a warning above 101 %. The dissipated power $P_\\mathrm{cond}$ is never computed on this path. Any error of the dipole model on $P_\\mathrm{rad}$ therefore goes straight into $\\eta$, and an overestimate is hidden by the cap. This is the context of the known issue on the efficiency of lossy antennas (`lossy_antenna/copper_antenna.ipynb`, see {doc}`../validation/feature-status`)."
+msgstr "puis **plafonne le résultat à 100 %** (`min(efficiency, 1.0)`), en affichant un avertissement au-delà de 101 %. La puissance dissipée $P_\\mathrm{cond}$ n'est jamais calculée sur ce chemin. Toute erreur du modèle dipolaire sur $P_\\mathrm{rad}$ passe donc directement dans $\\eta$, et une surestimation est masquée par le plafond. C'est le contexte du problème connu sur le rendement des antennes à pertes (`lossy_antenna/copper_antenna.ipynb`, voir {doc}`../validation/feature-status`)."
+
+#, python-brace-format
+msgid "**The reduced multiport model computes the balance exactly.** `optim.reduced_model.ReducedMultiport` uses $Z_t = Z + \\alpha Z_s\\mathsf G$ and evaluates $P_\\mathrm{rad} = \\tfrac12 I^\\mathsf H R I$ and $P_\\mathrm{cond} = \\tfrac12\\mathrm{Re}(\\alpha Z_s)\\,I^\\mathsf H\\mathsf G I$ directly from the currents, with $\\eta$ (`radiation_efficiency`) and the residual of {eq}`eq-power-balance` (`power_balance_residual`) as outputs (see {doc}`reduced-multiport`)."
+msgstr "**Le modèle multiport réduit calcule le bilan exactement.** `optim.reduced_model.ReducedMultiport` utilise $Z_t = Z + \\alpha Z_s\\mathsf G$ et évalue $P_\\mathrm{rad} = \\tfrac12 I^\\mathsf H R I$ et $P_\\mathrm{cond} = \\tfrac12\\mathrm{Re}(\\alpha Z_s)\\,I^\\mathsf H\\mathsf G I$ directement à partir des courants, avec en sortie $\\eta$ (`radiation_efficiency`) et le résidu de {eq}`eq-power-balance` (`power_balance_residual`) (voir {doc}`reduced-multiport`)."
+
+msgid "**An open question: the factor $\\alpha$.** The mesh is a sheet of zero thickness carrying the total current of a real strip that has two faces. If the current splits equally between them, each face carries $J/2$ and the loss is $2\\times\\tfrac12 R_s|J/2|^2 = \\tfrac12 (R_s/2)|J|^2$: an effective $Z_s/2$. If it crowds onto one face (above a ground plane, for instance), the factor is closer to 1. `ReducedMultiport` exposes it as `zs_scale` (default 1.0, documented as a placeholder until a comparison with CST settles it). `rwg4` has no such factor: it uses $Z_s$ as is, i.e. $\\alpha = 1$."
+msgstr "**Une question ouverte : le facteur $\\alpha$.** Le maillage est une feuille d'épaisseur nulle qui porte le courant total d'un ruban réel à deux faces. Si le courant se répartit également entre elles, chaque face porte $J/2$ et la perte vaut $2\\times\\tfrac12 R_s|J/2|^2 = \\tfrac12 (R_s/2)|J|^2$ : une $Z_s/2$ effective. S'il se concentre sur une face (au-dessus d'un plan de masse, par exemple), le facteur est plus proche de 1. `ReducedMultiport` l'expose sous le nom `zs_scale` (1.0 par défaut, documenté comme provisoire en attendant qu'une comparaison avec CST tranche). `rwg4` n'a pas ce facteur : il utilise $Z_s$ telle quelle, c'est-à-dire $\\alpha = 1$."
+
+msgid "**Tests.** `test/test_frequency_sweep.py::test_fast_sweep_lossy_conductor_matches_per_frequency_radiation_algorithm` (lossy sweep against single-frequency runs), `solver/utils/quadrature/tests/test_gram_matrix_regression.py` (Gram matrix), `test/optim/test_optim_loss_model_array.py` and the power-balance tests of `test/optim/`."
+msgstr "**Tests.** `test/test_frequency_sweep.py::test_fast_sweep_lossy_conductor_matches_per_frequency_radiation_algorithm` (balayage avec pertes comparé à des calculs à une fréquence), `solver/utils/quadrature/tests/test_gram_matrix_regression.py` (matrice de Gram), `test/optim/test_optim_loss_model_array.py` et les tests de bilan de puissance de `test/optim/`."
+
+msgid "Assumptions and limits"
+msgstr "Hypothèses et limites"
+
+msgid "**Skin depth small** compared with the thickness and the radii of curvature of the metal; edges and corners, where the current crowds, are where the condition is least accurate."
+msgstr "**Épaisseur de peau petite** devant l'épaisseur et les rayons de courbure du métal ; les bords et les coins, où le courant se concentre, sont les endroits où la condition est la moins précise."
+
+msgid "**Zero-thickness sheet** for a two-faced conductor: the effective factor $\\alpha$ is not settled."
+msgstr "**Feuille d'épaisseur nulle** pour un conducteur à deux faces : le facteur effectif $\\alpha$ n'est pas fixé."
+
+msgid "**One conductivity** for the whole mesh."
+msgstr "**Une seule conductivité** pour tout le maillage."
+
+#, python-brace-format
+msgid "**Efficiency on the `efield2` path**: dipole-model $P_\\mathrm{rad}$ and a cap at 100 %. For a quantitative efficiency use the power balance {eq}`eq-power-balance`, as the reduced multiport model does."
+msgstr "**Rendement sur le chemin `efield2`** : $P_\\mathrm{rad}$ issue du modèle dipolaire et plafond à 100 %. Pour un rendement quantitatif, utilisez le bilan de puissance {eq}`eq-power-balance`, comme le fait le modèle multiport réduit."
+
+msgid "Continue"
+msgstr "Pour continuer"
+
+msgid "Excitations"
+msgstr "Excitations"
+
+msgid "Input power and impedance of a port"
+msgstr "Puissance et impédance d'entrée d'un port"
+
+msgid "Radiated fields"
+msgstr "Champs rayonnés"
+
+#, python-brace-format
+msgid "How $P_\\mathrm{rad}$ and the patterns are computed"
+msgstr "Comment $P_\\mathrm{rad}$ et les diagrammes sont calculés"
+
+msgid "Use it"
+msgstr "En pratique"
+
+msgid "`lossy_conductor=True` in practice"
+msgstr "`lossy_conductor=True` en pratique"
+
+msgid "References"
+msgstr "Références"
+

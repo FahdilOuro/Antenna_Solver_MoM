@@ -1,0 +1,43 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2025-2026, FahdilOuro (MIT License)
+# This file is distributed under the same license as the Antenna Solver MoM package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Antenna Solver MoM 1.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-27 12:49+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: fr\n"
+"Language-Team: fr <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "Scattering: illuminating a structure"
+msgstr "Diffraction : éclairer une structure"
+
+#, python-brace-format
+msgid "{bdg-secondary-line}`Planned` Outline of a future page."
+msgstr "{bdg-secondary-line}`Prévu` Plan d'une future page."
+
+msgid "**This page will cover**"
+msgstr "**Cette page traitera de**"
+
+msgid "`scattering_algorithm(mesh, frequency, wave_incident_direction, polarization, ...)` with a `path` object or a `.mat` file name, `load_from_matlab`, `use_gpu`."
+msgstr "`scattering_algorithm(mesh, frequency, wave_incident_direction, polarization, ...)` avec un objet `path` ou un nom de fichier `.mat`, `load_from_matlab`, `use_gpu`."
+
+msgid "Direction and polarisation conventions of the incident plane wave."
+msgstr "Les conventions de direction et de polarisation de l'onde plane incidente."
+
+msgid "Induced currents, fields and radar cross section from the saved current (`efield1`, mode `'scattering'`)."
+msgstr "Les courants induits, les champs et la surface équivalente radar à partir du courant enregistré (`efield1`, mode `'scattering'`)."
+
+msgid "Limits: triangles with a label greater than 1 in `t[3]` are discarded (AEMM convention)."
+msgstr "Limites : les triangles dont l'étiquette dans `t[3]` est supérieure à 1 sont écartés (convention d'AEMM)."
+

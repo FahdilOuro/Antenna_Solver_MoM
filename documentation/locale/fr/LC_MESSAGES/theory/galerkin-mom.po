@@ -1,0 +1,355 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2025-2026, FahdilOuro (MIT License)
+# This file is distributed under the same license as the Antenna Solver MoM package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Antenna Solver MoM 1.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-27 12:49+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: fr\n"
+"Language-Team: fr <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "Method of Moments and the impedance matrix"
+msgstr "Méthode des moments et matrice d'impédance"
+
+#, python-brace-format
+msgid "{bdg-info}`Draft` Written from `solver/utils/impedance/impmet.py`, `solver/rwg/rwg3.py` and `solver/rwg/rwg4.py` at commit `1b6a6e2`; right-hand side and module paths updated at commit `72fb8c6`. Awaiting review."
+msgstr "{bdg-info}`Brouillon` Rédigé à partir de `solver/utils/impedance/impmet.py`, `solver/rwg/rwg3.py` et `solver/rwg/rwg4.py` au commit `1b6a6e2` ; second membre et chemins des modules mis à jour au commit `72fb8c6`. En attente de relecture."
+
+#, python-brace-format
+msgid "How the integral equation of {doc}`efie` becomes a linear system $Z\\,I = V$ of size $N\\times N$, what each entry of $Z$ contains, and how the solver fills and solves it."
+msgstr "Comment l'équation intégrale de {doc}`efie` devient un système linéaire $Z\\,I = V$ de taille $N\\times N$, ce que contient chaque élément de $Z$, et comment le solveur le remplit et le résout."
+
+msgid "The idea"
+msgstr "L'idée"
+
+#, python-brace-format
+msgid "The EFIE must hold at every point of the surface, for an unknown current that is a function. The Method of Moments trades both for finite objects {footcite:p}`harrington1993`:"
+msgstr "L'EFIE doit être vérifiée en chaque point de la surface, pour un courant inconnu qui est une fonction. La méthode des moments remplace l'un et l'autre par des objets finis {footcite:p}`harrington1993` :"
+
+msgid "the current is written as a combination of $N$ known functions, with $N$ unknown coefficients;"
+msgstr "le courant s'écrit comme une combinaison de $N$ fonctions connues, avec $N$ coefficients inconnus ;"
+
+msgid "instead of imposing the equation at every point, it is imposed \"on average\" against $N$ **testing functions**, one equation per testing function."
+msgstr "au lieu d'imposer l'équation en chaque point, on l'impose « en moyenne » contre $N$ **fonctions de test**, une équation par fonction de test."
+
+msgid "That gives $N$ linear equations for $N$ unknowns. With the same RWG functions for expansion and testing, the scheme is called **Galerkin**, and it is what the solver does."
+msgstr "On obtient $N$ équations linéaires pour $N$ inconnues. Avec les mêmes fonctions RWG pour le développement et pour le test, le schéma est dit de **Galerkin**, et c'est ce que fait le solveur."
+
+msgid "From the EFIE to $Z\\,I = V$"
+msgstr "De l'EFIE à $Z\\,I = V$"
+
+#, python-brace-format
+msgid "Expand the current in RWG functions, $\\mathbf J = \\sum_n I_n \\mathbf f_n$ (see {doc}`rwg-basis-functions`), and take the inner product of the EFIE {eq}`eq-efie` with each $\\mathbf f_m$:"
+msgstr "Développons le courant sur les fonctions RWG, $\\mathbf J = \\sum_n I_n \\mathbf f_n$ (voir {doc}`rwg-basis-functions`), et prenons le produit scalaire de l'EFIE {eq}`eq-efie` avec chaque $\\mathbf f_m$ :"
+
+msgid ""
+"\\big\\langle \\mathbf f_m,\\ j\\omega\\,\\mathbf A + \\nabla\\Phi \\big\\rangle\n"
+"= \\big\\langle \\mathbf f_m,\\ \\mathbf E^i \\big\\rangle,\n"
+"\\qquad\n"
+"\\langle \\mathbf a, \\mathbf b\\rangle = \\int_S \\mathbf a\\cdot\\mathbf b\\,dS ."
+msgstr ""
+"\\big\\langle \\mathbf f_m,\\ j\\omega\\,\\mathbf A + \\nabla\\Phi \\big\\rangle\n"
+"= \\big\\langle \\mathbf f_m,\\ \\mathbf E^i \\big\\rangle,\n"
+"\\qquad\n"
+"\\langle \\mathbf a, \\mathbf b\\rangle = \\int_S \\mathbf a\\cdot\\mathbf b\\,dS ."
+
+msgid "The gradient is moved from $\\Phi$ onto the testing function by integration by parts, $\\langle \\mathbf f_m, \\nabla\\Phi\\rangle = -\\langle \\nabla_s\\cdot\\mathbf f_m, \\Phi\\rangle$. There is no boundary term because $\\mathbf f_m$ has no normal component on the outer edges of its two triangles. Only first derivatives of the RWG functions remain, which are the constants $\\pm\\ell_m/A_m^\\pm$. The result is"
+msgstr "Le gradient est reporté de $\\Phi$ sur la fonction de test par intégration par parties, $\\langle \\mathbf f_m, \\nabla\\Phi\\rangle = -\\langle \\nabla_s\\cdot\\mathbf f_m, \\Phi\\rangle$. Il n'y a pas de terme de bord, car $\\mathbf f_m$ n'a pas de composante normale sur les arêtes extérieures de ses deux triangles. Il ne reste que des dérivées premières des fonctions RWG, qui sont les constantes $\\pm\\ell_m/A_m^\\pm$. Le résultat est"
+
+#, python-brace-format
+msgid ""
+"\\begin{aligned}\n"
+"Z_{mn} ={}& j\\omega\\mu\\int_{S}\\!\\int_{S} \\mathbf f_m(\\mathbf r)\\cdot\\mathbf f_n(\\mathbf r')\\,G\\,dS'\\,dS\\\\\n"
+"&+ \\frac{1}{j\\omega\\varepsilon}\\int_{S}\\!\\int_{S}\n"
+"\\big(\\nabla_s\\cdot\\mathbf f_m\\big)\\big(\\nabla_s'\\cdot\\mathbf f_n\\big)\\,G\\,dS'\\,dS,\n"
+"\\end{aligned}"
+msgstr ""
+"\\begin{aligned}\n"
+"Z_{mn} ={}& j\\omega\\mu\\int_{S}\\!\\int_{S} \\mathbf f_m(\\mathbf r)\\cdot\\mathbf f_n(\\mathbf r')\\,G\\,dS'\\,dS\\\\\n"
+"&+ \\frac{1}{j\\omega\\varepsilon}\\int_{S}\\!\\int_{S}\n"
+"\\big(\\nabla_s\\cdot\\mathbf f_m\\big)\\big(\\nabla_s'\\cdot\\mathbf f_n\\big)\\,G\\,dS'\\,dS,\n"
+"\\end{aligned}"
+
+#, python-brace-format
+msgid ""
+"V_m = \\int_S \\mathbf f_m\\cdot\\mathbf E^i\\,dS,\n"
+"\\qquad\n"
+"\\sum_{n=1}^{N} Z_{mn}\\,I_n = V_m,\\quad m = 1,\\dots,N,"
+msgstr ""
+"V_m = \\int_S \\mathbf f_m\\cdot\\mathbf E^i\\,dS,\n"
+"\\qquad\n"
+"\\sum_{n=1}^{N} Z_{mn}\\,I_n = V_m,\\quad m = 1,\\dots,N,"
+
+#, python-brace-format
+msgid "with $G = e^{-jkR}/(4\\pi R)$. The first term of {eq}`eq-zmn` comes from the vector potential (the current), the second from the scalar potential (the charge)."
+msgstr "avec $G = e^{-jkR}/(4\\pi R)$. Le premier terme de {eq}`eq-zmn` vient du potentiel vecteur (le courant), le second du potentiel scalaire (la charge)."
+
+msgid "What the solver computes"
+msgstr "Ce que calcule le solveur"
+
+#, python-brace-format
+msgid "Each RWG function lives on two triangles, so each $Z_{mn}$ is a sum of **four** double integrals, one per pair $(T_m^t, T_n^s)$ with $t, s \\in \\{+,-\\}$. On $T^\\pm$, the solver writes $\\mathbf f = \\pm\\frac{\\ell}{2A^\\pm}(\\mathbf r - \\mathbf v^\\pm)$ and $\\nabla_s\\cdot\\mathbf f = \\pm\\ell/A^\\pm$, and integrates over each triangle with a quadrature rule whose weights sum to ½ (the area of the reference triangle), so that $\\int_T g\\,dS \\approx 2A\\sum_p w_p\\,g(\\mathbf r_p)$. The factors $2A$ then cancel the $\\ell/(2A)$ of the RWG normalisation, and {eq}`eq-zmn` becomes"
+msgstr "Chaque fonction RWG vit sur deux triangles, donc chaque $Z_{mn}$ est une somme de **quatre** intégrales doubles, une par paire $(T_m^t, T_n^s)$ avec $t, s \\in \\{+,-\\}$. Sur $T^\\pm$, le solveur écrit $\\mathbf f = \\pm\\frac{\\ell}{2A^\\pm}(\\mathbf r - \\mathbf v^\\pm)$ et $\\nabla_s\\cdot\\mathbf f = \\pm\\ell/A^\\pm$, et intègre sur chaque triangle avec une règle de quadrature dont les poids ont pour somme ½ (l'aire du triangle de référence), de sorte que $\\int_T g\\,dS \\approx 2A\\sum_p w_p\\,g(\\mathbf r_p)$. Les facteurs $2A$ compensent alors le $\\ell/(2A)$ de la normalisation RWG, et {eq}`eq-zmn` devient"
+
+msgid ""
+"Z_{mn} = \\ell_m\\ell_n \\sum_{t,s\\,\\in\\,\\{+,-\\}} s_t\\,s_s \\sum_{p}\\sum_{q} w_p\\,w_q\n"
+"\\left[\\frac{j\\omega\\mu}{4\\pi}\\,\\boldsymbol\\rho_t(\\mathbf r_p)\\cdot\\boldsymbol\\rho_s(\\mathbf r_q)\n"
+"+ \\frac{4}{4\\pi\\, j\\omega\\varepsilon}\\right]\\frac{e^{-jkR_{pq}}}{R_{pq}},"
+msgstr ""
+"Z_{mn} = \\ell_m\\ell_n \\sum_{t,s\\,\\in\\,\\{+,-\\}} s_t\\,s_s \\sum_{p}\\sum_{q} w_p\\,w_q\n"
+"\\left[\\frac{j\\omega\\mu}{4\\pi}\\,\\boldsymbol\\rho_t(\\mathbf r_p)\\cdot\\boldsymbol\\rho_s(\\mathbf r_q)\n"
+"+ \\frac{4}{4\\pi\\, j\\omega\\varepsilon}\\right]\\frac{e^{-jkR_{pq}}}{R_{pq}},"
+
+#, python-brace-format
+msgid "where $s_\\pm = \\pm1$, $\\boldsymbol\\rho_t(\\mathbf r) = \\mathbf r - \\mathbf v_m^t$ is measured from the free vertex of the test triangle, $\\mathbf r_p$ and $\\mathbf r_q$ are the quadrature nodes on the test and source triangles and $R_{pq} = |\\mathbf r_p - \\mathbf r_q|$. The factor 4 of the charge term is $(\\ell/A)^2(2A)^2/\\ell^2$. This is the formula of the docstring of `impmet.impedance_matrix_z`; in the code the two brackets are `pref_A * rho_dot` and `4.0 * pref_Phi`."
+msgstr "où $s_\\pm = \\pm1$, $\\boldsymbol\\rho_t(\\mathbf r) = \\mathbf r - \\mathbf v_m^t$ est mesuré depuis le sommet libre du triangle de test, $\\mathbf r_p$ et $\\mathbf r_q$ sont les nœuds de quadrature sur les triangles de test et source, et $R_{pq} = |\\mathbf r_p - \\mathbf r_q|$. Le facteur 4 du terme de charge vaut $(\\ell/A)^2(2A)^2/\\ell^2$. C'est la formule de la docstring de `impmet.impedance_matrix_z` ; dans le code, les deux crochets sont `pref_A * rho_dot` et `4.0 * pref_Phi`."
+
+#, python-brace-format
+msgid "{eq}`eq-zmn-discrete` is used as written only for pairs of triangles that do not touch (FAR pairs). When the two triangles touch, $1/R$ is singular and the same rule on both sides is inaccurate or fails: the SELF, EDGE and VERTEX pairs are integrated differently, see {doc}`numerical-integration`."
+msgstr "{eq}`eq-zmn-discrete` n'est utilisée telle quelle que pour les paires de triangles qui ne se touchent pas (paires FAR). Quand les deux triangles se touchent, $1/R$ est singulier et la même règle des deux côtés est imprécise ou échoue : les paires SELF, EDGE et VERTEX sont intégrées autrement, voir {doc}`numerical-integration`."
+
+msgid "Symmetry and fill modes"
+msgstr "Symétrie et modes de remplissage"
+
+#, python-brace-format
+msgid "Because $G(\\mathbf r,\\mathbf r') = G(\\mathbf r',\\mathbf r)$ and the same functions are used for expansion and testing, the exact matrix is **complex symmetric**: $Z_{mn} = Z_{nm}$ (not Hermitian). Its real and imaginary parts $R = \\mathrm{Re}\\,Z$ and $X = \\mathrm{Im}\\,Z$ are real symmetric matrices. This is reciprocity, and characteristic modes rely on it (see {doc}`characteristic-modes`)."
+msgstr "Comme $G(\\mathbf r,\\mathbf r') = G(\\mathbf r',\\mathbf r)$ et que les mêmes fonctions servent au développement et au test, la matrice exacte est **symétrique complexe** : $Z_{mn} = Z_{nm}$ (et non hermitienne). Ses parties réelle et imaginaire $R = \\mathrm{Re}\\,Z$ et $X = \\mathrm{Im}\\,Z$ sont des matrices symétriques réelles. C'est la réciprocité, sur laquelle reposent les modes caractéristiques (voir {doc}`characteristic-modes`)."
+
+msgid "The assembled matrix is symmetric only up to quadrature error, because the singular pairs are not integrated the same way on the test and source sides. The argument `fill_mode` of the assemblers decides what to do about it:"
+msgstr "La matrice assemblée n'est symétrique qu'à l'erreur de quadrature près, parce que les paires singulières ne sont pas intégrées de la même façon côté test et côté source. L'argument `fill_mode` des assembleurs décide de ce qu'on en fait :"
+
+msgid "`fill_mode`"
+msgstr "`fill_mode`"
+
+msgid "What is computed"
+msgstr "Ce qui est calculé"
+
+msgid "Use"
+msgstr "Usage"
+
+msgid "`\"full_sym\"` (default)"
+msgstr "`\"full_sym\"` (par défaut)"
+
+#, python-brace-format
+msgid "every $(m,n)$ entry, then $Z \\leftarrow (Z + Z^\\mathsf{T})/2$"
+msgstr "chaque élément $(m,n)$, puis $Z \\leftarrow (Z + Z^\\mathsf{T})/2$"
+
+msgid "production. Exactly symmetric, and the charge term stays exactly neutral on loop currents."
+msgstr "production. Exactement symétrique, et le terme de charge reste exactement neutre sur les courants de boucle."
+
+msgid "`\"mirror\"`"
+msgstr "`\"mirror\"`"
+
+msgid "entries $m \\le n$ only, lower half copied"
+msgstr "éléments $m \\le n$ seulement, moitié inférieure recopiée"
+
+msgid "comparison only. Half the cost, but not charge-neutral."
+msgstr "comparaison seulement. Moitié moins coûteux, mais pas neutre en charge."
+
+msgid "`\"full\"`"
+msgstr "`\"full\"`"
+
+msgid "every entry, no symmetrisation"
+msgstr "chaque élément, sans symétrisation"
+
+msgid "diagnostic: $\\max|Z - Z^\\mathsf T|/\\max|Z|$ measures the quadrature error."
+msgstr "diagnostic : $\\max|Z - Z^\\mathsf T|/\\max|Z|$ mesure l'erreur de quadrature."
+
+#, python-brace-format
+msgid "The reason for `\"full_sym\"` is documented in `impmet._mirror_upper_triangle`. The charge term has the structure $Z_\\Phi = D^\\mathsf{T} K D$, where $D$ maps edge currents to triangle charges, so it vanishes **exactly** on any current that deposits no charge (a loop), whatever the quadrature, provided every entry uses the same triangle kernel $K$. Mirroring breaks that structure. On a 20 mm loop the developers measured $|u^\\mathsf{H} Z_\\Phi u| / |u^\\mathsf{H} Z_A u| = 0.10$ with the mirrored fill against $5\\times10^{-13}$ with the full fill, and the loop reactance did not converge with mesh refinement. Symmetrising the full fill keeps the structure, since $(D^\\mathsf T K D + D^\\mathsf T K^\\mathsf T D)/2 = D^\\mathsf T\\,\\tfrac{K+K^\\mathsf T}{2}\\,D$."
+msgstr "La raison de `\"full_sym\"` est documentée dans `impmet._mirror_upper_triangle`. Le terme de charge a la structure $Z_\\Phi = D^\\mathsf{T} K D$, où $D$ fait passer des courants d'arêtes aux charges des triangles ; il s'annule donc **exactement** sur tout courant qui ne dépose aucune charge (une boucle), quelle que soit la quadrature, pourvu que chaque élément utilise le même noyau de triangle $K$. Le recopiage par symétrie casse cette structure. Sur une boucle de 20 mm, les développeurs ont mesuré $|u^\\mathsf{H} Z_\\Phi u| / |u^\\mathsf{H} Z_A u| = 0.10$ avec le remplissage recopié contre $5\\times10^{-13}$ avec le remplissage complet, et la réactance de la boucle ne convergeait pas quand le maillage était raffiné. Symétriser le remplissage complet conserve la structure, puisque $(D^\\mathsf T K D + D^\\mathsf T K^\\mathsf T D)/2 = D^\\mathsf T\\,\\tfrac{K+K^\\mathsf T}{2}\\,D$."
+
+msgid "The right-hand side"
+msgstr "Le second membre"
+
+#, python-brace-format
+msgid "$V_m$ in {eq}`eq-vm` is the incident field tested by $\\mathbf f_m$. The solver evaluates it with one point per triangle, the centroid, where $\\mathbf f_m(\\mathbf r_m^{c\\pm}) = \\ell_m\\boldsymbol\\rho_m^{c\\pm}/(2A_m^\\pm)$ and the factor $A_m^\\pm$ of the one-point rule cancels:"
+msgstr "$V_m$ dans {eq}`eq-vm` est le champ incident testé par $\\mathbf f_m$. Le solveur l'évalue avec un point par triangle, le centroïde, où $\\mathbf f_m(\\mathbf r_m^{c\\pm}) = \\ell_m\\boldsymbol\\rho_m^{c\\pm}/(2A_m^\\pm)$, et le facteur $A_m^\\pm$ de la règle à un point se simplifie :"
+
+#, python-brace-format
+msgid ""
+"V_m \\approx \\frac{\\ell_m}{2}\\Big[\\mathbf E^i(\\mathbf r_m^{c+})\\cdot\\boldsymbol\\rho_m^{c+}\n"
+"+ \\mathbf E^i(\\mathbf r_m^{c-})\\cdot\\boldsymbol\\rho_m^{c-}\\Big]."
+msgstr ""
+"V_m \\approx \\frac{\\ell_m}{2}\\Big[\\mathbf E^i(\\mathbf r_m^{c+})\\cdot\\boldsymbol\\rho_m^{c+}\n"
+"+ \\mathbf E^i(\\mathbf r_m^{c-})\\cdot\\boldsymbol\\rho_m^{c-}\\Big]."
+
+#, python-brace-format
+msgid "**plane wave** (`rwg4.calculate_current_scattering`): {eq}`eq-vm-centroid` with the plane wave of {doc}`efie`;"
+msgstr "**onde plane** (`rwg4.calculate_current_scattering`) : {eq}`eq-vm-centroid` avec l'onde plane de {doc}`efie` ;"
+
+#, python-brace-format
+msgid "**enhanced gap source** (`solver.utils.ports.EnhancedGap`): the field $V/W$ of the gap is constant and $\\mathbf f_m$ linear, so the integral over the part of each triangle inside the gap window is computed exactly, with one point at the centroid of that part; for a triangle entirely inside, this is {eq}`eq-vm-centroid`;"
+msgstr "**source à gap amélioré** (`solver.utils.ports.EnhancedGap`) : le champ $V/W$ du gap est constant et $\\mathbf f_m$ linéaire, donc l'intégrale sur la partie de chaque triangle située dans la fenêtre du gap est calculée exactement, avec un point au centroïde de cette partie ; pour un triangle entièrement à l'intérieur, c'est {eq}`eq-vm-centroid` ;"
+
+msgid "**delta gaps** (`DeltaGapEdge`, `DeltaGapCut`): $V_m = \\pm\\ell_m V$ on the edges of the port, 0 elsewhere."
+msgstr "**delta-gaps** (`DeltaGapEdge`, `DeltaGapCut`) : $V_m = \\pm\\ell_m V$ sur les arêtes du port, 0 ailleurs."
+
+#, python-brace-format
+msgid "All are detailed in {doc}`excitations` and {doc}`ports`. Two modifications of $Z$ also belong to the system solved: a lumped impedance $\\Delta Z$ on edge $m$ adds $\\ell_m^2\\,\\Delta Z$ to $Z_{mm}$ (`rwg3.calculate_z_matrice_lumped_elements`), and a lossy conductor replaces $Z$ by $Z + Z_s\\mathsf G$ (see {doc}`lossy-conductors`)."
+msgstr "Tous sont détaillés dans {doc}`excitations` et {doc}`ports`. Deux modifications de $Z$ font aussi partie du système résolu : une impédance localisée $\\Delta Z$ sur l'arête $m$ ajoute $\\ell_m^2\\,\\Delta Z$ à $Z_{mm}$ (`rwg3.calculate_z_matrice_lumped_elements`), et un conducteur à pertes remplace $Z$ par $Z + Z_s\\mathsf G$ (voir {doc}`lossy-conductors`)."
+
+msgid "Solving the system"
+msgstr "Résoudre le système"
+
+msgid "`rwg4.calculate_current_radiation` and `calculate_current_scattering` call `numpy.linalg.solve`: a dense LU factorisation with partial pivoting (LAPACK). The matrix is never inverted."
+msgstr "`rwg4.calculate_current_radiation` et `calculate_current_scattering` appellent `numpy.linalg.solve` : une factorisation LU dense avec pivot partiel (LAPACK). La matrice n'est jamais inversée."
+
+msgid "Step"
+msgstr "Étape"
+
+msgid "Cost"
+msgstr "Coût"
+
+msgid "Notes"
+msgstr "Remarques"
+
+msgid "Fill of $Z$"
+msgstr "Remplissage de $Z$"
+
+msgid "$O(N^2)$ entries, each 4 double integrals"
+msgstr "$O(N^2)$ éléments, chacun 4 intégrales doubles"
+
+#, python-brace-format
+msgid "the dominant cost for most meshes; CPU or GPU (see {doc}`../user-guide/gpu`)"
+msgstr "le coût dominant pour la plupart des maillages ; CPU ou GPU (voir {doc}`../user-guide/gpu`)"
+
+msgid "Storage of $Z$"
+msgstr "Stockage de $Z$"
+
+msgid "$16\\,N^2$ bytes (complex128)"
+msgstr "$16\\,N^2$ octets (complex128)"
+
+msgid "$N = 760$: 9.2 MB; $N = 5\\,000$: 400 MB; $N = 10\\,000$: 1.6 GB"
+msgstr "$N = 760$ : 9.2 Mo ; $N = 5\\,000$ : 400 Mo ; $N = 10\\,000$ : 1.6 Go"
+
+msgid "LU solve"
+msgstr "Résolution LU"
+
+msgid "$O(N^3)$ operations"
+msgstr "$O(N^3)$ opérations"
+
+msgid "one factorisation per frequency"
+msgstr "une factorisation par fréquence"
+
+msgid "A frequency sweep keeps one matrix per frequency (`calculate_z_matrice_sweep` returns an array $N_f\\times N\\times N$), so its memory grows with the number of frequencies."
+msgstr "Un balayage en fréquence garde une matrice par fréquence (`calculate_z_matrice_sweep` renvoie un tableau $N_f\\times N\\times N$) : sa mémoire croît donc avec le nombre de fréquences."
+
+msgid "Conditioning"
+msgstr "Conditionnement"
+
+msgid "Two properties of $Z$ matter in practice."
+msgstr "Deux propriétés de $Z$ comptent en pratique."
+
+#, python-brace-format
+msgid "**The charge term dominates at small cell size.** Relative to the current term, the charge term of {eq}`eq-zmn` is larger by about $4/(kh)^2$ for a cell of size $h$ (comment in `impedance/impmet.py`). As the frequency drops or the mesh is refined, the two terms separate by orders of magnitude and $Z$ becomes ill-conditioned. This is the low-frequency breakdown of the EFIE, cured by splitting the current into loop and star (or tree) parts {footcite:p}`zhao2000`. **The solver has no such decomposition.** Its meshing helper `gmsh_function.mesh_and_gap_parameters` warns when the cell falls below $\\lambda/100$."
+msgstr "**Le terme de charge domine pour les petites mailles.** Par rapport au terme de courant, le terme de charge de {eq}`eq-zmn` est plus grand d'environ $4/(kh)^2$ pour une maille de taille $h$ (commentaire dans `impedance/impmet.py`). Quand la fréquence baisse ou que le maillage est raffiné, les deux termes s'écartent de plusieurs ordres de grandeur et $Z$ devient mal conditionnée. C'est le *low-frequency breakdown* de l'EFIE, que l'on corrige en séparant le courant en parties boucle et étoile (ou arbre) {footcite:p}`zhao2000`. **Le solveur n'a pas une telle décomposition.** Sa fonction de maillage `gmsh_function.mesh_and_gap_parameters` émet un avertissement quand la maille passe sous $\\lambda/100$."
+
+#, python-brace-format
+msgid "**$R = \\mathrm{Re}\\,Z$ is only positive semi-definite.** The radiated power $\\tfrac12 I^\\mathsf{H} R\\, I$ is never negative, but many current distributions radiate almost nothing, so $R$ has many tiny eigenvalues on an electrically small structure. This does not affect $Z\\,I = V$, but it is central to characteristic modes, which solve a problem in $R$ (see {doc}`characteristic-modes`)."
+msgstr "**$R = \\mathrm{Re}\\,Z$ n'est que semi-définie positive.** La puissance rayonnée $\\tfrac12 I^\\mathsf{H} R\\, I$ n'est jamais négative, mais de nombreuses distributions de courant ne rayonnent presque rien : $R$ a donc beaucoup de très petites valeurs propres sur une structure électriquement petite. Cela n'affecte pas $Z\\,I = V$, mais c'est central pour les modes caractéristiques, qui résolvent un problème en $R$ (voir {doc}`characteristic-modes`)."
+
+msgid "In this solver"
+msgstr "Dans ce solveur"
+
+msgid "Theory vs. implementation"
+msgstr "Théorie et implémentation"
+
+msgid "What the code implements, its entry points and the parameters you can change."
+msgstr "Ce que le code implémente, ses points d'entrée et les paramètres que l'on peut changer."
+
+msgid "Function"
+msgstr "Fonction"
+
+msgid "Role"
+msgstr "Rôle"
+
+msgid "`rwg3.calculate_z_matrice(points, triangles, edges, frequency, use_gpu=None, fill_mode=None)`"
+msgstr "`rwg3.calculate_z_matrice(points, triangles, edges, frequency, use_gpu=None, fill_mode=None)`"
+
+msgid "sets the constants, chooses CPU or GPU, returns $\\omega, \\mu, \\varepsilon, c, \\eta$ and $Z$"
+msgstr "fixe les constantes, choisit CPU ou GPU, renvoie $\\omega, \\mu, \\varepsilon, c, \\eta$ et $Z$"
+
+msgid "`rwg3.calculate_z_matrice_sweep(..., frequencies, ...)`"
+msgstr "`rwg3.calculate_z_matrice_sweep(..., frequencies, ...)`"
+
+msgid "same for many frequencies in one pass (shared geometry precomputation)"
+msgstr "la même chose pour de nombreuses fréquences en une passe (précalcul géométrique partagé)"
+
+msgid "`rwg3.calculate_z_matrice_lumped_elements(...)`"
+msgstr "`rwg3.calculate_z_matrice_lumped_elements(...)`"
+
+msgid "$Z$ plus lumped R, L, C loads"
+msgstr "$Z$ plus des charges localisées R, L, C"
+
+msgid "`impmet.impedance_matrix_z`, `impedance_matrix_z_sweep`, `impedance_matrix_z_sweep_gpu`"
+msgstr "`impmet.impedance_matrix_z`, `impedance_matrix_z_sweep`, `impedance_matrix_z_sweep_gpu`"
+
+#, python-brace-format
+msgid "the three assemblers. They implement the same scheme and their regression tests cross-check them to $10^{-10}$"
+msgstr "les trois assembleurs. Ils implémentent le même schéma, et leurs tests de régression les comparent entre eux à $10^{-10}$ près"
+
+msgid "`rwg4.calculate_current_radiation(path, ports, voltages, ...)`, `calculate_current_scattering`"
+msgstr "`rwg4.calculate_current_radiation(path, ports, voltages, ...)`, `calculate_current_scattering`"
+
+#, python-brace-format
+msgid "build $V$ (for radiation $V = B\\,v$, from the ports, see {doc}`ports`) and solve $Z\\,I = V$"
+msgstr "construisent $V$ (pour le rayonnement $V = B\\,v$, à partir des ports, voir {doc}`ports`) et résolvent $Z\\,I = V$"
+
+#, python-brace-format
+msgid "**Parameters.** `fill_mode` and `use_gpu` are exposed by the `rwg3` functions. The quadrature orders (`quad_order`, `near_order`, `self_outer_order`, `duffy_order`) are arguments of the `impmet` assemblers only: `calculate_z_matrice` always uses their defaults. See {doc}`numerical-integration`."
+msgstr "**Paramètres.** `fill_mode` et `use_gpu` sont exposés par les fonctions de `rwg3`. Les ordres de quadrature (`quad_order`, `near_order`, `self_outer_order`, `duffy_order`) sont des arguments des seuls assembleurs de `impmet` : `calculate_z_matrice` utilise toujours leurs valeurs par défaut. Voir {doc}`numerical-integration`."
+
+msgid "**Tests.** `solver/utils/quadrature/tests/test_impedance_matrix_regression.py`, `test_impedance_sweep_regression.py`, `test_impedance_sweep_gpu_regression.py`, `test_impedance_fill_mode.py`, `test_impedance_quadrature_normalisation.py`, and `test/test_rwg3_gpu_dispatch.py`."
+msgstr "**Tests.** `solver/utils/quadrature/tests/test_impedance_matrix_regression.py`, `test_impedance_sweep_regression.py`, `test_impedance_sweep_gpu_regression.py`, `test_impedance_fill_mode.py`, `test_impedance_quadrature_normalisation.py`, and `test/test_rwg3_gpu_dispatch.py`."
+
+msgid "Assumptions and limits"
+msgstr "Hypothèses et limites"
+
+msgid "Dense matrix and dense LU: memory $O(N^2)$, time $O(N^3)$. No fast method (multilevel fast multipole, compression) is implemented."
+msgstr "Matrice dense et LU dense : mémoire en $O(N^2)$, temps en $O(N^3)$. Aucune méthode rapide (multipôles rapides multiniveaux, compression) n'est implémentée."
+
+msgid "No loop–star or loop–tree decomposition: avoid cells much smaller than needed, especially at low frequency."
+msgstr "Pas de décomposition boucle–étoile ou boucle–arbre : évitez des mailles beaucoup plus petites que nécessaire, surtout à basse fréquence."
+
+msgid "The plane-wave right-hand side uses one point per triangle (centroid); the enhanced gap source is integrated exactly (its field is constant); the matrix uses full quadrature."
+msgstr "Le second membre de l'onde plane utilise un point par triangle (le centroïde) ; la source à gap amélioré est intégrée exactement (son champ est constant) ; la matrice utilise une quadrature complète."
+
+msgid "Quadrature orders are not exposed by the high-level functions."
+msgstr "Les ordres de quadrature ne sont pas exposés par les fonctions de haut niveau."
+
+msgid "Continue"
+msgstr "Pour continuer"
+
+msgid "Next: numerical integration"
+msgstr "Suite : l'intégration numérique"
+
+msgid "How the singular pairs of triangles are integrated, and how accurate it is."
+msgstr "Comment les paires de triangles singulières sont intégrées, et avec quelle précision."
+
+msgid "RWG basis functions"
+msgstr "Fonctions de base RWG"
+
+msgid "The functions $\\mathbf f_n$ used for expansion and testing."
+msgstr "Les fonctions $\\mathbf f_n$ utilisées pour le développement et le test."
+
+msgid "Excitations"
+msgstr "Excitations"
+
+msgid "How the vector $V$ is built for a gap source and for a plane wave"
+msgstr "Comment le vecteur $V$ est construit pour une source à gap et pour une onde plane"
+
+msgid "References"
+msgstr "Références"
+

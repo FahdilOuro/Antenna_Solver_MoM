@@ -1,0 +1,43 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2025-2026, FahdilOuro (MIT License)
+# This file is distributed under the same license as the Antenna Solver MoM package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Antenna Solver MoM 1.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-27 12:49+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: fr\n"
+"Language-Team: fr <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "Architecture"
+msgstr "Architecture"
+
+#, python-brace-format
+msgid "{bdg-secondary-line}`Planned` Outline of a future page."
+msgstr "{bdg-secondary-line}`Prévu` Plan d'une future page."
+
+msgid "**This page will cover**"
+msgstr "**Cette page traitera de**"
+
+msgid "The packages of `solver/`: `rwg`, `utils` (with `quadrature`), `efield`, `cma`, `optim`, `src` (high-level algorithms) and the example notebooks in `antenna_simulation`."
+msgstr "Les paquets de `solver/` : `rwg`, `utils` (avec `quadrature`), `efield`, `cma`, `optim`, `src` (algorithmes de haut niveau) et les notebooks d'exemple de `antenna_simulation`."
+
+msgid "`solver/` as a namespace package (no `__init__.py`), installed with `pip install -e .`."
+msgstr "`solver/` en tant que paquet espace de noms (*namespace package*, sans `__init__.py`), installé avec `pip install -e .`."
+
+msgid "Dependencies between packages, and the rule that the high-level functions call the lower levels and never the reverse."
+msgstr "Les dépendances entre paquets, et la règle selon laquelle les fonctions de haut niveau appellent les niveaux inférieurs et jamais l'inverse."
+
+msgid "Other folders: `interface/` (future front end), `test/`, `documentation/`."
+msgstr "Les autres dossiers : `interface/` (future interface utilisateur), `test/`, `documentation/`."
+

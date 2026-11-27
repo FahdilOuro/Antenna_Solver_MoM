@@ -135,6 +135,16 @@ html:not([data-theme="dark"]) .mom-theme-toggle .mom-theme-icon--to-light {
   display: none;
 }
 
+/* English/French switch (_templates/language-toggle.html): the language a click leads to. */
+.mom-language-toggle {
+  gap: 0.2rem;
+}
+.mom-language-toggle .mom-language-code {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
 /* Left navigation, page table of contents, "Edit on GitHub", breadcrumbs */
 .bd-sidenav a,
 .bd-toc-nav a,

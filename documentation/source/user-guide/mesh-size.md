@@ -116,7 +116,7 @@ inside it. Two consequences, measured:
 - **When the gap edges cut through triangles.** Before commit `52b5eb6`, a triangle was fed entirely
   or not at all according to where its centroid fell, so the fed length, and with it the applied
   voltage, changed from one mesh to the next. The solver now integrates the gap field over the part of
-  each triangle inside the cube (eq. {eq}`eq-gap-vm-exact` of {doc}`../theory/excitations`). Panels (e) and (f), the
+  each triangle inside the cube ({eq}`eq-gap-vm-exact` of {doc}`../theory/excitations`). Panels (e) and (f), the
   same dipole meshed by gmsh:
 
   | element size | λ/20 | λ/30 | λ/60 | λ/120 |

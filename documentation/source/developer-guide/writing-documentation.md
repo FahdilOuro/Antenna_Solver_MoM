@@ -34,11 +34,13 @@ python -m venv documentation/.venv              # once
 documentation/.venv/Scripts/python -m pip install -r documentation/requirements-docs.txt   # once (Windows path)
 
 documentation/.venv/Scripts/python -m sphinx -W --keep-going -b html documentation/source documentation/_build/html
+documentation/.venv/Scripts/python -m sphinx -W --keep-going -b html -D language=fr documentation/source documentation/_build/html/fr
 python -m http.server 8000 -d documentation/_build/html     # then open http://localhost:8000
 ```
 
 `-W` turns every warning into an error: a broken internal link, a missing figure or an unknown
-reference stops the build. The same command runs on GitHub for every push (see below).
+reference stops the build. The second build is the French site (see {ref}`translations` below). The
+same commands run on GitHub for every push (see below).
 
 ## Adding a page
 
@@ -173,6 +175,9 @@ All of them are in `source/_static/css/custom.css`.
   visitor's system mode, and a click switches to the other one. Switching back to the system's mode
   makes the site follow the system again. The choice is kept in the visitor's browser. The icon shows
   the mode a click leads to (a moon in light mode, a sun in dark mode).
+- **Language.** A button next to it (`_templates/language-toggle.html`,
+  `_static/js/language-toggle.js`) opens the same page, at the same section, in the other language;
+  it shows the language a click leads to (`FR` on the English site, `EN` on the French one).
 - **Resizable columns.** `_static/js/resizable-sidebars.js` adds a handle between each sidebar and the
   page (drag, double-click to reset, arrow keys when focused); the width is kept in the reader's
   browser. It only acts where the sidebars are columns (from 960 px wide for the left one, 1200 px for
@@ -189,7 +194,41 @@ to the matching page.
 `gmsh`, `cupy` and `threadpoolctl` are not installed in the documentation environment: `conf.py`
 mocks them so that the modules importing them can still be read.
 
+(translations)=
+## Translations
+
+The pages are written in English; the French site is built from the same sources with Sphinx's
+gettext translation, into the `fr/` folder of the English site. The translations are in
+`documentation/locale/fr/LC_MESSAGES/`, one `.po` file per page, in which every paragraph, heading,
+list item, table cell and caption of the page (a *message*) is followed by its French text. Code
+blocks, equations on their own line and figures are not translated: they are the same on both sites.
+
+After changing a page, run
+
+```bash
+documentation/.venv/Scripts/python documentation/update_translations.py
+```
+
+It extracts the messages of every page, adds the new ones to the `.po` files with an empty
+translation, marks as *fuzzy* the ones whose English text changed (with the old translation kept as
+a starting point) and prints, per page, how many messages are translated, fuzzy or still to do. The
+French site shows a message in English as long as it is untranslated or fuzzy: translate it, remove
+the `#, fuzzy` line, and build.
+
+In a translation, keep every role target, reference and inline equation exactly as in the English
+text (`` {doc}`...` ``, `` {eq}`...` ``, `` {footcite:p}`...` ``, `$...$`); only the visible text of a
+link may change. The build warns, hence fails, when a translation has a different number of
+cross-references than the English text.
+
+The two HTML blocks of the landing page are not messages: they are kept in `source/_html/` as
+`hero.en.html` / `hero.fr.html` and `pipeline.en.html` / `pipeline.fr.html`, and `index.md` picks
+one with `{only} lang_fr` / `{only} not lang_fr`.
+
+The docstrings of the API reference stay in English, the language of the code; only the titles and
+introductions of the API pages are translated.
+
 ## Publication
 
-`.github/workflows/docs.yml` builds the site with `-W` on every push and pull request that touches
-`documentation/` or `solver/`. On the `main` branch it also publishes the result to GitHub Pages.
+`.github/workflows/docs.yml` builds the English and French sites with `-W` on every push and pull
+request that touches `documentation/` or `solver/`. On the `main` branch it also publishes the result
+to GitHub Pages.

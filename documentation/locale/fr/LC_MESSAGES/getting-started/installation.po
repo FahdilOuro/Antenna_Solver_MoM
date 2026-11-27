@@ -1,0 +1,148 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2025-2026, FahdilOuro (MIT License)
+# This file is distributed under the same license as the Antenna Solver MoM package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Antenna Solver MoM 1.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-27 12:49+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: fr\n"
+"Language-Team: fr <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "Installation"
+msgstr "Installation"
+
+#, python-brace-format
+msgid "{bdg-info}`Draft` Checked on 2026-11-11 by a fresh install in a new virtual environment (Python 3.12, Windows 11, no GPU), at solver commit `4282bf8`. Awaiting review."
+msgstr "{bdg-info}`Brouillon` Vérifié le 2026-11-11 par une installation neuve dans un nouvel environnement virtuel (Python 3.12, Windows 11, sans GPU), au commit du solveur `4282bf8`. En attente de relecture."
+
+msgid "The solver is a Python package, `solver`, installed from a clone of the repository. It needs Python 3.12; a new virtual environment with its dependencies takes about 750 MB on disk. A GPU is optional."
+msgstr "Le solveur est un paquet Python, `solver`, installé à partir d'un clone du dépôt. Il demande Python 3.12 ; un nouvel environnement virtuel avec ses dépendances occupe environ 750 Mo sur le disque. Un GPU est facultatif."
+
+msgid "Install"
+msgstr "Installer"
+
+msgid "With [Conda](https://docs.conda.io/) (as the developers do):"
+msgstr "Avec [Conda](https://docs.conda.io/) (comme le font les développeurs) :"
+
+msgid "Or with a plain virtual environment, from any Python 3.12:"
+msgstr "Ou avec un simple environnement virtuel, à partir de n'importe quel Python 3.12 :"
+
+msgid "The last line installs the `solver` package itself in *editable* mode: `import solver` then works from any folder (the example notebooks, which live in subfolders, need it), and changes to the code in the repository take effect without reinstalling. On the checking machine the two `pip` commands took about two minutes."
+msgstr "La dernière ligne installe le paquet `solver` lui-même en mode *éditable* : `import solver` fonctionne alors depuis n'importe quel dossier (les notebooks d'exemple, rangés dans des sous-dossiers, en ont besoin), et les modifications du code du dépôt sont prises en compte sans réinstallation. Sur la machine de vérification, les deux commandes `pip` ont pris environ deux minutes."
+
+#, python-brace-format
+msgid "`requirements.txt` includes Jupyter (`notebook`), to run the example notebooks of `solver/antenna_simulation/` and the {doc}`first-simulation`: start it with `jupyter notebook` from the folder you want to work in."
+msgstr "`requirements.txt` comprend Jupyter (`notebook`), pour exécuter les notebooks d'exemple de `solver/antenna_simulation/` et la {doc}`first-simulation` : lancez-le avec `jupyter notebook` depuis le dossier dans lequel vous voulez travailler."
+
+msgid "What is installed"
+msgstr "Ce qui est installé"
+
+msgid "Package"
+msgstr "Paquet"
+
+msgid "Used for"
+msgstr "Utilisé pour"
+
+msgid "`numpy`, `scipy`"
+msgstr "`numpy`, `scipy`"
+
+msgid "everything numerical: assembly, linear algebra, quadrature, optimisation"
+msgstr "tout le calcul numérique : assemblage, algèbre linéaire, quadrature, optimisation"
+
+msgid "`gmsh`"
+msgstr "`gmsh`"
+
+msgid "drawing geometries and meshing them (`solver/utils/mesh/gmsh_function.py`)"
+msgstr "dessiner les géométries et les mailler (`solver/utils/mesh/gmsh_function.py`)"
+
+msgid "`plotly`, `kaleido`"
+msgstr "`plotly`, `kaleido`"
+
+msgid "interactive 3D views (surface currents, patterns); `kaleido` exports them as images (`save_image=True`, rotating GIFs). To do so, `kaleido` 1.x drives a Chromium-based browser installed on the machine (Chrome, Chromium, Edge, Brave or Vivaldi) and raises `ChromeNotFoundError` if it finds none"
+msgstr "les vues 3D interactives (courants de surface, diagrammes) ; `kaleido` les exporte en images (`save_image=True`, GIF en rotation). Pour cela, `kaleido` 1.x pilote un navigateur basé sur Chromium installé sur la machine (Chrome, Chromium, Edge, Brave ou Vivaldi) et lève `ChromeNotFoundError` s'il n'en trouve aucun"
+
+msgid "`matplotlib`"
+msgstr "`matplotlib`"
+
+msgid "2D plots: polar cuts, sweeps, Smith chart, CMA plots"
+msgstr "les tracés 2D : coupes polaires, balayages, abaque de Smith, tracés de CMA"
+
+msgid "`scikit-learn`"
+msgstr "`scikit-learn`"
+
+msgid "the Bayesian outer loop of the optimisation module (`solver/optim/outer.py`)"
+msgstr "la boucle externe bayésienne du module d'optimisation (`solver/optim/outer.py`)"
+
+msgid "`notebook`"
+msgstr "`notebook`"
+
+msgid "Jupyter, for the example notebooks"
+msgstr "Jupyter, pour les notebooks d'exemple"
+
+msgid "`pytest`"
+msgstr "`pytest`"
+
+msgid "the test suite"
+msgstr "la suite de tests"
+
+msgid "`numba`, `scikit-rf`"
+msgstr "`numba`, `scikit-rf`"
+
+msgid "listed for planned work; no code of the solver imports them at the moment"
+msgstr "listés pour des travaux prévus ; aucun code du solveur ne les importe pour l'instant"
+
+msgid "Optional, not in `requirements.txt`:"
+msgstr "Facultatifs, absents de `requirements.txt` :"
+
+#, python-brace-format
+msgid "**CuPy**, for the GPU assembly of the impedance matrix (see {doc}`../user-guide/gpu`). Install the wheel that matches the CUDA version of your driver (shown by `nvidia-smi`), for example `pip install cupy-cuda12x`. Without it, or without a usable NVIDIA GPU, everything runs on the CPU."
+msgstr "**CuPy**, pour l'assemblage de la matrice d'impédance sur GPU (voir {doc}`../user-guide/gpu`). Installez la roue (*wheel*) qui correspond à la version CUDA de votre pilote (affichée par `nvidia-smi`), par exemple `pip install cupy-cuda12x`. Sans CuPy, ou sans GPU NVIDIA utilisable, tout s'exécute sur le CPU."
+
+msgid "**threadpoolctl**, used by the optimisation loops to run the BLAS on one thread (`solver/optim/threads.py`); without it they work and print a warning once."
+msgstr "**threadpoolctl**, utilisé par les boucles d'optimisation pour faire tourner les BLAS sur un seul thread (`solver/optim/threads.py`) ; sans lui, elles fonctionnent et affichent un avertissement une fois."
+
+msgid "Check the installation"
+msgstr "Vérifier l'installation"
+
+msgid "The first line prints the compute backend the solver found: `GPU (NVIDIA ..., CuPy ...)`, or `CPU (no usable CUDA GPU detected: ...)` followed by the reason. The second runs the test suite (a few minutes; meshes are built inside the tests, no data files needed). On the fresh install of 2026-11-11, without CuPy, 218 tests passed and 2 were skipped."
+msgstr "La première ligne affiche le moteur de calcul trouvé par le solveur : `GPU (NVIDIA ..., CuPy ...)`, ou `CPU (no usable CUDA GPU detected: ...)` suivi de la raison. La seconde lance la suite de tests (quelques minutes ; les maillages sont construits dans les tests, aucun fichier de données n'est nécessaire). Sur l'installation neuve du 2026-11-11, sans CuPy, 218 tests sont passés et 2 ont été ignorés."
+
+msgid "Platforms"
+msgstr "Plateformes"
+
+msgid "The solver is developed and tested on Windows 11. Nothing in it is specific to Windows, but no other platform has been tested by the maintainers."
+msgstr "Le solveur est développé et testé sous Windows 11. Rien n'y est propre à Windows, mais aucune autre plateforme n'a été testée par les mainteneurs."
+
+msgid "**Long paths on Windows.** Windows limits file paths to 260 characters unless long-path support is enabled, and some files of JupyterLab (installed with `notebook`) are deep. With an environment created in a deeply nested folder, `pip install -r requirements.txt` then stops with `OSError: [Errno 2] No such file or directory` and a hint about long paths; this happened on the checking machine with a virtual environment in a temporary folder. Create the environment in a short path (the Conda default, or `.venv` in the clone), or enable long-path support as the hint explains."
+msgstr "**Chemins longs sous Windows.** Windows limite les chemins de fichiers à 260 caractères tant que la prise en charge des chemins longs n'est pas activée, et certains fichiers de JupyterLab (installé avec `notebook`) sont profonds. Avec un environnement créé dans un dossier très imbriqué, `pip install -r requirements.txt` s'arrête alors avec `OSError: [Errno 2] No such file or directory` et une indication sur les chemins longs ; c'est arrivé sur la machine de vérification avec un environnement virtuel dans un dossier temporaire. Créez l'environnement dans un chemin court (l'emplacement par défaut de Conda, ou `.venv` dans le clone), ou activez la prise en charge des chemins longs comme l'indique le message."
+
+#, python-brace-format
+msgid "On a Windows console with a legacy code page, printing some results can fail with a `UnicodeEncodeError` on Greek letters (λ, Ω); running Python with `-X utf8`, or setting the environment variable `PYTHONUTF8=1`, avoids it (see {doc}`../user-guide/troubleshooting`)."
+msgstr "Dans une console Windows utilisant une ancienne page de codes, l'affichage de certains résultats peut échouer avec une `UnicodeEncodeError` sur les lettres grecques (λ, Ω) ; lancer Python avec `-X utf8`, ou définir la variable d'environnement `PYTHONUTF8=1`, l'évite (voir {doc}`../user-guide/troubleshooting`)."
+
+msgid "Next"
+msgstr "Ensuite"
+
+msgid "First simulation"
+msgstr "Première simulation"
+
+msgid "A half-wave dipole in four steps"
+msgstr "Un dipôle demi-onde en quatre étapes"
+
+msgid "GPU"
+msgstr "GPU"
+
+msgid "Installing CuPy and choosing `use_gpu`"
+msgstr "Installer CuPy et choisir `use_gpu`"
+

@@ -1,0 +1,43 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2025-2026, FahdilOuro (MIT License)
+# This file is distributed under the same license as the Antenna Solver MoM package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Antenna Solver MoM 1.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-27 12:49+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: fr\n"
+"Language-Team: fr <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "GPU acceleration"
+msgstr "Accélération GPU"
+
+#, python-brace-format
+msgid "{bdg-secondary-line}`Planned` Outline of a future page."
+msgstr "{bdg-secondary-line}`Prévu` Plan d'une future page."
+
+msgid "**This page will cover**"
+msgstr "**Cette page traitera de**"
+
+msgid "Installing CuPy for your CUDA version, and how the solver detects it (`solver/utils/impedance/compute_backend.py`)."
+msgstr "L'installation de CuPy pour votre version de CUDA, et la façon dont le solveur la détecte (`solver/utils/impedance/compute_backend.py`)."
+
+msgid "The `use_gpu` argument: `None` (automatic, GPU only above `DEFAULT_GPU_EDGE_THRESHOLD = 100` edges), `True`, `False`."
+msgstr "L'argument `use_gpu` : `None` (automatique, GPU seulement au-delà de `DEFAULT_GPU_EDGE_THRESHOLD = 100` arêtes), `True`, `False`."
+
+msgid "The memory check before a GPU assembly, and why a CUDA failure during a run raises an explicit error instead of silently falling back to the CPU."
+msgstr "La vérification de la mémoire avant un assemblage sur GPU, et pourquoi un échec CUDA en cours d'exécution lève une erreur explicite au lieu de basculer silencieusement sur le CPU."
+
+msgid "Expected speed-ups, measured on the development machine."
+msgstr "Les accélérations attendues, mesurées sur la machine de développement."
+

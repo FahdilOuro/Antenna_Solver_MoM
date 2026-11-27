@@ -41,6 +41,23 @@ extensions = [
     "sphinxcontrib.bibtex",      # citations from references.bib
 ]
 
+# -- Languages -------------------------------------------------------------
+# The pages are written in English. The French site is built from the same
+# sources with the translations of documentation/locale/fr/LC_MESSAGES/ (one
+# gettext .po file per page), into the fr/ folder of the English site:
+#   python -m sphinx -b html -D language=fr documentation/source documentation/_build/html/fr
+# A paragraph with no translation, or whose English text changed since it was
+# translated, is shown in English. documentation/update_translations.py brings
+# the .po files up to date with the pages (see documentation/README.md).
+language = "en"
+locale_dirs = ["../locale/"]
+gettext_compact = False          # one .po file per page
+gettext_location = False         # no line numbers in the .po files: smaller diffs
+gettext_uuid = False
+# The HTML blocks of the landing page are not paragraphs that gettext can
+# translate: they are kept in source/_html/<name>.<language>.html and chosen
+# with {only} lang_fr / {only} not lang_fr (the tag is set in _localise below).
+
 source_suffix = {".md": "markdown", ".rst": "restructuredtext"}
 root_doc = "index"
 # _static/ and _logos/ hold assets (and the font README), not pages.
@@ -184,7 +201,22 @@ def _copy_plotly_js(app, exception):
     shutil.copyfile(source, target)
 
 
+def _localise(app, config):
+    """Labels that conf.py sets explicitly, in the language of the build."""
+    app.tags.add(f"lang_{config.language}")
+    if config.language == "fr":
+        # The French section titles are longer: one fewer before "More".
+        config.html_theme_options["header_links_before_dropdown"] = 5
+        config.html_theme_options["header_dropdown_text"] = "Plus"
+        config.numfig_format = {"figure": "Figure %s", "table": "Tableau %s",
+                                "code-block": "Code %s"}
+        config.math_eqref_format = "éq. ({number})"
+        config.html_theme_options["logo"]["alt_text"] = "Antenna Solver MoM - accueil"
+
+
 def setup(app):
+    # -D language=fr is applied after conf.py has run: adapt the labels then.
+    app.connect("config-inited", _localise)
     # After napoleon (priority 500), so the NumPy conversion is what gets checked.
     app.connect("autodoc-process-docstring", _docstring_verbatim_fallback, priority=600)
     # plotly.js for the interactive figures (see _static/js/live-figures.js).
@@ -198,7 +230,7 @@ html_static_path = ["_static"]
 html_css_files = ["css/custom.css"]
 # Drag handles to resize the left and right columns (width remembered per browser),
 # and the one-click light/dark switch (_templates/theme-toggle.html).
-html_js_files = ["js/resizable-sidebars.js", "js/theme-toggle.js",
+html_js_files = ["js/resizable-sidebars.js", "js/theme-toggle.js", "js/language-toggle.js",
                  # moves interactive Plotly views into their figures (see the file header)
                  "js/live-figures.js"]
 # The logos live outside _static/: Sphinx and the theme copy them there themselves.
@@ -218,9 +250,10 @@ html_theme_options = {
     ],
     "navbar_align": "left",
     "header_links_before_dropdown": 6,
+    # language-toggle: the same page in the other language (English / French).
     # theme-toggle: one click switches light/dark, starting from the system mode
     # (replaces the theme's three-entry "theme-switcher" dropdown).
-    "navbar_end": ["theme-toggle", "navbar-icon-links"],
+    "navbar_end": ["language-toggle", "theme-toggle", "navbar-icon-links"],
     "navbar_persistent": ["search-button"],
     "show_toc_level": 2,
     "show_nav_level": 1,

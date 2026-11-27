@@ -1,0 +1,321 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2025-2026, FahdilOuro (MIT License)
+# This file is distributed under the same license as the Antenna Solver MoM package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Antenna Solver MoM 1.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-27 13:02+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: fr\n"
+"Language-Team: fr <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "Excitations and input impedance"
+msgstr "Excitations et impédance d'entrée"
+
+#, python-brace-format
+msgid "{bdg-info}`Draft` Written from `solver/utils/ports/enhanced_gap.py`, `solver/utils/ports/core.py`, `solver/rwg/rwg4.py`, `solver/rwg/rwg3.py` and `solver/utils/mesh/gmsh_function.py` at commit `72fb8c6`. Awaiting review."
+msgstr "{bdg-info}`Brouillon` Rédigé à partir de `solver/utils/ports/enhanced_gap.py`, `solver/utils/ports/core.py`, `solver/rwg/rwg4.py`, `solver/rwg/rwg3.py` et `solver/utils/mesh/gmsh_function.py` au commit `72fb8c6`. En attente de relecture."
+
+#, python-brace-format
+msgid "The right-hand side $V$ of $Z\\,I = V$ is the incident field tested by the RWG functions, $V_m = \\int_S \\mathbf f_m\\cdot\\mathbf E^i\\,dS$ ({eq}`eq-vm`). This page describes the field model of the enhanced gap source, how the input impedance and power of a port are read from the solution, the incident plane wave, and lumped loads that modify $Z$. The ports themselves (the three port models and their common framework) are on {doc}`ports`."
+msgstr "Le second membre $V$ de $Z\\,I = V$ est le champ incident testé par les fonctions RWG, $V_m = \\int_S \\mathbf f_m\\cdot\\mathbf E^i\\,dS$ ({eq}`eq-vm`). Cette page décrit le modèle de champ de la source à gap amélioré, la façon dont l'impédance et la puissance d'entrée d'un port sont lues dans la solution, l'onde plane incidente, et les charges localisées qui modifient $Z$. Les ports eux-mêmes (les trois modèles de port et leur cadre commun) sont sur {doc}`ports`."
+
+msgid "The idea"
+msgstr "L'idée"
+
+#, python-brace-format
+msgid "A real antenna is fed by a transmission line connected across a small gap. The MoM model replaces the line by a voltage imposed across that gap: a strong field confined to a narrow band of the surface. Everything that follows (input impedance, reflection, efficiency) depends on how that band is modelled, so the feed model matters as much as the impedance matrix for port quantities, while the radiation pattern is much less sensitive to it {footcite:p}`ding2013`."
+msgstr "Une antenne réelle est alimentée par une ligne de transmission connectée à travers un petit gap. Le modèle MoM remplace la ligne par une tension imposée à travers ce gap : un champ intense confiné dans une bande étroite de la surface. Tout ce qui suit (impédance d'entrée, réflexion, rendement) dépend de la façon dont cette bande est modélisée : le modèle d'alimentation compte donc autant que la matrice d'impédance pour les grandeurs de port, alors que le diagramme de rayonnement y est beaucoup moins sensible {footcite:p}`ding2013`."
+
+msgid "The gap source"
+msgstr "La source à gap"
+
+msgid "Model"
+msgstr "Modèle"
+
+#, python-brace-format
+msgid "The solver implements the **enhanced gap source** of {footcite:t}`ding2013`. Instead of a delta function on a single \"feeding edge\" (the model of {footcite:t}`makarov2001`, which ignores the gap width and makes the result depend on which edge is chosen), the impressed field is uniform over a gap of width $W$ along the feed direction $\\hat{\\mathbf e}$:"
+msgstr "Le solveur implémente la **source à gap amélioré** (*enhanced gap source*) de {footcite:t}`ding2013`. Au lieu d'une fonction delta sur une seule « arête d'alimentation » (le modèle de {footcite:t}`makarov2001`, qui ignore la largeur du gap et rend le résultat dépendant de l'arête choisie), le champ imposé est uniforme sur un gap de largeur $W$ selon la direction d'alimentation $\\hat{\\mathbf e}$ :"
+
+#, python-brace-format
+msgid ""
+"\\mathbf E^i = \\frac{V}{W}\\,\\hat{\\mathbf e}\\quad\\text{in the gap},\n"
+"\\qquad\n"
+"\\mathbf E^i = \\mathbf 0\\quad\\text{elsewhere},"
+msgstr ""
+"\\mathbf E^i = \\frac{V}{W}\\,\\hat{\\mathbf e}\\quad\\text{in the gap},\n"
+"\\qquad\n"
+"\\mathbf E^i = \\mathbf 0\\quad\\text{elsewhere},"
+
+#, python-brace-format
+msgid "and **every** RWG function with a triangle in the gap is fed, not only one. Testing {eq}`eq-gap-field` with $\\mathbf f_m$ and one point per triangle (the centroid) gives eq. (7) of the paper:"
+msgstr "et **toutes** les fonctions RWG dont un triangle est dans le gap sont alimentées, et pas une seule. Tester {eq}`eq-gap-field` avec $\\mathbf f_m$ et un point par triangle (le centroïde) donne l'éq. (7) de l'article :"
+
+#, python-brace-format
+msgid ""
+"V_m = \\frac{\\ell_m V}{2W}\\Big[\\chi_m^+\\,\\boldsymbol\\rho_m^{c+}\\cdot\\hat{\\mathbf e}\n"
+"+ \\chi_m^-\\,\\boldsymbol\\rho_m^{c-}\\cdot\\hat{\\mathbf e}\\Big],"
+msgstr ""
+"V_m = \\frac{\\ell_m V}{2W}\\Big[\\chi_m^+\\,\\boldsymbol\\rho_m^{c+}\\cdot\\hat{\\mathbf e}\n"
+"+ \\chi_m^-\\,\\boldsymbol\\rho_m^{c-}\\cdot\\hat{\\mathbf e}\\Big],"
+
+#, python-brace-format
+msgid "where $\\chi_m^\\pm = 1$ if the centroid of $T_m^\\pm$ is in the gap and 0 otherwise, and $\\boldsymbol\\rho_m^{c\\pm}$ are the centroid vectors of {doc}`rwg-basis-functions`. Several ports can be fed together, each with its own complex voltage: their contributions to $V$ add up ({doc}`ports`)."
+msgstr "où $\\chi_m^\\pm = 1$ si le centroïde de $T_m^\\pm$ est dans le gap et 0 sinon, et où $\\boldsymbol\\rho_m^{c\\pm}$ sont les vecteurs centroïdes de {doc}`rwg-basis-functions`. Plusieurs ports peuvent être alimentés ensemble, chacun avec sa propre tension complexe : leurs contributions à $V$ s'additionnent ({doc}`ports`)."
+
+msgid "Triangles cut by the gap: exact integration"
+msgstr "Triangles coupés par le gap : intégration exacte"
+
+#, python-brace-format
+msgid "{eq}`eq-gap-vm` counts a triangle **entirely or not at all**, according to where its centroid falls. That is exact when the edges of the gap are lines of the mesh, as on the meshes of the paper, where the gap is meshed on purpose. A mesher such as gmsh usually lets the gap edges cut through triangles; each of them is then fed in full or not at all, and the voltage actually applied jumps from one mesh to the next."
+msgstr "{eq}`eq-gap-vm` compte un triangle **entièrement ou pas du tout**, selon la position de son centroïde. C'est exact quand les bords du gap sont des lignes du maillage, comme sur les maillages de l'article, où le gap est maillé exprès. Un mailleur comme gmsh laisse en général les bords du gap traverser des triangles ; chacun d'eux est alors alimenté entièrement ou pas du tout, et la tension réellement appliquée saute d'un maillage à l'autre."
+
+msgid "The solver integrates {eq}`eq-gap-field` exactly instead. $\\mathbf f_m$ is linear on a triangle and $\\mathbf E^i$ is constant in the gap, so the integral over the part of $T_m^\\pm$ inside the gap, of area $A_m^{\\pm,\\mathrm{in}}$ and centroid $\\mathbf r_m^{\\pm,\\mathrm{in}}$, is exact with that one point:"
+msgstr "Le solveur intègre plutôt {eq}`eq-gap-field` exactement. $\\mathbf f_m$ est linéaire sur un triangle et $\\mathbf E^i$ est constant dans le gap, donc l'intégrale sur la partie de $T_m^\\pm$ située dans le gap, d'aire $A_m^{\\pm,\\mathrm{in}}$ et de centroïde $\\mathbf r_m^{\\pm,\\mathrm{in}}$, est exacte avec ce seul point :"
+
+msgid ""
+"V_m = \\frac{\\ell_m V}{2W}\\left[\n"
+"\\frac{A_m^{+,\\mathrm{in}}}{A_m^+}\\Big(\\boldsymbol\\rho_m^{c+} + \\mathbf r_m^{+,\\mathrm{in}} - \\mathbf r_m^{c+}\\Big)\n"
+"+ \\frac{A_m^{-,\\mathrm{in}}}{A_m^-}\\Big(\\boldsymbol\\rho_m^{c-} - \\mathbf r_m^{-,\\mathrm{in}} + \\mathbf r_m^{c-}\\Big)\n"
+"\\right]\\cdot\\hat{\\mathbf e} ."
+msgstr ""
+"V_m = \\frac{\\ell_m V}{2W}\\left[\n"
+"\\frac{A_m^{+,\\mathrm{in}}}{A_m^+}\\Big(\\boldsymbol\\rho_m^{c+} + \\mathbf r_m^{+,\\mathrm{in}} - \\mathbf r_m^{c+}\\Big)\n"
+"+ \\frac{A_m^{-,\\mathrm{in}}}{A_m^-}\\Big(\\boldsymbol\\rho_m^{c-} - \\mathbf r_m^{-,\\mathrm{in}} + \\mathbf r_m^{c-}\\Big)\n"
+"\\right]\\cdot\\hat{\\mathbf e} ."
+
+#, python-brace-format
+msgid "The 0-or-1 of $\\chi_m^\\pm$ becomes the **fraction of the triangle that lies in the gap**, and $\\boldsymbol\\rho$ is taken at the centroid of that fraction. For a triangle entirely in the gap the fraction is 1 and the two centroids coincide: this is exactly {eq}`eq-gap-vm`."
+msgstr "Le 0 ou 1 de $\\chi_m^\\pm$ devient la **fraction du triangle située dans le gap**, et $\\boldsymbol\\rho$ est pris au centroïde de cette fraction. Pour un triangle entièrement dans le gap, la fraction vaut 1 et les deux centroïdes coïncident : on retrouve exactement {eq}`eq-gap-vm`."
+
+#, python-brace-format
+msgid "**What it changes, in short:** the voltage applied by the gap no longer depends on where the mesh happens to cut the gap. When every triangle of the gap lies wholly inside the window (gap edges on mesh lines, and a window that spans the conductor across) nothing changes; otherwise the input impedance stops jumping from one mesh to the next and converges as the mesh is refined (a gmsh dipole whose gap edges cut through triangles gave 80, 182, 77 and 63 Ω at λ/20, λ/30, λ/60 and λ/120 with the former rule; it gives 71.4, 71.8, 72.7 and 73.0 Ω, against 71.6, 71.9, 72.7 and 73.0 Ω with the gap drawn as its own surface, see {doc}`../user-guide/mesh-size`)."
+msgstr "**Ce que cela change, en bref :** la tension appliquée par le gap ne dépend plus de l'endroit où le maillage coupe le gap. Quand chaque triangle du gap est entièrement dans la fenêtre (bords du gap sur des lignes du maillage, et fenêtre couvrant toute la largeur du conducteur), rien ne change ; sinon, l'impédance d'entrée cesse de sauter d'un maillage à l'autre et converge quand le maillage est raffiné (un dipôle maillé par gmsh dont les bords du gap traversent des triangles donnait 80, 182, 77 et 63 Ω à λ/20, λ/30, λ/60 et λ/120 avec l'ancienne règle ; il donne 71.4, 71.8, 72.7 et 73.0 Ω, contre 71.6, 71.9, 72.7 et 73.0 Ω avec le gap dessiné comme une surface à part, voir {doc}`../user-guide/mesh-size`)."
+
+#, python-brace-format
+msgid "The enhanced gap of the solver (`EnhancedGap`, placed by `ports.enhanced_gap_port`) always uses {eq}`eq-gap-vm-exact`, since commit `52b5eb6`. The one-point rule {eq}`eq-gap-vm` was removed with `multiple_gap_sources`; the documentation notebooks re-implement it only to show the difference. `test/test_gap_source_partial.py` checks {eq}`eq-gap-vm-exact` against an independent Monte-Carlo integration of {eq}`eq-gap-field`."
+msgstr "Le gap amélioré du solveur (`EnhancedGap`, placé par `ports.enhanced_gap_port`) utilise toujours {eq}`eq-gap-vm-exact`, depuis le commit `52b5eb6`. La règle à un point {eq}`eq-gap-vm` a été supprimée avec `multiple_gap_sources` ; les notebooks de la documentation ne la réimplémentent que pour montrer la différence. `test/test_gap_source_partial.py` vérifie {eq}`eq-gap-vm-exact` par rapport à une intégration de Monte-Carlo indépendante de {eq}`eq-gap-field`."
+
+msgid "The window: a cube, not a band"
+msgstr "La fenêtre : un cube, pas une bande"
+
+#, python-brace-format
+msgid "In the paper, \"in the gap\" means a band $|z - z_\\mathrm{feed}| \\le W/2$ along the feed direction, across the whole conductor. **The solver uses a cube of side $W$ centred on the feed point**: the part of a triangle that is in the gap is the part within $W/2$ of the feed point on all three coordinates."
+msgstr "Dans l'article, « dans le gap » désigne une bande $|z - z_\\mathrm{feed}| \\le W/2$ selon la direction d'alimentation, sur toute la largeur du conducteur. **Le solveur utilise un cube de côté $W$ centré sur le point d'alimentation** : la partie d'un triangle qui est dans le gap est celle qui se trouve à moins de $W/2$ du point d'alimentation sur les trois coordonnées."
+
+msgid "This was a deliberate change, documented in the code and pinned by `test/test_gap_source.py`. At a junction between surfaces, such as a monopole standing on a ground plate, the band also catches distant triangles that merely share the feed coordinate: on one monopole mesh it excited 198 of 296 edges, most of the ground plate. The cube keeps the feed local."
+msgstr "C'est un changement délibéré, documenté dans le code et verrouillé par `test/test_gap_source.py`. À une jonction entre surfaces, comme un monopôle dressé sur une plaque de masse, la bande attrape aussi des triangles éloignés qui partagent simplement la coordonnée de l'alimentation : sur un maillage de monopôle, elle excitait 198 des 296 arêtes, l'essentiel de la plaque de masse. Le cube garde l'alimentation locale."
+
+#, python-brace-format
+msgid "The price is the opposite case: **on a conductor wider than $W$, the cube covers only the middle of the gap** ({numref}`fig-exc-window`), and only that part is fed. Cells near the edges of the conductor are not fed at all, and a cell that spans the whole width is fed in proportion to its part inside the cube. Either way the applied voltage, and the input impedance, are wrong: on a 40 mm strip with a 30 mm gap, the input resistance goes from 140 Ω to 1.2 Ω as the strip is divided into 1 to 8 cells across ({doc}`../user-guide/mesh-size`, {numref}`fig-ports-warning`). `enhanced_gap_port` emits a `GapSourceWarning` in that case: a triangle of the gap that reaches beyond the cube across the conductor, on a surface containing the feed direction, next to a fed triangle. Surfaces perpendicular to the feed direction, such as the ground plate under a monopole, are not flagged. `GapSourceError` is raised only when no part of any triangle is in the cube."
+msgstr "Le prix à payer est le cas inverse : **sur un conducteur plus large que $W$, le cube ne couvre que le milieu du gap** ({numref}`fig-exc-window`), et seule cette partie est alimentée. Les mailles proches des bords du conducteur ne sont pas alimentées du tout, et une maille qui couvre toute la largeur est alimentée en proportion de sa partie située dans le cube. Dans les deux cas, la tension appliquée, et l'impédance d'entrée, sont fausses : sur un ruban de 40 mm avec un gap de 30 mm, la résistance d'entrée passe de 140 Ω à 1.2 Ω quand le ruban est divisé en 1 à 8 mailles dans la largeur ({doc}`../user-guide/mesh-size`, {numref}`fig-ports-warning`). `enhanced_gap_port` émet dans ce cas un `GapSourceWarning` : un triangle du gap qui dépasse du cube dans la largeur du conducteur, sur une surface contenant la direction d'alimentation, à côté d'un triangle alimenté. Les surfaces perpendiculaires à la direction d'alimentation, comme la plaque de masse sous un monopôle, ne sont pas signalées. `GapSourceError` n'est levée que lorsqu'aucune partie d'aucun triangle n'est dans le cube."
+
+msgid "Close-up of a strip mesh around the feed. A light band marks the gap across the strip, a smaller dashed square in its middle marks the solver's window, and the part of the triangles inside the square is shaded. The edges of the gap are drawn in blue with their excitation values in millivolts."
+msgstr "Vue rapprochée d'un maillage de ruban autour de l'alimentation. Une bande claire marque le gap en travers du ruban, un carré en tirets plus petit en son milieu marque la fenêtre du solveur, et la partie des triangles située dans le carré est ombrée. Les arêtes du gap sont tracées en bleu avec leurs valeurs d'excitation en millivolts."
+
+#, python-brace-format
+msgid "The gap of a 5 cm strip, $W$ = 25 mm, with one cell across the width (44 triangles). Light band: the gap as defined by Ding et al.; dashed square: the window of the solver, half as wide as the strip; shaded: the part of the triangles inside it, the only part that is fed. The five RWG edges of the gap get $V_m$ = +4.6, −3.5, +9.1, −3.5, +4.6 mV for $V$ = 1 V (the sign of the diagonals follows their orientation), and `GapSourceWarning` is emitted. The two long diagonals marked +0.0 belong to triangles that only touch the window (a rounding-size fraction, see {doc}`ports`). [Generated by `documentation/figure_notebooks/theory_excitations.ipynb` on solver commit `72fb8c6`. Click to enlarge.]{.mom-provenance}"
+msgstr "Le gap d'un ruban de 5 cm, $W$ = 25 mm, avec une maille dans la largeur (44 triangles). Bande claire : le gap tel que le définissent Ding et al. ; carré en tirets : la fenêtre du solveur, deux fois moins large que le ruban ; partie ombrée : la partie des triangles située à l'intérieur, la seule qui soit alimentée. Les cinq arêtes RWG du gap reçoivent $V_m$ = +4.6, −3.5, +9.1, −3.5, +4.6 mV pour $V$ = 1 V (le signe des diagonales suit leur orientation), et `GapSourceWarning` est émis. Les deux longues diagonales marquées +0.0 appartiennent à des triangles qui ne font que toucher la fenêtre (une fraction de l'ordre de l'arrondi, voir {doc}`ports`). [Généré par `documentation/figure_notebooks/theory_excitations.ipynb` au commit du solveur `72fb8c6`. Cliquez pour agrandir.]{.mom-provenance}"
+
+msgid "Choosing the gap width"
+msgstr "Choisir la largeur du gap"
+
+msgid "`gmsh_function.mesh_and_gap_parameters(frequency, resolution=20, gap_fraction=0.15, n_edges_min=3)` proposes a mesh size and a gap width together: $W$ = `gap_fraction` × λ, a cell size of λ/`resolution`, reduced if needed so that at least `n_edges_min` cells fit in the gap. Its docstring gives the reasoning: keeping $W$ a fixed fraction of the wavelength, rather than tying it to the mesh, lets the input impedance converge as the mesh is refined. It warns when the cell falls below λ/100 or when $W$ exceeds 0.2 λ."
+msgstr "`gmsh_function.mesh_and_gap_parameters(frequency, resolution=20, gap_fraction=0.15, n_edges_min=3)` propose ensemble une taille de maillage et une largeur de gap : $W$ = `gap_fraction` × λ, une taille de maille de λ/`resolution`, réduite si besoin pour qu'au moins `n_edges_min` mailles tiennent dans le gap. Sa docstring donne le raisonnement : garder $W$ à une fraction fixe de la longueur d'onde, plutôt que de le lier au maillage, permet à l'impédance d'entrée de converger quand le maillage est raffiné. Elle émet un avertissement quand la maille passe sous λ/100 ou quand $W$ dépasse 0.2 λ."
+
+msgid "Input impedance and power of a port"
+msgstr "Impédance et puissance d'entrée d'un port"
+
+msgid "The complex power delivered by a gap, summed over the fed edges of its port, defines an input impedance:"
+msgstr "La puissance complexe fournie par un gap, sommée sur les arêtes alimentées de son port, définit une impédance d'entrée :"
+
+msgid ""
+"S_\\mathrm{port} = \\tfrac12\\sum_{m\\in\\text{port}} V_m I_m^*,\n"
+"\\qquad\n"
+"P_\\mathrm{in} = \\mathrm{Re}\\,S_\\mathrm{port},\n"
+"\\qquad\n"
+"Z_\\mathrm{in} = \\frac{|V|^2}{2\\,S_\\mathrm{port}^*}."
+msgstr ""
+"S_\\mathrm{port} = \\tfrac12\\sum_{m\\in\\text{port}} V_m I_m^*,\n"
+"\\qquad\n"
+"P_\\mathrm{in} = \\mathrm{Re}\\,S_\\mathrm{port},\n"
+"\\qquad\n"
+"Z_\\mathrm{in} = \\frac{|V|^2}{2\\,S_\\mathrm{port}^*}."
+
+#, python-brace-format
+msgid "This is the impedance that, driven by $V$, absorbs the same complex power; it was the definition of the former `rwg4.compute_port_results`. The solver now computes, for every port model, $Z_\\mathrm{in} = v/i$ with the port current $i = \\mathbf b^\\mathsf T I$ (`ports.port_results`), and the two are the same number, because the excitation of a port is a real vector times its voltage ({doc}`ports`, {eq}`eq-port-power-identity`). Both are consistent with the energy balance $P_\\mathrm{in} = \\tfrac12\\mathrm{Re}\\{V^\\mathsf T I^*\\}$ used for the efficiency."
+msgstr "C'est l'impédance qui, alimentée par $V$, absorbe la même puissance complexe ; c'était la définition de l'ancienne `rwg4.compute_port_results`. Le solveur calcule désormais, pour tous les modèles de port, $Z_\\mathrm{in} = v/i$ avec le courant du port $i = \\mathbf b^\\mathsf T I$ (`ports.port_results`), et les deux donnent le même nombre, parce que l'excitation d'un port est un vecteur réel multiplié par sa tension ({doc}`ports`, {eq}`eq-port-power-identity`). Les deux sont cohérentes avec le bilan d'énergie $P_\\mathrm{in} = \\tfrac12\\mathrm{Re}\\{V^\\mathsf T I^*\\}$ utilisé pour le rendement."
+
+msgid "The paper defines it differently, from the current across one edge of the gap: $Z = V/(I_m\\ell_m)$, its eq. (9). The two coincide when the gap model is **admissible** in the sense of the paper: the same current crosses every edge of the gap. On the validation case below, with the gap at least as wide as the strip, the current varies by 1.5 % to 2 % across the gap and the two definitions differ by less than 1 Ω."
+msgstr "L'article la définit autrement, à partir du courant qui traverse une arête du gap : $Z = V/(I_m\\ell_m)$, son éq. (9). Les deux coïncident quand le modèle de gap est **admissible** au sens de l'article : le même courant traverse chaque arête du gap. Sur le cas de validation ci-dessous, avec un gap au moins aussi large que le ruban, le courant varie de 1.5 % à 2 % dans le gap et les deux définitions diffèrent de moins de 1 Ω."
+
+#, python-brace-format
+msgid "The multi-port excitation (several gaps fed together) has a known open issue: the radiated power does not balance the input power (see {doc}`../validation/feature-status`). The paper treats a single gap; whether the gaps involved satisfy the admissible condition is one of the things to check."
+msgstr "L'excitation multiport (plusieurs gaps alimentés ensemble) a un problème connu non résolu : la puissance rayonnée n'équilibre pas la puissance d'entrée (voir {doc}`../validation/feature-status`). L'article traite un seul gap ; vérifier si les gaps concernés satisfont la condition d'admissibilité fait partie des points à examiner."
+
+msgid "Validation: the thin strip of Ding et al."
+msgstr "Validation : le ruban fin de Ding et al."
+
+#, python-brace-format
+msgid "{footcite:t}`ding2013` give the input impedance of a centre-fed strip (75 MHz, 2 m × 5 cm) for five gap widths and four or five mesh densities (their Table I). The solver was run on the same case with a structured mesh built to match their description: one cell across the width, the gap meshed with the 5 RWG edges of their Fig. 1, identical segments elsewhere, the same triangle counts."
+msgstr "{footcite:t}`ding2013` donnent l'impédance d'entrée d'un ruban alimenté au centre (75 MHz, 2 m × 5 cm) pour cinq largeurs de gap et quatre ou cinq densités de maillage (leur tableau I). Le solveur a été exécuté sur le même cas avec un maillage structuré construit d'après leur description : une maille dans la largeur, le gap maillé avec les 5 arêtes RWG de leur figure 1, des segments identiques ailleurs, les mêmes nombres de triangles."
+
+msgid "Resistance and reactance against number of triangles. Solver curves for gap widths of 100 and 50 millimetres lie within one or two ohms of the published squares on the finest meshes. The published values for 25, 12.5 and 6.25 millimetre gaps have no solver curve."
+msgstr "Résistance et réactance en fonction du nombre de triangles. Les courbes du solveur pour des largeurs de gap de 100 et 50 millimètres sont à un ou deux ohms des carrés publiés sur les maillages les plus fins. Les valeurs publiées pour les gaps de 25, 12.5 et 6.25 millimètres n'ont pas de courbe du solveur."
+
+#, python-brace-format
+msgid "Input impedance of the strip against the number of triangles. Solid lines: solver, $Z_\\mathrm{in} = v/\\mathbf b^\\mathsf T I$ as `radiation_algorithm` gives it (equal to {eq}`eq-port-power`); dashed: the same solution read with the paper's eq. (9); open squares: Ding et al., Table I, new model. On the finest mesh (164 triangles) the solver gives 89.3 + 48.3j and 90.4 + 47.3j Ω for $W$ = 100 and 50 mm, against 90 + 48j and 92 + 47j Ω. On the coarsest mesh the reactance is 5 to 6 Ω above the published values. For $W$ = 25, 12.5 and 6.25 mm, narrower than the strip, the solver warns (`GapSourceWarning`) and its values are far off this scale (see below): only the publication's squares are drawn. [Generated by `documentation/figure_notebooks/theory_excitations.ipynb` on solver commit `72fb8c6`; all values in `excitations.json`. Click to enlarge.]{.mom-provenance}"
+msgstr "Impédance d'entrée du ruban en fonction du nombre de triangles. Traits pleins : solveur, $Z_\\mathrm{in} = v/\\mathbf b^\\mathsf T I$ tel que le donne `radiation_algorithm` (égal à {eq}`eq-port-power`) ; tirets : la même solution lue avec l'éq. (9) de l'article ; carrés vides : Ding et al., tableau I, nouveau modèle. Sur le maillage le plus fin (164 triangles), le solveur donne 89.3 + 48.3j et 90.4 + 47.3j Ω pour $W$ = 100 et 50 mm, contre 90 + 48j et 92 + 47j Ω. Sur le maillage le plus grossier, la réactance est de 5 à 6 Ω au-dessus des valeurs publiées. Pour $W$ = 25, 12.5 et 6.25 mm, plus étroits que le ruban, le solveur émet un avertissement (`GapSourceWarning`) et ses valeurs sortent largement de cette échelle (voir plus bas) : seuls les carrés de la publication sont tracés. [Généré par `documentation/figure_notebooks/theory_excitations.ipynb` au commit du solveur `72fb8c6` ; toutes les valeurs dans `excitations.json`. Cliquez pour agrandir.]{.mom-provenance}"
+
+msgid "The meshes are of the same kind but not identical (the paper does not give them in full), so an agreement within 1–2 Ω on the fine meshes is what can be expected."
+msgstr "Les maillages sont du même type mais pas identiques (l'article ne les donne pas en entier) : un accord à 1–2 Ω près sur les maillages fins est ce que l'on peut attendre."
+
+#, python-brace-format
+msgid "**Gaps narrower than the strip.** With one cell across the 5 cm strip, the triangles of the gap span its whole width, and the cube of side $W < 5$ cm holds only the fraction $W/w$ of each of them. The excitation is reduced in that proportion, the current too, and $Z_\\mathrm{in} = v/\\mathbf b^\\mathsf T I$ grows as $(w/W)^2$: on 164 triangles, 365.4 + 186.6j, 1474.0 + 736.8j and 5935.4 + 2916.6j Ω for $W$ = 25, 12.5 and 6.25 mm, about 4, 16 and 64 times the published values (eq. (9) grows as $w/W$). Before the exact integration (commit `52b5eb6`), the one-point rule fed these triangles entirely when their centroids, at $|y|$ = 8.3 mm, were inside the cube: the 25 mm gap then gave 91.4 + 46.6j Ω, an agreement due to the coarse rule, and the narrower gaps raised `GapSourceError`. The paper's window is a band across the conductor, which the solver's cube reproduces only when $W$ is at least the width of the conductor ({doc}`../validation/feature-status`)."
+msgstr "**Gaps plus étroits que le ruban.** Avec une maille dans la largeur du ruban de 5 cm, les triangles du gap couvrent toute sa largeur, et le cube de côté $W < 5$ cm ne contient que la fraction $W/w$ de chacun d'eux. L'excitation est réduite dans cette proportion, le courant aussi, et $Z_\\mathrm{in} = v/\\mathbf b^\\mathsf T I$ croît comme $(w/W)^2$ : sur 164 triangles, 365.4 + 186.6j, 1474.0 + 736.8j et 5935.4 + 2916.6j Ω pour $W$ = 25, 12.5 et 6.25 mm, environ 4, 16 et 64 fois les valeurs publiées (l'éq. (9) croît comme $w/W$). Avant l'intégration exacte (commit `52b5eb6`), la règle à un point alimentait entièrement ces triangles quand leurs centroïdes, en $|y|$ = 8.3 mm, étaient dans le cube : le gap de 25 mm donnait alors 91.4 + 46.6j Ω, un accord dû à la grossièreté de la règle, et les gaps plus étroits levaient `GapSourceError`. La fenêtre de l'article est une bande en travers du conducteur, que le cube du solveur ne reproduit que lorsque $W$ est au moins égal à la largeur du conducteur ({doc}`../validation/feature-status`)."
+
+msgid "Plane-wave excitation"
+msgstr "Excitation par onde plane"
+
+msgid "For scattering, `rwg4.calculate_current_scattering` uses the incident plane wave $\\mathbf E^i = \\mathbf E_0\\,e^{-jk\\hat{\\mathbf k}\\cdot\\mathbf r}$ with the centroid rule {eq}`eq-vm-centroid`. `wave_incident_direction` is $\\hat{\\mathbf k}$ and `polarization` is $\\mathbf E_0$ (its magnitude is the amplitude in V/m). Neither is normalised by the code: pass a unit direction and a polarisation perpendicular to it."
+msgstr "Pour la diffraction, `rwg4.calculate_current_scattering` utilise l'onde plane incidente $\\mathbf E^i = \\mathbf E_0\\,e^{-jk\\hat{\\mathbf k}\\cdot\\mathbf r}$ avec la règle du centroïde {eq}`eq-vm-centroid`. `wave_incident_direction` est $\\hat{\\mathbf k}$ et `polarization` est $\\mathbf E_0$ (sa norme est l'amplitude en V/m). Aucun des deux n'est normalisé par le code : donnez une direction unitaire et une polarisation qui lui est perpendiculaire."
+
+msgid "Lumped loads"
+msgstr "Charges localisées"
+
+msgid "`rwg3.calculate_z_matrice_lumped_elements(..., LoadPoint, LoadValue, LoadDir)` places series R, L, C loads. For each load:"
+msgstr "`rwg3.calculate_z_matrice_lumped_elements(..., LoadPoint, LoadValue, LoadDir)` place des charges R, L, C en série. Pour chaque charge :"
+
+#, python-brace-format
+msgid "the impedance is $\\Delta Z = j\\omega L + 1/(j\\omega C) + R$ (`compute_lumped_impedance`). A value `None` or 0 for $L$ or $R$ means absent; `None` for $C$ means no capacitor (it is replaced by $10^{64}$ F, a short circuit); $C = 0$ is refused;"
+msgstr "l'impédance est $\\Delta Z = j\\omega L + 1/(j\\omega C) + R$ (`compute_lumped_impedance`). Une valeur `None` ou 0 pour $L$ ou $R$ signifie absent ; `None` pour $C$ signifie pas de condensateur (il est remplacé par $10^{64}$ F, un court-circuit) ; $C = 0$ est refusé ;"
+
+#, python-brace-format
+msgid "the loaded edge is the edge closest to `LoadPoint` whose direction is perpendicular to `LoadDir` (tolerance $10^{-3}$ on $|\\hat{\\mathbf u}_\\mathrm{edge}\\cdot\\hat{\\mathbf d}|$), so that the load current flows along `LoadDir`;"
+msgstr "l'arête chargée est l'arête la plus proche de `LoadPoint` dont la direction est perpendiculaire à `LoadDir` (tolérance de $10^{-3}$ sur $|\\hat{\\mathbf u}_\\mathrm{edge}\\cdot\\hat{\\mathbf d}|$), de sorte que le courant de la charge circule selon `LoadDir` ;"
+
+#, python-brace-format
+msgid "the load is added to the diagonal: $Z_{mm} \\leftarrow Z_{mm} + \\ell_m^2\\,\\Delta Z$."
+msgstr "la charge est ajoutée sur la diagonale : $Z_{mm} \\leftarrow Z_{mm} + \\ell_m^2\\,\\Delta Z$."
+
+#, python-brace-format
+msgid "A load therefore sits on **one** RWG edge, the edge a `DeltaGapEdge` port given the same point and direction would feed. On a conductor several cells wide, a load across the whole width needs one load per edge, or a port across the whole cut (`DeltaGapCut`, the model of the reduced multiport, see {doc}`ports` and {doc}`reduced-multiport`)."
+msgstr "Une charge se trouve donc sur **une seule** arête RWG, celle qu'alimenterait un port `DeltaGapEdge` donné avec le même point et la même direction. Sur un conducteur large de plusieurs mailles, une charge sur toute la largeur demande une charge par arête, ou un port sur toute la coupe (`DeltaGapCut`, le modèle du multiport réduit, voir {doc}`ports` et {doc}`reduced-multiport`)."
+
+msgid "In this solver"
+msgstr "Dans ce solveur"
+
+msgid "Theory vs. implementation"
+msgstr "Théorie et implémentation"
+
+msgid "Where each excitation lives, and its parameters."
+msgstr "Où se trouve chaque excitation, et ses paramètres."
+
+msgid "Function"
+msgstr "Fonction"
+
+msgid "Role"
+msgstr "Rôle"
+
+msgid "`ports.EnhancedGap(name, feed_point, axis, gap_width)`"
+msgstr "`ports.EnhancedGap(name, feed_point, axis, gap_width)`"
+
+msgid "the specification of an enhanced gap, placed on the mesh by the solvers"
+msgstr "la spécification d'un gap amélioré, placée sur le maillage par les solveurs"
+
+msgid "`ports.enhanced_gap_port(points, triangles, edges, vecteurs_rho, feed_point, axis, gap_width, name)`"
+msgstr "`ports.enhanced_gap_port(points, triangles, edges, vecteurs_rho, feed_point, axis, gap_width, name)`"
+
+#, python-brace-format
+msgid "{eq}`eq-gap-vm-exact` for $V = 1$: the vector $\\mathbf b$ of the port; raises `GapSourceError` when no edge is in the gap, warns (`GapSourceWarning`) when the conductor crosses the gap outside the cube"
+msgstr "{eq}`eq-gap-vm-exact` pour $V = 1$ : le vecteur $\\mathbf b$ du port ; lève `GapSourceError` quand aucune arête n'est dans le gap, émet un avertissement (`GapSourceWarning`) quand le conducteur traverse le gap en dehors du cube"
+
+msgid "`ports.excitation_vector(ports, edges, voltages)`, `ports.port_results(ports, edges, current, voltages)`"
+msgstr "`ports.excitation_vector(ports, edges, voltages)`, `ports.port_results(ports, edges, current, voltages)`"
+
+#, python-brace-format
+msgid "$V = Bv$; per port $i = \\mathbf b^\\mathsf T I$, $Z_\\mathrm{in} = v/i$, $P$, $Q$ (equal to {eq}`eq-port-power`)"
+msgstr "$V = Bv$ ; par port, $i = \\mathbf b^\\mathsf T I$, $Z_\\mathrm{in} = v/i$, $P$, $Q$ (égal à {eq}`eq-port-power`)"
+
+msgid "`rwg4.calculate_current_scattering(...)`"
+msgstr "`rwg4.calculate_current_scattering(...)`"
+
+msgid "plane-wave right-hand side and solve"
+msgstr "second membre de l'onde plane et résolution"
+
+msgid "`rwg3.calculate_z_matrice_lumped_elements(...)`, `compute_lumped_impedance`"
+msgstr "`rwg3.calculate_z_matrice_lumped_elements(...)`, `compute_lumped_impedance`"
+
+msgid "lumped R, L, C loads"
+msgstr "charges localisées R, L, C"
+
+msgid "`gmsh_function.mesh_and_gap_parameters`, `check_simulation_stability`"
+msgstr "`gmsh_function.mesh_and_gap_parameters`, `check_simulation_stability`"
+
+#, python-brace-format
+msgid "choice of mesh size and gap width, plausibility check of $Z_\\mathrm{in}$"
+msgstr "choix de la taille du maillage et de la largeur du gap, contrôle de vraisemblance de $Z_\\mathrm{in}$"
+
+#, python-brace-format
+msgid "`radiation_algorithm` and `frequency_sweep` take a list of port specifications and one complex voltage per port (`ports`, `voltages`); `gap_width` is given for each `EnhancedGap` and has no default ({doc}`../user-guide/ports`). In a sweep, $V$ does not depend on frequency and is built once. The reflection coefficient of each port is computed from its $Z_\\mathrm{in}$ against `Z0`, with all ports driven together (an active value, not an entry of the scattering matrix)."
+msgstr "`radiation_algorithm` et `frequency_sweep` prennent une liste de spécifications de ports et une tension complexe par port (`ports`, `voltages`) ; `gap_width` est donné pour chaque `EnhancedGap` et n'a pas de valeur par défaut ({doc}`../user-guide/ports`). Dans un balayage, $V$ ne dépend pas de la fréquence et n'est construit qu'une fois. Le coefficient de réflexion de chaque port est calculé à partir de son $Z_\\mathrm{in}$ par rapport à `Z0`, tous les ports étant alimentés ensemble (une valeur active, pas un élément de la matrice de répartition)."
+
+#, python-brace-format
+msgid "**Tests.** `test/test_gap_source.py` (window localisation at a junction, several ports, error when nothing is fed), `test/test_gap_source_partial.py` (exact integration against a Monte-Carlo integration, continuity in $W$, the warning), `test/test_ports_unified.py` ({doc}`ports`), `test/test_frequency_sweep.py` (the sweep reproduces `radiation_algorithm` frequency by frequency, with and without losses)."
+msgstr "**Tests.** `test/test_gap_source.py` (localisation de la fenêtre à une jonction, plusieurs ports, erreur quand rien n'est alimenté), `test/test_gap_source_partial.py` (intégration exacte comparée à une intégration de Monte-Carlo, continuité en $W$, l'avertissement), `test/test_ports_unified.py` ({doc}`ports`), `test/test_frequency_sweep.py` (le balayage reproduit `radiation_algorithm` fréquence par fréquence, avec et sans pertes)."
+
+msgid "Assumptions and limits"
+msgstr "Hypothèses et limites"
+
+#, python-brace-format
+msgid "The field of the gap is uniform, $V/W$ along $\\hat{\\mathbf e}$, and integrated exactly over the part of each triangle inside the window; the plane wave is sampled at the centroids."
+msgstr "Le champ du gap est uniforme, $V/W$ selon $\\hat{\\mathbf e}$, et intégré exactement sur la partie de chaque triangle située dans la fenêtre ; l'onde plane est échantillonnée aux centroïdes."
+
+msgid "The cube window: on a conductor wider than $W$, only the part of the gap inside the cube is fed, and the input impedance is wrong (`GapSourceWarning`); nothing is fed, and `GapSourceError` is raised, if no part of a triangle is in the cube. Use a gap at least as wide as the conductor."
+msgstr "La fenêtre cubique : sur un conducteur plus large que $W$, seule la partie du gap située dans le cube est alimentée, et l'impédance d'entrée est fausse (`GapSourceWarning`) ; rien n'est alimenté, et `GapSourceError` est levée, si aucune partie d'un triangle n'est dans le cube. Utilisez un gap au moins aussi large que le conducteur."
+
+#, python-brace-format
+msgid "The excitation axis is one of `'x'`, `'y'`, `'z'`: a feed along an oblique direction is not supported by the enhanced gap (the delta gaps of {doc}`ports` take any direction)."
+msgstr "L'axe d'excitation est `'x'`, `'y'` ou `'z'` : une alimentation selon une direction oblique n'est pas prise en charge par le gap amélioré (les delta-gaps de {doc}`ports` acceptent n'importe quelle direction)."
+
+#, python-brace-format
+msgid "$Z_\\mathrm{in} = v/\\mathbf b^\\mathsf T I$ equals the complex-power definition {eq}`eq-port-power`; it equals the paper's edge-current definition only when the gap is admissible."
+msgstr "$Z_\\mathrm{in} = v/\\mathbf b^\\mathsf T I$ est égal à la définition par la puissance complexe {eq}`eq-port-power` ; il n'est égal à la définition de l'article par le courant d'arête que si le gap est admissible."
+
+msgid "Lumped loads act on a single edge."
+msgstr "Les charges localisées agissent sur une seule arête."
+
+msgid "Continue"
+msgstr "Pour continuer"
+
+msgid "Next: lossy conductors"
+msgstr "Suite : conducteurs à pertes"
+
+msgid "Real metals through a surface impedance"
+msgstr "Les métaux réels via une impédance de surface"
+
+msgid "Use it: radiation"
+msgstr "En pratique : le rayonnement"
+
+msgid "Feeding an antenna with `radiation_algorithm`"
+msgstr "Alimenter une antenne avec `radiation_algorithm`"
+
+msgid "Feature status"
+msgstr "État des fonctionnalités"
+
+msgid "Known issue of the multi-port power budget"
+msgstr "Problème connu du bilan de puissance multiport"
+
+msgid "References"
+msgstr "Références"
+

@@ -1,0 +1,43 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2025-2026, FahdilOuro (MIT License)
+# This file is distributed under the same license as the Antenna Solver MoM package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Antenna Solver MoM 1.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-27 12:49+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: fr\n"
+"Language-Team: fr <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "Characteristic mode analysis"
+msgstr "Analyse en modes caractéristiques"
+
+#, python-brace-format
+msgid "{bdg-secondary-line}`Planned` Outline of a future page."
+msgstr "{bdg-secondary-line}`Prévu` Plan d'une future page."
+
+msgid "**This page will cover**"
+msgstr "**Cette page traitera de**"
+
+msgid "One frequency: `cma_algorithm(path, frequency, n_modes, cma_solver, ...)`, modal currents with direction arrows, modal far fields, the Markdown report."
+msgstr "Une fréquence : `cma_algorithm(path, frequency, n_modes, cma_solver, ...)`, courants modaux avec flèches de direction, champs lointains modaux, rapport Markdown."
+
+msgid "A band: `cma_frequency_sweep(...)`, tracking (`sweep.tracked()`, `sweep.tracking.summary()`), and the plots of `ModalVisualizer` (eigenvalues, modal significance, characteristic angle)."
+msgstr "Une bande : `cma_frequency_sweep(...)`, le suivi des modes (`sweep.tracked()`, `sweep.tracking.summary()`) et les tracés de `ModalVisualizer` (valeurs propres, signification modale, angle caractéristique)."
+
+msgid "Choosing between the `'regularized'` and `'rank_truncated'` solvers and reading the mode diagnostics."
+msgstr "Le choix entre les solveurs `'regularized'` et `'rank_truncated'`, et la lecture des diagnostics des modes."
+
+msgid "Meshes coming from MATLAB without a `.msh` file (`cma_mesh.prepare_cma_mesh`)."
+msgstr "Les maillages venant de MATLAB sans fichier `.msh` (`cma_mesh.prepare_cma_mesh`)."
+

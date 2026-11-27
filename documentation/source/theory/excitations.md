@@ -48,7 +48,7 @@ fed together, each with its own complex voltage: their contributions to $V$ add 
 
 ### Triangles cut by the gap: exact integration
 
-Eq. {eq}`eq-gap-vm` counts a triangle **entirely or not at all**, according to where its centroid
+{eq}`eq-gap-vm` counts a triangle **entirely or not at all**, according to where its centroid
 falls. That is exact when the edges of the gap are lines of the mesh, as on the meshes of the paper,
 where the gap is meshed on purpose. A mesher such as gmsh usually lets the gap edges cut through
 triangles; each of them is then fed in full or not at all, and the voltage actually applied jumps from

@@ -1,7 +1,7 @@
 # Reduced multiport model and load optimisation
 
 {.mom-status}
-{bdg-info}`Draft` Written from `solver/optim/` (`ports.py`, `reduced_model.py`, `farfield.py`, `objectives.py`, `inner.py`, `outer.py`, `loss_model.py`, `components.py`, `matching.py`) and `solver/optim/README.md` at commit `5e8d892`, awaiting review.
+{bdg-info}`Draft` Written from `solver/optim/` (`ports.py`, `reduced_model.py`, `farfield.py`, `objectives.py`, `inner.py`, `outer.py`, `loss_model.py`, `components.py`, `matching.py`) and `solver/optim/README.md` at commit `5e8d892`; the ports, moved from `solver/optim/ports.py` to `solver/utils/ports/`, updated at commit `72fb8c6`. Awaiting review.
 
 When the geometry is fixed and only the loads change (parasitic elements closed on capacitors,
 inductors, PIN diodes or varactors), the full MoM system does not need to be solved again for each
@@ -45,7 +45,8 @@ $P$ ports side by side in $A = [\mathbf a_1 \cdots \mathbf a_P]$ ($N\times P$):
 V = A\,v, \qquad i = A^\mathsf T I .
 ```
 
-These ports use this delta gap on a line of edges, not the enhanced gap source of {doc}`excitations`.
+These ports use this delta gap on a line of edges (the `DeltaGapCut` model of {doc}`ports`, where
+$\mathbf a_p$ is written $\mathbf b_p$), not the enhanced gap source of {doc}`excitations`.
 
 ## Exact reduction
 
@@ -135,8 +136,9 @@ small antenna and the bound is not meaningful.
 :::{admonition} Theory vs. implementation
 :class: theory
 
-Everything on this page is in `solver/optim/`, and is separate from the `radiation_algorithm` path:
-different ports, different excitation, exact powers.
+Everything on this page is in `solver/optim/`, except the ports, which come from `solver.utils.ports`
+and are the same as those of `radiation_algorithm` ({doc}`ports`). The rest is separate from the
+`radiation_algorithm` path: its own reduction, exact powers.
 :::
 
 ```{list-table}
@@ -145,7 +147,7 @@ different ports, different excitation, exact powers.
 
 * - Module, object
   - Role
-* - `ports.port_from_cut`, `port_from_edge`, `incidence_matrix`
+* - `solver.utils.ports.port_from_cut`, `port_from_edge`, `incidence_matrix`
   - {eq}`eq-rm-incidence`: a port from all the edges on a segment, or from one edge (the edge
     `rwg3.calculate_z_matrice_lumped_elements` would pick); checks that the cut is covered and
     oriented, and raises `PortDefinitionError` saying what to change

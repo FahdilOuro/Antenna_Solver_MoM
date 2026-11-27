@@ -3,3 +3,6 @@ _build/
 .venv/
 source/api/generated/
 .ipynb_checkpoints/
+
+# compiled translations (Sphinx rebuilds them from the .po files)
+locale/**/*.mo
