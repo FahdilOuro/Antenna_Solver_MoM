@@ -31,8 +31,8 @@ quad_order moved nothing. Degrees 16/20/24 were added there to lift it.
 
 Run it::
 
-    python -m solver.utils.quadrature.outer_order_study
-    python -m solver.utils.quadrature.outer_order_study --mesh <path to _mesh2.mat>
+    python -m solver.antenna_simulation.numerical_studies.outer_order_study
+    python -m solver.antenna_simulation.numerical_studies.outer_order_study --mesh <path to _mesh2.mat>
 
 Reading the output
 ------------------
@@ -61,7 +61,7 @@ import time
 import numpy as np
 
 from solver.rwg.rwg1 import Points, Triangles
-from solver.utils.impmet import impedance_matrix_z, impedance_matrix_z_sweep_gpu
+from solver.utils.impedance.impmet import impedance_matrix_z, impedance_matrix_z_sweep_gpu
 from solver.utils.quadrature.gauss_dunavant import dunavant_rule
 from solver.utils.quadrature.singularity_classifier import SELF, EDGE, VERTEX, FAR
 

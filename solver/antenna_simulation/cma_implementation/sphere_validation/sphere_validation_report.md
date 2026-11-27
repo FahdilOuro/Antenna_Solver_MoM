@@ -542,7 +542,7 @@ utilisation de la CMA en régime électriquement petit.
 
 ## 9. Contexte de version
 
-Ces mesures ont été prises avec `solver/utils/impmet.py` portant
+Ces mesures ont été prises avec `solver/utils/impedance/impmet.py` portant
 `NEAR_ORDER_DEFAULT = 16` (relevé de 11 lors de la tâche précédente, non
 committé). Le point est sans effet ici — la quadrature ne déplace pas les λ de
 la sphère (§5) — mais il est noté pour que le rapport reste reproductible.

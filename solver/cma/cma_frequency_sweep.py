@@ -6,7 +6,7 @@ import numpy as np
 from scipy.io import savemat, loadmat
 
 from solver.rwg.rwg3 import calculate_z_matrice_sweep
-from solver.utils.compute_backend import describe_backend
+from solver.utils.impedance.compute_backend import describe_backend
 from solver.utils.frequency_sweep import generate_freq_points
 from solver.cma.cma_mesh import prepare_cma_mesh
 from solver.cma.cma_parameters import CMAParameters

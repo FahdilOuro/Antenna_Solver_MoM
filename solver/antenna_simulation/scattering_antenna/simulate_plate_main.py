@@ -1,5 +1,5 @@
 from solver.src.scattering_algorithm.scattering_algorithm import *
-from solver.utils.gmsh_function import *
+from solver.utils.mesh.gmsh_function import *
 
 def create_plate_mesh(x_rect, y_rect, mesh_size, model_name, save_mesh_folder, mesh_name):
     """

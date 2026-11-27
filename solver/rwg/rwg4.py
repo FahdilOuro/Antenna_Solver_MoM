@@ -5,9 +5,11 @@ from scipy.io import savemat
 
 from solver.rwg.rwg2 import DataManager_rwg2
 from solver.rwg.rwg3 import DataManager_rwg3
-from solver.utils.gap_source import *
-from solver.utils.impmet import rwg_gram_matrix
-from solver.utils.mesh_io import MeshDataError, load_matfile_or_raise, verify_mesh_fingerprint
+from solver.utils.ports import (
+    check_ports_and_voltages, excitation_vector, port_results, resolve_ports,
+)
+from solver.utils.impedance.impmet import rwg_gram_matrix
+from solver.utils.mesh.mesh_io import MeshDataError, load_matfile_or_raise, verify_mesh_fingerprint
 
 
 # Definition of the incident field
@@ -93,32 +95,28 @@ def calculate_current_scattering(filename_mesh_2, filename_impedance, wave_incid
 
     return frequency, omega, mu, epsilon, light_speed_c, eta, voltage, current
 
-def calculate_current_radiation(path, feed_point, voltage_amplitude, 
-                                excitation_unit_vector=None, gap_width=0.05, voltage_phase=None, lossy_conductor=False, impedance_zs=None):
+def calculate_current_radiation(path, ports, voltages, lossy_conductor=False, impedance_zs=None,
+                                verbose=True):
     """
-    Calculates the currents, input impedance, and radiated power for one or multiple antenna ports.
-
-    This function solves the Method of Moments (MoM) system, rectifies the current flow 
-    based on physical consistency (Re(Z) > 0), and returns detailed metrics for each feed.
+    Solve Z I = V for the given ports and voltages; per-port Z_in, current and power.
 
     Parameters:
-        path : object, contains attributes path.mat_mesh2 and path.mat_impedance.
-        feed_point : n-d-array, coordinates of the feed point(s). Can be (3,) or (N, 3).
-        voltage_amplitude : float or list, amplitude of the excitation signal.
-        excitation_unit_vector : str or n-d-array, direction of the gap excitation.
-        gap_width : float, physical width of the gap source.
-        voltage_phase : float or list, phase of the excitation in radians.
+        path : object with path.mat_mesh2 and path.mat_impedance (setup_save_file_paths).
+        ports : list of port specifications (EnhancedGap, DeltaGapCut, DeltaGapEdge,
+                solver.utils.ports), placed here on the saved mesh; or ports already
+                placed on that same mesh (resolve_ports), as radiation_algorithm passes.
+        voltages : one complex voltage per port (V), amplitude * np.exp(1j * phase),
+                   phase in radians, in the order of `ports`.
+        lossy_conductor : bool, add the surface-impedance term impedance_zs * Gram.
+        impedance_zs : complex, surface impedance (Ohm) when lossy_conductor is True.
+        verbose : bool, print the total input power and P, Q, Z_in of every port.
 
     Returns:
-        frequency : float, operating frequency (Hz).
-        omega : float, angular frequency (rad/s).
-        mu, epsilon : float, vacuum constants.
-        light_speed_c : float, speed of light (m/s).
-        eta : float, free space impedance (Ohm).
-        voltage_vector : n-d-array, the global excitation vector.
-        current_vector : n-d-array, solved currents for all edges.
-        port_results : list, list of dicts containing 'current', 'impedance', 'power', 
-                       and 'source_voltage' for each individual port.
+        frequency : float (Hz)
+        voltage : complex (N,), the excitation vector V = B v
+        current : complex (N,), the solution I
+        port_results : list of PortResult (name, voltage, current, impedance,
+                       power, reactive_power), in the order of `ports`
     """
     # Guard against combining a mesh2 file and an impedance file that were
     # generated from different meshes (e.g. the mesh was re-generated but the
@@ -129,12 +127,12 @@ def calculate_current_radiation(path, feed_point, voltage_amplitude,
     points, triangles, edges, vecteurs_rho = DataManager_rwg2.load_data(path.mat_mesh2)
     frequency, _, _, _, _, _, matrice_z = DataManager_rwg3.load_data(path.mat_impedance)
 
-    # 1. Initialize the global voltage vector and retrieve feeding indices per port
-    #    (points: eq. 7 integrated exactly over triangles cut by the gap window)
-    voltage, all_feeding_edges = multiple_gap_sources(
-        triangles, edges, vecteurs_rho, voltage_amplitude, feed_point,
-        excitation_unit_vector, gap_width, voltage_phase, points=points
-    )
+    # 1. Place the ports on the mesh (unless already done) and build V = B v
+    ports = list(ports)
+    if ports and all(hasattr(p, "resolve") for p in ports):
+        _, voltages = check_ports_and_voltages(ports, voltages)
+        ports = resolve_ports(ports, points, triangles, edges, vecteurs_rho)
+    voltage = excitation_vector(ports, edges, voltages)
 
     if lossy_conductor:
         Gram_rwg = rwg_gram_matrix(edges, triangles, points)
@@ -144,81 +142,22 @@ def calculate_current_radiation(path, feed_point, voltage_amplitude,
     else:
         current = np.linalg.solve(matrice_z, voltage)
 
-    port_results = compute_port_results(voltage, current, all_feeding_edges,
-                                         voltage_amplitude, feed_point)
-
-    # Returns the environmental constants, global vectors, and the list of port-specific data
-    return frequency, voltage, current, port_results
-
-
-def compute_port_results(voltage, current, all_feeding_edges, voltage_amplitude, feed_point, verbose=True):
-    """
-    Compute per-port input impedance, power, and effective gap current from a
-    solved (voltage, current) pair, given the feeding-edge groups returned by
-    `multiple_gap_sources`.
-
-    Extracted from `calculate_current_radiation` so that a frequency sweep
-    (which solves Z(f)*I=V for many frequencies without reloading mesh/port
-    data each time -- see solver.utils.frequency_sweep) can reuse the exact
-    same port-metric formulas instead of re-deriving them.
-
-    Parameters
-    ----------
-    voltage             : complex (E,)  global excitation vector
-    current             : complex (E,)  solved current vector (Z^-1 @ voltage)
-    all_feeding_edges   : list of int ndarray, per port (from multiple_gap_sources)
-    voltage_amplitude   : float or array-like, per-port excitation amplitude
-    feed_point          : array-like, coordinates of the feed point(s)
-    verbose             : bool, print per-port P_in/Q_in/Z_in and the total input power
-
-    Returns
-    -------
-    port_results : list of dicts with keys 'port_index', 'location',
-                   'gap_current', 'impedance', 'power', 'source_voltage'
-    """
+    results = port_results(ports, edges, current, voltages)
     if verbose:
-        # P_in = 0.5 Re(V·I*) — the only formula consistent with the MoM energy identity
-        P_in_total = 0.5 * np.real(np.dot(voltage, np.conj(current)))
-        print(f"Total input power P_in = 0.5*Re(V·I*) = {P_in_total:.6e} W")
+        print_port_results(voltage, current, results)
 
-    feed_points_2d = np.atleast_2d(feed_point)
-    num_feed_group_edges = len(all_feeding_edges)
-    port_results = []
+    return frequency, voltage, current, results
 
-    for i in range(num_feed_group_edges):
-        feeding_edges = all_feeding_edges[i]
 
-        if feeding_edges.size == 0:
-            if verbose:
-                print(f"Warning: Port {i} at {feed_points_2d[i]} has no feeding edges.")
-            continue
+def print_port_results(voltage, current, results):
+    """Total input power 0.5 Re(V.I*) and P, Q, Z_in of every port."""
+    # P_in = 0.5 Re(V·I*) — the only formula consistent with the MoM energy identity
+    P_in_total = 0.5 * np.real(np.dot(voltage, np.conj(current)))
+    print(f"Total input power P_in = 0.5*Re(V·I*) = {P_in_total:.6e} W")
+    for r in results:
+        print(f"Port '{r.name}': P_in = {r.power:.4e} W  |  Q_in = {r.reactive_power:.4e} VAR"
+              f"  |  Z_in = {r.impedance:.4f} Ohm")
 
-        amp = voltage_amplitude[i] if not np.isscalar(voltage_amplitude) else voltage_amplitude
-
-        V_port = voltage[feeding_edges]
-        I_port = current[feeding_edges]
-        S_port    = 0.5 * np.dot(V_port, np.conj(I_port))   # complex power S = P + jQ
-        P_in_port = np.real(S_port)
-        Q_in_port = np.imag(S_port)
-
-        # I_eff such that ½ Re(V₀·I_eff*) = P_in_port → Z_in = V₀/I_eff
-        gap_current_eff = 2.0 * np.conj(S_port) / amp if amp != 0 else 0j
-        impedance = amp / gap_current_eff if np.abs(gap_current_eff) > 0 else np.inf
-
-        if verbose:
-            print(f"Port {i}: P_in = {P_in_port:.4e} W  |  Q_in = {Q_in_port:.4e} VAR"
-                  f"  |  Z_in = {impedance:.4f} Ohm")
-
-        port_results.append({
-            'port_index': i,
-            'location': feed_points_2d[i],
-            'gap_current': gap_current_eff,
-            'impedance': impedance,
-            'power': P_in_port,
-            'source_voltage': amp
-        })
-
-    return port_results
 
 class DataManager_rwg4:
     """

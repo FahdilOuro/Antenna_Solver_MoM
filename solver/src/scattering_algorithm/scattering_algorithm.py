@@ -29,7 +29,7 @@ from solver.rwg.rwg3 import *
 from solver.rwg.rwg4 import *
 from solver.rwg.rwg5 import *
 from solver.utils.file_path import setup_save_file_paths
-from solver.utils.gmsh_function import extract_msh_to_mat
+from solver.utils.mesh.gmsh_function import extract_msh_to_mat
 
 
 def _resolve_scattering_paths(mesh):
@@ -62,8 +62,7 @@ def _resolve_scattering_paths(mesh):
 
 
 def scattering_algorithm(mesh, frequency, wave_incident_direction, polarization, show=True,
-                         show_current_arrows=True, load_from_matlab=True, use_gpu=None,
-                         excitation_unit_vector=None, gap_width=None):
+                         show_current_arrows=True, load_from_matlab=True, use_gpu=None):
     """
         Implements the electromagnetic scattering algorithm for an antenna.
 
@@ -77,9 +76,6 @@ def scattering_algorithm(mesh, frequency, wave_incident_direction, polarization,
             * load_from_matlab : bool, the mesh file uses 1-based triangle indices
               (MATLAB/AEMM and gmsh_function.extract_msh_to_mat both do). Default True.
             * use_gpu : bool or None, passed to calculate_z_matrice (None = auto).
-            * excitation_unit_vector, gap_width : ignored. Accepted so that this function
-              and radiation_algorithm() share the call signature used by
-              solver.utils.h_refinement_loop.run_refinement_cycle.
 
         Returns:
             matrice_z, voltage, current, surface_current_density

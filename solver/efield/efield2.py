@@ -13,8 +13,8 @@ import plotly.figure_factory as ff
 
 from solver.rwg.rwg2 import DataManager_rwg2
 from solver.rwg.rwg4 import DataManager_rwg4
-from solver.utils.dipole_parameters import *
-from solver.utils.gmsh_function import create_hollow_sphere, extract_msh_to_mat
+from solver.utils.fields.dipole_parameters import *
+from solver.utils.mesh.gmsh_function import create_hollow_sphere, extract_msh_to_mat
 from solver.efield.radiation_gif import create_rotating_gif
 
 def compute_aspect_ratios(points_data):

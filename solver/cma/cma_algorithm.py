@@ -61,7 +61,7 @@ def cma_algorithm(
                               angle, a plain-language reading and the numerical
                               health checks) -- see solver.cma.cma_report
     use_gpu                 : bool or None, passed to calculate_z_matrice
-                              (None = auto-detect, see solver.utils.compute_backend)
+                              (None = auto-detect, see solver.utils.impedance.compute_backend)
 
     Returns
     -------

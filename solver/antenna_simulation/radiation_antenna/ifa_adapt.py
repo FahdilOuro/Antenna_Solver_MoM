@@ -1,4 +1,4 @@
-from solver.utils.gmsh_function import *
+from solver.utils.mesh.gmsh_function import *
 
 print("This code is written to simulate an antenna with adaptive meshing.")
 

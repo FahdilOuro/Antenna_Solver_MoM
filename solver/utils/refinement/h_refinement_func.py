@@ -3,7 +3,7 @@ import gmsh
 import numpy as np
 from scipy.spatial import KDTree
 
-from solver.utils.gmsh_function import optimize_mesh, setup_performance_config
+from solver.utils.mesh.gmsh_function import optimize_mesh, setup_performance_config
 
 def Grid(geo_path, spacing_ratio):
     """

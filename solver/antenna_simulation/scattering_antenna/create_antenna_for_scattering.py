@@ -1,7 +1,7 @@
 import os
 import gmsh
 
-from solver.utils.gmsh_function import setup_performance_config
+from solver.utils.mesh.gmsh_function import setup_performance_config
 
 def plate_gmsh(longueur, hauteur, mesh_name, save_mesh_folder, mesh_size=0.5):
     # Initialize Gmsh

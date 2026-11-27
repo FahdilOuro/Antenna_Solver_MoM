@@ -9,12 +9,12 @@ import time
 from solver.rwg.rwg1 import Points, Triangles, load_mesh_file, filter_complexes_jonctions, DataManager_rwg1
 from solver.rwg.rwg2 import Vecteurs_Rho, DataManager_rwg2
 from solver.rwg.rwg3 import calculate_z_matrice_sweep, DataManager_rwg3
-from solver.rwg.rwg4 import DataManager_rwg4, compute_port_results
-from solver.utils.gap_source import multiple_gap_sources
-from solver.utils.gmsh_function import extract_msh_to_mat
-from solver.utils.impmet import rwg_gram_matrix
-from solver.utils.lossy_electric_conductor import calculate_normal_surface_impedance
-from solver.utils.compute_backend import describe_backend
+from solver.rwg.rwg4 import DataManager_rwg4
+from solver.utils.ports import check_ports_and_voltages, excitation_vector, port_results, resolve_ports
+from solver.utils.mesh.gmsh_function import extract_msh_to_mat
+from solver.utils.impedance.impmet import rwg_gram_matrix
+from solver.utils.impedance.lossy_electric_conductor import calculate_normal_surface_impedance
+from solver.utils.impedance.compute_backend import describe_backend
 from solver.src.radiation_algorithm.radiation_algorithm import radiation_algorithm
 from solver.efield.efield2 import load_gain_power_data, radiation_intensity_distribution_over_sphere_surface
 
@@ -67,8 +67,7 @@ def generate_freq_points(freq_start, freq_stop, n_points):
     return np.linspace(freq_start, freq_stop, int(n_points))
 
 
-def frequency_sweep(path, freq_start, freq_stop, feed_point, n_points=41, voltage_amplitude=1,
-                    excitation_unit_vector=None, gap_width=0.05, voltage_phase=None,
+def frequency_sweep(path, freq_start, freq_stop, ports, voltages, n_points=41,
                     compute_radiation_intensity=False,
                     load_lumped_elements=False, LoadPoint=None, LoadValue=None, LoadDir=None,
                     lossy_conductor=False, conductivity_conductor=None,
@@ -87,9 +86,9 @@ def frequency_sweep(path, freq_start, freq_stop, feed_point, n_points=41, voltag
     INDEPENDENT quantity exactly ONCE for the whole sweep:
       - mesh geometry (points/triangles/edges, areas, centers) and RWG rho
         vectors (rwg1/rwg2 preprocessing)
-      - the gap-source excitation vector V (`multiple_gap_sources` has no
-        frequency dependence: it depends only on mesh geometry and the fixed
-        excitation amplitude/phase/gap_width)
+      - the ports placed on the mesh and the excitation vector V = B v (no
+        frequency dependence: they depend only on the mesh geometry, the
+        port specifications and the fixed voltages)
       - the Gram matrix for the lossy-conductor SIBC term (pure geometry)
       - inside the Z(f) assembly itself, every triangle-pair distance and
         Duffy quadrature node (see impmet.impedance_matrix_z_sweep)
@@ -105,6 +104,10 @@ def frequency_sweep(path, freq_start, freq_stop, feed_point, n_points=41, voltag
     behaviour of calling radiation_algorithm() once per frequency.
 
     Parameters:
+        ports : list of port specifications (EnhancedGap, DeltaGapCut, DeltaGapEdge,
+                solver.utils.ports), unique names, as for radiation_algorithm.
+        voltages : one complex voltage per port (V), amplitude * np.exp(1j * phase),
+                   phase in radians, in the order of `ports`.
         n_points : int, number of frequency points between freq_start and
                    freq_stop, inclusive (default 41). The step size is
                    derived from this, not requested directly.
@@ -112,7 +115,7 @@ def frequency_sweep(path, freq_start, freq_stop, feed_point, n_points=41, voltag
                   (default) auto-detects a usable CUDA GPU on this machine
                   and uses it, falling back to CPU (NumPy) if there isn't
                   one. True/False force GPU/CPU (True raises if no GPU is
-                  available). See solver.utils.compute_backend.
+                  available). See solver.utils.impedance.compute_backend.
         Z0 : float, reference impedance for S-parameter calculation (default 50 Ohm).
         (Other parameters same as radiation_algorithm)
 
@@ -131,34 +134,27 @@ def frequency_sweep(path, freq_start, freq_stop, feed_point, n_points=41, voltag
     if lossy_conductor and conductivity_conductor is None:
         raise ValueError("conductivity_conductor must be provided when lossy_conductor=True.")
 
+    # Cheap checks of the ports and voltages, before any mesh work
+    ports, voltages = check_ports_and_voltages(ports, voltages)
+
     if load_lumped_elements:
         _frequency_sweep_per_point_fallback(
-            path, frequencies, feed_point, voltage_amplitude,
-            excitation_unit_vector, gap_width, voltage_phase,
+            path, frequencies, ports, voltages,
             compute_radiation_intensity, load_lumped_elements,
             LoadPoint, LoadValue, LoadDir, Z0, show,
         )
         return
 
-    # 1. Analyze feed points to identify ports and locations
-    feed_points_2d = np.atleast_2d(feed_point)
-    num_ports = feed_points_2d.shape[0]
-
-    # --- Phase distribution logic for display ---
-    if voltage_phase is None:
-        display_phases = np.zeros(num_ports)
-    elif np.isscalar(voltage_phase):
-        display_phases = np.full(num_ports, voltage_phase)
-    else:
-        display_phases = np.atleast_1d(voltage_phase)
+    # 1. Ports: names and locations
+    num_ports = len(ports)
+    port_locations = np.array([s.location for s in ports])
 
     print("="*75)
     print(f"MULTIPLE PORT FREQUENCY SWEEP CONFIGURATION")
-    print(f"Number of Ports detected: {num_ports}")
-    for i in range(num_ports):
-        loc = feed_points_2d[i]
-        ph = display_phases[i] * 180 / np.pi
-        print(f"  > Port {i} | Location: {loc} | Phase Offset: {ph:6.2f}°")
+    print(f"Number of Ports: {num_ports}")
+    for spec, v in zip(ports, voltages):
+        print(f"  > Port '{spec.name}' | Location: {spec.location} | "
+              f"|V| = {abs(v):.4g} V | Phase: {np.degrees(np.angle(v)):6.2f}°")
     print(f"Range: {freq_start/1e6:.2f} MHz to {freq_stop/1e6:.2f} MHz ({nPoints} points)")
     print("="*75 + "\n")
 
@@ -182,12 +178,10 @@ def frequency_sweep(path, freq_start, freq_stop, feed_point, n_points=41, voltag
     print(f"Mesh ready: {points.total_of_points} points, {triangles.total_of_triangles} "
           f"triangles, {E} edges\n")
 
-    # 3. Gap-source excitation vector -- frequency-independent, computed ONCE
-    #    (points: eq. 7 integrated exactly over triangles cut by the gap window)
-    voltage, all_feeding_edges = multiple_gap_sources(
-        triangles, edges, vecteurs_rho, voltage_amplitude, feed_point,
-        excitation_unit_vector, gap_width, voltage_phase, points=points
-    )
+    # 3. Ports placed on the mesh and excitation vector V = B v --
+    #    frequency-independent, computed ONCE
+    placed_ports = resolve_ports(ports, points, triangles, edges, vecteurs_rho)
+    voltage = excitation_vector(placed_ports, edges, voltages)
 
     # 4. Gram matrix for the lossy-conductor SIBC term -- pure geometry, ONCE
     #    (conductivity_conductor was already validated above, before mesh gen)
@@ -197,7 +191,7 @@ def frequency_sweep(path, freq_start, freq_stop, feed_point, n_points=41, voltag
     #    reusing all triangle-pair geometry across the whole sweep instead of
     #    recomputing it from scratch at each frequency, on whichever compute
     #    backend this machine actually has (GPU if usable, CPU otherwise --
-    #    see solver.utils.compute_backend).
+    #    see solver.utils.impedance.compute_backend).
     print(f"Assembling Z(f) for {nPoints} frequencies ({E}x{E} edges) on "
           f"{describe_backend()} -- geometry reused across the whole sweep...")
     t0 = time.time()
@@ -227,13 +221,12 @@ def frequency_sweep(path, freq_start, freq_stop, feed_point, n_points=41, voltag
             Z_solve = Z
 
         current_vec = np.linalg.solve(Z_solve, voltage)
-        port_results = compute_port_results(voltage, current_vec, all_feeding_edges,
-                                             voltage_amplitude, feed_point, verbose=False)
-        last_port_results = port_results
+        results = port_results(placed_ports, edges, current_vec, voltages)
+        last_port_results = results
 
-        gap_Z_arr = np.array([res['impedance'] for res in port_results])
-        gap_I_arr = np.array([res['gap_current'] for res in port_results])
-        gap_P_arr = np.array([res['power'] for res in port_results])
+        gap_Z_arr = np.array([res.impedance for res in results])
+        gap_I_arr = np.array([res.current for res in results])
+        gap_P_arr = np.array([res.power for res in results])
 
         s11 = (gap_Z_arr - Z0) / (gap_Z_arr + Z0)
         s11_db = 20 * np.log10(np.abs(s11))
@@ -243,7 +236,7 @@ def frequency_sweep(path, freq_start, freq_stop, feed_point, n_points=41, voltag
             # This feature reads path.mat_impedance/path.mat_current from disk
             # (solver.efield), so those files must reflect THIS frequency --
             # pay the per-frequency disk write only when actually requested.
-            gap_V_arr = np.array([res['source_voltage'] for res in port_results])
+            gap_V_arr = np.array([res.voltage for res in results])
             DataManager_rwg3.save_data(path, freq, omega_arr[idx], mu, epsilon,
                                         light_speed_c, eta, Z)
             DataManager_rwg4.save_data_for_radiation(
@@ -267,10 +260,10 @@ def frequency_sweep(path, freq_start, freq_stop, feed_point, n_points=41, voltag
     #    already done above (some downstream tools expect path.mat_impedance
     #    / path.mat_current to reflect the most recently solved frequency).
     if not compute_radiation_intensity:
-        gap_V_last = np.array([res['source_voltage'] for res in last_port_results])
-        gap_Z_last = np.array([res['impedance'] for res in last_port_results])
-        gap_I_last = np.array([res['gap_current'] for res in last_port_results])
-        gap_P_last = np.array([res['power'] for res in last_port_results])
+        gap_V_last = np.array([res.voltage for res in last_port_results])
+        gap_Z_last = np.array([res.impedance for res in last_port_results])
+        gap_I_last = np.array([res.current for res in last_port_results])
+        gap_P_last = np.array([res.power for res in last_port_results])
         DataManager_rwg3.save_data(path, frequencies[-1], omega_arr[-1], mu, epsilon,
                                     light_speed_c, eta, Z_all[-1])
         DataManager_rwg4.save_data_for_radiation(
@@ -280,7 +273,8 @@ def frequency_sweep(path, freq_start, freq_stop, feed_point, n_points=41, voltag
     # 8. Save structured data to MATLAB
     data_to_save = {
         'frequencies': np.array(frequencies),
-        'port_locations': feed_points_2d,
+        'port_names': np.array([s.name for s in ports], dtype=object),
+        'port_locations': port_locations,
         'num_ports': num_ports,
         'impedances': np.array(all_impedances),
         's11_db': np.array(all_s11_db),
@@ -294,8 +288,7 @@ def frequency_sweep(path, freq_start, freq_stop, feed_point, n_points=41, voltag
     print(f"\nSweep complete. Results for {num_ports} ports saved to: {path.mat_freq_sweep}")
 
 
-def _frequency_sweep_per_point_fallback(path, frequencies, feed_point, voltage_amplitude,
-                                        excitation_unit_vector, gap_width, voltage_phase,
+def _frequency_sweep_per_point_fallback(path, frequencies, ports, voltages,
                                         compute_radiation_intensity, load_lumped_elements,
                                         LoadPoint, LoadValue, LoadDir, Z0, show):
     """
@@ -307,10 +300,11 @@ def _frequency_sweep_per_point_fallback(path, frequencies, feed_point, voltage_a
     otherwise).
 
     `frequencies` is the array already generated (and validated) by
-    generate_freq_points() in the caller.
+    generate_freq_points() in the caller; `ports` and `voltages` were checked
+    by check_ports_and_voltages().
     """
-    feed_points_2d = np.atleast_2d(feed_point)
-    num_ports = feed_points_2d.shape[0]
+    num_ports = len(ports)
+    port_locations = np.array([s.location for s in ports])
 
     all_s11_db, all_impedances, all_current_vectors = [], [], []
     all_gap_currents, all_feed_powers, all_efficiency_total = [], [], []
@@ -324,22 +318,18 @@ def _frequency_sweep_per_point_fallback(path, frequencies, feed_point, voltage_a
     print("="*75 + "\n")
 
     for idx, freq in enumerate(frequencies):
-        results = radiation_algorithm(
-            path, freq, feed_point,
-            voltage_amplitude=voltage_amplitude,
-            excitation_unit_vector=excitation_unit_vector,
-            gap_width=gap_width,
-            voltage_phase=voltage_phase,
+        result = radiation_algorithm(
+            path, freq, ports, voltages,
             show=show,
             load_lumped_elements=load_lumped_elements,
             LoadPoint=LoadPoint, LoadValue=LoadValue,
             LoadDir=LoadDir,
         )
 
-        current_vec = results[2]
-        gap_I = results[4]
-        gap_Z = results[6]
-        gap_P = results[7]
+        current_vec = result.current
+        gap_I = np.array([r.current for r in result.ports])
+        gap_Z = np.array([r.impedance for r in result.ports])
+        gap_P = np.array([r.power for r in result.ports])
 
         gap_Z_arr = np.atleast_1d(gap_Z)
         s11 = (gap_Z_arr - Z0) / (gap_Z_arr + Z0)
@@ -363,7 +353,8 @@ def _frequency_sweep_per_point_fallback(path, frequencies, feed_point, voltage_a
 
     data_to_save = {
         'frequencies': np.array(frequencies),
-        'port_locations': feed_points_2d,
+        'port_names': np.array([s.name for s in ports], dtype=object),
+        'port_locations': port_locations,
         'num_ports': num_ports,
         'impedances': np.array(all_impedances),
         's11_db': np.array(all_s11_db),
