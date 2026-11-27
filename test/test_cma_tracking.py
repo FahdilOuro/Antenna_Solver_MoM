@@ -503,7 +503,7 @@ def strip_path():
     """A tiny strip, coarse mesh so a real Z(f) sweep stays fast."""
     import gmsh
     from solver.utils.file_path import setup_save_file_paths
-    from solver.utils.gmsh_function import setup_performance_config, generate_and_save_mesh
+    from solver.utils.mesh.gmsh_function import setup_performance_config, generate_and_save_mesh
 
     path = setup_save_file_paths(ANTENNA_NAME)
     mm = 1e-3

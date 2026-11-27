@@ -172,7 +172,7 @@ def test_mini_three_element_design():
     from solver.optim.design_eval import DesignContext, evaluate_design
     from solver.optim.geometries import parallel_strip_array
     from solver.rwg.rwg3 import calculate_z_matrice
-    from solver.utils.impmet import rwg_gram_matrix
+    from solver.utils.impedance.impmet import rwg_gram_matrix
 
     w = 4e-3
     m = parallel_strip_array([0.18] * 3, w, [0.03, 0.03], n_width=2, cell_length=0.0225)

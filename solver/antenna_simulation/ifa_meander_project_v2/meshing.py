@@ -1,5 +1,5 @@
 import gmsh
-from solver.utils.gmsh_function import *
+from solver.utils.mesh.gmsh_function import *
 
 def antenna_ifa_meander(meander_x, meander_y, terminal_x, terminal_y, feed_x, feed_y, save_mesh_folder, mesh_name, mesh_size, geometry_name="ifa_meander.step"):
     gmsh.initialize()

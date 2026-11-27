@@ -1,5 +1,5 @@
 """
-Tests for impedance_matrix_z_sweep (solver/utils/impmet.py).
+Tests for impedance_matrix_z_sweep (solver/utils/impedance/impmet.py).
 
 Context
 -------
@@ -22,7 +22,7 @@ import numpy as np
 import pytest
 
 from solver.rwg.rwg1 import Points, Triangles
-from solver.utils.impmet import impedance_matrix_z, impedance_matrix_z_sweep
+from solver.utils.impedance.impmet import impedance_matrix_z, impedance_matrix_z_sweep
 
 EPSILON = 8.854e-12
 MU      = 1.257e-6

@@ -4,10 +4,13 @@ triangles cut by the gap window, and the warning for a conductor wider than it.
 
 With the one-point (centroid) rule a triangle is fed wholly or not at all, so
 when the gap edges are not mesh lines the applied voltage jumps from one mesh
-to the next. Given the vertex coordinates (`points`), multiple_gap_sources
-integrates f_m . e over the part of each triangle inside the window instead.
-These tests use structured strips (solver.optim.geometries.planar), whose grid
-lines can be placed on or off the gap edges at will.
+to the next. enhanced_gap_port integrates f_m . e over the part of each
+triangle inside the window instead. These tests use structured strips
+(solver.optim.geometries.planar), whose grid lines can be placed on or off the
+gap edges at will.
+
+The centroid rule was removed from the solver; `centroid_rule_voltage` below
+re-implements it in a few lines, only to show what the exact integration fixes.
 """
 
 import warnings
@@ -16,7 +19,7 @@ import numpy as np
 import pytest
 
 from solver.optim.geometries.planar import tensor_grid_mesh
-from solver.utils.gap_source import GapSourceError, GapSourceWarning, multiple_gap_sources
+from solver.utils.ports import GapSourceError, GapSourceWarning, enhanced_gap_port
 
 
 def strip(xs, width, n_width=1):
@@ -24,9 +27,26 @@ def strip(xs, width, n_width=1):
     return tensor_grid_mesh(np.asarray(xs, dtype=float), np.linspace(-width / 2, width / 2, n_width + 1))
 
 
+def centroid_rule_voltage(mesh, gap_width, feed=(0.0, 0.0, 0.0)):
+    """Eq. (7) with the paper's one point per triangle: a triangle is fed wholly
+    if its centroid is in the cube, not at all otherwise (the former rule)."""
+    centre = mesh.triangles.triangles_center
+    plus, minus = mesh.triangles.triangles_plus, mesh.triangles.triangles_minus
+    half = gap_width / 2
+    inside = np.all(np.abs(centre - np.asarray(feed, dtype=float)[:, None]) <= half, axis=0)
+    chi_p, chi_m = inside[plus].astype(float), inside[minus].astype(float)
+    V = mesh.edges.edges_length / (2 * gap_width) * (
+        chi_p * mesh.vecteurs_rho.vecteur_rho_plus[0] + chi_m * mesh.vecteurs_rho.vecteur_rho_minus[0])
+    return V, [np.flatnonzero((chi_p > 0) | (chi_m > 0))]
+
+
 def gap_voltage(mesh, gap_width, exact=True, feed=(0.0, 0.0, 0.0)):
-    return multiple_gap_sources(mesh.triangles, mesh.edges, mesh.vecteurs_rho, 1.0, [list(feed)], "x",
-                                gap_width, points=mesh.points if exact else None)
+    """(V for a 1 V gap, [feeding edges]); exact integration or the centroid rule."""
+    if not exact:
+        return centroid_rule_voltage(mesh, gap_width, feed)
+    port = enhanced_gap_port(mesh.points, mesh.triangles, mesh.edges, mesh.vecteurs_rho, feed, "x",
+                             gap_width, "feed")
+    return port.incidence_vector(mesh.edges), [port.edge_indices]
 
 
 def monte_carlo_voltage(mesh, gap_width, n_samples=400_000, seed=0):

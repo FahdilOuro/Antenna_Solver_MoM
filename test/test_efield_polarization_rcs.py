@@ -10,7 +10,7 @@ import numpy as np
 import pytest
 
 from solver.efield.efield1 import compute_rcs
-from solver.utils.dipole_parameters import compute_circular_components
+from solver.utils.fields.dipole_parameters import compute_circular_components
 
 
 def test_rhcp_is_e_phi_minus_j_e_theta():

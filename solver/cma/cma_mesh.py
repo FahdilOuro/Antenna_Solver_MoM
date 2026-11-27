@@ -9,7 +9,7 @@ from solver.rwg.rwg1 import (
     Points, Triangles, load_mesh_file, filter_complexes_jonctions, DataManager_rwg1,
 )
 from solver.rwg.rwg2 import Vecteurs_Rho, DataManager_rwg2
-from solver.utils.gmsh_function import extract_msh_to_mat
+from solver.utils.mesh.gmsh_function import extract_msh_to_mat
 
 
 def _try_regenerate_mat_from_msh(path) -> bool:

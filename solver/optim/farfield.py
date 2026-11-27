@@ -3,7 +3,7 @@ Exact far-field radiation integral of RWG currents, by triangle quadrature.
 
 Why not the existing dipole model
 ---------------------------------
-solver.utils.dipole_parameters.compute_dipole_center_moment replaces each RWG
+solver.utils.fields.dipole_parameters.compute_dipole_center_moment replaces each RWG
 function by a point dipole m_n = l_n I_n (c_n^- - c_n^+) at (c_n^+ + c_n^-)/2.
 Its moment is exact (it IS the integral of f_n), but its phase is sampled at a
 single point. For a superdirective antenna the useful field is the small

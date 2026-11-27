@@ -20,7 +20,7 @@ import numpy as np
 import pytest
 
 from solver.rwg.rwg1 import Points, Triangles
-from solver.utils.impmet import impedance_matrix_z
+from solver.utils.impedance.impmet import impedance_matrix_z
 
 EPSILON = 8.854e-12
 MU = 1.257e-6

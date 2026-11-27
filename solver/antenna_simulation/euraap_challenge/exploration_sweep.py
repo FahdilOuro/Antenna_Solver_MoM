@@ -51,14 +51,15 @@ for p in (str(ROOT), str(HERE)):
         sys.path.insert(0, p)
 
 import v5_mom_runs as v5                                                          # noqa: E402
-from solver.optim import ReducedMultiport, incidence_matrix                     # noqa: E402
+from solver.optim import ReducedMultiport                                       # noqa: E402
+from solver.utils.ports import incidence_matrix                                 # noqa: E402
 from solver.optim.farfield import RadiationOperator                             # noqa: E402
 from solver.optim.geometries import parallel_strip_array, array_ports           # noqa: E402
 from solver.optim.inner import optimize_loads                                   # noqa: E402
 from solver.optim.loss_model import ALPHA_UNCERTAINTY, MESH_RULE, alpha_band, alpha_calibrated  # noqa: E402
 from solver.optim.threads import limit_blas_threads, threads_for_size           # noqa: E402
-from solver.utils.impmet import DEFAULT_FILL_MODE, rwg_gram_matrix              # noqa: E402
-from solver.utils.lossy_electric_conductor import calculate_normal_surface_impedance  # noqa: E402
+from solver.utils.impedance.impmet import DEFAULT_FILL_MODE, rwg_gram_matrix              # noqa: E402
+from solver.utils.impedance.lossy_electric_conductor import calculate_normal_surface_impedance  # noqa: E402
 
 # =============================================================================
 # Parameters

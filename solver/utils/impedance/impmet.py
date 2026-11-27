@@ -187,7 +187,7 @@ def _finish_fill(matrice_z, fill_mode):
 #: at 16 -- the difference is noise. Degree 24 would cost 23 s, and buys another
 #: factor 4; raise it deliberately if a mesh ever needs that.
 #:
-#: See solver/utils/quadrature/outer_order_study.py to reproduce.
+#: See solver/antenna_simulation/numerical_studies/outer_order_study.py to reproduce.
 NEAR_ORDER_DEFAULT = 16
 
 
@@ -273,7 +273,7 @@ def impedance_matrix_z(edges_data, triangles_data, points_data, k_complex, omega
     the SOURCE one, so their asymmetry is their own outer-quadrature error --
     which is why `near_order` and `self_outer_order` are settable separately
     from `quad_order`: they are the two knobs that error responds to. See
-    solver/utils/quadrature/outer_order_study.py for the measured convergence.
+    solver/antenna_simulation/numerical_studies/outer_order_study.py for the measured convergence.
 
     Parameters
     ----------
@@ -759,7 +759,7 @@ def impedance_matrix_z_sweep_gpu(edges_data, triangles_data, points_data, freque
     impedance_matrix_z, category by category:
       - FAR pairs: the degree-`quad_order` rule on both triangles, assembled
         in chunks of `chunk_size` pairs as batched tensor contractions, on
-        `xp` = cupy if a usable GPU was detected (solver.utils.compute_backend),
+        `xp` = cupy if a usable GPU was detected (solver.utils.impedance.compute_backend),
         else numpy.
       - EDGE and VERTEX pairs: the degree-`near_order` rule on both triangles,
         batched the same way (smaller chunks, see `chunk_size`), WITH the
@@ -805,7 +805,7 @@ def impedance_matrix_z_sweep_gpu(edges_data, triangles_data, points_data, freque
     -------
     matrice_z : complex (N_freq, E, E)  (always a host/NumPy array)
     """
-    from solver.utils.compute_backend import get_array_module, to_numpy
+    from solver.utils.impedance.compute_backend import get_array_module, to_numpy
     xp = get_array_module(use_gpu)
     fill_mode = _resolve_fill_mode(fill_mode)
 

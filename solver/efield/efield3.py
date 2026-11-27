@@ -6,7 +6,7 @@ from matplotlib import pyplot as plt
 from solver.efield.efield2 import load_gain_power_data, load_and_prepare_antenna_data
 from solver.rwg.rwg2 import DataManager_rwg2
 from solver.rwg.rwg4 import DataManager_rwg4
-from solver.utils.dipole_parameters import *
+from solver.utils.fields.dipole_parameters import *
 
 # Range shown below the maximum of a polar cut, in dB. A sample that falls exactly in a
 # null of the pattern is -200 dB or lower; without a floor the radial axis then spans

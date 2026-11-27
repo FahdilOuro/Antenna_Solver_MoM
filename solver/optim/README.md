@@ -12,7 +12,10 @@ mesh ──► Z (rwg3), G (impmet), Zs ──► LU(Z_t) once ──► B, Y, M
                          any emf e, terminations Z_D ────┴──► v, i, Zin, Γ, P_rad, P_cond, P_loads
 ```
 
-## Ports (`ports.py`)
+## Ports (`solver/utils/ports/`)
+
+The port model lives in `solver/utils/ports/` (`core.py`, `delta_gap.py`), shared
+by the whole solver; import it from `solver.utils.ports`.
 
 A port is a cut across a conductor: a set of RWG edges `S_p` and a unit vector
 `u_p` giving the positive current direction across the cut.
@@ -44,7 +47,8 @@ The reduction is exact. It gives the same result as a full solve of
 `(Z_t + A Z_D Aᵀ) I = A e`, and the tests check this to 1e-10.
 
 ```python
-from solver.optim import ReducedMultiport, port_from_cut
+from solver.optim import ReducedMultiport
+from solver.utils.ports import port_from_cut
 
 ports = [port_from_cut(points, triangles, edges, p0, p1, direction=[1, 0, 0], name="feed"), ...]
 model = ReducedMultiport.from_mesh(points, triangles, edges, f, ports, conductivity=5.8e7)
@@ -136,7 +140,7 @@ one. Wrap inner loops in `with limit_blas_threads(1):`. This needs
   (`fill_mode="full_sym"`: every pair filled, then (Z + Zᵀ)/2). That mode also
   keeps the scalar-potential term exactly charge-neutral on loop currents. The
   former mirrored fill (`fill_mode="mirror"`) leaked about 10% of Z_A into the
-  reactance of small loops (see `solver/utils/impmet.py`). The real reciprocity
+  reactance of small loops (see `solver/utils/impedance/impmet.py`). The real reciprocity
   error, measured with `impedance_matrix_z(..., full_fill=True)`, is about 1e-4
   (see `test_admittance_symmetry`).
 

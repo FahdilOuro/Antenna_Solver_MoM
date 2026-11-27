@@ -28,7 +28,7 @@ import numpy as np
 # pinned at the largest rule the quadrature table offered. Raising it (impmet's
 # NEAR_ORDER_DEFAULT, 11 -> 16) took the same mesh to 5.2e-4, under this
 # tolerance, at no measurable cost. See
-# solver/utils/quadrature/outer_order_study.py.
+# solver/antenna_simulation/numerical_studies/outer_order_study.py.
 RECIPROCITY_TOL = 1e-3
 
 

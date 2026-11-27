@@ -16,7 +16,7 @@ from solver.optim.inner import optimize_loads
 from solver.optim.loss_model import (
     ALPHA_UNCERTAINTY, CALIBRATION, MESH_RULE, alpha_band, alpha_calibrated,
 )
-from solver.utils.lossy_electric_conductor import calculate_normal_surface_impedance
+from solver.utils.impedance.lossy_electric_conductor import calculate_normal_surface_impedance
 from conftest import COPPER_SIGMA
 
 DEG = np.pi / 180

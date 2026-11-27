@@ -1,5 +1,5 @@
 """
-Regression tests for impedance_matrix_z (solver/utils/impmet.py).
+Regression tests for impedance_matrix_z (solver/utils/impedance/impmet.py).
 
 These lock in the numeric output of the Z-matrix assembly against golden
 values captured from the implementation BEFORE the performance refactor that
@@ -22,7 +22,7 @@ import numpy as np
 import pytest
 
 from solver.rwg.rwg1 import Points, Triangles
-from solver.utils.impmet import impedance_matrix_z, _mirror_upper_triangle
+from solver.utils.impedance.impmet import impedance_matrix_z, _mirror_upper_triangle
 
 EPSILON = 8.854e-12
 MU      = 1.257e-6
@@ -94,7 +94,7 @@ def _compute_z(raw_points, raw_triangles, freq=FREQ):
 #      degrees showed err_T falling cleanly from 5.2e-3 (degree 6) to 1.3e-4
 #      (degree 24) on a CubeSat mesh, i.e. plain truncation error, and 16 is
 #      the lowest degree under RECIPROCITY_TOL. See
-#      solver/utils/quadrature/outer_order_study.py.
+#      solver/antenna_simulation/numerical_studies/outer_order_study.py.
 #
 # Change 1 moved the imaginary parts ONLY, and that was worth stating because
 # the extracted 1/R kernel is real while its prefactor 4*pref_Phi is purely

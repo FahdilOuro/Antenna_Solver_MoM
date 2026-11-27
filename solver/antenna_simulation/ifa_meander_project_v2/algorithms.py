@@ -1,12 +1,16 @@
-from solver.utils.gmsh_function import extract_msh_to_mat
-from solver.utils.ifa_meander_project_v2.geometry import *
-from solver.utils.ifa_meander_project_v2.meshing import *
-from solver.utils.ifa_meander_project_v2.simulation import *
-from solver.utils.ifa_meander_project_v2.meshing import *
+from solver.utils.mesh.gmsh_function import extract_msh_to_mat
+from solver.antenna_simulation.ifa_meander_project_v2.geometry import *
+from solver.antenna_simulation.ifa_meander_project_v2.meshing import *
+from solver.antenna_simulation.ifa_meander_project_v2.simulation import *
+from solver.antenna_simulation.ifa_meander_project_v2.meshing import *
 
-import time
-from matplotlib import pyplot as plt
 import json
+import math
+import os
+import time
+
+import numpy as np
+from matplotlib import pyplot as plt
 
 def adapt_with_ratio_square(distance_meandre, largeur_piste, ratio):
     return distance_meandre / (ratio**2), largeur_piste / (ratio**2)
@@ -14,14 +18,20 @@ def adapt_with_ratio_square(distance_meandre, largeur_piste, ratio):
 def adapt_with_ratio_cube(distance_meandre, largeur_piste, ratio):
     return distance_meandre / (ratio**3), largeur_piste / (ratio**3)
 
-def creation_ifa(msh_file, mat_file, largeur, hauteur, width, dist_meandre, feed, x_t, y_t, save_mesh_folder, mesh_name, mesh_size):
+def creation_ifa(path, largeur, hauteur, width, dist_meandre, feed, x_t, y_t, mesh_size):
+    """Build the IFA meander and write its mesh to path.msh (and path.mat).
+
+    The feed strip runs along x from x = 0 to x = distance_meandre, centred on
+    y = feed: its port is simulation.ifa_feed_port((0, feed, 0)).
+    """
     x, y, N, distance_meandre = ifa_creation(largeur, hauteur, width, dist_meandre)
     x_m, y_m = trace_meander(x, y, width)
     feed_wid = width                # The width of the track is the same everywhere.
     feed_x = np.array([0, distance_meandre, distance_meandre, 0])
     feed_y = np.array([feed + feed_wid/2, feed + feed_wid/2, feed -feed_wid/2, feed - feed_wid/2])
+    save_mesh_folder, mesh_name = os.path.split(path.msh)
     antenna_ifa_meander(x_m, y_m, x_t, y_t, feed_x, feed_y, save_mesh_folder, mesh_name, mesh_size)
-    extract_msh_to_mat(msh_file, mat_file)
+    extract_msh_to_mat(path.msh, path.mat)
     return N, distance_meandre
 
 def plot_s11_curve(fLow, fHigh, nPoints, s11_db, fC=None):
@@ -65,9 +75,11 @@ def initial_ifa_parameters(a, frequence):
     lambda_c = c / frequence
     return a / (20.25333 * lambda_c)
 
-def optimize_ifa(msh_file, mat_file,
+def optimize_ifa(path,
                  frequencies, frequence_Coupure, fLow, fHigh, nPoints, fc_index,
-                 a, b, largeur_piste, distance_meandre, feed, feed_point, x_t, y_t, save_mesh_folder, mesh_name, mesh_size, filename_log):
+                 a, b, largeur_piste, distance_meandre, feed, x_t, y_t, mesh_size, filename_log):
+    """Tune the meander and the feed position until the resonance is at
+    frequence_Coupure with S11 < -10 dB. The port follows `feed` (ifa_feed_port)."""
     start_time = time.time()
     iteration = 1
     Z0 = 50
@@ -79,14 +91,15 @@ def optimize_ifa(msh_file, mat_file,
             print(f"\n------------------------------------------------------Iteration N°{iteration}------------------------------------------------------\n")
             print(f"distance meanders = {distance_meandre * 1000:.3f} mm\n")
             
-            N_list_elem, new_distance_meandre_elem = creation_ifa(msh_file, mat_file, a, b, largeur_piste, distance_meandre, feed, x_t, y_t, save_mesh_folder, mesh_name, mesh_size)
+            N_list_elem, new_distance_meandre_elem = creation_ifa(path, a, b, largeur_piste, distance_meandre, feed, x_t, y_t, mesh_size)
             print(f"Number of meanders = {N_list_elem}\n")
 
             print(f"New distance meanders = {new_distance_meandre_elem * 1000:.3f} mm")
             print(f"IFA track width = {largeur_piste * 1000:.3f} mm")
             print(f"feed position = {feed * 1000:.3f} mm\n")
 
-            frequence_resonance, s11_db, R_res, X_res = simulate(frequencies, mat_file, frequence_Coupure, feed_point)
+            ports = [ifa_feed_port(np.array([0, feed, 0]))]
+            frequence_resonance, s11_db, R_res, X_res = simulate(frequencies, path, frequence_Coupure, ports)
             # Q = calculate_Q(frequencies, s11_db, frequence_resonance)
             plot_s11_curve(fLow, fHigh, nPoints, s11_db, frequence_Coupure)
 
@@ -116,7 +129,6 @@ def optimize_ifa(msh_file, mat_file,
                     if feed >= b - 3 * largeur_piste / 2 - 2.5 / 1000 or feed <= largeur_piste / 2:
                         distance_meandre, largeur_piste = adapt_with_ratio_square(distance_meandre, largeur_piste, ratio)
 
-                    feed_point       = np.array([0, feed, 0])
 
             elif abs(frequence_resonance - frequence_Coupure) < 0.05 * frequence_Coupure:
                 print(f"\nWe are within 2% of fc!\n")
@@ -126,7 +138,6 @@ def optimize_ifa(msh_file, mat_file,
                     print("\nExtreme border reached\n")
                     distance_meandre, largeur_piste = adapt_with_ratio_square(distance_meandre, largeur_piste, ratio)
                 
-                feed_point       = np.array([0, feed, 0])
             else:
                 print(f"\nWe are FAR from fc!\n")
                 distance_meandre, largeur_piste = adapt_with_ratio_square(distance_meandre, largeur_piste, ratio)
@@ -165,9 +176,10 @@ def optimize_ifa(msh_file, mat_file,
 
         print(f"Optimization parameters saved to {filename_log}")
 
-def optimize_ifa_input_impedance(msh_file, mat_file,
+def optimize_ifa_input_impedance(path,
                  frequencies, frequence_Coupure, fLow, fHigh, nPoints, fc_index,
-                 a, b, largeur_piste, distance_meandre, feed, feed_point, x_t, y_t, save_mesh_folder, mesh_name, mesh_size, Z0=25, filename="data/optimization_parameters/ifa_optimization_params.json"):
+                 a, b, largeur_piste, distance_meandre, feed, x_t, y_t, mesh_size, Z0=25, filename="data/optimization_parameters/ifa_optimization_params.json"):
+    """As optimize_ifa, matching to Z0. The port follows `feed` (ifa_feed_port)."""
     start_time = time.time()
     iteration = 1
     max_iter = 30
@@ -178,14 +190,15 @@ def optimize_ifa_input_impedance(msh_file, mat_file,
             print(f"\n------------------------------------------------------Iteration N°{iteration}------------------------------------------------------\n")
             print(f"distance meanders = {distance_meandre * 1000:.3f} mm\n")
             
-            N_list_elem, new_distance_meandre_elem = creation_ifa(msh_file, mat_file, a, b, largeur_piste, distance_meandre, feed, x_t, y_t, save_mesh_folder, mesh_name, mesh_size)
+            N_list_elem, new_distance_meandre_elem = creation_ifa(path, a, b, largeur_piste, distance_meandre, feed, x_t, y_t, mesh_size)
             print(f"Number of meanders = {N_list_elem}\n")
 
             print(f"New distance meanders = {new_distance_meandre_elem * 1000:.3f} mm")
             print(f"IFA track width = {largeur_piste * 1000:.3f} mm")
             print(f"feed position = {feed * 1000:.3f} mm\n")
 
-            frequence_resonance, s11_db, R_res, X_res, impedances = simulate_433_project(frequencies, mat_file, frequence_Coupure, feed_point, Z0=Z0)
+            ports = [ifa_feed_port(np.array([0, feed, 0]))]
+            frequence_resonance, s11_db, R_res, X_res, impedances = simulate_433_project(frequencies, path, frequence_Coupure, ports, Z0=Z0)
 
             print("--- Input Impedance at resonance ---")
             print(f"R_res = {R_res:.2f} Ohm")
@@ -223,7 +236,6 @@ def optimize_ifa_input_impedance(msh_file, mat_file,
                     if feed >= b - 3 * largeur_piste / 2 - 2.5 / 1000 or feed <= largeur_piste / 2:
                         distance_meandre, largeur_piste = adapt_with_ratio_square(distance_meandre, largeur_piste, ratio)
 
-                    feed_point       = np.array([0, feed, 0])
 
             elif (abs((frequence_Coupure - frequence_resonance)/frequence_Coupure) < 0.07):
                 print(f"\nWe are within 2% of fc!\n")
@@ -233,7 +245,6 @@ def optimize_ifa_input_impedance(msh_file, mat_file,
                     print("\nExtreme border reached\n")
                     distance_meandre, largeur_piste = adapt_with_ratio_square(distance_meandre, largeur_piste, ratio)
                 
-                feed_point       = np.array([0, feed, 0])
             else:
                 print(f"\nWe are FAR from fc!\n")
                 distance_meandre, largeur_piste = adapt_with_ratio_square(distance_meandre, largeur_piste, ratio)

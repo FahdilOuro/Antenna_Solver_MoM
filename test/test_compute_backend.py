@@ -1,5 +1,5 @@
 """
-Tests for solver/utils/compute_backend.py.
+Tests for solver/utils/impedance/compute_backend.py.
 
 Context
 -------
@@ -21,7 +21,7 @@ solver/utils/quadrature/tests/test_impedance_sweep_gpu_regression.py.
 import numpy as np
 import pytest
 
-from solver.utils.compute_backend import (
+from solver.utils.impedance.compute_backend import (
     GPU_AVAILABLE, DEFAULT_GPU_EDGE_THRESHOLD, should_use_gpu,
     get_array_module, to_numpy, describe_backend,
 )

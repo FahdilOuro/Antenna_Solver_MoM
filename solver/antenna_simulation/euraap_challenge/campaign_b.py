@@ -66,7 +66,7 @@ from solver.optim.geometries import parallel_strip_array                        
 from solver.optim.inner import optimize_loads                                   # noqa: E402
 from solver.optim.loss_model import MESH_RULE, alpha_calibrated                 # noqa: E402
 from solver.optim.outer import BayesianOptimizer, extent_bounds, spacings_from_params  # noqa: E402
-from solver.utils.impmet import DEFAULT_FILL_MODE, rwg_gram_matrix              # noqa: E402
+from solver.utils.impedance.impmet import DEFAULT_FILL_MODE, rwg_gram_matrix              # noqa: E402
 
 # =============================================================================
 # Parameters

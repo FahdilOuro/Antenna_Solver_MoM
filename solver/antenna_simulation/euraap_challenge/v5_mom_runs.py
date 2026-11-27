@@ -33,7 +33,7 @@ capacitor creates the narrow resonance (Q ~ 330-440 in CST). So:
      saved, and P_rad, P_cond, eta_rad come from this exact point.
 
 Ports are delta-gap cuts across the full strip width at x = 0
-(solver.optim.ports.port_from_cut). CST uses 0.5 mm gaps: compare R_in and eta,
+(solver.utils.ports.port_from_cut). CST uses 0.5 mm gaps: compare R_in and eta,
 not f_res.
 
 Outputs (one sub-folder per case under OUT_DIR): CSV files with units in the
@@ -71,15 +71,16 @@ ROOT = Path(__file__).resolve().parents[3]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from solver.optim import ReducedMultiport, incidence_matrix                     # noqa: E402
+from solver.optim import ReducedMultiport                                       # noqa: E402
+from solver.utils.ports import incidence_matrix                                 # noqa: E402
 from solver.optim.farfield import RadiationOperator                             # noqa: E402
 from solver.optim.geometries import square_loop, strip_dipole                   # noqa: E402
 from solver.optim.objectives import to_dbi                                      # noqa: E402
 from solver.optim.reduced_model import terminated_input_impedance               # noqa: E402
 from solver.optim.threads import limit_blas_threads, threads_for_size           # noqa: E402
 from solver.rwg.rwg3 import calculate_z_matrice_sweep                           # noqa: E402
-from solver.utils.impmet import rwg_gram_matrix, DEFAULT_FILL_MODE              # noqa: E402
-from solver.utils.lossy_electric_conductor import calculate_normal_surface_impedance  # noqa: E402
+from solver.utils.impedance.impmet import rwg_gram_matrix, DEFAULT_FILL_MODE              # noqa: E402
+from solver.utils.impedance.lossy_electric_conductor import calculate_normal_surface_impedance  # noqa: E402
 
 # =============================================================================
 # Parameters
@@ -235,7 +236,7 @@ def build_cases(profile="quick", cases=None, levels=None, gradings=None, widths_
 # =============================================================================
 def _gpu_available():
     try:
-        from solver.utils.compute_backend import GPU_AVAILABLE
+        from solver.utils.impedance.compute_backend import GPU_AVAILABLE
         return bool(GPU_AVAILABLE) and USE_GPU is not False
     except Exception:
         return False

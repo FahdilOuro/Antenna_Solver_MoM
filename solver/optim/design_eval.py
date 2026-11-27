@@ -28,7 +28,8 @@ from __future__ import annotations
 
 import numpy as np
 
-from solver.optim import ReducedMultiport, incidence_matrix
+from solver.optim import ReducedMultiport
+from solver.utils.ports import incidence_matrix
 from solver.optim.components import (
     IDEAL, JOHANSON_S603DS, PROVISIONAL_ESL_GRID, PROVISIONAL_ESR_GRID, Capacitor,
     ComponentModel, IdealReactance, series_impedance, snap_to_kit,
@@ -38,7 +39,7 @@ from solver.optim.inner import optimize_loads
 from solver.optim.loss_model import ALPHA_UNCERTAINTY, alpha_calibrated
 from solver.optim.objectives import geometry_gain_bound
 from solver.optim.threads import limit_blas_threads, threads_for_size
-from solver.utils.lossy_electric_conductor import calculate_normal_surface_impedance
+from solver.utils.impedance.lossy_electric_conductor import calculate_normal_surface_impedance
 
 DIRECTION = (np.pi / 2, np.pi / 2)        # +y
 BACK = (np.pi / 2, 3 * np.pi / 2)         # -y

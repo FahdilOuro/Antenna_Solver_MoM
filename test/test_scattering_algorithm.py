@@ -117,12 +117,19 @@ def test_legacy_mat_filename_matches_path_namespace(tmp_path, monkeypatch, plate
     assert os.path.isfile(os.path.join("data", "antennas_current", "plate_current.mat"))
 
 
-def test_accepts_the_h_refinement_call_signature(plate_path):
-    """run_refinement_cycle passes radiation-only keywords to every solver function."""
-    out = scattering_algorithm(plate_path, show=False, excitation_unit_vector=None, gap_width=0.001,
-                               frequency=FREQUENCY, wave_incident_direction=DIRECTION,
-                               polarization=POLARIZATION, use_gpu=False)
+def test_h_refinement_call_signature(plate_path):
+    """run_refinement_cycle calls solver_function(path, show=..., **solver_kwargs).
+
+    The radiation feed keywords (excitation_unit_vector, gap_width) are gone:
+    ports are now port specifications given to radiation_algorithm only.
+    """
+    out = scattering_algorithm(plate_path, show=False, frequency=FREQUENCY,
+                               wave_incident_direction=DIRECTION, polarization=POLARIZATION,
+                               use_gpu=False)
     assert len(out) == 4
+    with pytest.raises(TypeError):
+        scattering_algorithm(plate_path, FREQUENCY, DIRECTION, POLARIZATION, show=False,
+                             excitation_unit_vector=None, gap_width=0.001)
 
 
 def test_rejects_an_unsupported_mesh_argument():

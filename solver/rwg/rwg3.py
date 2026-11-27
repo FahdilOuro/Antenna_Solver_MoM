@@ -1,7 +1,7 @@
 from scipy.io import savemat
-from solver.utils.impmet import *
-from solver.utils.mesh_io import MeshDataError, load_matfile_or_raise, read_mesh_fingerprint
-from solver.utils.compute_backend import (
+from solver.utils.impedance.impmet import *
+from solver.utils.mesh.mesh_io import MeshDataError, load_matfile_or_raise, read_mesh_fingerprint
+from solver.utils.impedance.compute_backend import (
     should_use_gpu, describe_backend, gpu_has_headroom_for, gpu_free_memory_bytes,
     gpu_runtime_errors,
 )
@@ -76,7 +76,7 @@ def calculate_z_matrice(points, triangles, edges, frequency, use_gpu=None, fill_
     impedance_matrix_z_sweep_gpu (as a one-frequency "sweep") instead of the
     plain per-pair impedance_matrix_z: the O(E^2) fill is the dominant cost
     of a single simulation too once E is large, not just for a frequency
-    sweep. Below solver.utils.compute_backend.DEFAULT_GPU_EDGE_THRESHOLD
+    sweep. Below solver.utils.impedance.compute_backend.DEFAULT_GPU_EDGE_THRESHOLD
     RWG edges, the batched path's fixed overhead outweighs its benefit and
     is measured SLOWER than the plain loop, so small meshes keep using it --
     see workflow.md, "GPU acceleration (CuPy)" for the measured crossover
@@ -94,7 +94,7 @@ def calculate_z_matrice(points, triangles, edges, frequency, use_gpu=None, fill_
                 forces the plain CPU per-pair implementation regardless of
                 size.
     fill_mode : None / "full_sym" (default), "mirror" or "full" -- see
-                solver.utils.impmet.FILL_MODES. The default fills every (m, n)
+                solver.utils.impedance.impmet.FILL_MODES. The default fills every (m, n)
                 pair and symmetrises, which keeps the scalar-potential term
                 exactly charge-neutral on loop currents; "mirror" is the former
                 behaviour, kept for comparison only.
@@ -137,7 +137,7 @@ def calculate_z_matrice_sweep(points, triangles, edges, frequencies, use_gpu=Non
     frequency-independent triangle-pair quantity (quadrature points, rho
     vectors, pairwise distances, Duffy nodes) across the whole sweep instead
     of recomputing it at each frequency -- see
-    solver.utils.impmet.impedance_matrix_z_sweep and workflow.md,
+    solver.utils.impedance.impmet.impedance_matrix_z_sweep and workflow.md,
     "frequency_sweep one-time precompute".
 
     For a large enough mesh (same threshold and rationale as
@@ -162,7 +162,7 @@ def calculate_z_matrice_sweep(points, triangles, edges, frequencies, use_gpu=Non
     frequencies : array-like (N_freq,)  sweep frequencies in Hz
     use_gpu   : bool or None  None (default) = auto: GPU only if available
                 AND the mesh is above the size threshold
-                (solver.utils.compute_backend.DEFAULT_GPU_EDGE_THRESHOLD).
+                (solver.utils.impedance.compute_backend.DEFAULT_GPU_EDGE_THRESHOLD).
                 True forces GPU regardless of size (raises if unavailable);
                 False forces CPU regardless of size.
     fill_mode : None / "full_sym" (default), "mirror" or "full", as in
@@ -377,7 +377,7 @@ class DataManager_rwg3:
 
         # Carry the upstream mesh's identity hash forward, if available, so
         # this impedance file can later be cross-checked against the mesh2
-        # file it was computed from (see solver/utils/mesh_io.py).
+        # file it was computed from (see solver/utils/mesh/mesh_io.py).
         mesh_fingerprint = read_mesh_fingerprint(path.mat_mesh2)
         if mesh_fingerprint is not None:
             data['mesh_fingerprint'] = mesh_fingerprint

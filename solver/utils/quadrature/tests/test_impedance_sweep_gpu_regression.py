@@ -1,5 +1,5 @@
 """
-Tests for impedance_matrix_z_sweep_gpu (solver/utils/impmet.py).
+Tests for impedance_matrix_z_sweep_gpu (solver/utils/impedance/impmet.py).
 
 Context
 -------
@@ -15,7 +15,7 @@ impedance_matrix_z_sweep_gpu restructures the fill so the FAR and
 EDGE/VERTEX categories -- which dominate the pair COUNT for any mesh of
 practical size -- are each assembled as a handful of large batched tensor
 operations (chunked to bound memory) instead of a per-pair loop, on
-whichever array backend (solver.utils.compute_backend) this machine
+whichever array backend (solver.utils.impedance.compute_backend) this machine
 actually has: CuPy on a usable CUDA GPU, NumPy otherwise. SELF pairs keep
 the original per-pair Duffy quadrature on CPU (irregular per-pair work,
 small O(N_tri) count -- not worth the batching complexity).
@@ -34,8 +34,8 @@ import numpy as np
 import pytest
 
 from solver.rwg.rwg1 import Points, Triangles
-from solver.utils.impmet import impedance_matrix_z_sweep, impedance_matrix_z_sweep_gpu
-from solver.utils.compute_backend import GPU_AVAILABLE
+from solver.utils.impedance.impmet import impedance_matrix_z_sweep, impedance_matrix_z_sweep_gpu
+from solver.utils.impedance.compute_backend import GPU_AVAILABLE
 
 EPSILON = 8.854e-12
 MU      = 1.257e-6

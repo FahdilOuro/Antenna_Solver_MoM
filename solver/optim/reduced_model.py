@@ -15,7 +15,7 @@ Z        (N, N) PEC EFIE impedance matrix (rwg3.calculate_z_matrice); complex
 G        (N, N) RWG Gram matrix  G_mn = int f_m . f_n dS  (impmet.rwg_gram_matrix)
 Zs       surface impedance of the conductor (lossy_electric_conductor), Ohm
 alpha    zs_scale, see "Surface-impedance scaling" below
-A        (N, P) port incidence matrix (solver.optim.ports): V = A v, i = A^T I
+A        (N, P) port incidence matrix (solver.utils.ports): V = A v, i = A^T I
 
 Reduction
 ---------
@@ -101,7 +101,7 @@ from typing import Dict, Optional, Sequence
 import numpy as np
 from scipy.linalg import lu_factor, lu_solve
 
-from solver.optim.ports import Port, incidence_matrix
+from solver.utils.ports import Port, incidence_matrix
 
 
 def terminated_input_impedance(Zp, z_loads, driven=0):
@@ -316,8 +316,8 @@ class ReducedMultiport:
         conductivity=None means PEC (no conductor loss).
         """
         from solver.rwg.rwg3 import calculate_z_matrice
-        from solver.utils.impmet import rwg_gram_matrix
-        from solver.utils.lossy_electric_conductor import calculate_normal_surface_impedance
+        from solver.utils.impedance.impmet import rwg_gram_matrix
+        from solver.utils.impedance.lossy_electric_conductor import calculate_normal_surface_impedance
 
         ports = list(ports)
         A = incidence_matrix(ports, edges)

@@ -257,7 +257,7 @@ def _rule_degree11():
 # the singular branches therefore had nowhere to go, which makes a truncation
 # error indistinguishable from a stagnating one. These three rules exist to
 # lift that ceiling so the distinction can actually be measured. See
-# solver/utils/quadrature/outer_order_study.py.
+# solver/antenna_simulation/numerical_studies/outer_order_study.py.
 
 def _rule_degree16():
     """81-point, degree-16-exact rule via Duffy-GL product (n=9)."""

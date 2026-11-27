@@ -95,7 +95,7 @@ The antenna mesh data files should be placed in the data/antennas_mesh/ director
 
 ## Gallery
 
-All images below come straight out of the current solver, generated from the notebooks they're linked under (GPU-accelerated impedance assembly where the mesh is large enough — see `solver/utils/compute_backend.py`).
+All images below come straight out of the current solver, generated from the notebooks they're linked under (GPU-accelerated impedance assembly where the mesh is large enough — see `solver/utils/impedance/compute_backend.py`).
 
 ### 4-port circularly polarized CubeSat antenna
 
