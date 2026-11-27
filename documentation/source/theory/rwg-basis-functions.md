@@ -1,7 +1,7 @@
 # RWG basis functions
 
 {.mom-status}
-{bdg-info}`Draft` Written from `solver/rwg/rwg1.py`, `solver/rwg/rwg2.py` and `solver/rwg/rwg5.py` at commit `7c348a7`, awaiting review.
+{bdg-info}`Draft` Written from `solver/rwg/rwg1.py`, `solver/rwg/rwg2.py` and `solver/rwg/rwg5.py` at commit `7c348a7`; module paths updated at commit `72fb8c6`. Awaiting review.
 
 The Rao–Wilton–Glisson (RWG) functions {footcite:p}`rao1982` are the building blocks in which the
 solver writes the unknown surface current. Every other stage (the impedance matrix, the excitation
@@ -167,7 +167,7 @@ triangles that share it.
 - **Junction filter.** `filter_complexes_jonctions()` then looks at edges shared by exactly three
   triangles (three pairs). It removes the pairs whose two triangles carry the same label in the
   fourth row of the triangle array (`t[3]`, the surface tag written by
-  `solver.utils.gmsh_function.extract_msh_to_mat`). Edges shared by four triangles or more are left
+  `solver.utils.mesh.gmsh_function.extract_msh_to_mat`). Edges shared by four triangles or more are left
   as they are.
 
 The lengths and areas come from `Edges.compute_edges_length()` and
@@ -199,16 +199,17 @@ These centroid values are used wherever a one-point rule per triangle is enough:
   - the plane-wave right-hand side
     $V_m = \tfrac{\ell_m}{2}\big[\mathbf E^{\mathrm{inc}}(\mathbf r_m^{c+})\cdot\boldsymbol\rho_m^{c+} + \mathbf E^{\mathrm{inc}}(\mathbf r_m^{c-})\cdot\boldsymbol\rho_m^{c-}\big]$,
     the centroid rule applied to $\int \mathbf f_m\cdot\mathbf E^{\mathrm{inc}}\,dS$
-* - `gap_source.multiple_gap_sources`
-  - the gap-source excitation, from the projection of $\boldsymbol\rho_m^{c\pm}$ on the
-    excitation axis (see {doc}`excitations`)
+* - `ports.enhanced_gap_port`
+  - the enhanced gap source, from the projection of $\boldsymbol\rho_m^{c\pm}$ on the excitation
+    axis, corrected by the shift of the centroid when only part of a triangle is in the gap (see
+    {doc}`excitations`)
 ```
 
-The **impedance matrix does not use the centroid values.** `solver.utils.impmet` evaluates
+The **impedance matrix does not use the centroid values.** `solver.utils.impedance.impmet` evaluates
 $\mathbf r - \mathbf v_n^\pm$ at every Gauss–Dunavant node of every triangle, with the sign of
 $T_n^-$ carried by the product of edge signs (see {doc}`numerical-integration`).
 
-For the fields, `solver.utils.dipole_parameters.compute_dipole_center_moment` replaces each basis
+For the fields, `solver.utils.fields.dipole_parameters.compute_dipole_center_moment` replaces each basis
 function by a small dipole at the middle of its two centroids, with moment
 $\mathbf m_n = \ell_n I_n\,(\mathbf r_n^{c-} - \mathbf r_n^{c+})$ (see {doc}`radiated-fields`).
 

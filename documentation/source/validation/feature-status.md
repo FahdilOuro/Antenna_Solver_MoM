@@ -1,7 +1,7 @@
 # Feature status
 
 {.mom-status}
-{bdg-info}`Draft` Established by reading the code at commit `7c348a7` (2026-11-11); test suite re-run at commit `a6a4cfd` (2026-11-11).
+{bdg-info}`Draft` Established by reading the code at commit `7c348a7` (2026-11-11), ports and removed files updated at commit `72fb8c6` (2026-11-27); test suite re-run at commit `72fb8c6` (2026-11-27).
 
 The state of every feature of the solver, including what does not work. A feature is
 {bdg-success-line}`Stable` when it is covered by automated tests, {bdg-warning-line}`Experimental`
@@ -24,15 +24,20 @@ wrong, {bdg-danger}`Not functional` when the code does not run.
   - See {doc}`../theory/rwg-basis-functions`.
 * - Impedance matrix (EFIE, singular quadrature)
   - {bdg-success-line}`Stable`
-  - `solver/utils/impmet.py`, `solver/utils/quadrature/`, `solver/rwg/rwg3.py`
+  - `solver/utils/impedance/impmet.py`, `solver/utils/quadrature/`, `solver/rwg/rwg3.py`
   - Regression, normalisation, reciprocity and CPU/GPU tests.
 * - GPU assembly (CuPy)
   - {bdg-success-line}`Stable`
-  - `solver/utils/compute_backend.py`, `impmet.impedance_matrix_z_sweep_gpu`
+  - `solver/utils/impedance/compute_backend.py`, `impmet.impedance_matrix_z_sweep_gpu`
   - Automatic above 100 edges when a CUDA GPU is usable.
-* - Radiation with gap sources (one or several ports)
+* - Ports: enhanced gap, delta gap on a cut, delta gap on one edge
   - {bdg-success-line}`Stable`
-  - `solver/src/radiation_algorithm/`, `solver/utils/gap_source.py`, `rwg4.py`
+  - `solver/utils/ports/`
+  - `test/test_ports_package.py`, `test_ports_specs.py`, `test_ports_unified.py`,
+    `test_gap_source.py`, `test_gap_source_partial.py`. See {doc}`../theory/ports`.
+* - Radiation (one or several ports)
+  - {bdg-success-line}`Stable`
+  - `solver/src/radiation_algorithm/`, `rwg4.py`
   - Multi-port power budget: see known issues.
 * - Frequency sweep, port impedance and reflection
   - {bdg-success-line}`Stable`
@@ -44,19 +49,15 @@ wrong, {bdg-danger}`Not functional` when the code does not run.
   - Only the CPU/GPU consistency is tested (`test_rwg3_gpu_dispatch.py`); no test checks the effect of a load on the result. Sweeps with loads fall back to one full simulation per frequency.
 * - Lossy conductors (surface impedance)
   - {bdg-danger-line}`Known issue`
-  - `solver/utils/lossy_electric_conductor.py`, `impmet.rwg_gram_matrix`
+  - `solver/utils/impedance/lossy_electric_conductor.py`, `impmet.rwg_gram_matrix`
   - Radiation efficiency incorrect (`lossy_antenna/copper_antenna.ipynb`).
 * - Scattering by a plane wave
   - {bdg-success-line}`Stable`
   - `solver/src/scattering_algorithm/scattering_algorithm.py`
   - Restored on 2026-11-11 (it raised a `TypeError` before), covered by `test/test_scattering_algorithm.py`.
-* - Scattering from the field of another antenna
-  - {bdg-danger}`Not functional`
-  - `solver/src/scattering_algorithm/scattering_from_E_field_antenna.py`
-  - Calls `find_feed_edges`, which does not exist, and an outdated file API.
 * - Fields, patterns, polarisation, RCS
   - {bdg-warning-line}`Experimental`
-  - `solver/efield/`, `solver/utils/dipole_parameters.py`
+  - `solver/efield/`, `solver/utils/fields/dipole_parameters.py`
   - Used by the example notebooks; the old tests (`test_efield1-3`) no longer run. The printed "Gain" of `efield2` is a directivity.
 * - Characteristic modes (one frequency and sweep, tracking, reports)
   - {bdg-success-line}`Stable`
@@ -68,7 +69,7 @@ wrong, {bdg-danger}`Not functional` when the code does not run.
   - 86 tests in `test/optim/`. Limits listed in `solver/optim/README.md`.
 * - Adaptive mesh refinement
   - {bdg-warning-line}`Experimental`
-  - `solver/utils/error_estimator.py`, `h_refinement_func.py`, `h_refinement_loop.py`
+  - `solver/utils/refinement/` (`error_estimator.py`, `h_refinement_func.py`, `h_refinement_loop.py`)
   - Not covered by tests.
 * - Graphical interface
   - {bdg-secondary-line}`Planned`
@@ -78,9 +79,23 @@ wrong, {bdg-danger}`Not functional` when the code does not run.
 
 ## Known issues
 
-**Multi-port gap sources: power budget.** With several ports excited by the enhanced gap source
-(`multiple_gap_sources`), the radiated power does not equal the input power. Reference notebook:
-`solver/antenna_simulation/gap_voltage_implementation/strip_gap_radiation.ipynb`.
+**Multi-port gap sources: power budget.** With several ports excited by the enhanced gap source, the
+radiated power does not equal the input power. Reference notebook:
+`solver/antenna_simulation/gap_voltage_implementation/strip_gap_radiation.ipynb`. (The issue was
+reported with the former `multiple_gap_sources`. The new ports satisfy the input-side identity
+exactly, $\sum_p P_p = \tfrac12\mathrm{Re}\{V^\mathsf T I^*\}$ for non-overlapping ports, see
+{doc}`../theory/ports`; the radiated side has not been re-examined.)
+
+**Enhanced gap narrower than the conductor.** When the gap window (a cube of side $W$) is narrower
+than the conductor, only the part of the gap cross-section inside the cube is fed. Since the exact
+integration of commit `52b5eb6`, a cell that spans the whole width is fed in proportion, so on a
+strip one cell wide $Z_\mathrm{in}$ is multiplied by about $(w/W)^2$: 355 + 180j Ω instead of about
+90 Ω for the 5 cm strip of Ding et al. with $W$ = 25 mm. `GapSourceWarning` is emitted. Keep $W$ at
+least as wide as the conductor ({doc}`../theory/excitations`, {doc}`../user-guide/ports`).
+
+**Removed.** `solver/src/scattering_algorithm/scattering_from_E_field_antenna.py` (not functional)
+and `solver/utils/efield_1_sweep.py` were removed with the port refactoring, as were 14 example
+notebooks of `solver/antenna_simulation/radiation_antenna/` built on Makarov's meshes.
 
 **Lossy conductors: efficiency.** The radiation efficiency computed for lossy antennas is wrong.
 Reference notebook: `solver/antenna_simulation/lossy_antenna/copper_antenna.ipynb`.
@@ -91,8 +106,9 @@ module.
 
 ## Test suite
 
-At commit `a6a4cfd` (`python -m pytest test/ solver/`, with a GPU): 563 tests pass, 2 are skipped,
-2 fail. Without CuPy, `python -m pytest test/` on a fresh install: 218 pass, 2 are skipped.
+At commit `72fb8c6` (`python -m pytest test/ solver/`, with a GPU, 2026-11-27): 626 tests pass, 2 are
+skipped, 2 fail. (At commit `a6a4cfd`: 563 pass, 2 skipped, the same 2 failures; without CuPy,
+`python -m pytest test/` on a fresh install then gave 218 passed, 2 skipped.)
 
 - `test_impedance_matrix_matches_golden` (2 cases): the frozen values were computed with the former
   `fill_mode="mirror"`; the default is now `"full_sym"`, checked by `test_impedance_fill_mode.py`.

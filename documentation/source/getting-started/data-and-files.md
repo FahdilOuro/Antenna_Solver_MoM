@@ -1,7 +1,7 @@
 # Data and files
 
 {.mom-status}
-{bdg-info}`Draft` Written from `solver/utils/file_path.py`, `solver/rwg/rwg1.py` to `rwg4.py`, `solver/utils/gmsh_function.py` and `solver/utils/mesh_io.py` at commit `4282bf8`; the file listing and the reloading example are outputs of `documentation/figure_notebooks/guide_first_simulation.ipynb`. Awaiting review.
+{bdg-info}`Draft` Written from `solver/utils/file_path.py`, `solver/rwg/rwg1.py` to `rwg4.py`, `solver/utils/mesh/gmsh_function.py`, `solver/utils/mesh/mesh_io.py` and `solver/utils/frequency_sweep.py` at commit `72fb8c6`; the file listing and the reloading example are outputs of `documentation/figure_notebooks/guide_first_simulation.ipynb`. Awaiting review.
 
 The solver is a pipeline of stages, and each stage saves its result to a `.mat` file (MATLAB format,
 read and written with `scipy.io`) before the next one reads it. This page says where those files are,
@@ -79,12 +79,20 @@ For the dipole of {doc}`first-simulation` ($N$ = 144 RWG edges, 116 triangles, 8
   - `frequency`, `omega`, `mu`, `epsilon`, `light_speed_c`, `eta`; `matrice_z` (144, 144) complex;
     `mesh_fingerprint`
 * - `name_current.mat`
-  - the same constants; `voltage`, `current` (1, 144) complex; per port: `gap_currents`,
-    `gap_voltages`, `impedances`, `feed_powers`
+  - the same constants; `voltage`, `current` (1, 144) complex; per port, in the order of the ports:
+    `gap_currents` (the port current $i_p = b_p^\mathsf T I$), `gap_voltages` ($v_p$), `impedances`,
+    `feed_powers`
 * - `name_gain_power.mat`
   - `totalPower` (W), `gainLinear` and `gainLogarithmic` (the directivity, see
     {doc}`../theory/radiated-fields`), `efficiencyTotal`
+* - `name_freq_sweep.mat`
+  - `frequencies`; `port_names`, `port_locations`, `num_ports`; per frequency and port:
+    `impedances`, `s11_db`, `gap_currents`, `feed_powers`; `current_vectors`, `efficiencies_total`
 ```
+
+`gap_currents` is the physical current across the port, $b_p^\mathsf T I$ ({doc}`../theory/ports`).
+Files written before the port refactoring (branch `refactor/ports`, merged into `main`) stored it multiplied by
+$e^{-j\varphi}$, $\varphi$ being the phase of the port voltage; with a zero phase the two agree.
 
 Units are SI throughout; amplitudes are peak values.
 

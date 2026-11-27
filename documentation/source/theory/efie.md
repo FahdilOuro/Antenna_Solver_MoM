@@ -1,7 +1,7 @@
 # From Maxwell's equations to the EFIE
 
 {.mom-status}
-{bdg-info}`Draft` Written from `solver/utils/impmet.py`, `solver/rwg/rwg4.py` and `solver/utils/gap_source.py` at commit `181e5ad`, awaiting review.
+{bdg-info}`Draft` Written from `solver/utils/impedance/impmet.py`, `solver/rwg/rwg4.py` and the gap source at commit `181e5ad`; ports and module paths updated for `solver/utils/ports/` at commit `72fb8c6`. Awaiting review.
 
 Why the solver only needs a mesh of the metal surface: the field everywhere follows from the current
 on that surface, and the current is fixed by a single condition on the metal. That condition, written
@@ -145,7 +145,7 @@ fixes.
   `solver/utils/`: a ground plane, if needed, must be meshed as metal.
 - **Conductors.** The surface $S$ is a triangulated sheet of zero thickness, treated as a perfect
   conductor. Losses can be added through a surface impedance (see {doc}`lossy-conductors`).
-- **Green's function and potentials.** `solver.utils.impmet` assembles the two terms of
+- **Green's function and potentials.** `solver.utils.impedance.impmet` assembles the two terms of
   {eq}`eq-efie` with the prefactors `pref_A = jωμ/(4π)` (vector potential) and
   `pref_Phi = 1/(jωε·4π)` (scalar potential) and the kernel $e^{-jkR}/R$.
 - **Plane wave.** `rwg4.calculate_current_scattering` evaluates
@@ -153,14 +153,15 @@ fixes.
   $\mathbf E_0$ (its magnitude is the amplitude, in V/m) and `wave_incident_direction` as
   $\hat{\mathbf k}$. **Neither vector is normalised by the code:** pass a unit vector for
   $\hat{\mathbf k}$ and a polarisation perpendicular to it.
-- **Gap source.** `gap_source.multiple_gap_sources` feeds every RWG function that has at least one
-  of its two triangles with its centroid inside a cube of side $W$ (`gap_width`) centred on the feed
-  point; only the triangles inside the cube contribute. The field is along the axis
-  `excitation_unit_vector` (`'x'`, `'y'` or `'z'`). This is eq. (7) of the enhanced gap source
-  model of {footcite:t}`ding2013`, with one generalisation: the paper's window is a band of width
-  $W$ along the excitation axis, the code's a cube around the feed point, so that a feed at a
-  junction between surfaces does not excite distant triangles (see {doc}`excitations`). Several
-  ports can be fed at once, each with its own amplitude and phase.
+- **Ports.** The antenna is fed through ports (`solver.utils.ports`, see {doc}`ports`). The enhanced
+  gap source (`EnhancedGap`) applies a uniform field along the axis `'x'`, `'y'` or `'z'` in a cube
+  of side $W$ (`gap_width`) centred on the feed point, and feeds every RWG function according to the
+  part of its triangles inside the cube, integrated exactly. This is eq. (7) of the enhanced gap
+  source model of {footcite:t}`ding2013`, with one generalisation: the paper's window is a band of
+  width $W$ along the excitation axis, the code's a cube around the feed point, so that a feed at a
+  junction between surfaces does not excite distant triangles (see {doc}`excitations`). Two
+  delta-gap models (`DeltaGapEdge`, `DeltaGapCut`) feed one RWG edge or a whole cut of edges. Several
+  ports can be fed at once, each with its own complex voltage.
 - **Fields from the currents.** Once $\mathbf J$ is known, the fields in space are not computed with
   {eq}`eq-field-of-current` directly: `solver/efield/` replaces each RWG function by a small dipole
   (see {doc}`radiated-fields`).

@@ -1,8 +1,8 @@
 {
   "figure": "radiated_fields_models.svg",
   "notebook": "documentation/figure_notebooks/theory_radiated_fields.ipynb",
-  "solver_commit": "5e8d892",
-  "generated": "2026-11-11",
+  "solver_commit": "72fb8c6",
+  "generated": "2026-11-27",
   "case": {
     "length_m": 2.0,
     "width_m": 0.05,
@@ -27,7 +27,7 @@
     {
       "patches": 44,
       "N": 43,
-      "p_in": 0.0044055399011393255,
+      "p_in": 0.004405539901139326,
       "p_R": 0.0044055399011393315,
       "p_exact": 0.004405539901139254,
       "p_dip": 0.004409567604806044,
@@ -57,7 +57,7 @@
     {
       "patches": 324,
       "N": 323,
-      "p_in": 0.004324123420490859,
+      "p_in": 0.00432412342049086,
       "p_R": 0.004324123420490855,
       "p_exact": 0.00432412342049173,
       "p_dip": 0.004326633187148323,

@@ -14,6 +14,7 @@ rwg-basis-functions
 galerkin-mom
 numerical-integration
 excitations
+ports
 lossy-conductors
 radiated-fields
 characteristic-modes

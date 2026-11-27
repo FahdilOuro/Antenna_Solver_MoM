@@ -1,7 +1,7 @@
 # Method of Moments and the impedance matrix
 
 {.mom-status}
-{bdg-info}`Draft` Written from `solver/utils/impmet.py`, `solver/rwg/rwg3.py` and `solver/rwg/rwg4.py` at commit `1b6a6e2`, awaiting review.
+{bdg-info}`Draft` Written from `solver/utils/impedance/impmet.py`, `solver/rwg/rwg3.py` and `solver/rwg/rwg4.py` at commit `1b6a6e2`; right-hand side and module paths updated at commit `72fb8c6`. Awaiting review.
 
 How the integral equation of {doc}`efie` becomes a linear system $Z\,I = V$ of size $N\times N$,
 what each entry of $Z$ contains, and how the solver fills and solves it.
@@ -138,10 +138,14 @@ V_m \approx \frac{\ell_m}{2}\Big[\mathbf E^i(\mathbf r_m^{c+})\cdot\boldsymbol\r
 
 - **plane wave** (`rwg4.calculate_current_scattering`): {eq}`eq-vm-centroid` with the plane wave of
   {doc}`efie`;
-- **gap source** (`gap_source.multiple_gap_sources`): {eq}`eq-vm-centroid` with the field $V/W$ of
-  the gap, keeping only the triangles whose centroid lies in the gap window.
+- **enhanced gap source** (`solver.utils.ports.EnhancedGap`): the field $V/W$ of the gap is
+  constant and $\mathbf f_m$ linear, so the integral over the part of each triangle inside the gap
+  window is computed exactly, with one point at the centroid of that part; for a triangle entirely
+  inside, this is {eq}`eq-vm-centroid`;
+- **delta gaps** (`DeltaGapEdge`, `DeltaGapCut`): $V_m = \pm\ell_m V$ on the edges of the port, 0
+  elsewhere.
 
-Both are detailed in {doc}`excitations`. Two modifications of $Z$ also belong to the system solved:
+All are detailed in {doc}`excitations` and {doc}`ports`. Two modifications of $Z$ also belong to the system solved:
 a lumped impedance $\Delta Z$ on edge $m$ adds $\ell_m^2\,\Delta Z$ to $Z_{mm}$
 (`rwg3.calculate_z_matrice_lumped_elements`), and a lossy conductor replaces $Z$ by $Z + Z_s\mathsf G$
 (see {doc}`lossy-conductors`).
@@ -177,7 +181,7 @@ $N_f\times N\times N$), so its memory grows with the number of frequencies.
 Two properties of $Z$ matter in practice.
 
 - **The charge term dominates at small cell size.** Relative to the current term, the charge term of
-  {eq}`eq-zmn` is larger by about $4/(kh)^2$ for a cell of size $h$ (comment in `impmet.py`). As the
+  {eq}`eq-zmn` is larger by about $4/(kh)^2$ for a cell of size $h$ (comment in `impedance/impmet.py`). As the
   frequency drops or the mesh is refined, the two terms separate by orders of magnitude and $Z$
   becomes ill-conditioned. This is the low-frequency breakdown of the EFIE, cured by splitting the
   current into loop and star (or tree) parts {footcite:p}`zhao2000`. **The solver has no such
@@ -212,8 +216,8 @@ What the code implements, its entry points and the parameters you can change.
 * - `impmet.impedance_matrix_z`, `impedance_matrix_z_sweep`, `impedance_matrix_z_sweep_gpu`
   - the three assemblers. They implement the same scheme and their regression tests cross-check
     them to $10^{-10}$
-* - `rwg4.calculate_current_radiation`, `calculate_current_scattering`
-  - build $V$ and solve $Z\,I = V$
+* - `rwg4.calculate_current_radiation(path, ports, voltages, ...)`, `calculate_current_scattering`
+  - build $V$ (for radiation $V = B\,v$, from the ports, see {doc}`ports`) and solve $Z\,I = V$
 ```
 
 **Parameters.** `fill_mode` and `use_gpu` are exposed by the `rwg3` functions. The quadrature orders
@@ -231,7 +235,8 @@ assemblers only: `calculate_z_matrice` always uses their defaults. See {doc}`num
   multipole, compression) is implemented.
 - No loop–star or loop–tree decomposition: avoid cells much smaller than needed, especially at low
   frequency.
-- The right-hand side uses one point per triangle (centroid); the matrix uses full quadrature.
+- The plane-wave right-hand side uses one point per triangle (centroid); the enhanced gap source is
+  integrated exactly (its field is constant); the matrix uses full quadrature.
 - Quadrature orders are not exposed by the high-level functions.
 
 ## Continue

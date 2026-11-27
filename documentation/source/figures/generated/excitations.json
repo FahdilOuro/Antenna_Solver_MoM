@@ -4,8 +4,8 @@
     "excitation_strip_impedance.svg"
   ],
   "notebook": "documentation/figure_notebooks/theory_excitations.ipynb",
-  "solver_commit": "935470d",
-  "generated": "2026-11-11",
+  "solver_commit": "72fb8c6",
+  "generated": "2026-11-27",
   "case": {
     "length_m": 2.0,
     "width_m": 0.05,
@@ -43,7 +43,8 @@
           0.01,
           -0.0
         ]
-      ]
+      ],
+      "gap_source_warning": false
     },
     {
       "W_m": 0.1,
@@ -74,7 +75,8 @@
           0.01,
           -0.0
         ]
-      ]
+      ],
+      "gap_source_warning": false
     },
     {
       "W_m": 0.1,
@@ -105,7 +107,8 @@
           0.01,
           -0.0
         ]
-      ]
+      ],
+      "gap_source_warning": false
     },
     {
       "W_m": 0.1,
@@ -136,7 +139,8 @@
           0.01,
           -0.0
         ]
-      ]
+      ],
+      "gap_source_warning": false
     },
     {
       "W_m": 0.05,
@@ -167,7 +171,8 @@
           0.01,
           -0.0
         ]
-      ]
+      ],
+      "gap_source_warning": false
     },
     {
       "W_m": 0.05,
@@ -198,7 +203,8 @@
           0.01,
           -0.0
         ]
-      ]
+      ],
+      "gap_source_warning": false
     },
     {
       "W_m": 0.05,
@@ -229,7 +235,8 @@
           0.01,
           -0.0
         ]
-      ]
+      ],
+      "gap_source_warning": false
     },
     {
       "W_m": 0.05,
@@ -260,19 +267,20 @@
           0.01,
           -0.0
         ]
-      ]
+      ],
+      "gap_source_warning": false
     },
     {
       "W_m": 0.025,
       "triangles": 24,
       "N": 23,
       "Z_power": [
-        88.68,
-        44.93
+        354.65,
+        179.75
       ],
       "Z_edge_eq9": [
-        89.34,
-        44.47
+        178.74,
+        88.89
       ],
       "Z_ding": [
         90.0,
@@ -280,30 +288,31 @@
       ],
       "I_l_left_centre_right": [
         [
-          0.01,
+          0.0,
           -0.0
         ],
         [
-          0.01,
+          0.0,
           -0.0
         ],
         [
-          0.01,
+          0.0,
           -0.0
         ]
-      ]
+      ],
+      "gap_source_warning": true
     },
     {
       "W_m": 0.025,
       "triangles": 44,
       "N": 43,
       "Z_power": [
-        90.23,
-        45.75
+        360.87,
+        183.05
       ],
       "Z_edge_eq9": [
-        90.84,
-        45.31
+        181.74,
+        90.57
       ],
       "Z_ding": [
         91.0,
@@ -311,30 +320,31 @@
       ],
       "I_l_left_centre_right": [
         [
-          0.01,
+          0.0,
           -0.0
         ],
         [
-          0.01,
+          0.0,
           -0.0
         ],
         [
-          0.01,
+          0.0,
           -0.0
         ]
-      ]
+      ],
+      "gap_source_warning": true
     },
     {
       "W_m": 0.025,
       "triangles": 84,
       "N": 83,
       "Z_power": [
-        90.99,
-        46.27
+        363.89,
+        185.13
       ],
       "Z_edge_eq9": [
-        91.54,
-        45.86
+        183.15,
+        91.67
       ],
       "Z_ding": [
         92.0,
@@ -342,30 +352,31 @@
       ],
       "I_l_left_centre_right": [
         [
-          0.01,
+          0.0,
           -0.0
         ],
         [
-          0.01,
+          0.0,
           -0.0
         ],
         [
-          0.01,
+          0.0,
           -0.0
         ]
-      ]
+      ],
+      "gap_source_warning": true
     },
     {
       "W_m": 0.025,
       "triangles": 164,
       "N": 163,
       "Z_power": [
-        91.36,
-        46.63
+        365.4,
+        186.56
       ],
       "Z_edge_eq9": [
-        91.87,
-        46.25
+        183.81,
+        92.45
       ],
       "Z_ding": [
         92.0,
@@ -373,56 +384,313 @@
       ],
       "I_l_left_centre_right": [
         [
-          0.01,
+          0.0,
           -0.0
         ],
         [
-          0.01,
+          0.0,
           -0.0
         ],
         [
-          0.01,
+          0.0,
           -0.0
         ]
-      ]
+      ],
+      "gap_source_warning": true
+    },
+    {
+      "W_m": 0.0125,
+      "triangles": 24,
+      "N": 23,
+      "Z_power": [
+        1424.9,
+        713.13
+      ],
+      "Z_edge_eq9": [
+        359.05,
+        176.27
+      ],
+      "Z_ding": [
+        92.0,
+        37.0
+      ],
+      "I_l_left_centre_right": [
+        [
+          0.0,
+          -0.0
+        ],
+        [
+          0.0,
+          -0.0
+        ],
+        [
+          0.0,
+          -0.0
+        ]
+      ],
+      "gap_source_warning": true
+    },
+    {
+      "W_m": 0.0125,
+      "triangles": 44,
+      "N": 43,
+      "Z_power": [
+        1452.56,
+        724.81
+      ],
+      "Z_edge_eq9": [
+        365.81,
+        179.22
+      ],
+      "Z_ding": [
+        93.0,
+        38.0
+      ],
+      "I_l_left_centre_right": [
+        [
+          0.0,
+          -0.0
+        ],
+        [
+          0.0,
+          -0.0
+        ],
+        [
+          0.0,
+          -0.0
+        ]
+      ],
+      "gap_source_warning": true
+    },
+    {
+      "W_m": 0.0125,
+      "triangles": 84,
+      "N": 83,
+      "Z_power": [
+        1466.63,
+        731.85
+      ],
+      "Z_edge_eq9": [
+        369.11,
+        181.11
+      ],
+      "Z_ding": [
+        94.0,
+        42.0
+      ],
+      "I_l_left_centre_right": [
+        [
+          0.0,
+          -0.0
+        ],
+        [
+          0.0,
+          -0.0
+        ],
+        [
+          0.0,
+          -0.0
+        ]
+      ],
+      "gap_source_warning": true
+    },
+    {
+      "W_m": 0.0125,
+      "triangles": 164,
+      "N": 163,
+      "Z_power": [
+        1473.97,
+        736.82
+      ],
+      "Z_edge_eq9": [
+        370.71,
+        182.52
+      ],
+      "Z_ding": [
+        95.0,
+        44.0
+      ],
+      "I_l_left_centre_right": [
+        [
+          0.0,
+          -0.0
+        ],
+        [
+          0.0,
+          -0.0
+        ],
+        [
+          0.0,
+          -0.0
+        ]
+      ],
+      "gap_source_warning": true
+    },
+    {
+      "W_m": 0.00625,
+      "triangles": 24,
+      "N": 23,
+      "Z_power": [
+        5713.62,
+        2837.49
+      ],
+      "Z_edge_eq9": [
+        719.58,
+        350.77
+      ],
+      "Z_ding": [
+        96.0,
+        23.0
+      ],
+      "I_l_left_centre_right": [
+        [
+          0.0,
+          -0.0
+        ],
+        [
+          0.0,
+          -0.0
+        ],
+        [
+          0.0,
+          -0.0
+        ]
+      ],
+      "gap_source_warning": true
+    },
+    {
+      "W_m": 0.00625,
+      "triangles": 44,
+      "N": 43,
+      "Z_power": [
+        5834.0,
+        2878.93
+      ],
+      "Z_edge_eq9": [
+        734.48,
+        355.89
+      ],
+      "Z_ding": [
+        99.0,
+        30.0
+      ],
+      "I_l_left_centre_right": [
+        [
+          0.0,
+          -0.0
+        ],
+        [
+          0.0,
+          -0.0
+        ],
+        [
+          0.0,
+          -0.0
+        ]
+      ],
+      "gap_source_warning": true
+    },
+    {
+      "W_m": 0.00625,
+      "triangles": 84,
+      "N": 83,
+      "Z_power": [
+        5898.9,
+        2901.58
+      ],
+      "Z_edge_eq9": [
+        742.25,
+        358.91
+      ],
+      "Z_ding": [
+        101.0,
+        34.0
+      ],
+      "I_l_left_centre_right": [
+        [
+          0.0,
+          -0.0
+        ],
+        [
+          0.0,
+          -0.0
+        ],
+        [
+          0.0,
+          -0.0
+        ]
+      ],
+      "gap_source_warning": true
+    },
+    {
+      "W_m": 0.00625,
+      "triangles": 164,
+      "N": 163,
+      "Z_power": [
+        5935.38,
+        2916.62
+      ],
+      "Z_edge_eq9": [
+        746.36,
+        361.12
+      ],
+      "Z_ding": [
+        101.0,
+        37.0
+      ],
+      "I_l_left_centre_right": [
+        [
+          0.0,
+          -0.0
+        ],
+        [
+          0.0,
+          -0.0
+        ],
+        [
+          0.0,
+          -0.0
+        ]
+      ],
+      "gap_source_warning": true
+    },
+    {
+      "W_m": 0.00625,
+      "triangles": 324,
+      "N": 323,
+      "Z_power": [
+        5956.45,
+        2929.18
+      ],
+      "Z_edge_eq9": [
+        748.55,
+        363.03
+      ],
+      "Z_ding": [
+        101.0,
+        37.0
+      ],
+      "I_l_left_centre_right": [
+        [
+          0.0,
+          -0.0
+        ],
+        [
+          0.0,
+          -0.0
+        ],
+        [
+          0.0,
+          -0.0
+        ]
+      ],
+      "gap_source_warning": true
     }
   ],
-  "gap_source_error": [
-    {
-      "W_m": 0.0125,
-      "triangles": 24
-    },
-    {
-      "W_m": 0.0125,
-      "triangles": 44
-    },
-    {
-      "W_m": 0.0125,
-      "triangles": 84
-    },
-    {
-      "W_m": 0.0125,
-      "triangles": 164
-    },
-    {
-      "W_m": 0.00625,
-      "triangles": 24
-    },
-    {
-      "W_m": 0.00625,
-      "triangles": 44
-    },
-    {
-      "W_m": 0.00625,
-      "triangles": 84
-    },
-    {
-      "W_m": 0.00625,
-      "triangles": 164
-    },
-    {
-      "W_m": 0.00625,
-      "triangles": 324
-    }
+  "gap_source_error": [],
+  "gap_source_warning": [
+    0.00625,
+    0.0125,
+    0.025
   ]
 }

@@ -4,8 +4,8 @@
     "numerical_limits_conditioning.svg"
   ],
   "notebook": "documentation/figure_notebooks/theory_numerical_limits.ipynb",
-  "solver_commit": "a0d0b21",
-  "generated": "2026-11-11",
+  "solver_commit": "72fb8c6",
+  "generated": "2026-11-27",
   "machine": {
     "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
     "cpu_count": 16,
@@ -21,123 +21,122 @@
         "N": 96,
         "h_over_lambda": 0.08340218072688507,
         "z_bytes": 147456,
-        "t_gpu": 2.7905031999980565,
-        "t_batched_cpu": 6.397183499997482,
-        "t_loop_cpu": 6.232193600008031,
+        "t_gpu": 4.006737699965015,
+        "t_batched_cpu": 10.082335200044326,
+        "t_loop_cpu": 12.13857700000517,
         "max_rel_diff_t_gpu_vs_batched_cpu": 1.0519384915530066e-16,
         "max_rel_diff_t_loop_cpu_vs_batched_cpu": 8.496385850243251e-16,
-        "t_solve": 0.0003657999914139509
+        "t_solve": 0.00040500005707144737
       },
       {
         "n_cells": 9,
         "N": 225,
         "h_over_lambda": 0.055601453817923384,
         "z_bytes": 810000,
-        "t_gpu": 5.338633299979847,
-        "t_batched_cpu": 17.283001600007992,
-        "t_loop_cpu": 18.07754759999807,
+        "t_gpu": 11.592636400018819,
+        "t_batched_cpu": 24.05390699999407,
+        "t_loop_cpu": 21.72502579994034,
         "max_rel_diff_t_gpu_vs_batched_cpu": 7.140143676865154e-17,
         "max_rel_diff_t_loop_cpu_vs_batched_cpu": 6.667533299902891e-16,
-        "t_solve": 0.0011574999953154474
+        "t_solve": 0.0022975000320002437
       },
       {
         "n_cells": 13,
         "N": 481,
         "h_over_lambda": 0.03849331418163926,
         "z_bytes": 3701776,
-        "t_gpu": 14.25909330000286,
-        "t_batched_cpu": 47.870327099983115,
-        "t_loop_cpu": 60.612310799973784,
+        "t_gpu": 19.583787699928507,
+        "t_batched_cpu": 52.2011600000551,
+        "t_loop_cpu": 60.17705269996077,
         "max_rel_diff_t_gpu_vs_batched_cpu": 1.0227924522640312e-16,
         "max_rel_diff_t_loop_cpu_vs_batched_cpu": 7.4243959312923e-16,
-        "t_solve": 0.017591899988474324
+        "t_solve": 0.008262899937108159
       },
       {
         "n_cells": 18,
         "N": 936,
         "h_over_lambda": 0.027800726908961692,
         "z_bytes": 14017536,
-        "t_gpu": 27.49790149999899,
-        "t_batched_cpu": 105.10156609999831,
-        "t_loop_cpu": 209.79246870000497,
+        "t_gpu": 32.273282999987714,
+        "t_batched_cpu": 122.28778190002777,
+        "t_loop_cpu": 228.74271020002197,
         "max_rel_diff_t_gpu_vs_batched_cpu": 8.794193106461271e-17,
         "max_rel_diff_t_loop_cpu_vs_batched_cpu": 6.558243278995811e-16,
-        "t_solve": 0.060554099996807054
+        "t_solve": 0.046661000000312924
       },
       {
         "n_cells": 26,
         "N": 1976,
         "h_over_lambda": 0.01924665709081963,
         "z_bytes": 62473216,
-        "t_gpu": 87.76144949998707,
-        "t_batched_cpu": 306.3877135000075,
+        "t_gpu": 93.83993929997087,
+        "t_batched_cpu": null,
         "t_loop_cpu": null,
-        "max_rel_diff_t_gpu_vs_batched_cpu": 1.0095610974330349e-16,
-        "t_solve": 0.3984459000057541
+        "t_solve": 0.6601338000036776
       },
       {
         "n_cells": 36,
         "N": 3816,
         "h_over_lambda": 0.013900363454480846,
         "z_bytes": 232989696,
-        "t_gpu": 219.71809419998317,
+        "t_gpu": 326.2717035000678,
         "t_batched_cpu": null,
         "t_loop_cpu": null,
-        "t_solve": 2.6348268000001553
+        "t_solve": 8.449990900000557
       }
     ],
     "profile_N": 481,
-    "profile_total_s": 18.220007199999998,
+    "profile_total_s": 28.111823500000003,
     "profile_own_time_top": [
       {
         "function": "<method 'get' of 'cupy._core.core._ndarray_base' objects>",
         "module": "~",
-        "seconds": 5.4344014000000005
+        "seconds": 5.0830489000000005
       },
       {
         "function": "duffy_source_nodes",
         "module": "duffy.py",
-        "seconds": 1.8640547
+        "seconds": 3.5285843000000003
       },
       {
         "function": "cross",
         "module": "numeric.py",
-        "seconds": 1.6683351000000002
-      },
-      {
-        "function": "_run_once",
-        "module": "base_events.py",
-        "seconds": 1.1170467000000002
-      },
-      {
-        "function": "normalize_axis_tuple",
-        "module": "numeric.py",
-        "seconds": 0.7968548000000001
-      },
-      {
-        "function": "_broadcast_to",
-        "module": "_stride_tricks_impl.py",
-        "seconds": 0.73656
-      },
-      {
-        "function": "moveaxis",
-        "module": "numeric.py",
-        "seconds": 0.7333015
-      },
-      {
-        "function": "inv_R_over_triangle_batch",
-        "module": "analytic_singular.py",
-        "seconds": 0.7268892
+        "seconds": 2.9893978000000003
       },
       {
         "function": "impedance_matrix_z_sweep_gpu",
         "module": "impmet.py",
-        "seconds": 0.6144673
+        "seconds": 2.2598968
+      },
+      {
+        "function": "_broadcast_to",
+        "module": "_stride_tricks_impl.py",
+        "seconds": 1.40873
+      },
+      {
+        "function": "normalize_axis_tuple",
+        "module": "numeric.py",
+        "seconds": 1.2484563000000002
+      },
+      {
+        "function": "inv_R_over_triangle_batch",
+        "module": "analytic_singular.py",
+        "seconds": 1.2048065000000001
+      },
+      {
+        "function": "moveaxis",
+        "module": "numeric.py",
+        "seconds": 1.1684989000000001
+      },
+      {
+        "function": "_run_once",
+        "module": "base_events.py",
+        "seconds": 0.9375333
       },
       {
         "function": "norm",
         "module": "_linalg.py",
-        "seconds": 0.3884347
+        "seconds": 0.7324028
       }
     ]
   },
@@ -485,7 +484,7 @@
       "case": "strip 10 x 200 mm, size 12 mm (test_cma_tracking)",
       "threads": 16,
       "repeats": 10,
-      "distinct_meshes": 3,
+      "distinct_meshes": 1,
       "nodes": [
         53
       ],
@@ -509,7 +508,7 @@
       "case": "plate 100 x 100 mm, size 4 mm",
       "threads": 16,
       "repeats": 10,
-      "distinct_meshes": 9,
+      "distinct_meshes": 8,
       "nodes": [
         788,
         789

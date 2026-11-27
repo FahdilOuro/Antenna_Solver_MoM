@@ -5,8 +5,9 @@
 
 **This page will cover**
 
-- `frequency_sweep(path, freq_start, freq_stop, feed_point, n_points, ...)`: what is computed once
-  for the whole band and what is computed per frequency.
+- `frequency_sweep(path, freq_start, freq_stop, ports, voltages, n_points=41, ...)`: what is
+  computed once for the whole band (the mesh, the ports, $V$) and what is computed per frequency.
+  The ports are the same specifications as for `radiation_algorithm` ({doc}`ports`).
 - Results per port: input impedance and reflection coefficient against `Z0`, with all ports driven
   together (active values, not the full S-matrix), and input power.
 - `plot_s_parameters`, `plot_radiation_efficiency`, and the tools of `solver/efield/efield4.py`:

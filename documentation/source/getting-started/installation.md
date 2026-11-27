@@ -50,7 +50,7 @@ folder you want to work in.
 * - `numpy`, `scipy`
   - everything numerical: assembly, linear algebra, quadrature, optimisation
 * - `gmsh`
-  - drawing geometries and meshing them (`solver/utils/gmsh_function.py`)
+  - drawing geometries and meshing them (`solver/utils/mesh/gmsh_function.py`)
 * - `plotly`, `kaleido`
   - interactive 3D views (surface currents, patterns); `kaleido` exports them as images
     (`save_image=True`, rotating GIFs). To do so, `kaleido` 1.x drives a Chromium-based browser
@@ -79,7 +79,7 @@ Optional, not in `requirements.txt`:
 ## Check the installation
 
 ```bash
-python -c "import solver.utils.compute_backend as cb; print(cb.describe_backend())"
+python -c "import solver.utils.impedance.compute_backend as cb; print(cb.describe_backend())"
 python -m pytest test/
 ```
 

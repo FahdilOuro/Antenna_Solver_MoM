@@ -143,7 +143,7 @@ API reference generated from the code.
 :link: user-guide/radiation
 :link-type: doc
 
-Feed one or several ports (gap sources, amplitude and phase per port) and get the currents, the
+Feed one or several ports (enhanced gap or delta gaps, a complex voltage per port, see the {doc}`ports <user-guide/ports>`) and get the currents, the
 input impedance and the input power. Lumped R, L, C loads and lossy conductors are supported.
 :::
 

@@ -1,7 +1,7 @@
 # Notation and conventions
 
 {.mom-status}
-{bdg-info}`Draft` Written from `solver/rwg/rwg3.py`, `solver/utils/impmet.py`, `solver/rwg/rwg4.py` and `solver/utils/dipole_parameters.py` at commit `181e5ad`, awaiting review.
+{bdg-info}`Draft` Written from `solver/rwg/rwg3.py`, `solver/utils/impedance/impmet.py`, `solver/rwg/rwg4.py` and `solver/utils/fields/dipole_parameters.py` at commit `181e5ad`; module paths updated at commit `72fb8c6`. Awaiting review.
 
 The symbols, units and sign conventions used on every theory page, and how they map to the code.
 When two pages seem to disagree, this page is the reference.
@@ -25,7 +25,8 @@ P = \tfrac12\,\mathrm{Re}\{V I^*\},
 ```
 
 The code uses exactly these expressions: the input power of each port in
-`rwg4.compute_port_results`, and the Poynting vector in `dipole_parameters.compute_e_h_field`.
+`solver.utils.ports.port_results` ($P = \tfrac12\mathrm{Re}\{v_p i_p^*\}$), and the Poynting vector in
+`dipole_parameters.compute_e_h_field`.
 
 **Free-space Green's function.**
 
@@ -38,7 +39,7 @@ R = |\mathbf r - \mathbf r'|,
 k = \frac{\omega}{c}.
 ```
 
-In `solver/utils/impmet.py` the factor $1/(4\pi)$ is kept in the prefactors
+In `solver/utils/impedance/impmet.py` the factor $1/(4\pi)$ is kept in the prefactors
 (`pref_A = 1j*omega*mu/(4*pi)`, `pref_Phi = 1/(1j*omega*epsilon*4*pi)`) and the kernel evaluated is
 `exp(-k_complex*R)/R` with `k_complex = 1j*k`.
 

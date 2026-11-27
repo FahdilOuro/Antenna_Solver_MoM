@@ -10,5 +10,4 @@
 - Direction and polarisation conventions of the incident plane wave.
 - Induced currents, fields and radar cross section from the saved current (`efield1`, mode
   `'scattering'`).
-- Limits: triangles with a label greater than 1 in `t[3]` are discarded (AEMM convention);
-  `scattering_from_E_field_antenna.py` is not functional (see {doc}`../validation/feature-status`).
+- Limits: triangles with a label greater than 1 in `t[3]` are discarded (AEMM convention).

@@ -1,7 +1,7 @@
 # First simulation
 
 {.mom-status}
-{bdg-info}`Draft` Every code block below is run, unchanged, by `documentation/figure_notebooks/guide_first_simulation.ipynb` (solver commit `4282bf8`); the outputs shown are its outputs. Awaiting review.
+{bdg-info}`Draft` Every code block below is run, unchanged, by `documentation/figure_notebooks/guide_first_simulation.ipynb` (solver commit `72fb8c6`); the outputs shown are its outputs. Awaiting review.
 
 A half-wave strip dipole at 300 MHz, from the geometry to the input impedance and the radiation
 pattern, in four steps. Run it in a notebook or a script from an empty folder: the solver writes its
@@ -14,8 +14,9 @@ import gmsh
 import numpy as np
 
 from solver.utils.file_path import setup_save_file_paths
-from solver.utils.gmsh_function import (mesh_and_gap_parameters, setup_performance_config,
-                                        generate_and_save_mesh, check_simulation_stability)
+from solver.utils.mesh.gmsh_function import (mesh_and_gap_parameters, setup_performance_config,
+                                             generate_and_save_mesh, check_simulation_stability)
+from solver.utils.ports import EnhancedGap
 from solver.src.radiation_algorithm.radiation_algorithm import radiation_algorithm
 from solver.efield.efield2 import radiation_intensity_distribution_over_sphere_surface
 from solver.efield.efield3 import antenna_directivity_pattern
@@ -64,27 +65,25 @@ together, so that at least three elements fit in the gap (its rules are explaine
 {doc}`../theory/excitations`).
 
 The second rectangle is the feed gap, glued to the strip by `fragment`: its two edges become lines of
-the mesh. **Do not skip it.** Drawn as a single rectangle, the same dipole gives an input resistance
-that jumps between 63 and 182 Ω from one element size to the next, because the gap edges then cut
-through triangles ({doc}`../user-guide/mesh-size`). With one gmsh thread the mesh is the same at every
-run; with several it is not ({doc}`../theory/numerical-limits`).
+the mesh, so the excitation sits exactly where it is drawn. Drawn as a single rectangle, the gap edges
+cut through triangles; the solver integrates the gap field exactly over the cut triangles, and the
+same dipole then gives an input resistance within 0.25 Ω of the aligned one
+({doc}`../user-guide/mesh-size`). With one gmsh thread the mesh is the same at every run; with several
+it is not ({doc}`../theory/numerical-limits`).
 
 ## 3. Solve
 
 ```python
-feed_point = np.array([0.0, 0.0, 0.0])        # centre of the strip
+ports = [EnhancedGap("feed",
+                     feed_point=(0.0, 0.0, 0.0),     # centre of the strip
+                     axis="y",                       # the gap field points along the strip
+                     gap_width=gap_width)]
+result = radiation_algorithm(path, frequency, ports, voltages=[1.0])   # 1 V peak across the gap
 
-(Z, V, I, surface_current_density,
- gap_currents, gap_voltages, impedances, feed_powers) = radiation_algorithm(
-    path, frequency, feed_point,
-    voltage_amplitude=1,                       # 1 V peak across the gap
-    excitation_unit_vector="y",                # the gap field points along the strip
-    gap_width=gap_width,
-)
-
-print(f"Input impedance: {impedances[0]:.2f} Ohm")
-print(f"Input power:     {feed_powers[0] * 1e3:.3f} mW")
-check_simulation_stability(impedances, frequency, mesh_size, gap_width)
+feed = result.port("feed")
+print(f"Input impedance: {feed.impedance:.2f} Ohm")
+print(f"Input power:     {feed.power * 1e3:.3f} mW")
+check_simulation_stability(feed.impedance, frequency, mesh_size, gap_width)
 ```
 
 ```text
@@ -92,10 +91,8 @@ Number of points: 89
 Number of triangles: 116
 Number of edges: 144
 [calculate_z_matrice] Using GPU (NVIDIA T600 Laptop GPU, CuPy 14.1.1) for the impedance matrix assembly (144x144 edges).
-
 Total input power P_in = 0.5*Re(V·I*) = 6.852393e-03 W
-Port 0: P_in = 6.8524e-03 W  |  Q_in = 3.8490e-04 VAR  |  Z_in = 72.7377+4.0857j Ohm
-
+Port 'feed': P_in = 6.8524e-03 W  |  Q_in = 3.8490e-04 VAR  |  Z_in = 72.7377+4.0857j Ohm
 Input impedance: 72.74+4.09j Ohm
 Input power:     6.852 mW
 
@@ -106,12 +103,19 @@ Input power:     6.852 mW
   Overall: ✓ PASS
 ```
 
+A port says **where and how** the antenna is fed; the voltages say **how much**. `EnhancedGap` is
+the enhanced gap source of Ding et al. (2013) ({doc}`../theory/excitations`): a uniform field across a gap of width `gap_width`
+centred on `feed_point`, along `axis`. The two other port models, and how to choose, are on
+{doc}`../user-guide/ports`. `voltages` holds one complex voltage per port, in the order of `ports`.
+
 `radiation_algorithm` runs the whole pipeline of {doc}`../theory/galerkin-mom`: it converts the
-mesh, builds the RWG functions, assembles $Z$ (on the GPU here, because one was found and the mesh has
-more than 100 edges; without one it runs on the CPU), builds the excitation of the gap, solves
-$ZI = V$ and computes the input impedance of each port. Every stage is saved in `data/`. The values
-returned are the matrix, the excitation and the currents, then one entry per feed point for the gap
-current, the voltage, the input impedance and the input power.
+mesh, builds the RWG functions, places the ports on the mesh (a port that finds no edge fails here,
+before the expensive part), assembles $Z$ (on the GPU here, because one was found and the mesh has
+more than 100 edges; without one it runs on the CPU), builds the excitation, solves $ZI = V$ and
+computes the input impedance and power of each port. Every stage is saved in `data/`. It returns a
+`RadiationResult`: `result.z_matrix`, `result.voltage` ($V$), `result.current` ($I$),
+`result.surface_current_density` and `result.ports`, one `PortResult` per port (`voltage`,
+`current`, `impedance`, `power`, `reactive_power`); `result.port("feed")` finds one by name.
 
 **The result**: $Z_\mathrm{in}$ = 72.7 + 4.1j Ω: a small positive reactance, so this strip resonates
 a little below 300 MHz. How fine the mesh must be for this number to be trustworthy is the subject of
@@ -135,7 +139,7 @@ interactive Plotly view of the surface current, reproduced in {numref}`fig-first
 
 Magnitude of the surface current density (A/m) on the strip, as drawn by `radiation_algorithm`: maximum
 at the feed, zero at the ends, the half-sine of a half-wave dipole. Drag to rotate, scroll to zoom.
-[Generated by `documentation/figure_notebooks/guide_first_simulation.ipynb` on solver commit `4282bf8`.]{.mom-provenance}
+[Generated by `documentation/figure_notebooks/guide_first_simulation.ipynb` on solver commit `72fb8c6`.]{.mom-provenance}
 ```
 
 ## 4. Radiation pattern
@@ -182,7 +186,7 @@ two cuts of the pattern, in the $yz$ and $xy$ planes.
 3D radiation pattern drawn by `radiation_intensity_distribution_over_sphere_surface`, in dBi over
 20 dB of dynamic range: the doughnut of a dipole, with its null along the strip ($y$ axis). Drag to
 rotate, scroll to zoom.
-[Generated by `documentation/figure_notebooks/guide_first_simulation.ipynb` on solver commit `4282bf8`.]{.mom-provenance}
+[Generated by `documentation/figure_notebooks/guide_first_simulation.ipynb` on solver commit `72fb8c6`.]{.mom-provenance}
 ```
 
 ```{figure} ../figures/generated/first_simulation_polar.png
@@ -195,7 +199,7 @@ rotate, scroll to zoom.
 The two cuts drawn by `antenna_directivity_pattern`, in dBi over 40 dB below the maximum (its
 `dynamic_range` argument). Solid: the $yz$ plane, against the angle from $+y$, so 90° is $+z$.
 Dashed: the $xy$ plane, against $\phi$. Both have their nulls along the strip ($\pm y$).
-[Generated by `documentation/figure_notebooks/guide_first_simulation.ipynb` on solver commit `4282bf8`. Click to enlarge.]{.mom-provenance}
+[Generated by `documentation/figure_notebooks/guide_first_simulation.ipynb` on solver commit `72fb8c6`. Click to enlarge.]{.mom-provenance}
 ```
 
 ## What was written

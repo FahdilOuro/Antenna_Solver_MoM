@@ -4,8 +4,8 @@
     "numerical_integration_convergence.svg"
   ],
   "notebook": "documentation/figure_notebooks/theory_numerical_integration.ipynb",
-  "solver_commit": "1b6a6e2",
-  "generated": "2026-11-11",
+  "solver_commit": "72fb8c6",
+  "generated": "2026-11-27",
   "solver_defaults": {
     "far_degree": 6,
     "near_degree": 16,

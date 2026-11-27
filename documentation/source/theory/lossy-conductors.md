@@ -1,7 +1,7 @@
 # Lossy conductors
 
 {.mom-status}
-{bdg-info}`Draft` Written from `solver/utils/lossy_electric_conductor.py`, `solver/utils/impmet.py`, `solver/rwg/rwg4.py`, `solver/efield/efield2.py` and `solver/optim/reduced_model.py` at commit `935470d`, awaiting review.
+{bdg-info}`Draft` Written from `solver/utils/impedance/lossy_electric_conductor.py`, `solver/utils/impedance/impmet.py`, `solver/rwg/rwg4.py`, `solver/efield/efield2.py` and `solver/optim/reduced_model.py` at commit `935470d`; module paths updated at commit `72fb8c6`. Awaiting review.
 
 How the solver models a real metal (copper, aluminium, ...) instead of a perfect conductor, and what
 it can and cannot say about the losses.

@@ -10,8 +10,10 @@ them.
 :maxdepth: 1
 
 rwg
+ports
 cma
 ```
 
-{bdg-secondary-line}`Planned` Next modules to add: `solver.utils` (impedance assembly, quadrature,
-gap source, frequency sweep), `solver.efield`, `solver.optim`, `solver.src`.
+{bdg-secondary-line}`Planned` Next modules to add: the rest of `solver.utils` (`impedance/`,
+`quadrature/`, `mesh/`, `fields/`, `refinement/`, `frequency_sweep.py`), `solver.efield`,
+`solver.optim`, `solver.src`.
