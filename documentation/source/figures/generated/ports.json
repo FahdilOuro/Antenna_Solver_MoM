@@ -1,0 +1,738 @@
+{
+  "figures": [
+    "ports_models.svg",
+    "ports_zin_convergence.svg",
+    "ports_current_density.svg",
+    "ports_gap_warning.svg"
+  ],
+  "notebook": "documentation/figure_notebooks/theory_ports.ipynb",
+  "solver_commit": "72fb8c6",
+  "generated": "2026-11-27",
+  "figure1": {
+    "strip_m": [
+      0.06,
+      0.012
+    ],
+    "gmsh_size_m": 0.004,
+    "gap_width_m": 0.015,
+    "triangles": 132,
+    "N": 179,
+    "ports": [
+      {
+        "model": "DeltaGapEdge",
+        "edges": [
+          46
+        ],
+        "b_mm": [
+          4.0
+        ],
+        "signs": [
+          1.0
+        ]
+      },
+      {
+        "model": "DeltaGapCut",
+        "edges": [
+          46,
+          51,
+          58
+        ],
+        "b_mm": [
+          4.0,
+          4.0,
+          4.0
+        ],
+        "signs": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "model": "EnhancedGap",
+        "edges": [
+          3,
+          4,
+          5,
+          8,
+          9,
+          22,
+          23,
+          28,
+          29,
+          30,
+          36,
+          38,
+          39,
+          42,
+          44,
+          45,
+          46,
+          49,
+          50,
+          51,
+          56,
+          57,
+          58,
+          60,
+          61,
+          73,
+          75,
+          77,
+          78,
+          81,
+          85,
+          86,
+          89,
+          90,
+          91,
+          92,
+          93,
+          97,
+          98,
+          113,
+          114,
+          117,
+          118,
+          121,
+          124,
+          129,
+          130,
+          133,
+          137,
+          138,
+          139,
+          140,
+          143,
+          144,
+          148,
+          149,
+          157,
+          163,
+          164,
+          166,
+          169,
+          171,
+          172,
+          175,
+          176
+        ],
+        "b_mm": [
+          -0.0,
+          -0.3919,
+          0.4045,
+          -0.391,
+          0.404,
+          0.0732,
+          -0.0,
+          0.3893,
+          -0.3681,
+          0.0017,
+          0.0728,
+          -0.3689,
+          0.39,
+          0.0017,
+          -0.2271,
+          -0.2271,
+          0.6004,
+          -0.2197,
+          -0.3103,
+          0.4631,
+          -0.3103,
+          -0.2197,
+          0.4631,
+          -0.3644,
+          -0.3645,
+          0.0,
+          0.0,
+          0.0722,
+          -0.0,
+          0.0725,
+          -0.0256,
+          0.431,
+          0.4311,
+          -0.0256,
+          -0.0,
+          0.3916,
+          -0.4051,
+          0.3905,
+          -0.4043,
+          -0.0732,
+          0.0,
+          -0.3895,
+          0.3681,
+          -0.0013,
+          -0.0729,
+          0.3691,
+          -0.3905,
+          -0.0013,
+          0.2273,
+          0.2273,
+          0.2199,
+          0.3103,
+          0.3104,
+          0.2199,
+          0.3645,
+          0.3647,
+          -0.0,
+          -0.0713,
+          0.0,
+          -0.0,
+          -0.0716,
+          0.0254,
+          -0.4312,
+          -0.4313,
+          0.0254
+        ],
+        "signs": null
+      }
+    ]
+  },
+  "figure2": {
+    "frequency_hz": 300000000.0,
+    "length_m": 0.47,
+    "width_m": 0.01,
+    "cells_across": 2,
+    "gap_width_m": 0.02,
+    "rows": {
+      "DeltaGapEdge": [
+        {
+          "lambda_over_h": 10,
+          "h_m": 0.07833333333333334,
+          "N": 28,
+          "fed_edges": 1,
+          "R": 20.735234509513358,
+          "X": 73.47563005196616
+        },
+        {
+          "lambda_over_h": 15,
+          "h_m": 0.05875,
+          "N": 38,
+          "fed_edges": 1,
+          "R": 11.418527735680497,
+          "X": 55.7425135006214
+        },
+        {
+          "lambda_over_h": 20,
+          "h_m": 0.046999999999999986,
+          "N": 48,
+          "fed_edges": 1,
+          "R": 7.169045891282249,
+          "X": 44.63403419591877
+        },
+        {
+          "lambda_over_h": 30,
+          "h_m": 0.029374999999999984,
+          "N": 78,
+          "fed_edges": 1,
+          "R": 2.746065890053402,
+          "X": 27.966038317585582
+        },
+        {
+          "lambda_over_h": 40,
+          "h_m": 0.023499999999999993,
+          "N": 98,
+          "fed_edges": 1,
+          "R": 1.7730308771281653,
+          "X": 22.54711959160968
+        },
+        {
+          "lambda_over_h": 60,
+          "h_m": 0.015666666666666662,
+          "N": 148,
+          "fed_edges": 1,
+          "R": 0.8362139596235354,
+          "X": 15.549010689531968
+        },
+        {
+          "lambda_over_h": 80,
+          "h_m": 0.012368421052631556,
+          "N": 188,
+          "fed_edges": 1,
+          "R": 0.557509302258899,
+          "X": 12.718812632720658
+        },
+        {
+          "lambda_over_h": 120,
+          "h_m": 0.008103448275862069,
+          "N": 288,
+          "fed_edges": 1,
+          "R": 0.29098604448077225,
+          "X": 9.21277044196038
+        },
+        {
+          "lambda_over_h": 160,
+          "h_m": 0.006184210526315764,
+          "N": 378,
+          "fed_edges": 1,
+          "R": 0.2029613438389352,
+          "X": 7.70525177213422
+        }
+      ],
+      "DeltaGapCut": [
+        {
+          "lambda_over_h": 10,
+          "h_m": 0.07833333333333334,
+          "N": 28,
+          "fed_edges": 2,
+          "R": 70.25358479080047,
+          "X": 0.6581057149280446
+        },
+        {
+          "lambda_over_h": 15,
+          "h_m": 0.05875,
+          "N": 38,
+          "fed_edges": 2,
+          "R": 70.88381210372816,
+          "X": 0.6021148069320107
+        },
+        {
+          "lambda_over_h": 20,
+          "h_m": 0.046999999999999986,
+          "N": 48,
+          "fed_edges": 2,
+          "R": 71.26508978516728,
+          "X": 0.7684951878980464
+        },
+        {
+          "lambda_over_h": 30,
+          "h_m": 0.029374999999999984,
+          "N": 78,
+          "fed_edges": 2,
+          "R": 71.87572307513156,
+          "X": 1.3401956842468095
+        },
+        {
+          "lambda_over_h": 40,
+          "h_m": 0.023499999999999993,
+          "N": 98,
+          "fed_edges": 2,
+          "R": 72.10108586325737,
+          "X": 1.624304893561506
+        },
+        {
+          "lambda_over_h": 60,
+          "h_m": 0.015666666666666662,
+          "N": 148,
+          "fed_edges": 2,
+          "R": 72.44269599662374,
+          "X": 2.120442958114174
+        },
+        {
+          "lambda_over_h": 80,
+          "h_m": 0.012368421052631556,
+          "N": 188,
+          "fed_edges": 2,
+          "R": 72.61463853536473,
+          "X": 2.4066446929219723
+        },
+        {
+          "lambda_over_h": 120,
+          "h_m": 0.008103448275862069,
+          "N": 288,
+          "fed_edges": 2,
+          "R": 72.89042818721636,
+          "X": 2.927031886793033
+        },
+        {
+          "lambda_over_h": 160,
+          "h_m": 0.006184210526315764,
+          "N": 378,
+          "fed_edges": 2,
+          "R": 73.05100448657976,
+          "X": 3.262200929910046
+        }
+      ],
+      "EnhancedGap": [
+        {
+          "lambda_over_h": 10,
+          "h_m": 0.07833333333333334,
+          "N": 28,
+          "fed_edges": 12,
+          "R": 70.59246019598272,
+          "X": 1.6557808760097632
+        },
+        {
+          "lambda_over_h": 15,
+          "h_m": 0.05875,
+          "N": 38,
+          "fed_edges": 12,
+          "R": 71.15978697724684,
+          "X": 1.7280111912842615
+        },
+        {
+          "lambda_over_h": 20,
+          "h_m": 0.046999999999999986,
+          "N": 48,
+          "fed_edges": 12,
+          "R": 71.49498377900493,
+          "X": 1.9942348001580503
+        },
+        {
+          "lambda_over_h": 30,
+          "h_m": 0.029374999999999984,
+          "N": 78,
+          "fed_edges": 12,
+          "R": 72.01246587659713,
+          "X": 2.7704117669060895
+        },
+        {
+          "lambda_over_h": 40,
+          "h_m": 0.023499999999999993,
+          "N": 98,
+          "fed_edges": 12,
+          "R": 72.19559285413817,
+          "X": 3.146344743500976
+        },
+        {
+          "lambda_over_h": 60,
+          "h_m": 0.015666666666666662,
+          "N": 148,
+          "fed_edges": 12,
+          "R": 72.46261206206823,
+          "X": 3.80444062624333
+        },
+        {
+          "lambda_over_h": 80,
+          "h_m": 0.012368421052631556,
+          "N": 188,
+          "fed_edges": 12,
+          "R": 72.59080069759285,
+          "X": 4.18879196580782
+        },
+        {
+          "lambda_over_h": 120,
+          "h_m": 0.008103448275862069,
+          "N": 288,
+          "fed_edges": 22,
+          "R": 72.79395486233553,
+          "X": 4.87378903149977
+        },
+        {
+          "lambda_over_h": 160,
+          "h_m": 0.006184210526315764,
+          "N": 378,
+          "fed_edges": 22,
+          "R": 72.91409171271937,
+          "X": 5.331265044639171
+        }
+      ]
+    },
+    "one_cell_across_lambda60": {
+      "DeltaGapEdge": [
+        71.77924112179628,
+        -0.9071862326275087
+      ],
+      "DeltaGapCut": [
+        71.77924112179628,
+        -0.9071862326275087
+      ]
+    }
+  },
+  "figure3": {
+    "frequency_hz": 300000000.0,
+    "length_m": 0.47,
+    "width_m": 0.04,
+    "cells_across": 4,
+    "gap_width_m": 0.05,
+    "N": 326,
+    "models": {
+      "DeltaGapEdge": {
+        "fed_edges": 1,
+        "z_in": [
+          0.030740968359318367,
+          10.18895416316656
+        ],
+        "max_J": 10.255877555388778
+      },
+      "DeltaGapCut": {
+        "fed_edges": 4,
+        "z_in": [
+          80.75476785672608,
+          5.148025868612457
+        ],
+        "max_J": 0.43205548827617346
+      },
+      "EnhancedGap": {
+        "fed_edges": 48,
+        "z_in": [
+          79.22462165056986,
+          14.210950628110352
+        ],
+        "max_J": 0.4300040790299545
+      }
+    }
+  },
+  "figure4": {
+    "frequency_hz": 300000000.0,
+    "length_m": 0.47,
+    "width_m": 0.04,
+    "rows": [
+      {
+        "gap_m": 0.03,
+        "n_width": 1,
+        "N": 59,
+        "fed_edges": 5,
+        "R": 139.8460296721597,
+        "X": 19.2884895475205,
+        "warning": true
+      },
+      {
+        "gap_m": 0.03,
+        "n_width": 2,
+        "N": 148,
+        "fed_edges": 12,
+        "R": 135.112117465479,
+        "X": 40.60497304581483,
+        "warning": true
+      },
+      {
+        "gap_m": 0.03,
+        "n_width": 4,
+        "N": 326,
+        "fed_edges": 26,
+        "R": 30.452434702492578,
+        "X": 69.64148292498189,
+        "warning": true
+      },
+      {
+        "gap_m": 0.03,
+        "n_width": 8,
+        "N": 682,
+        "fed_edges": 44,
+        "R": 1.3821727902080085,
+        "X": 19.914243164503134,
+        "warning": true
+      },
+      {
+        "gap_m": 0.05,
+        "n_width": 1,
+        "N": 59,
+        "fed_edges": 9,
+        "R": 78.5599685804183,
+        "X": 12.498380307628588,
+        "warning": false
+      },
+      {
+        "gap_m": 0.05,
+        "n_width": 2,
+        "N": 148,
+        "fed_edges": 22,
+        "R": 79.65466637809105,
+        "X": 16.938596120105966,
+        "warning": false
+      },
+      {
+        "gap_m": 0.05,
+        "n_width": 4,
+        "N": 326,
+        "fed_edges": 48,
+        "R": 79.22462165056986,
+        "X": 14.210950628110352,
+        "warning": false
+      },
+      {
+        "gap_m": 0.05,
+        "n_width": 8,
+        "N": 682,
+        "fed_edges": 100,
+        "R": 79.16620640951494,
+        "X": 13.403020691123539,
+        "warning": false
+      }
+    ],
+    "warning": "Port 'feed': the conductor crosses the gap outside the gap window (gap_width=0.03 m, a cube centred on feed_point=[0. 0. 0.]): 4 triangle(s) in the gap reach beyond it across the conductor and are not fed, so only part of the gap cross-section is excited and the input impedance is wrong. Make gap_width at least as wide as the conductor at the feed."
+  },
+  "identity": {
+    "x_cut_m": 0.094,
+    "voltages": [
+      [
+        1.0,
+        0.0
+      ],
+      [
+        0.38242109364224425,
+        0.3221088436188455
+      ]
+    ],
+    "ports": [
+      {
+        "name": "left",
+        "model": "EnhancedGapPort",
+        "edges": 17,
+        "z_v_over_bTI": [
+          72.91392562338673,
+          -13.735333294581684
+        ],
+        "z_from_power": [
+          72.91392562338673,
+          -13.735333294581688
+        ],
+        "rel_diff": 4.788258681022296e-17,
+        "power_w": 0.006622398007625246,
+        "reactive_power_var": -0.0012475098969973886
+      },
+      {
+        "name": "right",
+        "model": "Port",
+        "edges": 2,
+        "z_v_over_bTI": [
+          32.10668804257783,
+          21.888345618573503
+        ],
+        "z_from_power": [
+          32.10668804257783,
+          21.8883456185735
+        ],
+        "rel_diff": 9.142826823076557e-17,
+        "power_w": 0.002657945627934806,
+        "reactive_power_var": 0.0018120222323293337
+      }
+    ],
+    "p_total_half_re_VI": 0.00928034363556005,
+    "p_sum_ports": 0.009280343635560052,
+    "energy_rel_diff": 1.8692448729266477e-16,
+    "superposition_max_abs": 0.0
+  },
+  "resolution": [
+    {
+      "lambda_over_h": 20,
+      "enhanced_gap": {
+        "N": 48,
+        "fed_edges": 12,
+        "first_edges": [
+          15,
+          18,
+          20,
+          21,
+          22,
+          23
+        ]
+      },
+      "delta_gap_cut": {
+        "N": 106,
+        "fed_edges": 4,
+        "edges": [
+          44,
+          47,
+          50,
+          53
+        ]
+      }
+    },
+    {
+      "lambda_over_h": 60,
+      "enhanced_gap": {
+        "N": 148,
+        "fed_edges": 12,
+        "first_edges": [
+          65,
+          68,
+          70,
+          71,
+          72,
+          73
+        ]
+      },
+      "delta_gap_cut": {
+        "N": 326,
+        "fed_edges": 4,
+        "edges": [
+          154,
+          157,
+          160,
+          163
+        ]
+      }
+    },
+    {
+      "lambda_over_h": 120,
+      "enhanced_gap": {
+        "N": 288,
+        "fed_edges": 22,
+        "first_edges": [
+          130,
+          133,
+          135,
+          136,
+          137,
+          138
+        ]
+      },
+      "delta_gap_cut": {
+        "N": 1326,
+        "fed_edges": 8,
+        "edges": [
+          644,
+          647,
+          650,
+          653,
+          656,
+          659,
+          662,
+          665
+        ]
+      }
+    }
+  ],
+  "errors": [
+    {
+      "case": "EnhancedGap with an axis that is not x, y or z",
+      "exception": "PortDefinitionError",
+      "message": "Port 'feed': axis must be 'x', 'y' or 'z', got 'w'."
+    },
+    {
+      "case": "EnhancedGap away from the conductor",
+      "exception": "GapSourceError",
+      "message": "Port 'feed' (feed_point=[0.  0.5 0. ], axis='x', gap_width=0.02): no RWG edge found within the gap. Check that feed_point lies on (or very near) the mesh, that gap_width is large enough to reach at least one triangle on every side of the feed you intend to excite, and that the axis matches the actual direction current should flow at this feed (e.g. the antenna's own axis at a junction, not just the axis you happen to be thinking of)."
+    },
+    {
+      "case": "DeltaGapCut not on a line of mesh edges",
+      "exception": "PortDefinitionError",
+      "message": "Port 'feed': no RWG edge lies on the segment [ 0.003 -0.005  0.   ] -> [0.003 0.005 0.   ] (tol = 1e-09 m). The cut must follow mesh edges: place it on a line of mesh vertices across the conductor (and inside the mesh, not on its boundary -- boundary edges carry no RWG function), or increase tol if the coordinates are only approximately aligned."
+    },
+    {
+      "case": "DeltaGapCut with the direction along the cut",
+      "exception": "PortDefinitionError",
+      "message": "Port 'feed': direction [0. 1. 0.] is parallel to the cut [ 0.    -0.005  0.   ] -> [0.    0.005 0.   ]. The direction is the current flow ACROSS the port: for a transverse cut of a strip it must point along the strip."
+    },
+    {
+      "case": "DeltaGapCut longer than the strip is wide",
+      "exception": "PortDefinitionError",
+      "message": "Port 'feed': the 2 edge(s) found on the cut have total length 0.01 m but the cut is 0.016 m long. Either the cut extends beyond the conductor (shorten it to the conductor's width), part of it does not lie on mesh edges, or it crosses a junction whose duplicated edges are counted twice."
+    },
+    {
+      "case": "DeltaGapEdge with the direction normal to the strip",
+      "exception": "PortDefinitionError",
+      "message": "Port 'feed': direction [0. 0. 1.] does not cross edge(s) [73] (sign of (c^- - c^+).direction is 0). The direction must point ACROSS the cut, tangent to the conductor -- e.g. along the strip axis for a transverse cut -- not along the cut nor normal to the surface."
+    },
+    {
+      "case": "two ports sharing edges",
+      "exception": "PortDefinitionError",
+      "message": "Ports 'gap' and 'cut' share edge 70. Two ports cannot overlap: move one cut to another line of edges."
+    },
+    {
+      "case": "two ports with the same name",
+      "exception": "PortDefinitionError",
+      "message": "Port names must be unique; duplicated: ['gap']."
+    },
+    {
+      "case": "one voltage for two ports",
+      "exception": "PortDefinitionError",
+      "message": "2 port(s) but 1 voltage(s): give one complex voltage per port (amplitude * np.exp(1j * phase), phase in radians), in the order of the ports."
+    }
+  ],
+  "guide": {
+    "mesh": {
+      "frequency_hz": 300000000.0,
+      "length_m": 0.47,
+      "width_m": 0.01,
+      "gap_width_m": 0.05,
+      "mesh_size_m": 0.016666666666666666
+    },
+    "one_port": [
+      72.73771385788044,
+      4.085738380813872
+    ]
+  }
+}

@@ -1,0 +1,219 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2025-2026, FahdilOuro (MIT License)
+# This file is distributed under the same license as the Antenna Solver MoM package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Antenna Solver MoM 1.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-27 12:49+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: fr\n"
+"Language-Team: fr <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "`solver.utils.ports` — ports"
+msgstr "`solver.utils.ports` — ports"
+
+#, python-brace-format
+msgid "Every port model of the solver, imported from one place: `from solver.utils.ports import ...`. Theory: {doc}`../theory/ports`; use: {doc}`../user-guide/ports`."
+msgstr "Tous les modèles de port du solveur, importés d'un seul endroit : `from solver.utils.ports import ...`. Théorie : {doc}`../theory/ports` ; utilisation : {doc}`../user-guide/ports`."
+
+msgid "Package"
+msgstr "Paquet"
+
+msgid "`specs` — port specifications"
+msgstr "`specs` — spécifications de ports"
+
+msgid "Port specifications: where a port is, described by geometry only."
+msgstr ""
+
+msgid "A specification does not depend on the mesh. It is what the high-level solvers take (radiation_algorithm, frequency_sweep, calculate_current_radiation) and what a project will store: those solvers build the mesh themselves, so the port can only be placed on the RWG edges once the mesh exists. `.resolve(...)` does that, with every check of delta_gap / enhanced_gap."
+msgstr ""
+
+msgid "EnhancedGap(\"feed\", feed_point=(0, 0, 0), axis=\"x\", gap_width=1e-3)    Ding et al. 2013 DeltaGapCut(\"feed\", p_start=(0, -w/2, 0), p_end=(0, w/2, 0), direction=(1, 0, 0)) DeltaGapEdge(\"feed\", point=(0, 0, 0), direction=(1, 0, 0))             one RWG edge"
+msgstr ""
+
+msgid "All lengths in metres. The excitation (one complex voltage per port) is given separately: a port says where and how, the voltage says how much."
+msgstr ""
+
+msgid "Enhanced gap source (Ding et al. 2013): uniform field V/W in a cube of side `gap_width` centred on `feed_point`, along `axis`. Resolves to EnhancedGapPort."
+msgstr ""
+
+msgid "Point shown as the feed in plots (m)."
+msgstr ""
+
+msgid "Delta gap across the cut [p_start, p_end] made of RWG edges, current positive along `direction`. Resolves to Port (port_from_cut)."
+msgstr ""
+
+msgid "Middle of the cut (m)."
+msgstr ""
+
+msgid "Delta gap on the single RWG edge nearest to `point` that lies across `direction` (rule of the lumped loads). Resolves to Port (port_from_edge)."
+msgstr ""
+
+msgid "Cheap checks done before any mesh work: at least one port, every item a port specification, unique names, one complex voltage per port. Returns (list of specs, complex voltages)."
+msgstr ""
+
+msgid "Place every port on the RWG mesh. Raises PortDefinitionError (or its subclass GapSourceError) with a message saying what to fix if a port finds no edge, has a bad direction, or two ports share an edge."
+msgstr ""
+
+msgid "`core` — `Port`, incidence matrix, port results"
+msgstr "`core` — `Port`, matrice d'incidence, résultats des ports"
+
+msgid "Ports of an RWG mesh: the Port object and the incidence matrix."
+msgstr ""
+
+msgid "A port p is a set of RWG edges S_p that together form a cut across a strip, plus a unit vector u_p giving the positive current direction across that cut. Its incidence vector a_p in R^N is"
+msgstr ""
+
+msgid "(a_p)_n = s_n * l_n   if n in S_p,   0 otherwise, s_n     = sign( (c_n^- - c_n^+) . u_p ),"
+msgstr ""
+
+msgid "where l_n is the edge length and c_n^+/- the centroids of the triangles T_n^+/-."
+msgstr ""
+
+msgid "Why this is the right vector (conventions checked in solver.utils.impedance.impmet):"
+msgstr ""
+
+msgid "The RWG function f_n carries current from T_n^+ to T_n^- across edge n, and its normal component on the edge is 1, so the total current crossing edge n in the T^+ -> T^- direction is l_n * I_n. Hence the current across the port, counted positive along u_p, is"
+msgstr ""
+
+msgid "i_p = a_p^T I."
+msgstr ""
+
+msgid "A delta-gap voltage v_p across the cut, i.e. E_inc = v_p delta(n) u_p, tested with f_m gives  <f_m, E_inc> = s_m l_m v_p  (Makarov's V_m = l_m V generalised to several edges and to either edge orientation), so"
+msgstr ""
+
+msgid "V = a_p v_p."
+msgstr ""
+
+msgid "A lumped load Z_L on a single-edge port is therefore  Z += Z_L a_p a_p^T, i.e. Z_mm += l_m^2 Z_L -- exactly rwg3.calculate_z_matrice_lumped_elements."
+msgstr ""
+
+msgid "With P ports, A = [a_1 ... a_P] (N x P):  V = A v,  i = A^T I."
+msgstr ""
+
+msgid "The functions that build a Port from a geometry are in delta_gap.py."
+msgstr ""
+
+msgid "Every port model, one formula"
+msgstr ""
+
+msgid "The enhanced gap source (enhanced_gap.py) is also described by a real vector b_p on the RWG edges: eq. (7) of Ding et al. is linear in the gap voltage, so V = b_p v_p. Any object with `name`, `edge_indices` and `incidence_vector(edges)` is a port (PortLike), and for all of them"
+msgstr ""
+
+msgid "V = B v,   i_p = b_p^T I,   Z_in,p = v_p / i_p,   S_p = 1/2 v_p i_p*."
+msgstr ""
+
+#, python-brace-format
+msgid "For an enhanced gap with non-overlapping ports, Z_in,p = v_p / i_p equals the impedance derived from the complex power 1/2 sum V_n I_n* over the feeding edges (b_p is real), the definition of the former rwg4.compute_port_results: the two agree. i_p itself is the physical current b_p^T I (the former 'gap_current' carried an extra phase factor e^{-j phase})."
+msgstr ""
+
+msgid "Raised when a port cannot be defined unambiguously on the RWG mesh."
+msgstr ""
+
+msgid "What every port model provides (Port, EnhancedGapPort)."
+msgstr ""
+
+msgid "Real vector b_p, shape (N,): V = b_p v_p, i_p = b_p^T I."
+msgstr ""
+
+#, python-brace-format
+msgid "Total length of the cut, sum_{n in S_p} l_n (m)."
+msgstr ""
+
+msgid "a_p, shape (N,):  (a_p)_n = s_n l_n for n in S_p, 0 elsewhere."
+msgstr ""
+
+msgid "Delta-gap excitation V = a_p v_p ; port current i_p = a_p^T I."
+msgstr ""
+
+msgid "A = [a_1 ... a_P], shape (N, P), for ports of any model (they may be mixed)."
+msgstr ""
+
+msgid "Raises PortDefinitionError if the list is empty, if two ports share a name, or if two ports share an edge (the ports would not be independent terminals: V = A v would add both voltages on the shared edge)."
+msgstr ""
+
+msgid "V = B v, shape (N,), complex: the right-hand side for port voltages v."
+msgstr ""
+
+msgid "voltages"
+msgstr ""
+
+msgid "one complex value per port, v_p = amplitude * exp(1j * phase)"
+msgstr ""
+
+msgid "(phase in radians), in volts."
+msgstr ""
+
+msgid "The ports are checked as in incidence_matrix (unique names, no shared edge)."
+msgstr ""
+
+msgid "What a solved current I gives at one port."
+msgstr ""
+
+msgid "voltage        : v_p, the source voltage (V) current        : i_p = b_p^T I, the current across the port (A) impedance      : Z_in = v_p / i_p (Ohm); inf if i_p = 0 power          : P = 1/2 Re(v_p i_p*), active power delivered by the port (W) reactive_power : Q = 1/2 Im(v_p i_p*) (var)"
+msgstr ""
+
+msgid "Per-port voltage, current, input impedance and power, for any port model."
+msgstr ""
+
+msgid "current  : (N,) complex, the solution I of Z I = V voltages : one complex value per port, the v_p used to build V"
+msgstr ""
+
+msgid "With several ports driven together, Z_in,p is the active impedance of port p (the others driven too)."
+msgstr ""
+
+msgid "`delta_gap` — delta gaps on mesh edges"
+msgstr "`delta_gap` — delta-gaps sur les arêtes du maillage"
+
+msgid "Delta-gap ports: a voltage applied across a cut made of RWG edges."
+msgstr ""
+
+msgid "Two ways to build a Port (core.py) from a geometry:"
+msgstr ""
+
+msgid "port_from_cut  -- every RWG edge lying on a segment across the conductor;"
+msgstr ""
+
+msgid "port_from_edge -- a single edge, with the rule of"
+msgstr ""
+
+msgid "rwg3.calculate_z_matrice_lumped_elements."
+msgstr ""
+
+msgid "The excitation is V = a_p v_p and the port current i_p = a_p^T I, with the incidence vector a_p explained in core.py."
+msgstr ""
+
+msgid "`enhanced_gap` — enhanced gap source"
+msgstr "`enhanced_gap` — source à gap amélioré"
+
+msgid "Raised when a gap-source excitation finds no RWG edge to feed."
+msgstr ""
+
+msgid "A PortDefinitionError (hence a ValueError): one exception type covers every port model."
+msgstr ""
+
+msgid "Emitted when the conductor crosses the gap outside the gap window (part of it is not fed)."
+msgstr ""
+
+msgid "b_p, shape (N,): the weights on the feeding edges, 0 elsewhere."
+msgstr ""
+
+msgid "Enhanced gap source at `feed_point` as a port (see EnhancedGapPort)."
+msgstr ""
+
+msgid "Cube of side `gap_width` centred on `feed_point`, eq. (7) integrated exactly over the part of each triangle inside it. For a gap voltage v the excitation is V = v * port.incidence_vector(edges)."
+msgstr ""
+
+msgid "Raises PortDefinitionError for an invalid axis, gap_width or feed_point, and GapSourceError (a PortDefinitionError) if no RWG edge is in the gap. Emits GapSourceWarning when the conductor crosses the gap outside the cube."
+msgstr ""
+

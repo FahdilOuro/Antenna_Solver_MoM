@@ -1,0 +1,46 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2025-2026, FahdilOuro (MIT License)
+# This file is distributed under the same license as the Antenna Solver MoM package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Antenna Solver MoM 1.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-27 12:49+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: fr\n"
+"Language-Team: fr <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "Load and matching optimisation"
+msgstr "Optimisation des charges et de l'adaptation"
+
+#, python-brace-format
+msgid "{bdg-secondary-line}`Planned` Outline of a future page."
+msgstr "{bdg-secondary-line}`Prévu` Plan d'une future page."
+
+msgid "**This page will cover**"
+msgstr "**Cette page traitera de**"
+
+msgid "Defining ports with `port_from_cut` / `port_from_edge`, building a `ReducedMultiport`, solving for any generator and terminations."
+msgstr "La définition des ports avec `port_from_cut` / `port_from_edge`, la construction d'un `ReducedMultiport`, la résolution pour n'importe quel générateur et n'importe quelles terminaisons."
+
+msgid "Far-field functionals and gain objectives; the geometry gain bound."
+msgstr "Les fonctionnelles de champ lointain et les objectifs de gain ; la borne de gain de la géométrie."
+
+msgid "`optimize_loads` (inner loop) and `BayesianOptimizer` (outer loop), with BLAS thread control."
+msgstr "`optimize_loads` (boucle interne) et `BayesianOptimizer` (boucle externe), avec le contrôle des threads BLAS."
+
+msgid "Snapping to real component kits and designing a matching network."
+msgstr "L'arrondi aux valeurs de kits de composants réels et la conception d'un réseau d'adaptation."
+
+msgid "The worked example in `solver/antenna_simulation/euraap_challenge/`."
+msgstr "L'exemple complet de `solver/antenna_simulation/euraap_challenge/`."
+

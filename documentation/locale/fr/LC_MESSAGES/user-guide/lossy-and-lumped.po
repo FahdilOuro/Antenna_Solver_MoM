@@ -1,0 +1,40 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2025-2026, FahdilOuro (MIT License)
+# This file is distributed under the same license as the Antenna Solver MoM package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Antenna Solver MoM 1.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-27 12:49+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: fr\n"
+"Language-Team: fr <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "Lossy conductors and lumped loads"
+msgstr "Conducteurs à pertes et charges localisées"
+
+#, python-brace-format
+msgid "{bdg-secondary-line}`Planned` Outline of a future page."
+msgstr "{bdg-secondary-line}`Prévu` Plan d'une future page."
+
+msgid "**This page will cover**"
+msgstr "**Cette page traitera de**"
+
+msgid "`lossy_conductor=True, conductivity_conductor=σ` in `radiation_algorithm` and `frequency_sweep`."
+msgstr "`lossy_conductor=True, conductivity_conductor=σ` dans `radiation_algorithm` et `frequency_sweep`."
+
+msgid "Lumped elements: `load_lumped_elements=True` with `LoadPoint`, `LoadValue` (L, C, R per load) and `LoadDir`, and how the loaded edge is chosen."
+msgstr "Les éléments localisés : `load_lumped_elements=True` avec `LoadPoint`, `LoadValue` (L, C, R par charge) et `LoadDir`, et la façon dont l'arête chargée est choisie."
+
+msgid "Known issue on the radiation efficiency of lossy antennas."
+msgstr "Le problème connu sur le rendement de rayonnement des antennes à pertes."
+

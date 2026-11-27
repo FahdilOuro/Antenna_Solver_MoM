@@ -1,0 +1,237 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2025-2026, FahdilOuro (MIT License)
+# This file is distributed under the same license as the Antenna Solver MoM package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Antenna Solver MoM 1.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-27 12:49+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: fr\n"
+"Language-Team: fr <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "Data and files"
+msgstr "Données et fichiers"
+
+#, python-brace-format
+msgid "{bdg-info}`Draft` Written from `solver/utils/file_path.py`, `solver/rwg/rwg1.py` to `rwg4.py`, `solver/utils/mesh/gmsh_function.py`, `solver/utils/mesh/mesh_io.py` and `solver/utils/frequency_sweep.py` at commit `72fb8c6`; the file listing and the reloading example are outputs of `documentation/figure_notebooks/guide_first_simulation.ipynb`. Awaiting review."
+msgstr "{bdg-info}`Brouillon` Rédigé à partir de `solver/utils/file_path.py`, de `solver/rwg/rwg1.py` à `rwg4.py`, de `solver/utils/mesh/gmsh_function.py`, `solver/utils/mesh/mesh_io.py` et `solver/utils/frequency_sweep.py` au commit `72fb8c6` ; la liste des fichiers et l'exemple de rechargement sont des sorties de `documentation/figure_notebooks/guide_first_simulation.ipynb`. En attente de relecture."
+
+msgid "The solver is a pipeline of stages, and each stage saves its result to a `.mat` file (MATLAB format, read and written with `scipy.io`) before the next one reads it. This page says where those files are, what they contain, and how to use them."
+msgstr "Le solveur est une chaîne d'étapes, et chaque étape enregistre son résultat dans un fichier `.mat` (format MATLAB, lu et écrit avec `scipy.io`) avant que l'étape suivante ne le lise. Cette page indique où se trouvent ces fichiers, ce qu'ils contiennent et comment s'en servir."
+
+msgid "Where: `data/`, under the working directory"
+msgstr "Où : `data/`, sous le répertoire de travail"
+
+msgid "Every path is **relative to the working directory**: a notebook run from its own folder reads and writes the `data/` folder next to it, a script reads and writes the `data/` folder of the directory it is started from. `setup_save_file_paths(name)` creates the folders below if they are missing and returns a `path` object with the name of every file of the antenna `name`:"
+msgstr "Chaque chemin est **relatif au répertoire de travail** : un notebook exécuté depuis son propre dossier lit et écrit le dossier `data/` qui se trouve à côté de lui, un script lit et écrit le dossier `data/` du répertoire depuis lequel il est lancé. `setup_save_file_paths(name)` crée les dossiers ci-dessous s'ils manquent et renvoie un objet `path` contenant le nom de chaque fichier de l'antenne `name` :"
+
+msgid "Folder"
+msgstr "Dossier"
+
+msgid "File, `path.` attribute"
+msgstr "Fichier, attribut `path.`"
+
+msgid "Written by"
+msgstr "Écrit par"
+
+msgid "`data/gmsh_files/`"
+msgstr "`data/gmsh_files/`"
+
+msgid "`name.msh` (`msh`), `name.brep` (`geo`)"
+msgstr "`name.msh` (`msh`), `name.brep` (`geo`)"
+
+msgid "`gmsh_function.generate_and_save_mesh`: the mesh, and the geometry it was made from"
+msgstr "`gmsh_function.generate_and_save_mesh` : le maillage, et la géométrie dont il est issu"
+
+msgid "`data/antennas_mesh/`"
+msgstr "`data/antennas_mesh/`"
+
+msgid "`name.mat` (`mat`)"
+msgstr "`name.mat` (`mat`)"
+
+msgid "`gmsh_function.extract_msh_to_mat`, called by `radiation_algorithm`: the mesh as arrays `p`, `t`"
+msgstr "`gmsh_function.extract_msh_to_mat`, appelée par `radiation_algorithm` : le maillage sous forme de tableaux `p`, `t`"
+
+msgid "`data/antennas_mesh1/`"
+msgstr "`data/antennas_mesh1/`"
+
+msgid "`name_mesh1.mat` (`mat_mesh1`)"
+msgstr "`name_mesh1.mat` (`mat_mesh1`)"
+
+msgid "stage `rwg1`: points, triangles, RWG edges"
+msgstr "étape `rwg1` : points, triangles, arêtes RWG"
+
+msgid "`data/antennas_mesh2/`"
+msgstr "`data/antennas_mesh2/`"
+
+msgid "`name_mesh2.mat` (`mat_mesh2`)"
+msgstr "`name_mesh2.mat` (`mat_mesh2`)"
+
+msgid "stage `rwg2`: the same, plus the $\\boldsymbol\\rho$ vectors"
+msgstr "étape `rwg2` : la même chose, plus les vecteurs $\\boldsymbol\\rho$"
+
+msgid "`data/antennas_impedance/`"
+msgstr "`data/antennas_impedance/`"
+
+msgid "`name_impedance.mat` (`mat_impedance`)"
+msgstr "`name_impedance.mat` (`mat_impedance`)"
+
+msgid "stage `rwg3`: the impedance matrix"
+msgstr "étape `rwg3` : la matrice d'impédance"
+
+msgid "`data/antennas_current/`"
+msgstr "`data/antennas_current/`"
+
+msgid "`name_current.mat` (`mat_current`)"
+msgstr "`name_current.mat` (`mat_current`)"
+
+msgid "stage `rwg4`: excitation, currents, port results"
+msgstr "étape `rwg4` : excitation, courants, résultats des ports"
+
+msgid "`data/antennas_gain_power/`"
+msgstr "`data/antennas_gain_power/`"
+
+msgid "`name_gain_power.mat` (`mat_gain_power`), and the RHCP / LHCP variants"
+msgstr "`name_gain_power.mat` (`mat_gain_power`), et les variantes RHCP / LHCP"
+
+msgid "`efield2`: radiated power, directivity, efficiency"
+msgstr "`efield2` : puissance rayonnée, directivité, rendement"
+
+msgid "`data/antennas_sweep/`"
+msgstr "`data/antennas_sweep/`"
+
+msgid "`name_freq_sweep.mat` (`mat_freq_sweep`)"
+msgstr "`name_freq_sweep.mat` (`mat_freq_sweep`)"
+
+msgid "`frequency_sweep`"
+msgstr "`frequency_sweep`"
+
+msgid "`data/antennas_cma/`"
+msgstr "`data/antennas_cma/`"
+
+msgid "`name_cma.mat`, `name_cma_sweep.mat`, Markdown reports"
+msgstr "`name_cma.mat`, `name_cma_sweep.mat`, rapports Markdown"
+
+msgid "`solver/cma/` (this folder is created by the CMA functions themselves)"
+msgstr "`solver/cma/` (ce dossier est créé par les fonctions de CMA elles-mêmes)"
+
+msgid "`data/fig_image/`"
+msgstr "`data/fig_image/`"
+
+msgid "PDF and GIF figures"
+msgstr "figures PDF et GIF"
+
+msgid "the plotting functions, with `save_image=True` or `save_gif=True`"
+msgstr "les fonctions de tracé, avec `save_image=True` ou `save_gif=True`"
+
+msgid "The first use of `efield2` also writes the observation sphere, `data/gmsh_files/hollow_sphere.msh` and `data/antennas_mesh/hollow_sphere.mat`, and reuses them afterwards."
+msgstr "La première utilisation de `efield2` écrit aussi la sphère d'observation, `data/gmsh_files/hollow_sphere.msh` et `data/antennas_mesh/hollow_sphere.mat`, puis les réutilise."
+
+msgid "What: the content of each file"
+msgstr "Quoi : le contenu de chaque fichier"
+
+#, python-brace-format
+msgid "For the dipole of {doc}`first-simulation` ($N$ = 144 RWG edges, 116 triangles, 89 points):"
+msgstr "Pour le dipôle de {doc}`first-simulation` ($N$ = 144 arêtes RWG, 116 triangles, 89 points) :"
+
+msgid "File"
+msgstr "Fichier"
+
+msgid "Variables (shape)"
+msgstr "Variables (dimensions)"
+
+msgid "`name.mat`"
+msgstr "`name.mat`"
+
+msgid "`p` (3, 89) point coordinates in metres; `t` (4, 116) triangles: three vertex indices **starting at 1**, and in the 4th row the gmsh surface each triangle belongs to"
+msgstr "`p` (3, 89) coordonnées des points en mètres ; `t` (4, 116) triangles : trois indices de sommets **commençant à 1**, et sur la 4ᵉ ligne la surface gmsh à laquelle appartient chaque triangle"
+
+msgid "`name_mesh1.mat`"
+msgstr "`name_mesh1.mat`"
+
+msgid "`points`, `triangles`; per edge: `edge_first_points`, `edge_second_points`, `triangles_plus`, `triangles_minus`, `edges_length` (1, 144); per triangle: `triangles_area` (1, 116), `triangles_center` (3, 116); `mesh_fingerprint`"
+msgstr "`points`, `triangles` ; par arête : `edge_first_points`, `edge_second_points`, `triangles_plus`, `triangles_minus`, `edges_length` (1, 144) ; par triangle : `triangles_area` (1, 116), `triangles_center` (3, 116) ; `mesh_fingerprint`"
+
+msgid "`name_mesh2.mat`"
+msgstr "`name_mesh2.mat`"
+
+msgid "the same, plus `vecteur_rho_plus`, `vecteur_rho_minus` (3, 144)"
+msgstr "la même chose, plus `vecteur_rho_plus`, `vecteur_rho_minus` (3, 144)"
+
+msgid "`name_impedance.mat`"
+msgstr "`name_impedance.mat`"
+
+msgid "`frequency`, `omega`, `mu`, `epsilon`, `light_speed_c`, `eta`; `matrice_z` (144, 144) complex; `mesh_fingerprint`"
+msgstr "`frequency`, `omega`, `mu`, `epsilon`, `light_speed_c`, `eta` ; `matrice_z` (144, 144) complexe ; `mesh_fingerprint`"
+
+msgid "`name_current.mat`"
+msgstr "`name_current.mat`"
+
+msgid "the same constants; `voltage`, `current` (1, 144) complex; per port, in the order of the ports: `gap_currents` (the port current $i_p = b_p^\\mathsf T I$), `gap_voltages` ($v_p$), `impedances`, `feed_powers`"
+msgstr "les mêmes constantes ; `voltage`, `current` (1, 144) complexes ; par port, dans l'ordre des ports : `gap_currents` (le courant du port $i_p = b_p^\\mathsf T I$), `gap_voltages` ($v_p$), `impedances`, `feed_powers`"
+
+msgid "`name_gain_power.mat`"
+msgstr "`name_gain_power.mat`"
+
+#, python-brace-format
+msgid "`totalPower` (W), `gainLinear` and `gainLogarithmic` (the directivity, see {doc}`../theory/radiated-fields`), `efficiencyTotal`"
+msgstr "`totalPower` (W), `gainLinear` et `gainLogarithmic` (la directivité, voir {doc}`../theory/radiated-fields`), `efficiencyTotal`"
+
+msgid "`name_freq_sweep.mat`"
+msgstr "`name_freq_sweep.mat`"
+
+msgid "`frequencies`; `port_names`, `port_locations`, `num_ports`; per frequency and port: `impedances`, `s11_db`, `gap_currents`, `feed_powers`; `current_vectors`, `efficiencies_total`"
+msgstr "`frequencies` ; `port_names`, `port_locations`, `num_ports` ; par fréquence et par port : `impedances`, `s11_db`, `gap_currents`, `feed_powers` ; `current_vectors`, `efficiencies_total`"
+
+#, python-brace-format
+msgid "`gap_currents` is the physical current across the port, $b_p^\\mathsf T I$ ({doc}`../theory/ports`). Files written before the port refactoring (branch `refactor/ports`, merged into `main`) stored it multiplied by $e^{-j\\varphi}$, $\\varphi$ being the phase of the port voltage; with a zero phase the two agree."
+msgstr "`gap_currents` est le courant physique qui traverse le port, $b_p^\\mathsf T I$ ({doc}`../theory/ports`). Les fichiers écrits avant la refonte des ports (branche `refactor/ports`, fusionnée dans `main`) le stockaient multiplié par $e^{-j\\varphi}$, $\\varphi$ étant la phase de la tension du port ; avec une phase nulle, les deux coïncident."
+
+msgid "Units are SI throughout; amplitudes are peak values."
+msgstr "Les unités sont partout celles du SI ; les amplitudes sont des valeurs crêtes."
+
+msgid "Reloading results"
+msgstr "Recharger des résultats"
+
+#, python-brace-format
+msgid "Each stage has a `DataManager` that reads its file back, so a result can be used again without recomputing it. Continuing {doc}`first-simulation` (where `path` and `np` are defined):"
+msgstr "Chaque étape a un `DataManager` qui relit son fichier, de sorte qu'un résultat peut être réutilisé sans être recalculé. Dans la continuité de {doc}`first-simulation` (où `path` et `np` sont définis) :"
+
+msgid "`DataManager_rwg1.load_data(path.mat_mesh1)` returns `points, triangles, edges`. For a scattering result, call `DataManager_rwg4.load_data(path.mat_current, scattering=True)`, which returns the incident direction and polarisation instead of the port results."
+msgstr "`DataManager_rwg1.load_data(path.mat_mesh1)` renvoie `points, triangles, edges`. Pour un résultat de diffraction, appelez `DataManager_rwg4.load_data(path.mat_current, scattering=True)`, qui renvoie la direction et la polarisation incidentes à la place des résultats des ports."
+
+msgid "The arrays read back are squeezed: with **one port**, `impedances` comes back as a 0-dimensional array (printed `(72.74+4.09j)` above), whereas `radiation_algorithm` returned an array of length 1. `np.atleast_1d(impedances)[0]` works in both cases."
+msgstr "Les tableaux relus sont « compressés » (`squeeze`) : avec **un seul port**, `impedances` revient comme un tableau de dimension 0 (affiché `(72.74+4.09j)` ci-dessus), alors que `radiation_algorithm` renvoyait un tableau de longueur 1. `np.atleast_1d(impedances)[0]` fonctionne dans les deux cas."
+
+msgid "Missing or unreadable files raise `MeshDataError` with the name of the file, instead of failing later on an unrelated error."
+msgstr "Un fichier absent ou illisible lève `MeshDataError` avec le nom du fichier, au lieu d'échouer plus loin sur une erreur sans rapport."
+
+msgid "Mixing files from two meshes"
+msgstr "Mélanger les fichiers de deux maillages"
+
+msgid "The mesh and impedance files carry a `mesh_fingerprint`, a short hash of the mesh arrays. Before solving, `rwg4` checks that the `_mesh2` and `_impedance` files it is given have the same one, and raises `MeshConsistencyError` otherwise: an impedance matrix left over from an earlier mesh cannot be combined with a new one by mistake. Files written before this check existed carry no fingerprint and pass silently. The current file has no fingerprint."
+msgstr "Les fichiers de maillage et d'impédance portent une `mesh_fingerprint`, une courte empreinte (hash) des tableaux du maillage. Avant de résoudre, `rwg4` vérifie que les fichiers `_mesh2` et `_impedance` qu'on lui donne ont la même, et lève `MeshConsistencyError` sinon : une matrice d'impédance restée d'un maillage antérieur ne peut pas être combinée par erreur avec un nouveau. Les fichiers écrits avant l'existence de cette vérification n'ont pas d'empreinte et passent sans message. Le fichier des courants n'a pas d'empreinte."
+
+msgid "Meshes from MATLAB"
+msgstr "Maillages venant de MATLAB"
+
+#, python-brace-format
+msgid "The `p`, `t` format is the one of Makarov's MATLAB code {footcite:p}`makarov2002`: `p` (3, N) coordinates, `t` (4, M) 1-based vertex indices with a domain label in the 4th row. Such a file can be used directly by `scattering_algorithm` (give the file name; see {doc}`../user-guide/scattering`). The CMA solver falls back on `path.mat` when there is no `path.msh` (`cma_mesh.prepare_cma_mesh`; see {doc}`../user-guide/characteristic-modes`)."
+msgstr "Le format `p`, `t` est celui du code MATLAB de Makarov {footcite:p}`makarov2002` : `p` (3, N) coordonnées, `t` (4, M) indices de sommets commençant à 1, avec une étiquette de domaine sur la 4ᵉ ligne. Un tel fichier peut être utilisé directement par `scattering_algorithm` (donnez le nom du fichier ; voir {doc}`../user-guide/scattering`). Le solveur de CMA se rabat sur `path.mat` quand il n'y a pas de `path.msh` (`cma_mesh.prepare_cma_mesh` ; voir {doc}`../user-guide/characteristic-modes`)."
+
+msgid "`radiation_algorithm` cannot take one: it always starts by regenerating `path.mat` from the gmsh file `path.msh`, which must therefore exist."
+msgstr "`radiation_algorithm` ne peut pas en prendre un : il commence toujours par régénérer `path.mat` à partir du fichier gmsh `path.msh`, qui doit donc exister."
+
+msgid "References"
+msgstr "Références"
+

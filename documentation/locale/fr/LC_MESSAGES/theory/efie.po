@@ -1,0 +1,255 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2025-2026, FahdilOuro (MIT License)
+# This file is distributed under the same license as the Antenna Solver MoM package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Antenna Solver MoM 1.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-27 12:49+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: fr\n"
+"Language-Team: fr <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "From Maxwell's equations to the EFIE"
+msgstr "Des équations de Maxwell à l'EFIE"
+
+#, python-brace-format
+msgid "{bdg-info}`Draft` Written from `solver/utils/impedance/impmet.py`, `solver/rwg/rwg4.py` and the gap source at commit `181e5ad`; ports and module paths updated for `solver/utils/ports/` at commit `72fb8c6`. Awaiting review."
+msgstr "{bdg-info}`Brouillon` Rédigé à partir de `solver/utils/impedance/impmet.py`, `solver/rwg/rwg4.py` et de la source à gap au commit `181e5ad` ; ports et chemins des modules mis à jour pour `solver/utils/ports/` au commit `72fb8c6`. En attente de relecture."
+
+msgid "Why the solver only needs a mesh of the metal surface: the field everywhere follows from the current on that surface, and the current is fixed by a single condition on the metal. That condition, written as an integral equation, is the electric field integral equation (EFIE) that the Method of Moments solves."
+msgstr "Pourquoi le solveur n'a besoin que d'un maillage de la surface du métal : le champ en tout point découle du courant sur cette surface, et ce courant est fixé par une seule condition sur le métal. Cette condition, écrite sous forme d'équation intégrale, est l'équation intégrale du champ électrique (EFIE, *electric field integral equation*) que résout la méthode des moments."
+
+msgid "The idea"
+msgstr "L'idée"
+
+msgid "An antenna is a piece of metal in free space. When it is fed, or illuminated by a wave, currents flow on its surface. These currents radiate a field, the **scattered field** $\\mathbf E^s$, which adds to the field that excites the structure, the **incident field** $\\mathbf E^i$."
+msgstr "Une antenne est un morceau de métal dans l'espace libre. Quand elle est alimentée, ou éclairée par une onde, des courants circulent sur sa surface. Ces courants rayonnent un champ, le **champ diffracté** $\\mathbf E^s$, qui s'ajoute au champ qui excite la structure, le **champ incident** $\\mathbf E^i$."
+
+msgid "On a perfect conductor the total tangential electric field must vanish. That gives one equation, on the surface only, whose unknown is the surface current $\\mathbf J$. Once $\\mathbf J$ is known, the field anywhere in space is an integral over the surface. The volume around the antenna never needs to be meshed."
+msgstr "Sur un conducteur parfait, le champ électrique tangentiel total doit s'annuler. Cela donne une équation, sur la surface uniquement, dont l'inconnue est le courant de surface $\\mathbf J$. Une fois $\\mathbf J$ connu, le champ en tout point de l'espace est une intégrale sur la surface. Le volume autour de l'antenne n'a jamais besoin d'être maillé."
+
+msgid "Maxwell's equations in the frequency domain"
+msgstr "Les équations de Maxwell dans le domaine fréquentiel"
+
+#, python-brace-format
+msgid "With the time convention $e^{j\\omega t}$ (see {doc}`notation`), in a homogeneous medium of permittivity $\\varepsilon$ and permeability $\\mu$:"
+msgstr "Avec la convention temporelle $e^{j\\omega t}$ (voir {doc}`notation`), dans un milieu homogène de permittivité $\\varepsilon$ et de perméabilité $\\mu$ :"
+
+msgid ""
+"\\nabla\\times\\mathbf E = -j\\omega\\mu\\,\\mathbf H,\n"
+"\\qquad\n"
+"\\nabla\\times\\mathbf H = j\\omega\\varepsilon\\,\\mathbf E + \\mathbf J,\n"
+"\\qquad\n"
+"\\nabla\\cdot\\mathbf J = -j\\omega\\,\\rho ."
+msgstr ""
+"\\nabla\\times\\mathbf E = -j\\omega\\mu\\,\\mathbf H,\n"
+"\\qquad\n"
+"\\nabla\\times\\mathbf H = j\\omega\\varepsilon\\,\\mathbf E + \\mathbf J,\n"
+"\\qquad\n"
+"\\nabla\\cdot\\mathbf J = -j\\omega\\,\\rho ."
+
+msgid "The last relation, the continuity equation, links the current to the charge it accumulates. On a surface it reads $\\nabla_s\\cdot\\mathbf J = -j\\omega\\,\\rho_s$."
+msgstr "La dernière relation, l'équation de continuité, relie le courant à la charge qu'il accumule. Sur une surface, elle s'écrit $\\nabla_s\\cdot\\mathbf J = -j\\omega\\,\\rho_s$."
+
+msgid "Potentials and the radiated field"
+msgstr "Potentiels et champ rayonné"
+
+msgid "The field radiated by surface currents is conveniently written with two potentials. In the Lorenz gauge,"
+msgstr "Le champ rayonné par des courants de surface s'écrit commodément avec deux potentiels. En jauge de Lorenz,"
+
+msgid "\\mathbf E^s = -j\\omega\\,\\mathbf A - \\nabla\\Phi,"
+msgstr "\\mathbf E^s = -j\\omega\\,\\mathbf A - \\nabla\\Phi,"
+
+#, python-brace-format
+msgid ""
+"\\begin{aligned}\n"
+"\\mathbf A(\\mathbf r) &= \\mu\\int_S \\mathbf J(\\mathbf r')\\,G(\\mathbf r,\\mathbf r')\\,dS',\\\\\n"
+"\\Phi(\\mathbf r) &= \\frac{1}{\\varepsilon}\\int_S \\rho_s(\\mathbf r')\\,G(\\mathbf r,\\mathbf r')\\,dS',\n"
+"\\end{aligned}"
+msgstr ""
+"\\begin{aligned}\n"
+"\\mathbf A(\\mathbf r) &= \\mu\\int_S \\mathbf J(\\mathbf r')\\,G(\\mathbf r,\\mathbf r')\\,dS',\\\\\n"
+"\\Phi(\\mathbf r) &= \\frac{1}{\\varepsilon}\\int_S \\rho_s(\\mathbf r')\\,G(\\mathbf r,\\mathbf r')\\,dS',\n"
+"\\end{aligned}"
+
+#, python-brace-format
+msgid "with the surface charge $\\rho_s = -\\nabla_s'\\cdot\\mathbf J/(j\\omega)$ given by the continuity equation and the free-space Green's function $G = e^{-jkR}/(4\\pi R)$ of {eq}`eq-green`. The vector potential comes from the current, the scalar potential from the charge. Keeping both, instead of combining them into a single operator acting on $\\mathbf J$, is the **mixed-potential** form: it only involves first derivatives of $\\mathbf J$, which is what RWG functions are built for."
+msgstr "avec la charge surfacique $\\rho_s = -\\nabla_s'\\cdot\\mathbf J/(j\\omega)$ donnée par l'équation de continuité et la fonction de Green de l'espace libre $G = e^{-jkR}/(4\\pi R)$ de {eq}`eq-green`. Le potentiel vecteur vient du courant, le potentiel scalaire de la charge. Garder les deux, au lieu de les combiner en un seul opérateur agissant sur $\\mathbf J$, est la forme **à potentiels mixtes** : elle ne fait intervenir que des dérivées premières de $\\mathbf J$, ce pour quoi les fonctions RWG sont construites."
+
+msgid "Substituting $\\rho_s$, the same field in terms of $\\mathbf J$ alone is"
+msgstr "En substituant $\\rho_s$, le même champ exprimé à l'aide de $\\mathbf J$ seul s'écrit"
+
+#, python-brace-format
+msgid ""
+"\\mathbf E^s(\\mathbf r) = -\\frac{j\\eta}{k}\\left[\\,k^2\\!\\int_S \\mathbf J\\,G\\,dS'\n"
+"+ \\nabla\\!\\int_S \\left(\\nabla_s'\\cdot\\mathbf J\\right) G\\,dS'\\right],\n"
+"\\qquad \\eta = \\sqrt{\\mu/\\varepsilon}."
+msgstr ""
+"\\mathbf E^s(\\mathbf r) = -\\frac{j\\eta}{k}\\left[\\,k^2\\!\\int_S \\mathbf J\\,G\\,dS'\n"
+"+ \\nabla\\!\\int_S \\left(\\nabla_s'\\cdot\\mathbf J\\right) G\\,dS'\\right],\n"
+"\\qquad \\eta = \\sqrt{\\mu/\\varepsilon}."
+
+msgid "The boundary condition and the EFIE"
+msgstr "La condition aux limites et l'EFIE"
+
+msgid "On the surface $S$ of a perfect electric conductor (PEC), the tangential component of the total field is zero:"
+msgstr "Sur la surface $S$ d'un conducteur électrique parfait (PEC), la composante tangentielle du champ total est nulle :"
+
+#, python-brace-format
+msgid ""
+"\\hat{\\mathbf n}\\times\\left(\\mathbf E^i + \\mathbf E^s\\right) = \\mathbf 0\n"
+"\\qquad \\text{on } S ."
+msgstr ""
+"\\hat{\\mathbf n}\\times\\left(\\mathbf E^i + \\mathbf E^s\\right) = \\mathbf 0\n"
+"\\qquad \\text{on } S ."
+
+#, python-brace-format
+msgid "With {eq}`eq-field-potentials` this becomes the electric field integral equation in mixed-potential form {footcite:p}`rao1982`:"
+msgstr "Avec {eq}`eq-field-potentials`, cela devient l'équation intégrale du champ électrique sous forme à potentiels mixtes {footcite:p}`rao1982` :"
+
+#, python-brace-format
+msgid ""
+"\\hat{\\mathbf n}\\times\\Big[\\,j\\omega\\,\\mathbf A(\\mathbf r) + \\nabla\\Phi(\\mathbf r)\\Big]\n"
+"= \\hat{\\mathbf n}\\times\\mathbf E^i(\\mathbf r),\n"
+"\\qquad \\mathbf r \\in S ."
+msgstr ""
+"\\hat{\\mathbf n}\\times\\Big[\\,j\\omega\\,\\mathbf A(\\mathbf r) + \\nabla\\Phi(\\mathbf r)\\Big]\n"
+"= \\hat{\\mathbf n}\\times\\mathbf E^i(\\mathbf r),\n"
+"\\qquad \\mathbf r \\in S ."
+
+#, python-brace-format
+msgid "The unknown $\\mathbf J$ is inside $\\mathbf A$ and $\\Phi$; the right-hand side is known. The Method of Moments turns {eq}`eq-efie` into a linear system by expanding $\\mathbf J$ in RWG functions and testing the equation with the same functions (see {doc}`rwg-basis-functions` and {doc}`galerkin-mom`). Textbook derivations of the integral equation and of the moment method are in {footcite:t}`harrington1993`, chapter 12 of {footcite:t}`balanis2023` and {footcite:t}`gibson2021`."
+msgstr "L'inconnue $\\mathbf J$ se trouve dans $\\mathbf A$ et $\\Phi$ ; le second membre est connu. La méthode des moments transforme {eq}`eq-efie` en système linéaire en développant $\\mathbf J$ sur les fonctions RWG et en testant l'équation avec ces mêmes fonctions (voir {doc}`rwg-basis-functions` et {doc}`galerkin-mom`). Des démonstrations de référence de l'équation intégrale et de la méthode des moments se trouvent dans {footcite:t}`harrington1993`, le chapitre 12 de {footcite:t}`balanis2023` et {footcite:t}`gibson2021`."
+
+msgid "Two kinds of problems, two right-hand sides"
+msgstr "Deux types de problèmes, deux seconds membres"
+
+#, python-brace-format
+msgid "The operator on the left of {eq}`eq-efie` depends on the geometry and the frequency only. What distinguishes a transmitting antenna from a scatterer is the incident field."
+msgstr "L'opérateur à gauche de {eq}`eq-efie` ne dépend que de la géométrie et de la fréquence. Ce qui distingue une antenne émettrice d'un diffracteur, c'est le champ incident."
+
+msgid "Radiation: a voltage across a gap"
+msgstr "Rayonnement : une tension à travers un gap"
+
+msgid "The antenna is fed by a voltage $V$ across a narrow gap of width $W$. The source is modelled as an impressed field confined to the gap,"
+msgstr "L'antenne est alimentée par une tension $V$ à travers un gap étroit de largeur $W$. La source est modélisée par un champ imposé confiné dans le gap,"
+
+#, python-brace-format
+msgid ""
+"\n"
+"\\mathbf E^i =\n"
+"\\begin{cases}\n"
+"(V/W)\\,\\hat{\\mathbf e} & \\text{in the gap},\\\\\n"
+"\\mathbf 0 & \\text{elsewhere},\n"
+"\\end{cases}\n"
+msgstr ""
+"\n"
+"\\mathbf E^i =\n"
+"\\begin{cases}\n"
+"(V/W)\\,\\hat{\\mathbf e} & \\text{in the gap},\\\\\n"
+"\\mathbf 0 & \\text{elsewhere},\n"
+"\\end{cases}\n"
+
+#, python-brace-format
+msgid "along the feed direction $\\hat{\\mathbf e}$. See {doc}`excitations`."
+msgstr "selon la direction d'alimentation $\\hat{\\mathbf e}$. Voir {doc}`excitations`."
+
+msgid "Scattering: an incident plane wave"
+msgstr "Diffraction : une onde plane incidente"
+
+#, python-brace-format
+msgid "The structure is illuminated by a plane wave travelling along $\\hat{\\mathbf k}$, with field vector $\\mathbf E_0 \\perp \\hat{\\mathbf k}$:"
+msgstr "La structure est éclairée par une onde plane se propageant selon $\\hat{\\mathbf k}$, de vecteur champ $\\mathbf E_0 \\perp \\hat{\\mathbf k}$ :"
+
+msgid ""
+"\n"
+"\\mathbf E^i(\\mathbf r) = \\mathbf E_0\\,e^{-jk\\,\\hat{\\mathbf k}\\cdot\\mathbf r}.\n"
+msgstr ""
+"\n"
+"\\mathbf E^i(\\mathbf r) = \\mathbf E_0\\,e^{-jk\\,\\hat{\\mathbf k}\\cdot\\mathbf r}.\n"
+
+msgid "The induced current re-radiates the scattered field, from which the radar cross section follows."
+msgstr "Le courant induit rayonne à son tour le champ diffracté, dont on déduit la surface équivalente radar."
+
+msgid "In this solver"
+msgstr "Dans ce solveur"
+
+msgid "Theory vs. implementation"
+msgstr "Théorie et implémentation"
+
+msgid "Everything above is general. This section states what the code implements and the conventions it fixes."
+msgstr "Tout ce qui précède est général. Cette section indique ce que le code implémente et les conventions qu'il fixe."
+
+#, python-brace-format
+msgid "**Medium.** Free space everywhere, with the constants of {doc}`notation`. No dielectric, no substrate, no infinite ground plane and no image theory is implemented in `solver/rwg/` or `solver/utils/`: a ground plane, if needed, must be meshed as metal."
+msgstr "**Milieu.** L'espace libre partout, avec les constantes de {doc}`notation`. Ni diélectrique, ni substrat, ni plan de masse infini, ni théorie des images ne sont implémentés dans `solver/rwg/` ou `solver/utils/` : un plan de masse, si besoin, doit être maillé comme du métal."
+
+#, python-brace-format
+msgid "**Conductors.** The surface $S$ is a triangulated sheet of zero thickness, treated as a perfect conductor. Losses can be added through a surface impedance (see {doc}`lossy-conductors`)."
+msgstr "**Conducteurs.** La surface $S$ est une feuille triangulée d'épaisseur nulle, traitée comme un conducteur parfait. Des pertes peuvent être ajoutées via une impédance de surface (voir {doc}`lossy-conductors`)."
+
+#, python-brace-format
+msgid "**Green's function and potentials.** `solver.utils.impedance.impmet` assembles the two terms of {eq}`eq-efie` with the prefactors `pref_A = jωμ/(4π)` (vector potential) and `pref_Phi = 1/(jωε·4π)` (scalar potential) and the kernel $e^{-jkR}/R$."
+msgstr "**Fonction de Green et potentiels.** `solver.utils.impedance.impmet` assemble les deux termes de {eq}`eq-efie` avec les préfacteurs `pref_A = jωμ/(4π)` (potentiel vecteur) et `pref_Phi = 1/(jωε·4π)` (potentiel scalaire) et le noyau $e^{-jkR}/R$."
+
+msgid "**Plane wave.** `rwg4.calculate_current_scattering` evaluates $\\mathbf E^i = \\mathbf E_0\\,e^{-jk\\,\\hat{\\mathbf k}\\cdot\\mathbf r}$ with `polarization` as $\\mathbf E_0$ (its magnitude is the amplitude, in V/m) and `wave_incident_direction` as $\\hat{\\mathbf k}$. **Neither vector is normalised by the code:** pass a unit vector for $\\hat{\\mathbf k}$ and a polarisation perpendicular to it."
+msgstr "**Onde plane.** `rwg4.calculate_current_scattering` évalue $\\mathbf E^i = \\mathbf E_0\\,e^{-jk\\,\\hat{\\mathbf k}\\cdot\\mathbf r}$ avec `polarization` pour $\\mathbf E_0$ (sa norme est l'amplitude, en V/m) et `wave_incident_direction` pour $\\hat{\\mathbf k}$. **Aucun des deux vecteurs n'est normalisé par le code :** donnez un vecteur unitaire pour $\\hat{\\mathbf k}$ et une polarisation qui lui est perpendiculaire."
+
+#, python-brace-format
+msgid "**Ports.** The antenna is fed through ports (`solver.utils.ports`, see {doc}`ports`). The enhanced gap source (`EnhancedGap`) applies a uniform field along the axis `'x'`, `'y'` or `'z'` in a cube of side $W$ (`gap_width`) centred on the feed point, and feeds every RWG function according to the part of its triangles inside the cube, integrated exactly. This is eq. (7) of the enhanced gap source model of {footcite:t}`ding2013`, with one generalisation: the paper's window is a band of width $W$ along the excitation axis, the code's a cube around the feed point, so that a feed at a junction between surfaces does not excite distant triangles (see {doc}`excitations`). Two delta-gap models (`DeltaGapEdge`, `DeltaGapCut`) feed one RWG edge or a whole cut of edges. Several ports can be fed at once, each with its own complex voltage."
+msgstr "**Ports.** L'antenne est alimentée par des ports (`solver.utils.ports`, voir {doc}`ports`). La source à gap amélioré (`EnhancedGap`) applique un champ uniforme selon l'axe `'x'`, `'y'` ou `'z'` dans un cube de côté $W$ (`gap_width`) centré sur le point d'alimentation, et alimente chaque fonction RWG selon la partie de ses triangles située dans le cube, intégrée exactement. C'est l'éq. (7) du modèle de source à gap amélioré de {footcite:t}`ding2013`, avec une généralisation : la fenêtre de l'article est une bande de largeur $W$ selon l'axe d'excitation, celle du code un cube autour du point d'alimentation, pour qu'une alimentation à une jonction entre surfaces n'excite pas de triangles éloignés (voir {doc}`excitations`). Deux modèles delta-gap (`DeltaGapEdge`, `DeltaGapCut`) alimentent une arête RWG ou toute une coupe d'arêtes. Plusieurs ports peuvent être alimentés à la fois, chacun avec sa propre tension complexe."
+
+#, python-brace-format
+msgid "**Fields from the currents.** Once $\\mathbf J$ is known, the fields in space are not computed with {eq}`eq-field-of-current` directly: `solver/efield/` replaces each RWG function by a small dipole (see {doc}`radiated-fields`)."
+msgstr "**Champs à partir des courants.** Une fois $\\mathbf J$ connu, les champs dans l'espace ne sont pas calculés directement avec {eq}`eq-field-of-current` : `solver/efield/` remplace chaque fonction RWG par un petit dipôle (voir {doc}`radiated-fields`)."
+
+msgid "Assumptions and limits"
+msgstr "Hypothèses et limites"
+
+msgid "Perfect (or surface-impedance) conductors only, in free space."
+msgstr "Conducteurs parfaits (ou à impédance de surface) uniquement, dans l'espace libre."
+
+msgid "Zero-thickness surfaces: the model has no notion of the metal thickness."
+msgstr "Surfaces d'épaisseur nulle : le modèle n'a aucune notion de l'épaisseur du métal."
+
+msgid "One frequency at a time; a frequency sweep repeats the solution at each frequency."
+msgstr "Une fréquence à la fois ; un balayage en fréquence répète la résolution à chaque fréquence."
+
+#, python-brace-format
+msgid "The gap model represents a feed of finite width $W$; the input impedance depends on $W$ and on the mesh inside the gap (see {doc}`excitations`)."
+msgstr "Le modèle de gap représente une alimentation de largeur finie $W$ ; l'impédance d'entrée dépend de $W$ et du maillage dans le gap (voir {doc}`excitations`)."
+
+msgid "Continue"
+msgstr "Pour continuer"
+
+msgid "Next: RWG basis functions"
+msgstr "Suite : les fonctions de base RWG"
+
+msgid "The functions in which $\\mathbf J$ is expanded."
+msgstr "Les fonctions sur lesquelles $\\mathbf J$ est développé."
+
+msgid "Notation and conventions"
+msgstr "Notations et conventions"
+
+msgid "Symbols, units, constants and their names in the code."
+msgstr "Symboles, unités, constantes et leurs noms dans le code."
+
+msgid "Excitations"
+msgstr "Excitations"
+
+msgid "How the gap source and the plane wave enter the linear system."
+msgstr "Comment la source à gap et l'onde plane entrent dans le système linéaire."
+
+msgid "References"
+msgstr "Références"
+

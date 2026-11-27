@@ -1,0 +1,40 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2025-2026, FahdilOuro (MIT License)
+# This file is distributed under the same license as the Antenna Solver MoM package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Antenna Solver MoM 1.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-27 12:49+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: fr\n"
+"Language-Team: fr <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "Data pipeline and file managers"
+msgstr "Chaîne de données et gestionnaires de fichiers"
+
+#, python-brace-format
+msgid "{bdg-secondary-line}`Planned` Outline of a future page."
+msgstr "{bdg-secondary-line}`Prévu` Plan d'une future page."
+
+msgid "**This page will cover**"
+msgstr "**Cette page traitera de**"
+
+msgid "The `DataManager_rwg1` … `DataManager_rwg4`, `DataManager_cma` and `DataManager_cma_sweep` classes: what each saves and loads, and the keys of each `.mat` file."
+msgstr "Les classes `DataManager_rwg1` … `DataManager_rwg4`, `DataManager_cma` et `DataManager_cma_sweep` : ce que chacune enregistre et charge, et les clés de chaque fichier `.mat`."
+
+msgid "The `path` namespace from `setup_save_file_paths` and why it is passed through the whole pipeline."
+msgstr "L'espace de noms `path` renvoyé par `setup_save_file_paths`, et pourquoi il traverse toute la chaîne de calcul."
+
+msgid "Mesh fingerprints and the freshness rules (which functions always rebuild from the `.msh`, which ones load saved files)."
+msgstr "Les empreintes de maillage et les règles de fraîcheur (quelles fonctions reconstruisent toujours à partir du `.msh`, lesquelles chargent les fichiers enregistrés)."
+

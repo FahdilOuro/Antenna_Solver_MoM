@@ -1,0 +1,31 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2025-2026, FahdilOuro (MIT License)
+# This file is distributed under the same license as the Antenna Solver MoM package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Antenna Solver MoM 1.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-27 12:49+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: fr\n"
+"Language-Team: fr <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "Validation and status"
+msgstr "Validation et état"
+
+msgid "What has been checked, against what, and what is known not to work."
+msgstr "Ce qui a été vérifié, par rapport à quoi, et ce qui est connu pour ne pas fonctionner."
+
+#, python-brace-format
+msgid "{bdg-secondary-line}`Planned` Next pages: comparison with MATLAB/AToM for characteristic modes (rectangular loop), quadrature accuracy per triangle-pair category, comparisons with CST."
+msgstr "{bdg-secondary-line}`Prévu` Prochaines pages : comparaison avec MATLAB/AToM pour les modes caractéristiques (boucle rectangulaire), précision des quadratures par catégorie de paires de triangles, comparaisons avec CST."
+

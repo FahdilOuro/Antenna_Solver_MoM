@@ -1,0 +1,404 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2025-2026, FahdilOuro (MIT License)
+# This file is distributed under the same license as the Antenna Solver MoM package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Antenna Solver MoM 1.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-27 12:49+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: fr\n"
+"Language-Team: fr <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "Ports"
+msgstr "Ports"
+
+#, python-brace-format
+msgid "{bdg-info}`Draft` Written from `solver/utils/ports/` (`specs.py`, `core.py`, `delta_gap.py`, `enhanced_gap.py`) and its tests at commit `72fb8c6`; every number comes from `documentation/figure_notebooks/theory_ports.ipynb` (`ports.json`). Awaiting review."
+msgstr "{bdg-info}`Brouillon` Rédigé à partir de `solver/utils/ports/` (`specs.py`, `core.py`, `delta_gap.py`, `enhanced_gap.py`) et de ses tests au commit `72fb8c6` ; chaque nombre vient de `documentation/figure_notebooks/theory_ports.ipynb` (`ports.json`). En attente de relecture."
+
+#, python-brace-format
+msgid "A **port** is where and how an antenna is fed: a voltage applied across a gap, and the current that crosses it. The solver has three port models, an enhanced gap of finite width and two delta gaps, and treats all of them with the same few formulas, because each one is a **real vector on the RWG edges**. This page derives that common framework, describes the three models and their checks, and explains why a port is given by its geometry and placed on the mesh by the solver. How to choose and use them is on {doc}`../user-guide/ports`; the field model of the gap itself is on {doc}`excitations`."
+msgstr "Un **port** est l'endroit et la façon dont une antenne est alimentée : une tension appliquée à travers un gap, et le courant qui le traverse. Le solveur a trois modèles de port, un gap amélioré de largeur finie et deux delta-gaps, et les traite tous avec les mêmes quelques formules, parce que chacun est un **vecteur réel sur les arêtes RWG**. Cette page établit ce cadre commun, décrit les trois modèles et leurs vérifications, et explique pourquoi un port est donné par sa géométrie et placé sur le maillage par le solveur. Le choix et l'utilisation des modèles sont sur {doc}`../user-guide/ports` ; le modèle de champ du gap lui-même est sur {doc}`excitations`."
+
+msgid "One framework: a real vector per port"
+msgstr "Un seul cadre : un vecteur réel par port"
+
+#, python-brace-format
+msgid "Let $\\mathbf b_p \\in \\mathbb R^N$ be the vector of port $p$ on the $N$ RWG edges, and $B = [\\mathbf b_1 \\cdots \\mathbf b_P]$ ($N\\times P$) for $P$ ports. With $v_p$ the complex voltage of port $p$ (peak value, $v_p = |v_p|\\,e^{j\\varphi_p}$):"
+msgstr "Soit $\\mathbf b_p \\in \\mathbb R^N$ le vecteur du port $p$ sur les $N$ arêtes RWG, et $B = [\\mathbf b_1 \\cdots \\mathbf b_P]$ ($N\\times P$) pour $P$ ports. Avec $v_p$ la tension complexe du port $p$ (valeur crête, $v_p = |v_p|\\,e^{j\\varphi_p}$) :"
+
+msgid ""
+"V = B\\,v = \\sum_p \\mathbf b_p\\, v_p,\n"
+"\\qquad\n"
+"i_p = \\mathbf b_p^\\mathsf T I,\n"
+"\\qquad\n"
+"Z_{\\mathrm{in},p} = \\frac{v_p}{i_p},\n"
+"\\qquad\n"
+"S_p = \\tfrac12\\, v_p\\, i_p^*,"
+msgstr ""
+"V = B\\,v = \\sum_p \\mathbf b_p\\, v_p,\n"
+"\\qquad\n"
+"i_p = \\mathbf b_p^\\mathsf T I,\n"
+"\\qquad\n"
+"Z_{\\mathrm{in},p} = \\frac{v_p}{i_p},\n"
+"\\qquad\n"
+"S_p = \\tfrac12\\, v_p\\, i_p^*,"
+
+msgid "with $P_p = \\mathrm{Re}\\,S_p$ the active power delivered by port $p$ and $Q_p = \\mathrm{Im}\\,S_p$ the reactive power. When several ports are driven together, $Z_{\\mathrm{in},p}$ is the **active** impedance of port $p$, the other ports being driven too."
+msgstr "avec $P_p = \\mathrm{Re}\\,S_p$ la puissance active fournie par le port $p$ et $Q_p = \\mathrm{Im}\\,S_p$ la puissance réactive. Quand plusieurs ports sont alimentés ensemble, $Z_{\\mathrm{in},p}$ est l'impédance **active** du port $p$, les autres ports étant eux aussi alimentés."
+
+#, python-brace-format
+msgid "**Why the same vector gives both $V$ and $i_p$.** For a delta gap on a set of edges $S_p$ crossed in the direction $\\hat{\\mathbf u}_p$ (docstring of `core.py`):"
+msgstr "**Pourquoi le même vecteur donne à la fois $V$ et $i_p$.** Pour un delta-gap sur un ensemble d'arêtes $S_p$ traversées dans la direction $\\hat{\\mathbf u}_p$ (docstring de `core.py`) :"
+
+#, python-brace-format
+msgid "the RWG function $\\mathbf f_n$ carries the current $\\ell_n I_n$ across its edge, from $T_n^+$ to $T_n^-$ ({doc}`rwg-basis-functions`), so the current across the port, counted along $\\hat{\\mathbf u}_p$, is $i_p = \\sum_{n\\in S_p} s_n \\ell_n I_n$ with $s_n = \\mathrm{sign}\\big((\\mathbf c_n^- - \\mathbf c_n^+)\\cdot\\hat{\\mathbf u}_p\\big)$, the sign of the edge against the port direction ($\\mathbf c_n^\\pm$: centroids of $T_n^\\pm$);"
+msgstr "la fonction RWG $\\mathbf f_n$ porte le courant $\\ell_n I_n$ à travers son arête, de $T_n^+$ vers $T_n^-$ ({doc}`rwg-basis-functions`), donc le courant qui traverse le port, compté selon $\\hat{\\mathbf u}_p$, vaut $i_p = \\sum_{n\\in S_p} s_n \\ell_n I_n$ avec $s_n = \\mathrm{sign}\\big((\\mathbf c_n^- - \\mathbf c_n^+)\\cdot\\hat{\\mathbf u}_p\\big)$, le signe de l'arête par rapport à la direction du port ($\\mathbf c_n^\\pm$ : centroïdes de $T_n^\\pm$) ;"
+
+#, python-brace-format
+msgid "a voltage $v_p$ across the cut, $\\mathbf E^i = v_p\\,\\delta(n)\\,\\hat{\\mathbf u}_p$, tested with $\\mathbf f_m$, gives $V_m = s_m \\ell_m v_p$, Makarov's $V_m = \\ell_m V$ generalised to several edges and to either orientation."
+msgstr "une tension $v_p$ à travers la coupe, $\\mathbf E^i = v_p\\,\\delta(n)\\,\\hat{\\mathbf u}_p$, testée avec $\\mathbf f_m$, donne $V_m = s_m \\ell_m v_p$, le $V_m = \\ell_m V$ de Makarov généralisé à plusieurs arêtes et aux deux orientations."
+
+#, python-brace-format
+msgid "Both are $\\mathbf b_p$ with $(\\mathbf b_p)_n = s_n\\ell_n$ on the edges of the cut and 0 elsewhere. A lumped load $Z_L$ on a one-edge port is $Z \\leftarrow Z + Z_L\\,\\mathbf b_p\\mathbf b_p^\\mathsf T$, which is exactly $Z_{mm} \\leftarrow Z_{mm} + \\ell_m^2 Z_L$ of `rwg3.calculate_z_matrice_lumped_elements`."
+msgstr "Les deux sont $\\mathbf b_p$, avec $(\\mathbf b_p)_n = s_n\\ell_n$ sur les arêtes de la coupe et 0 ailleurs. Une charge localisée $Z_L$ sur un port à une arête s'écrit $Z \\leftarrow Z + Z_L\\,\\mathbf b_p\\mathbf b_p^\\mathsf T$, ce qui est exactement le $Z_{mm} \\leftarrow Z_{mm} + \\ell_m^2 Z_L$ de `rwg3.calculate_z_matrice_lumped_elements`."
+
+#, python-brace-format
+msgid "For the **enhanced gap**, eq. (7) of {footcite:t}`ding2013`, integrated exactly ({eq}`eq-gap-vm-exact`), is linear in the gap voltage: $V = \\mathbf b_p v_p$ with $\\mathbf b_p$ given by {eq}`eq-gap-vm-exact` for $V = 1$. Its current is defined in the same way, $i_p = \\mathbf b_p^\\mathsf T I$, so that the two following identities hold for every model."
+msgstr "Pour le **gap amélioré**, l'éq. (7) de {footcite:t}`ding2013`, intégrée exactement ({eq}`eq-gap-vm-exact`), est linéaire en la tension du gap : $V = \\mathbf b_p v_p$, avec $\\mathbf b_p$ donné par {eq}`eq-gap-vm-exact` pour $V = 1$. Son courant est défini de la même manière, $i_p = \\mathbf b_p^\\mathsf T I$, de sorte que les deux identités suivantes valent pour tous les modèles."
+
+msgid "The input impedance equals the power definition"
+msgstr "L'impédance d'entrée est égale à la définition par la puissance"
+
+#, python-brace-format
+msgid "Before the port refactoring, `rwg4.compute_port_results` defined the input impedance of a gap from the complex power delivered on its own edges, {eq}`eq-port-power` of {doc}`excitations`: $S_p = \\tfrac12\\sum_{m\\in S_p} V_m I_m^*$ and $Z = |v_p|^2/(2S_p^*)$. If the ports do not overlap, $V_m = (\\mathbf b_p)_m v_p$ on the edges of port $p$, and $\\mathbf b_p$ is real, so"
+msgstr "Avant la refonte des ports, `rwg4.compute_port_results` définissait l'impédance d'entrée d'un gap à partir de la puissance complexe fournie sur ses propres arêtes, {eq}`eq-port-power` de {doc}`excitations` : $S_p = \\tfrac12\\sum_{m\\in S_p} V_m I_m^*$ et $Z = |v_p|^2/(2S_p^*)$. Si les ports ne se recouvrent pas, $V_m = (\\mathbf b_p)_m v_p$ sur les arêtes du port $p$, et $\\mathbf b_p$ est réel, donc"
+
+#, python-brace-format
+msgid ""
+"S_p = \\tfrac12\\, v_p \\sum_{m\\in S_p} (\\mathbf b_p)_m I_m^*\n"
+"    = \\tfrac12\\, v_p\\, \\big(\\mathbf b_p^\\mathsf T I\\big)^*\n"
+"    = \\tfrac12\\, v_p\\, i_p^*,\n"
+"\\qquad\n"
+"\\frac{|v_p|^2}{2\\,S_p^*} = \\frac{|v_p|^2}{v_p^*\\, i_p} = \\frac{v_p}{i_p}."
+msgstr ""
+"S_p = \\tfrac12\\, v_p \\sum_{m\\in S_p} (\\mathbf b_p)_m I_m^*\n"
+"    = \\tfrac12\\, v_p\\, \\big(\\mathbf b_p^\\mathsf T I\\big)^*\n"
+"    = \\tfrac12\\, v_p\\, i_p^*,\n"
+"\\qquad\n"
+"\\frac{|v_p|^2}{2\\,S_p^*} = \\frac{|v_p|^2}{v_p^*\\, i_p} = \\frac{v_p}{i_p}."
+
+#, python-brace-format
+msgid "The two definitions are the same number. The notebook checks it on a strip fed by an enhanced gap and a delta-gap cut together (1 V and 0.5 V at 0.7 rad): relative differences of $4.8\\times10^{-17}$ and $9.1\\times10^{-17}$."
+msgstr "Les deux définitions donnent le même nombre. Le notebook le vérifie sur un ruban alimenté à la fois par un gap amélioré et par une coupe delta-gap (1 V et 0.5 V à 0.7 rad) : écarts relatifs de $4.8\\times10^{-17}$ et $9.1\\times10^{-17}$."
+
+msgid "Energy identity"
+msgstr "Identité d'énergie"
+
+#, python-brace-format
+msgid "The total input power of the system is $\\tfrac12\\mathrm{Re}\\{V^\\mathsf T I^*\\}$. Since $V = Bv$ and $B$ is real,"
+msgstr "La puissance d'entrée totale du système est $\\tfrac12\\mathrm{Re}\\{V^\\mathsf T I^*\\}$. Comme $V = Bv$ et que $B$ est réel,"
+
+#, python-brace-format
+msgid ""
+"\\tfrac12\\, V^\\mathsf T I^* = \\tfrac12\\, v^\\mathsf T B^\\mathsf T I^* = \\tfrac12 \\sum_p v_p\\, i_p^*\n"
+"\\quad\\Longrightarrow\\quad\n"
+"\\sum_p P_p = \\tfrac12\\,\\mathrm{Re}\\{V^\\mathsf T I^*\\}."
+msgstr ""
+"\\tfrac12\\, V^\\mathsf T I^* = \\tfrac12\\, v^\\mathsf T B^\\mathsf T I^* = \\tfrac12 \\sum_p v_p\\, i_p^*\n"
+"\\quad\\Longrightarrow\\quad\n"
+"\\sum_p P_p = \\tfrac12\\,\\mathrm{Re}\\{V^\\mathsf T I^*\\}."
+
+#, python-brace-format
+msgid "The port powers add up to the input power; on the same two-port case the relative difference is $1.9\\times10^{-16}$. Forbidding overlaps is what makes each $P_p$ also the power delivered on the port's own edges, as in {eq}`eq-port-power-identity`: on an edge shared by two ports, $V_m$ would be the sum of both voltages and neither port would be an independent terminal."
+msgstr "Les puissances des ports s'additionnent pour donner la puissance d'entrée ; sur le même cas à deux ports, l'écart relatif est de $1.9\\times10^{-16}$. C'est l'interdiction des recouvrements qui fait de chaque $P_p$ aussi la puissance fournie sur les propres arêtes du port, comme dans {eq}`eq-port-power-identity` : sur une arête partagée par deux ports, $V_m$ serait la somme des deux tensions et aucun des deux ports ne serait un accès indépendant."
+
+msgid "The three models"
+msgstr "Les trois modèles"
+
+msgid "Three views of the same small strip mesh. (a) one vertical edge at x = 0 drawn in blue, with an arrow and the sign +1. (b) the three edges of the vertical line x = 0 in blue, each with an arrow and the sign +1, and an arrow labelled direction u. (c) a dashed square of 15 mm around the centre, the part of the triangles inside it shaded, and about sixty edges coloured from orange (negative) to blue (positive) by their weight."
+msgstr "Trois vues du même petit maillage de ruban. (a) une arête verticale en x = 0 tracée en bleu, avec une flèche et le signe +1. (b) les trois arêtes de la ligne verticale x = 0 en bleu, chacune avec une flèche et le signe +1, et une flèche nommée direction u. (c) un carré en tirets de 15 mm autour du centre, la partie des triangles située à l'intérieur ombrée, et une soixantaine d'arêtes colorées de l'orange (négatif) au bleu (positif) selon leur poids."
+
+#, python-brace-format
+msgid "The three models on a 60 × 12 mm strip meshed by gmsh (4 mm elements, 132 triangles, 179 RWG edges), the line $x = 0$ being a mesh line. (a) `DeltaGapEdge`: one edge, $b = +\\ell = +4.00$ mm. (b) `DeltaGapCut`: the three edges of the cut, each $+4.00$ mm; the arrows go from the centroid of $T^+$ to that of $T^-$, and their sign against the direction $\\mathbf u$ is $s = +1$ on all three. (c) `EnhancedGap` with $W$ = 15 mm: the cube (dashed, seen from above) spans the strip, its sides at $x = \\pm 7.5$ mm cut through triangles, and the part of each triangle inside it is fed (shaded); 65 edges receive a weight, from $-0.43$ to $+0.60$ mm (colour). [Generated by `documentation/figure_notebooks/theory_ports.ipynb` on solver commit `72fb8c6`; values in `ports.json`. Click to enlarge.]{.mom-provenance}"
+msgstr "Les trois modèles sur un ruban de 60 × 12 mm maillé par gmsh (éléments de 4 mm, 132 triangles, 179 arêtes RWG), la ligne $x = 0$ étant une ligne du maillage. (a) `DeltaGapEdge` : une arête, $b = +\\ell = +4.00$ mm. (b) `DeltaGapCut` : les trois arêtes de la coupe, chacune $+4.00$ mm ; les flèches vont du centroïde de $T^+$ à celui de $T^-$, et leur signe par rapport à la direction $\\mathbf u$ est $s = +1$ sur les trois. (c) `EnhancedGap` avec $W$ = 15 mm : le cube (en tirets, vu de dessus) couvre toute la largeur du ruban, ses faces en $x = \\pm 7.5$ mm traversent des triangles, et la partie de chaque triangle située dans le cube est alimentée (ombrée) ; 65 arêtes reçoivent un poids, de $-0.43$ à $+0.60$ mm (couleur). [Généré par `documentation/figure_notebooks/theory_ports.ipynb` au commit du solveur `72fb8c6` ; valeurs dans `ports.json`. Cliquez pour agrandir.]{.mom-provenance}"
+
+msgid "`DeltaGapEdge`: one RWG edge"
+msgstr "`DeltaGapEdge` : une arête RWG"
+
+#, python-brace-format
+msgid "The delta gap of {footcite:t}`makarov2001`, on a single \"feeding edge\". Among the edges whose unit vector $\\hat{\\mathbf e}_n$ is perpendicular to `direction` ($|\\hat{\\mathbf e}_n\\cdot\\hat{\\mathbf u}| <$ `orientation_tol`, $10^{-3}$ by default), `port_from_edge` takes the one whose midpoint is closest to `point`: the rule of the lumped loads of `rwg3`, with the same tie-breaking, so a load and a port given the same point and direction sit on the same edge. $\\mathbf b_p$ has one non-zero entry, $s\\,\\ell$."
+msgstr "Le delta-gap de {footcite:t}`makarov2001`, sur une seule « arête d'alimentation ». Parmi les arêtes dont le vecteur unitaire $\\hat{\\mathbf e}_n$ est perpendiculaire à `direction` ($|\\hat{\\mathbf e}_n\\cdot\\hat{\\mathbf u}| <$ `orientation_tol`, $10^{-3}$ par défaut), `port_from_edge` prend celle dont le milieu est le plus proche de `point` : c'est la règle des charges localisées de `rwg3`, avec le même départage des ex æquo, si bien qu'une charge et un port donnés avec le même point et la même direction se trouvent sur la même arête. $\\mathbf b_p$ a une seule composante non nulle, $s\\,\\ell$."
+
+#, python-brace-format
+msgid "On a strip one cell wide, the cut across it is a single edge, and `DeltaGapEdge` is the same port as `DeltaGapCut` (on the 10 mm dipole at λ/60, both give 71.779 − 0.907j Ω). On a conductor several cells wide it feeds **one edge of the cut only**, and the neighbouring edges of the same cut, which are metal, short the source: see {numref}`fig-ports-guide-zin` and {numref}`fig-ports-guide-current` on {doc}`../user-guide/ports`. Nothing warns about it."
+msgstr "Sur un ruban large d'une seule maille, la coupe qui le traverse est une seule arête, et `DeltaGapEdge` est le même port que `DeltaGapCut` (sur le dipôle de 10 mm à λ/60, les deux donnent 71.779 − 0.907j Ω). Sur un conducteur large de plusieurs mailles, il n'alimente **qu'une arête de la coupe**, et les arêtes voisines de la même coupe, qui sont du métal, court-circuitent la source : voir la {numref}`fig-ports-guide-zin` et la {numref}`fig-ports-guide-current` sur {doc}`../user-guide/ports`. Aucun avertissement ne le signale."
+
+msgid "`DeltaGapCut`: every edge of a cut"
+msgstr "`DeltaGapCut` : toutes les arêtes d'une coupe"
+
+#, python-brace-format
+msgid "`port_from_cut` collects every RWG edge whose two end points lie within `tol` ($10^{-9}$ m by default) of the segment from `p_start` to `p_end`, and orients each one with $s_n$ against `direction`. It refuses the port, with a message saying what to change, when:"
+msgstr "`port_from_cut` rassemble toutes les arêtes RWG dont les deux extrémités sont à moins de `tol` ($10^{-9}$ m par défaut) du segment allant de `p_start` à `p_end`, et oriente chacune avec $s_n$ par rapport à `direction`. Il refuse le port, avec un message qui dit quoi changer, quand :"
+
+msgid "no edge lies on the segment (the cut must follow a line of mesh vertices, inside the mesh: boundary edges carry no RWG function);"
+msgstr "aucune arête ne se trouve sur le segment (la coupe doit suivre une ligne de sommets du maillage, à l'intérieur du maillage : les arêtes de bord ne portent pas de fonction RWG) ;"
+
+msgid "`direction` is parallel to the cut, or gives a zero sign on an edge;"
+msgstr "`direction` est parallèle à la coupe, ou donne un signe nul sur une arête ;"
+
+msgid "the sign from `direction` differs from the sign from its component perpendicular to the cut on some edge (direction too oblique);"
+msgstr "le signe donné par `direction` diffère, sur une arête, de celui donné par sa composante perpendiculaire à la coupe (direction trop oblique) ;"
+
+#, python-brace-format
+msgid "the edges found do not cover the segment: $\\big|\\sum_n \\ell_n - |\\mathbf p_\\mathrm{end} - \\mathbf p_\\mathrm{start}|\\big| >$ `tol` (cut longer than the conductor, partly off mesh edges, or crossing a junction whose duplicated edges would be counted twice)."
+msgstr "les arêtes trouvées ne couvrent pas le segment : $\\big|\\sum_n \\ell_n - |\\mathbf p_\\mathrm{end} - \\mathbf p_\\mathrm{start}|\\big| >$ `tol` (coupe plus longue que le conducteur, en partie hors des arêtes du maillage, ou traversant une jonction dont les arêtes dupliquées seraient comptées deux fois)."
+
+#, python-brace-format
+msgid "A delta gap has no width: the whole voltage drops across a line. This is the model of the reduced multiport and optimisation module ({doc}`reduced-multiport`)."
+msgstr "Un delta-gap n'a pas de largeur : toute la tension chute à travers une ligne. C'est le modèle du module de multiport réduit et d'optimisation ({doc}`reduced-multiport`)."
+
+msgid "`EnhancedGap`: a field of finite width"
+msgstr "`EnhancedGap` : un champ de largeur finie"
+
+#, python-brace-format
+msgid "The enhanced gap source of {footcite:t}`ding2013`, described on {doc}`excitations`: a uniform field $v/W$ along `axis` (`'x'`, `'y'` or `'z'`) in a cube of side $W$ = `gap_width` centred on `feed_point`, integrated exactly over the part of each triangle inside the cube. Every RWG function with a triangle in the cube belongs to the port, with the weight {eq}`eq-gap-vm-exact`; a weight can be 0 (for instance when $\\boldsymbol\\rho\\cdot\\hat{\\mathbf e} = 0$), the edge still belongs to the port. `enhanced_gap_port` raises `GapSourceError` when no edge is in the cube, and emits `GapSourceWarning` when the conductor crosses the gap outside the cube (below)."
+msgstr "La source à gap amélioré de {footcite:t}`ding2013`, décrite sur {doc}`excitations` : un champ uniforme $v/W$ selon `axis` (`'x'`, `'y'` ou `'z'`) dans un cube de côté $W$ = `gap_width` centré sur `feed_point`, intégré exactement sur la partie de chaque triangle située dans le cube. Toute fonction RWG dont un triangle est dans le cube appartient au port, avec le poids {eq}`eq-gap-vm-exact` ; un poids peut être nul (par exemple quand $\\boldsymbol\\rho\\cdot\\hat{\\mathbf e} = 0$), l'arête appartient tout de même au port. `enhanced_gap_port` lève `GapSourceError` quand aucune arête n'est dans le cube, et émet `GapSourceWarning` quand le conducteur traverse le gap en dehors du cube (plus bas)."
+
+msgid "A port is geometry; the solver places it on the mesh"
+msgstr "Un port est une géométrie ; le solveur le place sur le maillage"
+
+msgid "The high-level solvers (`radiation_algorithm`, `frequency_sweep`, `run_radiation_refinement`) build the RWG mesh themselves from `path.msh`, and `calculate_current_radiation` reads the one they saved. A port given as a list of edge indices could not be written before that mesh exists, and would stop meaning anything once the mesh changes. So a port is given as a **specification**, geometry only (`specs.py`):"
+msgstr "Les solveurs de haut niveau (`radiation_algorithm`, `frequency_sweep`, `run_radiation_refinement`) construisent eux-mêmes le maillage RWG à partir de `path.msh`, et `calculate_current_radiation` lit celui qu'ils ont enregistré. Un port donné comme une liste d'indices d'arêtes ne pourrait pas être écrit avant que ce maillage existe, et n'aurait plus de sens dès que le maillage change. Un port est donc donné sous forme de **spécification**, purement géométrique (`specs.py`) :"
+
+msgid "Specification"
+msgstr "Spécification"
+
+msgid "Fields"
+msgstr "Champs"
+
+msgid "Placed by"
+msgstr "Placée par"
+
+msgid "`EnhancedGap`"
+msgstr "`EnhancedGap`"
+
+msgid "`name`, `feed_point`, `axis`, `gap_width`"
+msgstr "`name`, `feed_point`, `axis`, `gap_width`"
+
+msgid "`enhanced_gap_port` → `EnhancedGapPort`"
+msgstr "`enhanced_gap_port` → `EnhancedGapPort`"
+
+msgid "`DeltaGapCut`"
+msgstr "`DeltaGapCut`"
+
+msgid "`name`, `p_start`, `p_end`, `direction`, `tol=1e-9`"
+msgstr "`name`, `p_start`, `p_end`, `direction`, `tol=1e-9`"
+
+msgid "`port_from_cut` → `Port`"
+msgstr "`port_from_cut` → `Port`"
+
+msgid "`DeltaGapEdge`"
+msgstr "`DeltaGapEdge`"
+
+msgid "`name`, `point`, `direction`, `orientation_tol=1e-3`"
+msgstr "`name`, `point`, `direction`, `orientation_tol=1e-3`"
+
+msgid "`port_from_edge` → `Port`"
+msgstr "`port_from_edge` → `Port`"
+
+msgid "The specifications are frozen dataclasses of plain numbers, checked when they are created (a non-empty name, finite 3-vectors, a positive `gap_width`, an axis among `'x'`, `'y'`, `'z'`). They do not depend on the mesh; `.resolve(points, triangles, edges, vecteurs_rho)` places one on a mesh, and `resolve_ports` places a list and checks that the names are unique and that no two ports share an edge. `radiation_algorithm` checks the ports and the voltages (`check_ports_and_voltages`) before any mesh work, and places the ports right after the RWG data are built, **before** the impedance matrix is assembled: a port that finds no edge fails in a fraction of a second, not after the most expensive step."
+msgstr "Les spécifications sont des dataclasses figées faites de nombres simples, vérifiées à leur création (un nom non vide, des 3-vecteurs finis, un `gap_width` positif, un axe parmi `'x'`, `'y'`, `'z'`). Elles ne dépendent pas du maillage ; `.resolve(points, triangles, edges, vecteurs_rho)` en place une sur un maillage, et `resolve_ports` place une liste et vérifie que les noms sont uniques et qu'aucun couple de ports ne partage d'arête. `radiation_algorithm` vérifie les ports et les tensions (`check_ports_and_voltages`) avant tout travail sur le maillage, et place les ports juste après la construction des données RWG, **avant** l'assemblage de la matrice d'impédance : un port qui ne trouve aucune arête échoue en une fraction de seconde, et non après l'étape la plus coûteuse."
+
+msgid "The same specification lands on different edges of different meshes. An `EnhancedGap` of 20 mm on the 10 mm dipole feeds 12 of 48 edges at λ/20, 12 of 148 at λ/60 and 22 of 288 at λ/120, with different indices each time; a `DeltaGapCut` across a 40 mm strip is the edges 44, 47, 50, 53 of 106 on one mesh, 154, 157, 160, 163 of 326 on another, eight edges of 1326 on a third. This is why a project stores the geometry of its ports, never edge indices: indices kept from one mesh would silently feed other edges of the next one (the solver can only check that they are within range)."
+msgstr "La même spécification tombe sur des arêtes différentes selon le maillage. Un `EnhancedGap` de 20 mm sur le dipôle de 10 mm alimente 12 arêtes sur 48 à λ/20, 12 sur 148 à λ/60 et 22 sur 288 à λ/120, avec des indices différents à chaque fois ; une `DeltaGapCut` en travers d'un ruban de 40 mm correspond aux arêtes 44, 47, 50, 53 sur 106 dans un maillage, 154, 157, 160, 163 sur 326 dans un autre, huit arêtes sur 1326 dans un troisième. C'est pourquoi un projet enregistre la géométrie de ses ports, jamais des indices d'arêtes : des indices conservés d'un maillage alimenteraient silencieusement d'autres arêtes du suivant (le solveur peut seulement vérifier qu'ils sont dans les bornes)."
+
+msgid "Limits and errors"
+msgstr "Limites et erreurs"
+
+msgid "(a) Close-up of a 40 mm strip with 4 cells across; a dashed 30 mm square around the feed is shaded inside, the parts of the gap band above and below it are hatched. (b) Input resistance and reactance against cells across the width: with a 30 mm gap they vary wildly, from 140 ohms to 1.4 ohms, all points circled as warned; with a 50 mm gap they stay near 79 ohms."
+msgstr "(a) Vue rapprochée d'un ruban de 40 mm avec 4 mailles dans la largeur ; un carré en tirets de 30 mm autour de l'alimentation est ombré à l'intérieur, les parties de la bande du gap au-dessus et en dessous sont hachurées. (b) Résistance et réactance d'entrée en fonction du nombre de mailles dans la largeur : avec un gap de 30 mm, elles varient fortement, de 140 ohms à 1.4 ohm, tous les points étant entourés comme ayant déclenché l'avertissement ; avec un gap de 50 mm, elles restent proches de 79 ohms."
+
+#, python-brace-format
+msgid "An enhanced gap narrower than the conductor. 40 mm strip, 300 MHz, λ/60 along. (a) With $W$ = 30 mm and 4 cells across, the cube (dashed) covers only the middle of the gap cross-section; the hatched parts of the gap are not fed. (b) Input impedance against the number of cells across. With $W$ = 30 mm: 139.9 + 19.3j, 135.1 + 40.6j, 30.5 + 69.6j and 1.4 + 19.9j Ω for 1, 2, 4 and 8 cells, and `GapSourceWarning` every time (circled). With $W$ = 50 mm, wider than the strip: 78.6 + 12.5j to 79.7 + 16.9j Ω, no warning. [Generated by `documentation/figure_notebooks/theory_ports.ipynb` on solver commit `72fb8c6`; values in `ports.json`. Click to enlarge.]{.mom-provenance}"
+msgstr "Un gap amélioré plus étroit que le conducteur. Ruban de 40 mm, 300 MHz, λ/60 dans la longueur. (a) Avec $W$ = 30 mm et 4 mailles dans la largeur, le cube (en tirets) ne couvre que le milieu de la section du gap ; les parties hachurées du gap ne sont pas alimentées. (b) Impédance d'entrée en fonction du nombre de mailles dans la largeur. Avec $W$ = 30 mm : 139.9 + 19.3j, 135.1 + 40.6j, 30.5 + 69.6j et 1.4 + 19.9j Ω pour 1, 2, 4 et 8 mailles, et `GapSourceWarning` à chaque fois (entouré). Avec $W$ = 50 mm, plus large que le ruban : de 78.6 + 12.5j à 79.7 + 16.9j Ω, sans avertissement. [Généré par `documentation/figure_notebooks/theory_ports.ipynb` au commit du solveur `72fb8c6` ; valeurs dans `ports.json`. Cliquez pour agrandir.]{.mom-provenance}"
+
+#, python-brace-format
+msgid "**The enhanced gap must be at least as wide as the conductor.** Inside the cube the field is applied; the rest of the gap cross-section is not fed. When a cell spans the whole width, it is fed in proportion to its part inside the cube, so the applied voltage, and $Z_\\mathrm{in}$ with it, is wrong by a factor that depends on the mesh ({numref}`fig-ports-warning`; on the one-cell strip of Ding et al., $Z_\\mathrm{in}$ grows as $(w/W)^2$, see {doc}`excitations`). `enhanced_gap_port` then warns:"
+msgstr "**Le gap amélioré doit être au moins aussi large que le conducteur.** Le champ est appliqué à l'intérieur du cube ; le reste de la section du gap n'est pas alimenté. Quand une maille couvre toute la largeur, elle est alimentée en proportion de sa partie située dans le cube : la tension appliquée, et avec elle $Z_\\mathrm{in}$, est alors fausse d'un facteur qui dépend du maillage ({numref}`fig-ports-warning` ; sur le ruban d'une maille de Ding et al., $Z_\\mathrm{in}$ croît comme $(w/W)^2$, voir {doc}`excitations`). `enhanced_gap_port` émet alors l'avertissement :"
+
+msgid "Surfaces perpendicular to the excitation axis (a ground plane under a monopole fed along its axis) carry no current across the gap and are not flagged."
+msgstr "Les surfaces perpendiculaires à l'axe d'excitation (un plan de masse sous un monopôle alimenté selon son axe) ne portent aucun courant à travers le gap et ne sont pas signalées."
+
+msgid "**Axes.** The enhanced gap is along `'x'`, `'y'` or `'z'` only. The delta gaps take any `direction`, provided it crosses the cut."
+msgstr "**Axes.** Le gap amélioré est uniquement selon `'x'`, `'y'` ou `'z'`. Les delta-gaps acceptent n'importe quelle `direction`, pourvu qu'elle traverse la coupe."
+
+msgid "**`gap_width` is required, port by port.** It has no default any more (it was 0.05 m in `radiation_algorithm` and `frequency_sweep`, 1 mm in `run_radiation_refinement`)."
+msgstr "**`gap_width` est obligatoire, port par port.** Il n'a plus de valeur par défaut (elle était de 0.05 m dans `radiation_algorithm` et `frequency_sweep`, et de 1 mm dans `run_radiation_refinement`)."
+
+msgid "**No overlap, unique names, one voltage per port.**"
+msgstr "**Pas de recouvrement, des noms uniques, une tension par port.**"
+
+msgid "**`DeltaGapEdge` on a conductor several cells wide** feeds one edge of the cut and is shorted by the others, without a warning (see above)."
+msgstr "**`DeltaGapEdge` sur un conducteur large de plusieurs mailles** alimente une arête de la coupe et est court-circuité par les autres, sans avertissement (voir plus haut)."
+
+#, python-brace-format
+msgid "**Edges of weight zero.** A triangle that only touches a face of the cube can come out of the clipping with an area fraction of order $10^{-17}$ (rounding). Its edges are then counted in the port with a weight of order $10^{-34}$ m or exactly 0: this changes neither $V$ nor $Z_\\mathrm{in}$, but adds edges to `edge_indices` (two of the seven edges of the case of {numref}`fig-exc-window`)."
+msgstr "**Arêtes de poids nul.** Un triangle qui touche seulement une face du cube peut sortir du découpage avec une fraction de surface de l'ordre de $10^{-17}$ (arrondi). Ses arêtes sont alors comptées dans le port avec un poids de l'ordre de $10^{-34}$ m ou exactement nul : cela ne change ni $V$ ni $Z_\\mathrm{in}$, mais ajoute des arêtes à `edge_indices` (deux des sept arêtes du cas de la {numref}`fig-exc-window`)."
+
+msgid "**Errors.** Every port error is a `PortDefinitionError`, a `ValueError`; `GapSourceError` (no edge in the cube) is a subclass of it, so one `except PortDefinitionError` catches all of them. `GapSourceWarning` is a `UserWarning`. The messages say what to change. Recorded by the notebook on the 10 mm dipole (λ/60, 2 cells across):"
+msgstr "**Erreurs.** Toute erreur de port est une `PortDefinitionError`, qui est une `ValueError` ; `GapSourceError` (aucune arête dans le cube) en est une sous-classe, si bien qu'un seul `except PortDefinitionError` les intercepte toutes. `GapSourceWarning` est un `UserWarning`. Les messages disent quoi changer. Relevés par le notebook sur le dipôle de 10 mm (λ/60, 2 mailles dans la largeur) :"
+
+msgid "Mistake"
+msgstr "Erreur"
+
+msgid "Message"
+msgstr "Message"
+
+msgid "`EnhancedGap(..., axis=\"w\", ...)`"
+msgstr "`EnhancedGap(..., axis=\"w\", ...)`"
+
+msgid "`PortDefinitionError: Port 'feed': axis must be 'x', 'y' or 'z', got 'w'.` (at creation)"
+msgstr "`PortDefinitionError: Port 'feed': axis must be 'x', 'y' or 'z', got 'w'.` (à la création)"
+
+msgid "`EnhancedGap` 0.5 m away from the strip"
+msgstr "`EnhancedGap` à 0.5 m du ruban"
+
+msgid "`GapSourceError: Port 'feed' (feed_point=[0.  0.5 0. ], axis='x', gap_width=0.02): no RWG edge found within the gap. Check that feed_point lies on (or very near) the mesh, that gap_width is large enough to reach at least one triangle on every side of the feed you intend to excite, and that the axis matches the actual direction current should flow at this feed [...]`"
+msgstr "`GapSourceError: Port 'feed' (feed_point=[0.  0.5 0. ], axis='x', gap_width=0.02): no RWG edge found within the gap. Check that feed_point lies on (or very near) the mesh, that gap_width is large enough to reach at least one triangle on every side of the feed you intend to excite, and that the axis matches the actual direction current should flow at this feed [...]`"
+
+msgid "`DeltaGapCut` at $x$ = 3 mm, between two lines of vertices"
+msgstr "`DeltaGapCut` en $x$ = 3 mm, entre deux lignes de sommets"
+
+msgid "`PortDefinitionError: Port 'feed': no RWG edge lies on the segment [ 0.003 -0.005  0.   ] -> [0.003 0.005 0.   ] (tol = 1e-09 m). The cut must follow mesh edges: place it on a line of mesh vertices across the conductor (and inside the mesh, not on its boundary -- boundary edges carry no RWG function), or increase tol if the coordinates are only approximately aligned.`"
+msgstr "`PortDefinitionError: Port 'feed': no RWG edge lies on the segment [ 0.003 -0.005  0.   ] -> [0.003 0.005 0.   ] (tol = 1e-09 m). The cut must follow mesh edges: place it on a line of mesh vertices across the conductor (and inside the mesh, not on its boundary -- boundary edges carry no RWG function), or increase tol if the coordinates are only approximately aligned.`"
+
+msgid "`DeltaGapCut` with `direction` along the cut"
+msgstr "`DeltaGapCut` avec `direction` le long de la coupe"
+
+msgid "`PortDefinitionError: Port 'feed': direction [0. 1. 0.] is parallel to the cut [...]. The direction is the current flow ACROSS the port: for a transverse cut of a strip it must point along the strip.`"
+msgstr "`PortDefinitionError: Port 'feed': direction [0. 1. 0.] is parallel to the cut [...]. The direction is the current flow ACROSS the port: for a transverse cut of a strip it must point along the strip.`"
+
+msgid "`DeltaGapCut` 16 mm long on the 10 mm strip"
+msgstr "`DeltaGapCut` de 16 mm de long sur le ruban de 10 mm"
+
+msgid "`PortDefinitionError: Port 'feed': the 2 edge(s) found on the cut have total length 0.01 m but the cut is 0.016 m long. Either the cut extends beyond the conductor (shorten it to the conductor's width), part of it does not lie on mesh edges, or it crosses a junction whose duplicated edges are counted twice.`"
+msgstr "`PortDefinitionError: Port 'feed': the 2 edge(s) found on the cut have total length 0.01 m but the cut is 0.016 m long. Either the cut extends beyond the conductor (shorten it to the conductor's width), part of it does not lie on mesh edges, or it crosses a junction whose duplicated edges are counted twice.`"
+
+msgid "`DeltaGapEdge` with `direction` normal to the strip"
+msgstr "`DeltaGapEdge` avec `direction` normale au ruban"
+
+msgid "`PortDefinitionError: Port 'feed': direction [0. 0. 1.] does not cross edge(s) [73] (sign of (c^- - c^+).direction is 0). The direction must point ACROSS the cut, tangent to the conductor [...]`"
+msgstr "`PortDefinitionError: Port 'feed': direction [0. 0. 1.] does not cross edge(s) [73] (sign of (c^- - c^+).direction is 0). The direction must point ACROSS the cut, tangent to the conductor [...]`"
+
+msgid "an `EnhancedGap` and a `DeltaGapCut` at the same place"
+msgstr "un `EnhancedGap` et une `DeltaGapCut` au même endroit"
+
+msgid "`PortDefinitionError: Ports 'gap' and 'cut' share edge 70. Two ports cannot overlap: move one cut to another line of edges.`"
+msgstr "`PortDefinitionError: Ports 'gap' and 'cut' share edge 70. Two ports cannot overlap: move one cut to another line of edges.`"
+
+msgid "two ports named `\"gap\"`"
+msgstr "deux ports nommés `\"gap\"`"
+
+msgid "`PortDefinitionError: Port names must be unique; duplicated: ['gap'].`"
+msgstr "`PortDefinitionError: Port names must be unique; duplicated: ['gap'].`"
+
+msgid "one voltage for two ports"
+msgstr "une tension pour deux ports"
+
+msgid "`PortDefinitionError: 2 port(s) but 1 voltage(s): give one complex voltage per port (amplitude * np.exp(1j * phase), phase in radians), in the order of the ports.`"
+msgstr "`PortDefinitionError: 2 port(s) but 1 voltage(s): give one complex voltage per port (amplitude * np.exp(1j * phase), phase in radians), in the order of the ports.`"
+
+msgid "In this solver"
+msgstr "Dans ce solveur"
+
+msgid "Theory vs. implementation"
+msgstr "Théorie et implémentation"
+
+msgid "Where each part of this page lives."
+msgstr "Où se trouve chaque partie de cette page."
+
+msgid "Function or class"
+msgstr "Fonction ou classe"
+
+msgid "Role"
+msgstr "Rôle"
+
+msgid "`solver.utils.ports`"
+msgstr "`solver.utils.ports`"
+
+msgid "the only import point of the port models (`from solver.utils.ports import ...`)"
+msgstr "le seul point d'import des modèles de port (`from solver.utils.ports import ...`)"
+
+msgid "`EnhancedGap`, `DeltaGapCut`, `DeltaGapEdge`, `resolve_ports`, `check_ports_and_voltages` (`specs.py`)"
+msgstr "`EnhancedGap`, `DeltaGapCut`, `DeltaGapEdge`, `resolve_ports`, `check_ports_and_voltages` (`specs.py`)"
+
+msgid "specifications, placement on the mesh, early checks"
+msgstr "spécifications, placement sur le maillage, vérifications précoces"
+
+msgid "`Port`, `incidence_matrix`, `excitation_vector`, `port_results`, `PortResult`, `PortDefinitionError` (`core.py`)"
+msgstr "`Port`, `incidence_matrix`, `excitation_vector`, `port_results`, `PortResult`, `PortDefinitionError` (`core.py`)"
+
+#, python-brace-format
+msgid "{eq}`eq-port-framework` for ports of any model, mixed or not"
+msgstr "{eq}`eq-port-framework` pour des ports de n'importe quel modèle, mélangés ou non"
+
+msgid "`port_from_cut`, `port_from_edge` (`delta_gap.py`)"
+msgstr "`port_from_cut`, `port_from_edge` (`delta_gap.py`)"
+
+msgid "the two delta gaps"
+msgstr "les deux delta-gaps"
+
+msgid "`enhanced_gap_port`, `EnhancedGapPort`, `GapSourceError`, `GapSourceWarning` (`enhanced_gap.py`)"
+msgstr "`enhanced_gap_port`, `EnhancedGapPort`, `GapSourceError`, `GapSourceWarning` (`enhanced_gap.py`)"
+
+msgid "the enhanced gap source"
+msgstr "la source à gap amélioré"
+
+msgid "`rwg4.calculate_current_radiation(path, ports, voltages, ...)`"
+msgstr "`rwg4.calculate_current_radiation(path, ports, voltages, ...)`"
+
+msgid "places the ports (or takes ports already placed), solves, returns `(frequency, V, I, [PortResult])`"
+msgstr "place les ports (ou prend des ports déjà placés), résout, renvoie `(frequency, V, I, [PortResult])`"
+
+msgid "`PortResult` holds `name`, `voltage`, `current` ($i_p$), `impedance`, `power` and `reactive_power`."
+msgstr "`PortResult` contient `name`, `voltage`, `current` ($i_p$), `impedance`, `power` et `reactive_power`."
+
+#, python-brace-format
+msgid "**Tests.** `test/test_ports_unified.py` (superposition, {eq}`eq-port-power-identity` and {eq}`eq-port-energy` for any current, mixed models, overlaps refused), `test/test_ports_specs.py` (specifications, resolution, early checks), `test/test_ports_package.py` (the former modules and feed arguments are gone), `test/test_gap_source.py` and `test/test_gap_source_partial.py` (the cube window, the exact integration against a Monte-Carlo integration, the warning), `test/test_frequency_sweep.py` (the solvers take ports and voltages; a port without edge fails before the assembly)."
+msgstr "**Tests.** `test/test_ports_unified.py` (superposition, {eq}`eq-port-power-identity` et {eq}`eq-port-energy` pour n'importe quel courant, modèles mélangés, recouvrements refusés), `test/test_ports_specs.py` (spécifications, placement, vérifications précoces), `test/test_ports_package.py` (les anciens modules et arguments d'alimentation ont disparu), `test/test_gap_source.py` et `test/test_gap_source_partial.py` (la fenêtre cubique, l'intégration exacte comparée à une intégration de Monte-Carlo, l'avertissement), `test/test_frequency_sweep.py` (les solveurs prennent des ports et des tensions ; un port sans arête échoue avant l'assemblage)."
+
+msgid "Continue"
+msgstr "Pour continuer"
+
+msgid "Use it: ports"
+msgstr "En pratique : les ports"
+
+msgid "Choosing a model, the call, migrating old code"
+msgstr "Choisir un modèle, l'appel, migrer l'ancien code"
+
+msgid "Excitations"
+msgstr "Excitations"
+
+msgid "The field of the enhanced gap, validation against Ding et al."
+msgstr "Le champ du gap amélioré, validation par rapport à Ding et al."
+
+msgid "Reduced multiport"
+msgstr "Multiport réduit"
+
+msgid "Ports as terminals of a reduced model"
+msgstr "Les ports comme accès d'un modèle réduit"
+
+msgid "References"
+msgstr "Références"
+

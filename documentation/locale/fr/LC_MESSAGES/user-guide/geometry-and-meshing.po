@@ -1,0 +1,51 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2025-2026, FahdilOuro (MIT License)
+# This file is distributed under the same license as the Antenna Solver MoM package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Antenna Solver MoM 1.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-27 12:49+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: fr\n"
+"Language-Team: fr <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "Geometry and meshing"
+msgstr "Géométrie et maillage"
+
+#, python-brace-format
+msgid "{bdg-secondary-line}`Planned` Outline of a future page."
+msgstr "{bdg-secondary-line}`Prévu` Plan d'une future page."
+
+msgid "**This page will cover**"
+msgstr "**Cette page traitera de**"
+
+msgid "Drawing a geometry with the gmsh Python API and the helpers of `solver/utils/mesh/gmsh_function.py` (`rectangle_surface`, `generate_and_save_mesh`, `setup_performance_config`, ...)."
+msgstr "Dessiner une géométrie avec l'API Python de gmsh et les fonctions utilitaires de `solver/utils/mesh/gmsh_function.py` (`rectangle_surface`, `generate_and_save_mesh`, `setup_performance_config`, ...)."
+
+msgid "Ready-made parametric antennas: plate, slot, bowtie, IFA, strip (`solver/antenna_simulation/scattering_antenna/create_antenna_for_scattering.py`), and structured meshes without gmsh (`solver/optim/geometries/planar.py`)."
+msgstr "Les antennes paramétriques prêtes à l'emploi : plaque, fente, bowtie, IFA, ruban (`solver/antenna_simulation/scattering_antenna/create_antenna_for_scattering.py`), et les maillages structurés sans gmsh (`solver/optim/geometries/planar.py`)."
+
+msgid "Choosing the element size and the gap width (`mesh_and_gap_parameters`, default λ/20)."
+msgstr "Le choix de la taille des éléments et de la largeur du gap (`mesh_and_gap_parameters`, λ/20 par défaut)."
+
+msgid "Conversion `.msh` → `.mat` (`extract_msh_to_mat`) and importing MATLAB meshes."
+msgstr "La conversion `.msh` → `.mat` (`extract_msh_to_mat`) et l'import de maillages MATLAB."
+
+#, python-brace-format
+msgid "Junctions between surfaces and what makes a mesh unusable (non-conforming edges, duplicated nodes), see {doc}`../theory/rwg-basis-functions`."
+msgstr "Les jonctions entre surfaces et ce qui rend un maillage inutilisable (arêtes non conformes, nœuds dupliqués), voir {doc}`../theory/rwg-basis-functions`."
+
+#, python-brace-format
+msgid "Adaptive h-refinement ({bdg-warning-line}`Experimental`, `solver/utils/refinement/h_refinement_*.py`)."
+msgstr "Le raffinement h adaptatif ({bdg-warning-line}`Expérimental`, `solver/utils/refinement/h_refinement_*.py`)."
+

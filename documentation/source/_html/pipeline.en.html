@@ -1,0 +1,72 @@
+<div class="mom-pipeline" role="img" aria-label="Pipeline of the solver: geometry and mesh, RWG basis functions, impedance matrix Z, excitation V, solution of Z I = V, results. Characteristic modes and the reduced multiport model branch off the impedance matrix.">
+<svg viewBox="0 0 1200 320" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="mom-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="head" d="M0,0 L10,5 L0,10 z"/>
+    </marker>
+    <marker id="mom-arrow-branch" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="head branch" d="M0,0 L10,5 L0,10 z"/>
+    </marker>
+  </defs>
+
+  <!-- main chain: six 180-wide boxes, 24 apart -->
+  <path class="flow" d="M181 58 H203" marker-end="url(#mom-arrow)"/>
+  <path class="flow" d="M385 58 H407" marker-end="url(#mom-arrow)"/>
+  <path class="flow" d="M589 58 H611" marker-end="url(#mom-arrow)"/>
+  <path class="flow" d="M793 58 H815" marker-end="url(#mom-arrow)"/>
+  <path class="flow" d="M997 58 H1019" marker-end="url(#mom-arrow)"/>
+
+  <!-- branches leaving the impedance matrix -->
+  <path class="flow branch" d="M498 100 V165 H330 V222" marker-end="url(#mom-arrow-branch)"/>
+  <path class="flow branch" d="M498 165 H720 V222" marker-end="url(#mom-arrow-branch)"/>
+  <text class="caption" x="320" y="205" text-anchor="end">no excitation needed</text>
+
+  <a href="user-guide/geometry-and-meshing.html"><g class="box core">
+    <rect x="1" y="16" width="180" height="84" rx="10"/>
+    <text class="title" x="91" y="52" text-anchor="middle">Geometry &amp; mesh</text>
+    <text class="sub" x="91" y="80" text-anchor="middle">gmsh · .msh → .mat</text>
+  </g></a>
+
+  <a href="theory/rwg-basis-functions.html"><g class="box core">
+    <rect x="205" y="16" width="180" height="84" rx="10"/>
+    <text class="title" x="295" y="52" text-anchor="middle">RWG functions</text>
+    <text class="sub" x="295" y="80" text-anchor="middle">rwg1 · rwg2</text>
+  </g></a>
+
+  <a href="theory/galerkin-mom.html"><g class="box core">
+    <rect x="409" y="16" width="180" height="84" rx="10"/>
+    <text class="title" x="499" y="52" text-anchor="middle">Impedance Z</text>
+    <text class="sub" x="499" y="80" text-anchor="middle">rwg3 · impmet</text>
+  </g></a>
+
+  <a href="theory/excitations.html"><g class="box core">
+    <rect x="613" y="16" width="180" height="84" rx="10"/>
+    <text class="title" x="703" y="52" text-anchor="middle">Excitation V</text>
+    <text class="sub" x="703" y="80" text-anchor="middle">gap source · wave</text>
+  </g></a>
+
+  <a href="user-guide/radiation.html"><g class="box core">
+    <rect x="817" y="16" width="180" height="84" rx="10"/>
+    <text class="title" x="907" y="52" text-anchor="middle">Solve Z I = V</text>
+    <text class="sub" x="907" y="80" text-anchor="middle">rwg4</text>
+  </g></a>
+
+  <a href="user-guide/fields-and-patterns.html"><g class="box core">
+    <rect x="1021" y="16" width="178" height="84" rx="10"/>
+    <text class="title" x="1110" y="52" text-anchor="middle">Results</text>
+    <text class="sub" x="1110" y="80" text-anchor="middle">rwg5 · efield</text>
+  </g></a>
+
+  <a href="theory/characteristic-modes.html"><g class="box branch">
+    <rect x="200" y="226" width="260" height="84" rx="10"/>
+    <text class="title" x="330" y="262" text-anchor="middle">Characteristic modes</text>
+    <text class="sub" x="330" y="290" text-anchor="middle">X Jₙ = λₙ R Jₙ · cma/</text>
+  </g></a>
+
+  <a href="theory/reduced-multiport.html"><g class="box branch">
+    <rect x="590" y="226" width="260" height="84" rx="10"/>
+    <text class="title" x="720" y="262" text-anchor="middle">Reduced multiport</text>
+    <text class="sub" x="720" y="290" text-anchor="middle">loads, matching · optim/</text>
+  </g></a>
+</svg>
+</div>

@@ -1,0 +1,329 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2025-2026, FahdilOuro (MIT License)
+# This file is distributed under the same license as the Antenna Solver MoM package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Antenna Solver MoM 1.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-27 13:09+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: fr\n"
+"Language-Team: fr <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "Reduced multiport model and load optimisation"
+msgstr "Modèle multiport réduit et optimisation des charges"
+
+#, python-brace-format
+msgid "{bdg-info}`Draft` Written from `solver/optim/` (`ports.py`, `reduced_model.py`, `farfield.py`, `objectives.py`, `inner.py`, `outer.py`, `loss_model.py`, `components.py`, `matching.py`) and `solver/optim/README.md` at commit `5e8d892`; the ports, moved from `solver/optim/ports.py` to `solver/utils/ports/`, updated at commit `72fb8c6`. Awaiting review."
+msgstr "{bdg-info}`Brouillon` Rédigé à partir de `solver/optim/` (`ports.py`, `reduced_model.py`, `farfield.py`, `objectives.py`, `inner.py`, `outer.py`, `loss_model.py`, `components.py`, `matching.py`) et de `solver/optim/README.md` au commit `5e8d892` ; les ports, déplacés de `solver/optim/ports.py` vers `solver/utils/ports/`, mis à jour au commit `72fb8c6`. En attente de relecture."
+
+msgid "When the geometry is fixed and only the loads change (parasitic elements closed on capacitors, inductors, PIN diodes or varactors), the full MoM system does not need to be solved again for each choice of loads. It can be reduced **exactly** to its ports, after which every new set of loads costs a few operations on matrices of the size of the number of ports."
+msgstr "Quand la géométrie est fixée et que seules les charges changent (éléments parasites fermés sur des condensateurs, des inductances, des diodes PIN ou des varactors), le système MoM complet n'a pas besoin d'être résolu de nouveau pour chaque choix de charges. Il peut être réduit **exactement** à ses ports, après quoi chaque nouveau jeu de charges coûte quelques opérations sur des matrices de la taille du nombre de ports."
+
+msgid "The idea"
+msgstr "L'idée"
+
+msgid "A MoM solve costs $O(N^2)$ to fill $Z$ and $O(N^3)$ to factorise it, with $N$ in the hundreds or thousands. A load connected across a small gap only touches the few edges of that gap. If the response of the structure to a unit voltage at each gap is computed once, the response to any combination of generators and loads at those gaps follows from circuit theory on a $P$-port, with $P$ of the order of ten. Nothing is approximated: the reduced model gives the same currents as the full solve."
+msgstr "Une résolution MoM coûte $O(N^2)$ pour remplir $Z$ et $O(N^3)$ pour la factoriser, avec $N$ de l'ordre de quelques centaines ou milliers. Une charge connectée à travers un petit gap ne touche que les quelques arêtes de ce gap. Si la réponse de la structure à une tension unité sur chaque gap est calculée une fois, la réponse à n'importe quelle combinaison de générateurs et de charges sur ces gaps découle de la théorie des circuits sur un $P$-port, avec $P$ de l'ordre de la dizaine. Rien n'est approché : le modèle réduit donne les mêmes courants que la résolution complète."
+
+msgid "Ports as cuts"
+msgstr "Les ports comme coupes"
+
+msgid "A **port** $p$ is a cut across a conductor: a set $S_p$ of RWG edges lying on one line across a strip, and a unit vector $\\mathbf u_p$ giving the positive direction of the current across the cut. Its **incidence vector** $\\mathbf a_p \\in \\mathbb R^N$ is"
+msgstr "Un **port** $p$ est une coupe en travers d'un conducteur : un ensemble $S_p$ d'arêtes RWG situées sur une ligne en travers d'un ruban, et un vecteur unitaire $\\mathbf u_p$ qui donne le sens positif du courant à travers la coupe. Son **vecteur d'incidence** $\\mathbf a_p \\in \\mathbb R^N$ est"
+
+#, python-brace-format
+msgid ""
+"(\\mathbf a_p)_n =\n"
+"\\begin{cases}\n"
+"s_n\\,\\ell_n & n \\in S_p,\\\\\n"
+"0 & \\text{otherwise},\n"
+"\\end{cases}\n"
+"\\qquad\n"
+"s_n = \\operatorname{sign}\\!\\big((\\mathbf r_n^{c-} - \\mathbf r_n^{c+})\\cdot\\mathbf u_p\\big)."
+msgstr ""
+"(\\mathbf a_p)_n =\n"
+"\\begin{cases}\n"
+"s_n\\,\\ell_n & n \\in S_p,\\\\\n"
+"0 & \\text{otherwise},\n"
+"\\end{cases}\n"
+"\\qquad\n"
+"s_n = \\operatorname{sign}\\!\\big((\\mathbf r_n^{c-} - \\mathbf r_n^{c+})\\cdot\\mathbf u_p\\big)."
+
+#, python-brace-format
+msgid "An RWG function carries the current $\\ell_n I_n$ across its edge, from $T_n^+$ to $T_n^-$ ({doc}`rwg-basis-functions`), so the current across the cut is $i_p = \\mathbf a_p^\\mathsf T I$. A delta-gap voltage $v_p$ across the cut, tested with $\\mathbf f_m$, gives $V_m = s_m\\ell_m v_p$, the gap source of {footcite:t}`makarov2001` extended to several edges and either orientation. With the $P$ ports side by side in $A = [\\mathbf a_1 \\cdots \\mathbf a_P]$ ($N\\times P$):"
+msgstr "Une fonction RWG porte le courant $\\ell_n I_n$ à travers son arête, de $T_n^+$ vers $T_n^-$ ({doc}`rwg-basis-functions`), donc le courant à travers la coupe vaut $i_p = \\mathbf a_p^\\mathsf T I$. Une tension delta-gap $v_p$ à travers la coupe, testée avec $\\mathbf f_m$, donne $V_m = s_m\\ell_m v_p$, la source à gap de {footcite:t}`makarov2001` étendue à plusieurs arêtes et aux deux orientations. Avec les $P$ ports côte à côte dans $A = [\\mathbf a_1 \\cdots \\mathbf a_P]$ ($N\\times P$) :"
+
+msgid "V = A\\,v, \\qquad i = A^\\mathsf T I ."
+msgstr "V = A\\,v, \\qquad i = A^\\mathsf T I ."
+
+#, python-brace-format
+msgid "These ports use this delta gap on a line of edges (the `DeltaGapCut` model of {doc}`ports`, where $\\mathbf a_p$ is written $\\mathbf b_p$), not the enhanced gap source of {doc}`excitations`."
+msgstr "Ces ports utilisent ce delta-gap sur une ligne d'arêtes (le modèle `DeltaGapCut` de {doc}`ports`, où $\\mathbf a_p$ est noté $\\mathbf b_p$), et non la source à gap amélioré de {doc}`excitations`."
+
+msgid "Exact reduction"
+msgstr "Réduction exacte"
+
+#, python-brace-format
+msgid "With the conductor loss of {doc}`lossy-conductors` included, the system matrix is $Z_t = Z + \\alpha Z_s\\mathsf G$. One LU factorisation of $Z_t$ and $P$ solves give"
+msgstr "Avec la perte dans le conducteur de {doc}`lossy-conductors`, la matrice du système est $Z_t = Z + \\alpha Z_s\\mathsf G$. Une factorisation LU de $Z_t$ et $P$ résolutions donnent"
+
+#, python-brace-format
+msgid ""
+"B = Z_t^{-1}A, \\qquad Y = A^\\mathsf T B,\n"
+"\\qquad\\text{so that}\\qquad\n"
+"I = B\\,v, \\qquad i = Y v ."
+msgstr ""
+"B = Z_t^{-1}A, \\qquad Y = A^\\mathsf T B,\n"
+"\\qquad\\text{so that}\\qquad\n"
+"I = B\\,v, \\qquad i = Y v ."
+
+msgid "$B$ ($N\\times P$) holds the edge currents for 1 V at each port, the others short-circuited; $Y$ ($P\\times P$) is the **port admittance matrix**. It is symmetric because $Z_t$ is."
+msgstr "$B$ ($N\\times P$) contient les courants d'arêtes pour 1 V sur chaque port, les autres étant en court-circuit ; $Y$ ($P\\times P$) est la **matrice d'admittance des ports**. Elle est symétrique parce que $Z_t$ l'est."
+
+#, python-brace-format
+msgid "**Terminations.** Each port is closed on a Thévenin source of emf $e_p$ and internal impedance $Z_{D,p}$; a passive load is $e_p = 0$, $Z_{D,p} = Z_{L,p}$. With $Z_D = \\mathrm{diag}(Z_{D,p})$, $v = e - Z_D\\,i$, and eliminating $v$ without inverting $Y$:"
+msgstr "**Terminaisons.** Chaque port est fermé sur une source de Thévenin de f.é.m. $e_p$ et d'impédance interne $Z_{D,p}$ ; une charge passive correspond à $e_p = 0$, $Z_{D,p} = Z_{L,p}$. Avec $Z_D = \\mathrm{diag}(Z_{D,p})$, $v = e - Z_D\\,i$, et en éliminant $v$ sans inverser $Y$ :"
+
+msgid "(\\mathbb 1_P + Y Z_D)\\,i = Y e, \\qquad v = e - Z_D\\, i ."
+msgstr "(\\mathbb 1_P + Y Z_D)\\,i = Y e, \\qquad v = e - Z_D\\, i ."
+
+#, python-brace-format
+msgid "This is algebraically the same as solving the full system $(Z_t + A Z_D A^\\mathsf T)\\,I = A e$. A short circuit ($Z_{D,p} = 0$) is exact and equivalent to not declaring the port: an undeclared cut is continuous metal. An open circuit ($i_p = 0$) cannot be written in this form."
+msgstr "C'est algébriquement la même chose que résoudre le système complet $(Z_t + A Z_D A^\\mathsf T)\\,I = A e$. Un court-circuit ($Z_{D,p} = 0$) est exact et équivaut à ne pas déclarer le port : une coupe non déclarée est du métal continu. Un circuit ouvert ($i_p = 0$) ne peut pas s'écrire sous cette forme."
+
+msgid "Powers, gain and their balance"
+msgstr "Puissances, gain et leur bilan"
+
+msgid "All the powers are quadratic forms in the port voltages, with $P\\times P$ matrices computed once:"
+msgstr "Toutes les puissances sont des formes quadratiques des tensions des ports, avec des matrices $P\\times P$ calculées une fois :"
+
+msgid ""
+"\\begin{aligned}\n"
+"P_\\mathrm{rad} &= v^\\mathsf H M_\\mathrm{rad}\\, v, & M_\\mathrm{rad} &= \\tfrac12 B^\\mathsf H R\\, B, \\quad R = \\mathrm{Re}\\,Z,\\\\\n"
+"P_\\mathrm{cond} &= v^\\mathsf H M_\\mathrm{cond}\\, v, & M_\\mathrm{cond} &= \\tfrac12\\,\\mathrm{Re}(\\alpha Z_s)\\, B^\\mathsf H \\mathsf G\\, B,\\\\\n"
+"P_\\mathrm{loads} &= \\tfrac12\\textstyle\\sum_{p\\ \\text{loaded}} \\mathrm{Re}(Z_{D,p})\\,|i_p|^2, &\n"
+"P_{\\mathrm{in},p} &= \\tfrac12\\mathrm{Re}(v_p\\, i_p^*),\n"
+"\\quad P_{\\mathrm{avail},p} = \\frac{|e_p|^2}{8\\,\\mathrm{Re}\\,Z_{D,p}} .\n"
+"\\end{aligned}"
+msgstr ""
+"\\begin{aligned}\n"
+"P_\\mathrm{rad} &= v^\\mathsf H M_\\mathrm{rad}\\, v, & M_\\mathrm{rad} &= \\tfrac12 B^\\mathsf H R\\, B, \\quad R = \\mathrm{Re}\\,Z,\\\\\n"
+"P_\\mathrm{cond} &= v^\\mathsf H M_\\mathrm{cond}\\, v, & M_\\mathrm{cond} &= \\tfrac12\\,\\mathrm{Re}(\\alpha Z_s)\\, B^\\mathsf H \\mathsf G\\, B,\\\\\n"
+"P_\\mathrm{loads} &= \\tfrac12\\textstyle\\sum_{p\\ \\text{loaded}} \\mathrm{Re}(Z_{D,p})\\,|i_p|^2, &\n"
+"P_{\\mathrm{in},p} &= \\tfrac12\\mathrm{Re}(v_p\\, i_p^*),\n"
+"\\quad P_{\\mathrm{avail},p} = \\frac{|e_p|^2}{8\\,\\mathrm{Re}\\,Z_{D,p}} .\n"
+"\\end{aligned}"
+
+#, python-brace-format
+msgid "$P_\\mathrm{rad}$ is {eq}`eq-rf-prad-r` and $P_\\mathrm{cond}$ the loss of {eq}`eq-power-balance`, both computed from the currents, not from a field integration. The power entering the driven ports must equal what is radiated, dissipated in the metal and dissipated in the loads:"
+msgstr "$P_\\mathrm{rad}$ est {eq}`eq-rf-prad-r` et $P_\\mathrm{cond}$ la perte de {eq}`eq-power-balance`, toutes deux calculées à partir des courants, et non par une intégration du champ. La puissance qui entre par les ports alimentés doit égaler ce qui est rayonné, dissipé dans le métal et dissipé dans les charges :"
+
+msgid "\\sum_{p\\ \\text{driven}} P_{\\mathrm{in},p} = P_\\mathrm{rad} + P_\\mathrm{cond} + P_\\mathrm{loads} ."
+msgstr "\\sum_{p\\ \\text{driven}} P_{\\mathrm{in},p} = P_\\mathrm{rad} + P_\\mathrm{cond} + P_\\mathrm{loads} ."
+
+#, python-brace-format
+msgid "**Far field.** A quantity linear in the currents, $q = \\mathbf c^\\mathsf T I$, becomes $q = \\mathbf h^\\mathsf T v$ with $\\mathbf h = B^\\mathsf T\\mathbf c$. One far-field component $N_\\phi(\\theta, \\phi)$ of {eq}`eq-rf-farfield` is such a quantity, so the intensity $U$ in a given direction also costs $O(P)$ per set of loads. Then, with the definitions of {doc}`radiated-fields`:"
+msgstr "**Champ lointain.** Une grandeur linéaire en les courants, $q = \\mathbf c^\\mathsf T I$, devient $q = \\mathbf h^\\mathsf T v$ avec $\\mathbf h = B^\\mathsf T\\mathbf c$. Une composante de champ lointain $N_\\phi(\\theta, \\phi)$ de {eq}`eq-rf-farfield` est une telle grandeur : l'intensité $U$ dans une direction donnée coûte donc elle aussi $O(P)$ par jeu de charges. Ensuite, avec les définitions de {doc}`radiated-fields` :"
+
+msgid ""
+"D = \\frac{4\\pi U}{P_\\mathrm{rad}}, \\qquad\n"
+"G = \\frac{4\\pi U}{P_\\mathrm{in}}, \\qquad\n"
+"G_\\mathrm r = \\frac{4\\pi U}{P_\\mathrm{avail}} = (1 - |\\Gamma|^2)\\,\\eta_\\mathrm{rad}\\,D,"
+msgstr ""
+"D = \\frac{4\\pi U}{P_\\mathrm{rad}}, \\qquad\n"
+"G = \\frac{4\\pi U}{P_\\mathrm{in}}, \\qquad\n"
+"G_\\mathrm r = \\frac{4\\pi U}{P_\\mathrm{avail}} = (1 - |\\Gamma|^2)\\,\\eta_\\mathrm{rad}\\,D,"
+
+msgid "the last form for a single driven port with a real generator impedance. $G$ is the gain behind an ideal, lossless matching network; $G_\\mathrm r$ the realised gain on the bare generator."
+msgstr "la dernière forme valant pour un seul port alimenté avec une impédance de générateur réelle. $G$ est le gain derrière un réseau d'adaptation idéal sans pertes ; $G_\\mathrm r$ le gain réalisé sur le générateur nu."
+
+#, python-brace-format
+msgid "**A bound for the geometry.** With reactive loads, $P_\\mathrm{in} = P_\\mathrm{rad} + P_\\mathrm{cond} = I^\\mathsf H M I$ with $M = \\tfrac12\\big(R + \\mathrm{Re}(\\alpha Z_s)\\mathsf G\\big)$, and $U = \\frac{k^2\\eta_0}{32\\pi^2}|\\mathbf a^\\mathsf H I|^2$ for the far-field vector $\\mathbf a$ of the chosen direction and component. The Cauchy–Schwarz inequality in the $M$ inner product then bounds the gain of **any** current the geometry can carry, whatever feeds and loads produce it:"
+msgstr "**Une borne pour la géométrie.** Avec des charges réactives, $P_\\mathrm{in} = P_\\mathrm{rad} + P_\\mathrm{cond} = I^\\mathsf H M I$ avec $M = \\tfrac12\\big(R + \\mathrm{Re}(\\alpha Z_s)\\mathsf G\\big)$, et $U = \\frac{k^2\\eta_0}{32\\pi^2}|\\mathbf a^\\mathsf H I|^2$ pour le vecteur de champ lointain $\\mathbf a$ de la direction et de la composante choisies. L'inégalité de Cauchy–Schwarz pour le produit scalaire associé à $M$ borne alors le gain de **tout** courant que la géométrie peut porter, quels que soient les alimentations et les charges qui le produisent :"
+
+#, python-brace-format
+msgid ""
+"G \\le G_\\mathrm{max} = \\frac{k^2\\eta_0}{8\\pi}\\,\\mathbf a^\\mathsf H M^{-1}\\mathbf a,\n"
+"\\qquad\\text{reached for } I \\propto M^{-1}\\mathbf a ."
+msgstr ""
+"G \\le G_\\mathrm{max} = \\frac{k^2\\eta_0}{8\\pi}\\,\\mathbf a^\\mathsf H M^{-1}\\mathbf a,\n"
+"\\qquad\\text{reached for } I \\propto M^{-1}\\mathbf a ."
+
+msgid "$M$ is positive definite only with conductor loss. Without it, $M = R/2$ is close to singular for a small antenna and the bound is not meaningful."
+msgstr "$M$ n'est définie positive qu'avec la perte dans le conducteur. Sans elle, $M = R/2$ est presque singulière pour une petite antenne et la borne n'a pas de sens."
+
+msgid "In this solver"
+msgstr "Dans ce solveur"
+
+msgid "Theory vs. implementation"
+msgstr "Théorie et implémentation"
+
+#, python-brace-format
+msgid "Everything on this page is in `solver/optim/`, except the ports, which come from `solver.utils.ports` and are the same as those of `radiation_algorithm` ({doc}`ports`). The rest is separate from the `radiation_algorithm` path: its own reduction, exact powers."
+msgstr "Tout ce qui est sur cette page se trouve dans `solver/optim/`, sauf les ports, qui viennent de `solver.utils.ports` et sont les mêmes que ceux de `radiation_algorithm` ({doc}`ports`). Le reste est séparé du chemin de `radiation_algorithm` : sa propre réduction, des puissances exactes."
+
+msgid "Module, object"
+msgstr "Module, objet"
+
+msgid "Role"
+msgstr "Rôle"
+
+msgid "`solver.utils.ports.port_from_cut`, `port_from_edge`, `incidence_matrix`"
+msgstr "`solver.utils.ports.port_from_cut`, `port_from_edge`, `incidence_matrix`"
+
+#, python-brace-format
+msgid "{eq}`eq-rm-incidence`: a port from all the edges on a segment, or from one edge (the edge `rwg3.calculate_z_matrice_lumped_elements` would pick); checks that the cut is covered and oriented, and raises `PortDefinitionError` saying what to change"
+msgstr "{eq}`eq-rm-incidence` : un port à partir de toutes les arêtes d'un segment, ou à partir d'une seule arête (celle que choisirait `rwg3.calculate_z_matrice_lumped_elements`) ; vérifie que la coupe est couverte et orientée, et lève `PortDefinitionError` en disant quoi changer"
+
+msgid "`reduced_model.ReducedMultiport.from_mesh` / `from_matrices`"
+msgstr "`reduced_model.ReducedMultiport.from_mesh` / `from_matrices`"
+
+#, python-brace-format
+msgid "{eq}`eq-rm-reduction`: assembles $Z$ (and $\\mathsf G$, $Z_s$ if a `conductivity` is given), one LU, $B$, $Y$, $M_\\mathrm{rad}$, $M_\\mathrm{cond}$; `timings` records each step"
+msgstr "{eq}`eq-rm-reduction` : assemble $Z$ (et $\\mathsf G$, $Z_s$ si une `conductivity` est donnée), une LU, $B$, $Y$, $M_\\mathrm{rad}$, $M_\\mathrm{cond}$ ; `timings` enregistre chaque étape"
+
+msgid "`ReducedMultiport.solve(emf, z_term)` → `PortSolution`"
+msgstr "`ReducedMultiport.solve(emf, z_term)` → `PortSolution`"
+
+#, python-brace-format
+msgid "{eq}`eq-rm-terminations` and {eq}`eq-rm-powers`: `v`, `i`, `z_in`, `gamma`, `p_rad`, `p_cond`, `p_loads`, `p_in`, `p_avail`, `radiation_efficiency`, `power_balance_residual`"
+msgstr "{eq}`eq-rm-terminations` et {eq}`eq-rm-powers` : `v`, `i`, `z_in`, `gamma`, `p_rad`, `p_cond`, `p_loads`, `p_in`, `p_avail`, `radiation_efficiency`, `power_balance_residual`"
+
+msgid "`ReducedMultiport.add_linear_functional`, `farfield.RadiationOperator.attach_functional`"
+msgstr "`ReducedMultiport.add_linear_functional`, `farfield.RadiationOperator.attach_functional`"
+
+msgid "$\\mathbf h = B^\\mathsf T\\mathbf c$ for a far-field component"
+msgstr "$\\mathbf h = B^\\mathsf T\\mathbf c$ pour une composante de champ lointain"
+
+msgid "`objectives.gain`, `realized_gain`, `directivity_from_R`, `geometry_gain_bound`"
+msgstr "`objectives.gain`, `realized_gain`, `directivity_from_R`, `geometry_gain_bound`"
+
+#, python-brace-format
+msgid "{eq}`eq-rm-gains`, {eq}`eq-rm-bound`"
+msgstr "{eq}`eq-rm-gains`, {eq}`eq-rm-bound`"
+
+msgid "`inner.optimize_loads`"
+msgstr "`inner.optimize_loads`"
+
+msgid "best reactances $jX_p$ of the loaded ports for $G$ or $G_\\mathrm r$ in one direction: Latin hypercube starts, then L-BFGS-B on $-\\log G$, one BLAS thread"
+msgstr "meilleures réactances $jX_p$ des ports chargés pour $G$ ou $G_\\mathrm r$ dans une direction : points de départ en hypercube latin, puis L-BFGS-B sur $-\\log G$, un seul thread BLAS"
+
+msgid "`outer.BayesianOptimizer`"
+msgstr "`outer.BayesianOptimizer`"
+
+msgid "geometry optimisation by Gaussian-process regression and expected improvement, with a reparametrisation of $K$-strip arrays that makes every point of the box a valid geometry"
+msgstr "optimisation de la géométrie par régression par processus gaussien et amélioration espérée, avec une reparamétrisation des réseaux de $K$ rubans qui fait de chaque point de la boîte une géométrie valide"
+
+msgid "`loss_model.alpha_calibrated`, `alpha_band`"
+msgstr "`loss_model.alpha_calibrated`, `alpha_band`"
+
+msgid "an empirical $\\alpha$ for one meshing rule (see below)"
+msgstr "un $\\alpha$ empirique pour une règle de maillage (voir plus bas)"
+
+msgid "`components`, `matching`"
+msgstr "`components`, `matching`"
+
+msgid "catalogue capacitors and inductors with their parasitics, snapping of the optimal reactances to catalogue parts, and lumped matching networks evaluated over the part tolerances"
+msgstr "condensateurs et inductances de catalogue avec leurs éléments parasites, arrondi des réactances optimales aux composants du catalogue, et réseaux d'adaptation localisés évalués sur les tolérances des composants"
+
+msgid "`geometries.planar`"
+msgstr "`geometries.planar`"
+
+msgid "structured meshes built without Gmsh (strip dipole, square loop, parallel strips, $K$-strip arrays) on which every grid line is a line of edges, so port cuts fall on RWG edges"
+msgstr "maillages structurés construits sans Gmsh (dipôle ruban, boucle carrée, rubans parallèles, réseaux de $K$ rubans) sur lesquels chaque ligne de la grille est une ligne d'arêtes, de sorte que les coupes des ports tombent sur des arêtes RWG"
+
+#, python-brace-format
+msgid "**The factor $\\alpha$** (`zs_scale`, default 1.0) is the open question of {doc}`lossy-conductors`. `loss_model` provides an **empirical** value for one meshing rule (4 cells across each strip, cosine grading towards the edges): $\\alpha$ calibrated against CST on a tuned loop, from 0.71 to 1.09 for strip widths of 1 to 4 mm, copper 35 µm thick, about 0.9 GHz, with an uncertainty of ±15 %. Its docstring explains why no mesh-independent value exists: on a zero-thickness sheet the current is singular at the strip edges and the computed loss keeps growing as the edge cells shrink. Outside that domain `alpha_calibrated` raises an error rather than extrapolate."
+msgstr "**Le facteur $\\alpha$** (`zs_scale`, 1.0 par défaut) est la question ouverte de {doc}`lossy-conductors`. `loss_model` fournit une valeur **empirique** pour une règle de maillage (4 mailles dans la largeur de chaque ruban, resserrées en cosinus vers les bords) : $\\alpha$ calibré par rapport à CST sur une boucle accordée, de 0.71 à 1.09 pour des largeurs de ruban de 1 à 4 mm, cuivre de 35 µm d'épaisseur, environ 0.9 GHz, avec une incertitude de ±15 %. Sa docstring explique pourquoi il n'existe pas de valeur indépendante du maillage : sur une feuille d'épaisseur nulle, le courant est singulier aux bords du ruban et la perte calculée continue de croître à mesure que les mailles du bord rétrécissent. En dehors de ce domaine, `alpha_calibrated` lève une erreur plutôt que d'extrapoler."
+
+msgid "**Dependencies.** `outer.BayesianOptimizer` imports scikit-learn (listed in `requirements.txt`); the rest of `solver/optim/` needs only NumPy and SciPy (`threadpoolctl` is optional)."
+msgstr "**Dépendances.** `outer.BayesianOptimizer` importe scikit-learn (listé dans `requirements.txt`) ; le reste de `solver/optim/` n'a besoin que de NumPy et SciPy (`threadpoolctl` est facultatif)."
+
+msgid "A check: one parasite, one load"
+msgstr "Une vérification : un parasite, une charge"
+
+msgid "Two parallel copper strips, 140 mm × 2 mm, 30 mm apart, at 1 GHz (396 RWG edges): one fed by a 1 V, 50 Ω generator, the other closed on a reactance $jX$. The reduced model sweeps $X$; nine full solves of $(Z_t + A Z_D A^\\mathsf T) I = A e$, read with the exact far field, check it."
+msgstr "Deux rubans de cuivre parallèles, 140 mm × 2 mm, distants de 30 mm, à 1 GHz (396 arêtes RWG) : l'un alimenté par un générateur de 1 V et 50 Ω, l'autre fermé sur une réactance $jX$. Le modèle réduit balaie $X$ ; neuf résolutions complètes de $(Z_t + A Z_D A^\\mathsf T) I = A e$, lues avec le champ lointain exact, le vérifient."
+
+msgid "Left, gain towards plus y and minus y against the load reactance from minus 400 to plus 400 ohms; the two curves swap near zero ohms, the full-solve circles lie on them, a star marks the optimum at 7.1 dBi below a dashed bound at 8.2 dBi. Right, relative differences between the reduced and full solutions and the power balance residual, all between 1e-16 and 1e-13."
+msgstr "À gauche, le gain vers plus y et vers moins y en fonction de la réactance de charge, de moins 400 à plus 400 ohms ; les deux courbes s'échangent près de zéro ohm, les cercles des résolutions complètes sont dessus, une étoile marque l'optimum à 7.1 dBi sous une borne en tirets à 8.2 dBi. À droite, les écarts relatifs entre les solutions réduite et complète et le résidu du bilan de puissance, tous entre 1e-16 et 1e-13."
+
+#, python-brace-format
+msgid "(a) Gain $G_\\phi$ towards the parasite ($+y$) and towards the fed strip ($-y$) against the load reactance, from 801 solves of the reduced model; circles: full MoM solves; star: optimum found by `optimize_loads` for $+y$, $X$ = −11.5 Ω (13.84 pF), $G$ = 7.09 dBi; dashed: bound $G_\\mathrm{max}$ = 8.21 dBi of {eq}`eq-rm-bound`. (b) Relative difference between the reduced model and the full solve (gains, and $P_\\mathrm{rad}$ from $v^\\mathsf H M_\\mathrm{rad} v$ against the far-field sphere integral), and residual of the power balance {eq}`eq-rm-balance`. [Generated by `documentation/figure_notebooks/theory_reduced_multiport.ipynb` on solver commit `5e8d892`; all values in `reduced_multiport.json`. Click to enlarge.]{.mom-provenance}"
+msgstr "(a) Gain $G_\\phi$ vers le parasite ($+y$) et vers le ruban alimenté ($-y$) en fonction de la réactance de charge, à partir de 801 résolutions du modèle réduit ; cercles : résolutions MoM complètes ; étoile : optimum trouvé par `optimize_loads` pour $+y$, $X$ = −11.5 Ω (13.84 pF), $G$ = 7.09 dBi ; tirets : borne $G_\\mathrm{max}$ = 8.21 dBi de {eq}`eq-rm-bound`. (b) Écart relatif entre le modèle réduit et la résolution complète (gains, et $P_\\mathrm{rad}$ issue de $v^\\mathsf H M_\\mathrm{rad} v$ comparée à l'intégrale du champ lointain sur la sphère), et résidu du bilan de puissance {eq}`eq-rm-balance`. [Généré par `documentation/figure_notebooks/theory_reduced_multiport.ipynb` au commit du solveur `5e8d892` ; toutes les valeurs dans `reduced_multiport.json`. Cliquez pour agrandir.]{.mom-provenance}"
+
+#, python-brace-format
+msgid "**The reduction is exact**: gains differ from the full solve by at most $1.1\\times10^{-13}$, and the radiated power of the reduced model ($v^\\mathsf H M_\\mathrm{rad} v$, from $\\mathrm{Re}\\,Z$) matches the far-field sphere integral of the full-solve currents to $4\\times10^{-14}$."
+msgstr "**La réduction est exacte** : les gains diffèrent de ceux de la résolution complète d'au plus $1.1\\times10^{-13}$, et la puissance rayonnée du modèle réduit ($v^\\mathsf H M_\\mathrm{rad} v$, à partir de $\\mathrm{Re}\\,Z$) concorde avec l'intégrale sur la sphère du champ lointain des courants de la résolution complète à $4\\times10^{-14}$ près."
+
+#, python-brace-format
+msgid "**The balance closes**: {eq}`eq-rm-balance` holds to $1.1\\times10^{-14}$ of $P_\\mathrm{in}$ for every load."
+msgstr "**Le bilan se referme** : {eq}`eq-rm-balance` est vérifié à $1.1\\times10^{-14}$ de $P_\\mathrm{in}$ près pour chaque charge."
+
+msgid "**The cost**: on the machine used, the $Z$ fill took 12 s (GPU) and the LU 0.18 s, once. After that, one load value took 69 µs on the reduced model, against 117 ms for a full solve with the same far-field evaluation, about 1700 times more."
+msgstr "**Le coût** : sur la machine utilisée, le remplissage de $Z$ a pris 12 s (GPU) et la LU 0.18 s, une seule fois. Ensuite, une valeur de charge a pris 69 µs avec le modèle réduit, contre 117 ms pour une résolution complète avec la même évaluation du champ lointain, soit environ 1700 fois plus."
+
+#, python-brace-format
+msgid "**The optimum**: with $X$ = −11.5 Ω the parasite acts as a director (the beam points towards it). $G$ = 7.09 dBi with $\\eta_\\mathrm{rad}$ = 0.963, a front-to-back ratio of 7.3 dB, and $Z_\\mathrm{in}$ = 14.2 − 20.6j Ω. On the bare 50 Ω generator the realised gain is 5.05 dBi. The search took 135 evaluations; $G/G_\\mathrm{max}$ = 0.77: with one parasite and one load, the geometry is not used to its bound."
+msgstr "**L'optimum** : avec $X$ = −11.5 Ω, le parasite agit comme un directeur (le faisceau pointe vers lui). $G$ = 7.09 dBi avec $\\eta_\\mathrm{rad}$ = 0.963, un rapport avant/arrière de 7.3 dB et $Z_\\mathrm{in}$ = 14.2 − 20.6j Ω. Sur le générateur de 50 Ω nu, le gain réalisé est de 5.05 dBi. La recherche a demandé 135 évaluations ; $G/G_\\mathrm{max}$ = 0.77 : avec un parasite et une charge, la géométrie n'est pas exploitée jusqu'à sa borne."
+
+msgid "Assumptions and limits"
+msgstr "Hypothèses et limites"
+
+msgid "These are stated in `solver/optim/README.md` and the module docstrings:"
+msgstr "Elles sont énoncées dans `solver/optim/README.md` et dans les docstrings des modules :"
+
+msgid "**No open circuit** at a port. To model an open gap, cut it in the mesh, or use a large finite impedance."
+msgstr "**Pas de circuit ouvert** sur un port. Pour modéliser un gap ouvert, coupez-le dans le maillage, ou utilisez une grande impédance finie."
+
+msgid "**$\\alpha$ is not settled** in general; the calibrated value applies only to its meshing rule and its domain."
+msgstr "**$\\alpha$ n'est pas fixé** en général ; la valeur calibrée ne s'applique qu'à sa règle de maillage et à son domaine."
+
+msgid "**Free space only**: no substrate, no ground plane unless meshed."
+msgstr "**Espace libre uniquement** : pas de substrat, pas de plan de masse s'il n'est pas maillé."
+
+msgid "**One frequency per instance**. The constructor takes assembled matrices so that a sweep can build one instance per frequency from `calculate_z_matrice_sweep`; no such sweep class exists yet."
+msgstr "**Une fréquence par instance**. Le constructeur prend des matrices assemblées pour qu'un balayage puisse construire une instance par fréquence à partir de `calculate_z_matrice_sweep` ; aucune classe de balayage de ce type n'existe encore."
+
+#, python-brace-format
+msgid "$Y$ is exactly symmetric because $Z$ is assembled with `fill_mode=\"full_sym\"`; the reciprocity error of the underlying integrals, measured with a full unsymmetrised fill, is about $10^{-4}$ (`test_admittance_symmetry`)."
+msgstr "$Y$ est exactement symétrique parce que $Z$ est assemblée avec `fill_mode=\"full_sym\"` ; l'erreur de réciprocité des intégrales sous-jacentes, mesurée avec un remplissage complet non symétrisé, est d'environ $10^{-4}$ (`test_admittance_symmetry`)."
+
+msgid "**Tests**: `python -m pytest test/optim -v -s`. The meshes are built inside the tests, with neither `.mat` files nor Gmsh. The comparisons with CST are scripts and notebooks in `solver/antenna_simulation/euraap_challenge/`."
+msgstr "**Tests** : `python -m pytest test/optim -v -s`. Les maillages sont construits dans les tests, sans fichiers `.mat` ni Gmsh. Les comparaisons avec CST sont des scripts et des notebooks de `solver/antenna_simulation/euraap_challenge/`."
+
+msgid "Continue"
+msgstr "Pour continuer"
+
+msgid "Radiated fields"
+msgstr "Champs rayonnés"
+
+#, python-brace-format
+msgid "$P_\\mathrm{rad}$, directivity and gain"
+msgstr "$P_\\mathrm{rad}$, directivité et gain"
+
+msgid "Numerical limits"
+msgstr "Limites numériques"
+
+msgid "Accuracy, mesh density, conditioning"
+msgstr "Précision, densité du maillage, conditionnement"
+
+msgid "Feature status"
+msgstr "État des fonctionnalités"
+
+msgid "What is validated, and how"
+msgstr "Ce qui est validé, et comment"
+
+msgid "References"
+msgstr "Références"
+

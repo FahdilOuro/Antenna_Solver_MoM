@@ -1,0 +1,222 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2025-2026, FahdilOuro (MIT License)
+# This file is distributed under the same license as the Antenna Solver MoM package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Antenna Solver MoM 1.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-27 12:59+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: fr\n"
+"Language-Team: fr <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "Writing documentation"
+msgstr "Rédiger la documentation"
+
+#, python-brace-format
+msgid "{bdg-info}`Draft` Describes the documentation system as built in version 0.1."
+msgstr "{bdg-info}`Brouillon` Décrit le système de documentation tel qu'il est construit dans la version 0.1."
+
+msgid "The documentation lives in `documentation/`, separate from the solver. It is a [Sphinx](https://www.sphinx-doc.org/) site written in Markdown ([MyST](https://myst-parser.readthedocs.io/)), with the [PyData theme](https://pydata-sphinx-theme.readthedocs.io/)."
+msgstr "La documentation se trouve dans `documentation/`, séparée du solveur. C'est un site [Sphinx](https://www.sphinx-doc.org/) écrit en Markdown ([MyST](https://myst-parser.readthedocs.io/)), avec le [thème PyData](https://pydata-sphinx-theme.readthedocs.io/)."
+
+msgid "Layout"
+msgstr "Organisation"
+
+msgid "Build and preview"
+msgstr "Construire et prévisualiser"
+
+#, python-brace-format
+msgid "`-W` turns every warning into an error: a broken internal link, a missing figure or an unknown reference stops the build. The second build is the French site (see {ref}`translations` below). The same commands run on GitHub for every push (see below)."
+msgstr "`-W` transforme chaque avertissement en erreur : un lien interne cassé, une figure manquante ou une référence inconnue arrête la construction. La seconde construction est le site français (voir {ref}`translations` plus bas). Les mêmes commandes s'exécutent sur GitHub à chaque push (voir plus bas)."
+
+msgid "Adding a page"
+msgstr "Ajouter une page"
+
+msgid "Create `source/<section>/<name>.md`. Start it with a title and a status line:"
+msgstr "Créez `source/<section>/<name>.md`. Commencez-la par un titre et une ligne d'état :"
+
+msgid "Add `<name>` to the `toctree` of `source/<section>/index.md`. The navigation is built from the toctrees: there is no menu to edit by hand."
+msgstr "Ajoutez `<name>` au `toctree` de `source/<section>/index.md`. La navigation est construite à partir des toctrees : il n'y a aucun menu à modifier à la main."
+
+msgid "Build. A page missing from every toctree raises a warning, hence an error."
+msgstr "Construisez. Une page absente de tous les toctrees déclenche un avertissement, donc une erreur."
+
+msgid "Page status"
+msgstr "État des pages"
+
+msgid "Badge"
+msgstr "Badge"
+
+msgid "Meaning"
+msgstr "Signification"
+
+#, python-brace-format
+msgid "{bdg-secondary-line}`Planned`"
+msgstr "{bdg-secondary-line}`Prévu`"
+
+msgid "Outline only: what the page will cover."
+msgstr "Plan seulement : ce que la page couvrira."
+
+#, python-brace-format
+msgid "{bdg-info}`Draft`"
+msgstr "{bdg-info}`Brouillon`"
+
+msgid "Written and checked against the code, not yet reviewed."
+msgstr "Rédigée et vérifiée par rapport au code, pas encore relue."
+
+#, python-brace-format
+msgid "{bdg-success}`Reviewed`"
+msgstr "{bdg-success}`Relu`"
+
+msgid "Reviewed and validated by the maintainer."
+msgstr "Relue et validée par le mainteneur."
+
+#, python-brace-format
+msgid "For features, the same idea applies with {bdg-success-line}`Stable`, {bdg-warning-line}`Experimental`, {bdg-danger-line}`Known issue` and {bdg-danger}`Not functional`, as on {doc}`../validation/feature-status`."
+msgstr "Pour les fonctionnalités, la même idée s'applique avec {bdg-success-line}`Stable`, {bdg-warning-line}`Expérimental`, {bdg-danger-line}`Problème connu` et {bdg-danger}`Non fonctionnel`, comme sur {doc}`../validation/feature-status`."
+
+msgid "Theory pages"
+msgstr "Pages de théorie"
+
+#, python-brace-format
+msgid "Follow the structure of {doc}`../theory/rwg-basis-functions`: the idea, the definition and equations, a table of symbols with their name in the code, an **In this solver** section that says exactly what the code does (and nothing it does not do), assumptions and limits, where to look in the code, references."
+msgstr "Suivez la structure de {doc}`../theory/rwg-basis-functions` : l'idée, la définition et les équations, un tableau des symboles avec leur nom dans le code, une section **Dans ce solveur** qui dit exactement ce que fait le code (et rien de ce qu'il ne fait pas), les hypothèses et limites, où regarder dans le code, les références."
+
+msgid "Equations"
+msgstr "Équations"
+
+msgid "Inline: `$\\nabla_s\\cdot\\mathbf f_n$`. Numbered and referenced:"
+msgstr "En ligne : `$\\nabla_s\\cdot\\mathbf f_n$`. Numérotées et référencées :"
+
+#, python-brace-format
+msgid "Reuse the symbols of {doc}`../theory/notation`."
+msgstr "Réutilisez les symboles de {doc}`../theory/notation`."
+
+msgid "References"
+msgstr "Références"
+
+#, python-brace-format
+msgid "Cite with `` {footcite:p}`rao1982` `` (parenthetical) or `` {footcite:t}`rao1982` `` (textual), and end the page with a `footbibliography` block. Every key must exist in `source/references.bib`."
+msgstr "Citez avec `` {footcite:p}`rao1982` `` (entre parenthèses) ou `` {footcite:t}`rao1982` `` (dans le texte), et terminez la page par un bloc `footbibliography`. Chaque clé doit exister dans `source/references.bib`."
+
+msgid "**Before adding an entry**, check it against its DOI on Crossref (`https://api.crossref.org/works/<DOI>`) or, for a book without a DOI, against its ISBN record, and write where and when it was checked in a comment above the entry. Never add a reference from memory."
+msgstr "**Avant d'ajouter une entrée**, vérifiez-la par rapport à son DOI sur Crossref (`https://api.crossref.org/works/<DOI>`) ou, pour un livre sans DOI, par rapport à sa notice ISBN, et indiquez où et quand elle a été vérifiée dans un commentaire au-dessus de l'entrée. N'ajoutez jamais une référence de mémoire."
+
+msgid "Figures"
+msgstr "Figures"
+
+msgid "Figures that show solver results are produced by a notebook in `figure_notebooks/`, never drawn by hand and never copied from older images:"
+msgstr "Les figures qui montrent des résultats du solveur sont produites par un notebook de `figure_notebooks/`, jamais dessinées à la main ni copiées d'images plus anciennes :"
+
+msgid "the notebook calls the current solver code, shows the figure inline and saves it to `source/figures/generated/` (SVG preferred);"
+msgstr "le notebook appelle le code actuel du solveur, affiche la figure dans le notebook et l'enregistre dans `source/figures/generated/` (de préférence en SVG) ;"
+
+msgid "it also writes a `.json` provenance file next to the figure (solver commit, date, the checks it ran);"
+msgstr "il écrit aussi un fichier de provenance `.json` à côté de la figure (commit du solveur, date, vérifications effectuées) ;"
+
+msgid "the page embeds the figure with the class `mom-generated` and says in the caption which notebook and which commit produced it."
+msgstr "la page intègre la figure avec la classe `mom-generated` et indique dans la légende quel notebook et quel commit l'ont produite."
+
+msgid "Interactive figures (Plotly)"
+msgstr "Figures interactives (Plotly)"
+
+msgid "The 3D views the solver draws with Plotly (surface currents, patterns) can be shown interactive: the reader rotates and zooms them in the page. The notebook exports each such figure twice:"
+msgstr "Les vues 3D que le solveur dessine avec Plotly (courants de surface, diagrammes) peuvent être affichées de façon interactive : le lecteur les fait tourner et zoome dans la page. Le notebook exporte chacune de ces figures deux fois :"
+
+#, python-brace-format
+msgid "a static image (`name.png`, with `fig.write_image`), shown by a normal `{figure}` directive, which keeps the caption and the number and is what readers without JavaScript (and print) see;"
+msgstr "une image statique (`name.png`, avec `fig.write_image`), affichée par une directive `{figure}` ordinaire, qui garde la légende et le numéro et que voient les lecteurs sans JavaScript (et l'impression) ;"
+
+msgid "an HTML fragment (`name.html`, `fig.to_html(full_html=False, include_plotlyjs=False)`) wrapped in `<div class=\"mom-live-figure pst-js-only\">`."
+msgstr "un fragment HTML (`name.html`, `fig.to_html(full_html=False, include_plotlyjs=False)`) enveloppé dans `<div class=\"mom-live-figure pst-js-only\">`."
+
+msgid "The page loads plotly.js once, then includes the fragment right before the figure:"
+msgstr "La page charge plotly.js une fois, puis inclut le fragment juste avant la figure :"
+
+msgid "`_static/js/live-figures.js` moves the live view into the figure, in place of the image and of its \"enlarge\" link. plotly.js is not stored in the repository: `conf.py` copies it at build time from the `plotly` package pinned in `requirements-docs.txt`, the same version as the notebooks (`first_simulation.json` records it). A 3D pattern on the observation sphere weighs about 0.5 MB."
+msgstr "`_static/js/live-figures.js` déplace la vue interactive dans la figure, à la place de l'image et de son lien « agrandir ». plotly.js n'est pas stocké dans le dépôt : `conf.py` le copie à la construction depuis le paquet `plotly` épinglé dans `requirements-docs.txt`, la même version que celle des notebooks (`first_simulation.json` l'enregistre). Un diagramme 3D sur la sphère d'observation pèse environ 0.5 Mo."
+
+msgid "Refreshing a figure"
+msgstr "Actualiser une figure"
+
+msgid "To refresh a figure after a change in the solver, re-run its notebook with the `antenna_solver` environment, from the `figure_notebooks/` folder:"
+msgstr "Pour actualiser une figure après une modification du solveur, relancez son notebook avec l'environnement `antenna_solver`, depuis le dossier `figure_notebooks/` :"
+
+msgid "Design rules"
+msgstr "Règles de présentation"
+
+msgid "All of them are in `source/_static/css/custom.css`."
+msgstr "Elles se trouvent toutes dans `source/_static/css/custom.css`."
+
+msgid "**Font.** Iosevka for text, headings and code, served with the site (`_static/fonts/iosevka/`, SIL Open Font License). Base size `--mom-font-size: 12pt` (16 px on screen); every other size scales with it. Figure notebooks load the same font files, so figures and pages match."
+msgstr "**Police.** Iosevka pour le texte, les titres et le code, servie avec le site (`_static/fonts/iosevka/`, SIL Open Font License). Taille de base `--mom-font-size: 12pt` (16 px à l'écran) ; toutes les autres tailles en dépendent. Les notebooks de figures chargent les mêmes fichiers de police, si bien que figures et pages s'accordent."
+
+msgid "**Colours.** Those of the logo (`_logos/`): blue for $T^+$, amber for $T^-$. Use them with the same meaning in figures."
+msgstr "**Couleurs.** Celles du logo (`_logos/`) : bleu pour $T^+$, ambre pour $T^-$. Utilisez-les avec la même signification dans les figures."
+
+msgid "**Clickable areas.** At least 44 × 44 px. A link that leads somewhere else in the site is better as a card (`grid-item-card` with `:link:`) than as a short link in a sentence: the whole card is the target."
+msgstr "**Zones cliquables.** Au moins 44 × 44 px. Un lien qui mène ailleurs dans le site est préférable sous forme de carte (`grid-item-card` avec `:link:`) que sous forme de lien court dans une phrase : toute la carte est la cible."
+
+msgid "**Hover.** A clickable block reacts as a whole (title, text and image together): it rises by 2 px with a light shadow (`0 2px 8px rgba(0,0,0,0.04)`) in 180 ms. No rotation, no large scaling. Nothing moves when the visitor's system asks for reduced motion."
+msgstr "**Survol.** Un bloc cliquable réagit d'un seul tenant (titre, texte et image ensemble) : il s'élève de 2 px avec une ombre légère (`0 2px 8px rgba(0,0,0,0.04)`) en 180 ms. Pas de rotation, pas de grand agrandissement. Rien ne bouge quand le système du visiteur demande de réduire les animations."
+
+msgid "**Generated figures** use the class `mom-generated` and a `:target:` pointing to the image itself: the whole figure, caption included, then opens the full-size image."
+msgstr "**Les figures générées** utilisent la classe `mom-generated` et un `:target:` pointant vers l'image elle-même : toute la figure, légende comprise, ouvre alors l'image en taille réelle."
+
+msgid "**Light and dark mode.** One button in the header (`_templates/theme-toggle.html`, `_static/js/theme-toggle.js`), not the theme's three-entry dropdown: the site opens in the visitor's system mode, and a click switches to the other one. Switching back to the system's mode makes the site follow the system again. The choice is kept in the visitor's browser. The icon shows the mode a click leads to (a moon in light mode, a sun in dark mode)."
+msgstr "**Modes clair et sombre.** Un seul bouton dans l'en-tête (`_templates/theme-toggle.html`, `_static/js/theme-toggle.js`), et non le menu à trois entrées du thème : le site s'ouvre dans le mode du système du visiteur, et un clic passe à l'autre. Revenir au mode du système fait de nouveau suivre le système au site. Le choix est conservé dans le navigateur du visiteur. L'icône montre le mode auquel mène un clic (une lune en mode clair, un soleil en mode sombre)."
+
+msgid "**Language.** A button next to it (`_templates/language-toggle.html`, `_static/js/language-toggle.js`) opens the same page, at the same section, in the other language; it shows the language a click leads to (`FR` on the English site, `EN` on the French one)."
+msgstr "**Langue.** Un bouton à côté (`_templates/language-toggle.html`, `_static/js/language-toggle.js`) ouvre la même page, à la même section, dans l'autre langue ; il indique la langue à laquelle mène un clic (`FR` sur le site anglais, `EN` sur le site français)."
+
+msgid "**Resizable columns.** `_static/js/resizable-sidebars.js` adds a handle between each sidebar and the page (drag, double-click to reset, arrow keys when focused); the width is kept in the reader's browser. It only acts where the sidebars are columns (from 960 px wide for the left one, 1200 px for the right one) and never while the left one is collapsed."
+msgstr "**Colonnes redimensionnables.** `_static/js/resizable-sidebars.js` ajoute une poignée entre chaque barre latérale et la page (glisser, double-clic pour réinitialiser, flèches du clavier quand elle a le focus) ; la largeur est conservée dans le navigateur du lecteur. Elle n'agit que là où les barres latérales sont des colonnes (à partir de 960 px de large pour celle de gauche, 1200 px pour celle de droite) et jamais quand celle de gauche est repliée."
+
+msgid "API reference"
+msgstr "Référence de l'API"
+
+msgid "The pages in `source/api/` contain only `automodule` directives: the text comes from the docstrings of the solver at build time, so it cannot fall out of date. Docstrings written in NumPy style are formatted; other docstrings are shown verbatim, exactly as `help()` would print them (see `_docstring_verbatim_fallback` in `conf.py`). To document a new module, add an `automodule` block to the matching page."
+msgstr "Les pages de `source/api/` ne contiennent que des directives `automodule` : le texte vient des docstrings du solveur au moment de la construction, et ne peut donc pas devenir obsolète. Les docstrings écrites au format NumPy sont mises en forme ; les autres sont affichées telles quelles, exactement comme les afficherait `help()` (voir `_docstring_verbatim_fallback` dans `conf.py`). Pour documenter un nouveau module, ajoutez un bloc `automodule` à la page correspondante."
+
+msgid "`gmsh`, `cupy` and `threadpoolctl` are not installed in the documentation environment: `conf.py` mocks them so that the modules importing them can still be read."
+msgstr "`gmsh`, `cupy` et `threadpoolctl` ne sont pas installés dans l'environnement de la documentation : `conf.py` les simule pour que les modules qui les importent puissent quand même être lus."
+
+msgid "Translations"
+msgstr "Traductions"
+
+msgid "The pages are written in English; the French site is built from the same sources with Sphinx's gettext translation, into the `fr/` folder of the English site. The translations are in `documentation/locale/fr/LC_MESSAGES/`, one `.po` file per page, in which every paragraph, heading, list item, table cell and caption of the page (a *message*) is followed by its French text. Code blocks, equations on their own line and figures are not translated: they are the same on both sites."
+msgstr "Les pages sont écrites en anglais ; le site français est construit à partir des mêmes sources avec la traduction gettext de Sphinx, dans le dossier `fr/` du site anglais. Les traductions se trouvent dans `documentation/locale/fr/LC_MESSAGES/`, un fichier `.po` par page, dans lequel chaque paragraphe, titre, élément de liste, cellule de tableau et légende de la page (un *message*) est suivi de son texte français. Les blocs de code, les équations isolées sur leur ligne et les figures ne sont pas traduits : ils sont identiques sur les deux sites."
+
+msgid "After changing a page, run"
+msgstr "Après avoir modifié une page, lancez"
+
+msgid "It extracts the messages of every page, adds the new ones to the `.po` files with an empty translation, marks as *fuzzy* the ones whose English text changed (with the old translation kept as a starting point) and prints, per page, how many messages are translated, fuzzy or still to do. The French site shows a message in English as long as it is untranslated or fuzzy: translate it, remove the `#, fuzzy` line, and build."
+msgstr "Il extrait les messages de chaque page, ajoute les nouveaux aux fichiers `.po` avec une traduction vide, marque comme *fuzzy* ceux dont le texte anglais a changé (en gardant l'ancienne traduction comme point de départ) et affiche, par page, combien de messages sont traduits, fuzzy ou encore à faire. Le site français affiche un message en anglais tant qu'il n'est pas traduit ou qu'il est fuzzy : traduisez-le, supprimez la ligne `#, fuzzy`, puis construisez."
+
+#, python-brace-format
+msgid "In a translation, keep every role target, reference and inline equation exactly as in the English text (`` {doc}`...` ``, `` {eq}`...` ``, `` {footcite:p}`...` ``, `$...$`); only the visible text of a link may change. The build warns, hence fails, when a translation has a different number of cross-references than the English text."
+msgstr "Dans une traduction, gardez chaque cible de rôle, chaque référence et chaque équation en ligne exactement comme dans le texte anglais (`` {doc}`...` ``, `` {eq}`...` ``, `` {footcite:p}`...` ``, `$...$`) ; seul le texte visible d'un lien peut changer. La construction émet un avertissement, donc échoue, quand une traduction n'a pas le même nombre de renvois que le texte anglais."
+
+#, python-brace-format
+msgid "The two HTML blocks of the landing page are not messages: they are kept in `source/_html/` as `hero.en.html` / `hero.fr.html` and `pipeline.en.html` / `pipeline.fr.html`, and `index.md` picks one with `{only} lang_fr` / `{only} not lang_fr`."
+msgstr "Les deux blocs HTML de la page d'accueil ne sont pas des messages : ils sont conservés dans `source/_html/` sous les noms `hero.en.html` / `hero.fr.html` et `pipeline.en.html` / `pipeline.fr.html`, et `index.md` choisit l'un ou l'autre avec `{only} lang_fr` / `{only} not lang_fr`."
+
+msgid "The docstrings of the API reference stay in English, the language of the code; only the titles and introductions of the API pages are translated."
+msgstr "Les docstrings de la référence de l'API restent en anglais, la langue du code ; seuls les titres et introductions des pages de l'API sont traduits."
+
+msgid "Publication"
+msgstr "Publication"
+
+msgid "`.github/workflows/docs.yml` builds the English and French sites with `-W` on every push and pull request that touches `documentation/` or `solver/`. On the `main` branch it also publishes the result to GitHub Pages."
+msgstr "`.github/workflows/docs.yml` construit les sites anglais et français avec `-W` à chaque push et à chaque pull request qui touche `documentation/` ou `solver/`. Sur la branche `main`, il publie aussi le résultat sur GitHub Pages."
+

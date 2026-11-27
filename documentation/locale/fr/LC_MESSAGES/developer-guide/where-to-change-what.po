@@ -1,0 +1,52 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2025-2026, FahdilOuro (MIT License)
+# This file is distributed under the same license as the Antenna Solver MoM package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Antenna Solver MoM 1.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-27 12:49+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: fr\n"
+"Language-Team: fr <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "Where to change what"
+msgstr "Où modifier quoi"
+
+#, python-brace-format
+msgid "{bdg-secondary-line}`Planned` Outline of a future page."
+msgstr "{bdg-secondary-line}`Prévu` Plan d'une future page."
+
+msgid "**This page will be a table**: for each kind of change, the files to modify, the functions involved, the precautions to take and the tests to run afterwards. Planned rows include:"
+msgstr "**Cette page sera un tableau** : pour chaque type de modification, les fichiers à modifier, les fonctions concernées, les précautions à prendre et les tests à lancer ensuite. Lignes prévues :"
+
+msgid "changing a numerical parameter (quadrature orders, `fill_mode`, GPU threshold, CMA solver);"
+msgstr "changer un paramètre numérique (ordres de quadrature, `fill_mode`, seuil GPU, solveur de CMA) ;"
+
+msgid "a new quadrature rule or singularity treatment;"
+msgstr "une nouvelle règle de quadrature ou un nouveau traitement des singularités ;"
+
+msgid "a new basis function;"
+msgstr "une nouvelle fonction de base ;"
+
+msgid "a new excitation or port model;"
+msgstr "une nouvelle excitation ou un nouveau modèle de port ;"
+
+msgid "a different linear solver;"
+msgstr "un autre solveur linéaire ;"
+
+msgid "a new post-processed quantity or plot;"
+msgstr "une nouvelle grandeur de post-traitement ou un nouveau tracé ;"
+
+msgid "a new high-level algorithm."
+msgstr "un nouvel algorithme de haut niveau."
+

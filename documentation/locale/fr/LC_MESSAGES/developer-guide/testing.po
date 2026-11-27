@@ -1,0 +1,44 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2025-2026, FahdilOuro (MIT License)
+# This file is distributed under the same license as the Antenna Solver MoM package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Antenna Solver MoM 1.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-27 12:49+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: fr\n"
+"Language-Team: fr <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "Testing"
+msgstr "Tests"
+
+#, python-brace-format
+msgid "{bdg-secondary-line}`Planned` Outline of a future page."
+msgstr "{bdg-secondary-line}`Prévu` Plan d'une future page."
+
+msgid "**This page will cover**"
+msgstr "**Cette page traitera de**"
+
+msgid "Running the suites: `python -m pytest test/`, `python -m pytest solver/utils/quadrature/tests/`, `python -m pytest test/optim -v -s`."
+msgstr "L'exécution des suites : `python -m pytest test/`, `python -m pytest solver/utils/quadrature/tests/`, `python -m pytest test/optim -v -s`."
+
+msgid "What each group of tests protects (golden values, physical invariants such as scale invariance and positive semi-definiteness of $R$, CPU/GPU agreement, reduced-model exactness)."
+msgstr "Ce que protège chaque groupe de tests (valeurs de référence figées, invariants physiques comme l'invariance d'échelle et le caractère semi-défini positif de $R$, accord CPU/GPU, exactitude du modèle réduit)."
+
+#, python-brace-format
+msgid "The legacy scripts excluded from collection (`test/conftest.py`), the golden test that still asserts the former `fill_mode=\"mirror\"` values, and tests built on gmsh meshes, which change from run to run when gmsh uses several threads (see {doc}`../theory/numerical-limits`)."
+msgstr "Les anciens scripts exclus de la collecte (`test/conftest.py`), le test de référence qui vérifie encore les valeurs de l'ancien `fill_mode=\"mirror\"`, et les tests construits sur des maillages gmsh, qui changent d'une exécution à l'autre quand gmsh utilise plusieurs threads (voir {doc}`../theory/numerical-limits`)."
+
+msgid "Writing a new test: build the mesh inside the test, write files under `tmp_path`."
+msgstr "L'écriture d'un nouveau test : construire le maillage dans le test, écrire les fichiers sous `tmp_path`."
+

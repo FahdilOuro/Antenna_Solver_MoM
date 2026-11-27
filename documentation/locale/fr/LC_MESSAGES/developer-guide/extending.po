@@ -1,0 +1,43 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2025-2026, FahdilOuro (MIT License)
+# This file is distributed under the same license as the Antenna Solver MoM package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Antenna Solver MoM 1.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-27 12:49+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: fr\n"
+"Language-Team: fr <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "Extending the solver"
+msgstr "Étendre le solveur"
+
+#, python-brace-format
+msgid "{bdg-secondary-line}`Planned` Outline of a future page."
+msgstr "{bdg-secondary-line}`Prévu` Plan d'une future page."
+
+msgid "**This page will cover**, with worked examples:"
+msgstr "**Cette page traitera**, avec des exemples complets :"
+
+msgid "adding a Gauss–Dunavant order or another triangle rule (`solver/utils/quadrature/gauss_dunavant.py`);"
+msgstr "de l'ajout d'un ordre de Gauss–Dunavant ou d'une autre règle sur le triangle (`solver/utils/quadrature/gauss_dunavant.py`) ;"
+
+msgid "the three impedance assemblers that must stay consistent (`impedance_matrix_z`, `impedance_matrix_z_sweep`, `impedance_matrix_z_sweep_gpu`) and the regression tests that cross-check them;"
+msgstr "des trois assembleurs d'impédance qui doivent rester cohérents (`impedance_matrix_z`, `impedance_matrix_z_sweep`, `impedance_matrix_z_sweep_gpu`) et des tests de régression qui les comparent ;"
+
+msgid "adding a mode-tracking correction (`ModeTrackingCorrection` in `solver/cma/mode_tracking.py`);"
+msgstr "de l'ajout d'une correction du suivi des modes (`ModeTrackingCorrection` dans `solver/cma/mode_tracking.py`) ;"
+
+msgid "adding a result type with its `DataManager` and its plot."
+msgstr "de l'ajout d'un type de résultat avec son `DataManager` et son tracé."
+
