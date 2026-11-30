@@ -14,8 +14,8 @@ With [Conda](https://docs.conda.io/) (as the developers do):
 git clone https://github.com/FahdilOuro/Antenna_Solver_MoM.git
 cd Antenna_Solver_MoM
 
-conda create --name antenna_solver python=3.12
-conda activate antenna_solver
+conda create --name harmolab python=3.12
+conda activate harmolab
 
 pip install -r requirements.txt
 pip install -e .

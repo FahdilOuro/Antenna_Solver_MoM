@@ -1,4 +1,4 @@
-# Antenna Solver MoM — documentation website
+# HarmoLab — documentation website
 
 Source of the documentation site (Sphinx + Markdown/MyST + PyData theme). The site explains how the
 solver works (theory) and how to use and extend it (user and developer guides), and includes an API

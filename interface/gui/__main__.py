@@ -29,7 +29,7 @@ def _windows_taskbar_identity() -> None:
         return
     try:
         import ctypes
-        ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("LEAT.AntennaSolverMoM")
+        ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("LEAT.HarmoLab")
     except (AttributeError, OSError):
         pass  # cosmetic only: never prevent the start
 
@@ -37,7 +37,7 @@ def _windows_taskbar_identity() -> None:
 def main() -> int:
     _windows_taskbar_identity()
     app = QApplication(sys.argv)
-    app.setApplicationName("Antenna Solver MoM")
+    app.setApplicationName("HarmoLab")
     app.setOrganizationName("LEAT")
     # The logo as icon of every window (title bar, taskbar, dialogs). The light
     # variant has a dark outline, visible on both light and dark taskbars.

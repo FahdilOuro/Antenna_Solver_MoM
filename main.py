@@ -1,5 +1,5 @@
 """
-Entry point of Antenna Solver MoM.
+Entry point of HarmoLab.
 
 There is no graphical interface yet: the front end will live in interface/
 (see interface/README.md). The previous Qt/QML entry point imported a

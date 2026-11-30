@@ -1,6 +1,6 @@
 # interface/ — front end
 
-This folder holds the **front end** (user interface) of Antenna Solver MoM.
+This folder holds the **front end** (user interface) of HarmoLab.
 
 Milestone 1 is done: a main window (`gui/`) that imports a Gmsh `.msh` file (`core/`) and shows it
 in a 3-D view, with a light/dark theme. Milestone 2 adds projects (format below).

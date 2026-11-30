@@ -1,12 +1,12 @@
 # SOME DESCRIPTIVE TITLE.
-# Copyright (C) 2025-2026, FahdilOuro (MIT License)
-# This file is distributed under the same license as the Antenna Solver MoM package.
+# Copyright (C) 2025-2026, Fahdilou Ouro-Yendou (MIT License)
+# This file is distributed under the same license as the HarmoLab package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
 #
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: Antenna Solver MoM 1.1.0\n"
+"Project-Id-Version: HarmoLab 0.0.1\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-27 12:53+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
@@ -19,8 +19,8 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
 
-msgid "Antenna Solver MoM"
-msgstr "Antenna Solver MoM"
+msgid "HarmoLab"
+msgstr "HarmoLab"
 
 #, python-brace-format
 msgid "The solver began as a translation of the MATLAB code of S. N. Makarov's *Antenna and EM Modeling with MATLAB* {footcite:p}`makarov2002` and has since been extended: higher-order and singular quadrature for the impedance matrix, GPU assembly, multi-port gap sources, lossy conductors, characteristic mode analysis and a reduced multiport model for optimisation."

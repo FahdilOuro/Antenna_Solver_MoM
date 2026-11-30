@@ -13,7 +13,7 @@ sphinx-copybutton==0.5.2       # "copy" button on code blocks
 sphinxcontrib-bibtex==2.7.0    # citations from source/references.bib
 
 # --- Imported by autodoc to read the solver's docstrings --------------------
-# Same versions as the antenna_solver environment the solver is developed in.
+# Same versions as the harmolab environment the solver is developed in.
 # gmsh and cupy are NOT installed: conf.py mocks them (autodoc_mock_imports).
 numpy==2.1.3
 scipy==1.14.1

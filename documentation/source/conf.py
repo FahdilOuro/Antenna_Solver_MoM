@@ -1,5 +1,5 @@
 """
-Sphinx configuration for the Antenna Solver MoM documentation.
+Sphinx configuration for the HarmoLab documentation.
 
 Build (from the repository root, see documentation/README.md):
 
@@ -18,9 +18,9 @@ sys.path.insert(0, str(REPO_ROOT))
 os.environ.setdefault("MPLBACKEND", "Agg")   # importing plotting modules must not open windows
 
 # -- Project ---------------------------------------------------------------
-project = "Antenna Solver MoM"
-author = "FahdilOuro"
-copyright = "2025-2026, FahdilOuro (MIT License)"
+project = "HarmoLab"
+author = "Fahdilou Ouro-Yendou"
+copyright = "2025-2026, Fahdilou Ouro-Yendou (MIT License)"
 release = "0.0.1"            # same as pyproject.toml
 version = release
 
@@ -211,7 +211,7 @@ def _localise(app, config):
         config.numfig_format = {"figure": "Figure %s", "table": "Tableau %s",
                                 "code-block": "Code %s"}
         config.math_eqref_format = "éq. ({number})"
-        config.html_theme_options["logo"]["alt_text"] = "Antenna Solver MoM - accueil"
+        config.html_theme_options["logo"]["alt_text"] = "HarmoLab - accueil"
 
 
 def setup(app):
@@ -225,7 +225,7 @@ def setup(app):
 
 # -- HTML output -----------------------------------------------------------
 html_theme = "pydata_sphinx_theme"
-html_title = "Antenna Solver MoM"
+html_title = "HarmoLab"
 html_static_path = ["_static"]
 html_css_files = ["css/custom.css"]
 # Drag handles to resize the left and right columns (width remembered per browser),
@@ -234,16 +234,16 @@ html_js_files = ["js/resizable-sidebars.js", "js/theme-toggle.js", "js/language-
                  # moves interactive Plotly views into their figures (see the file header)
                  "js/live-figures.js"]
 # The logos live outside _static/: Sphinx and the theme copy them there themselves.
-html_favicon = "_logos/antenna_solver_logo_light.svg"
+html_favicon = "_logos/harmolab_logo_light.svg"
 html_last_updated_fmt = "%Y-%m-%d"
 html_show_sourcelink = False
 
 html_theme_options = {
     "logo": {
-        "text": "Antenna Solver MoM",
-        "image_light": "_logos/antenna_solver_logo_light.svg",
-        "image_dark": "_logos/antenna_solver_logo_dark.svg",
-        "alt_text": "Antenna Solver MoM - home",
+        "text": "HarmoLab",
+        "image_light": "_logos/harmolab_logo_light.svg",
+        "image_dark": "_logos/harmolab_logo_dark.svg",
+        "alt_text": "HarmoLab - home",
     },
     "icon_links": [
         {"name": "GitHub", "url": GITHUB_URL, "icon": "fa-brands fa-github", "type": "fontawesome"},

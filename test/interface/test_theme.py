@@ -102,7 +102,7 @@ def test_theme_switch_keeps_bundled_font(app):
         apply_theme(app, name)
         tree.ensurePolished()
         assert QFontInfo(tree.font()).family() == "Iosevka Aile"
-    assert app.property("antenna_solver_style_set")
+    assert app.property("harmolab_style_set")
 
 
 def test_logo_files_load(app):

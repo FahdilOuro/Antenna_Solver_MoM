@@ -1,4 +1,4 @@
-"""Visual identity of Antenna Solver MoM: colours and logo.
+"""Visual identity of HarmoLab: colours and logo.
 
 Single source of the brand colours for the interface. They come from the logo
 (resources/logo/*.svg) and from the documentation site, which uses the same
@@ -14,8 +14,8 @@ theme.py is one of these values or a tint of them.
 from pathlib import Path
 
 LOGO_DIR = Path(__file__).resolve().parent / "resources" / "logo"
-LOGO_LIGHT = LOGO_DIR / "antenna_solver_logo_light.svg"  # for light backgrounds
-LOGO_DARK = LOGO_DIR / "antenna_solver_logo_dark.svg"    # for dark backgrounds
+LOGO_LIGHT = LOGO_DIR / "harmolab_logo_light.svg"  # for light backgrounds
+LOGO_DARK = LOGO_DIR / "harmolab_logo_dark.svg"    # for dark backgrounds
 
 # --- Logo, light variant ------------------------------------------------------
 TPLUS = "#2563A6"        # blue, triangle T+

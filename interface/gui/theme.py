@@ -213,9 +213,9 @@ def apply_theme(app: QApplication, name: str) -> dict:
     # on Windows), which replaced the bundled font (fonts.py). A dynamic
     # property records it, because app.style().name() is empty once a style
     # sheet wraps the style.
-    if not app.property("antenna_solver_style_set"):
+    if not app.property("harmolab_style_set"):
         app.setStyle("Fusion")
-        app.setProperty("antenna_solver_style_set", True)
+        app.setProperty("harmolab_style_set", True)
     app.setPalette(build_palette(colors))
     app.setStyleSheet(style_sheet(colors))
 

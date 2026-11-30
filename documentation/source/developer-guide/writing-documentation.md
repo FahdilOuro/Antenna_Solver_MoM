@@ -145,7 +145,7 @@ The page loads plotly.js once, then includes the fragment right before the figur
 
 ### Refreshing a figure
 
-To refresh a figure after a change in the solver, re-run its notebook with the `antenna_solver`
+To refresh a figure after a change in the solver, re-run its notebook with the `harmolab`
 environment, from the `figure_notebooks/` folder:
 
 ```bash

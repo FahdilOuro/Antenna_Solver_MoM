@@ -2,7 +2,7 @@
 html_theme.sidebar_secondary.remove: true
 ---
 
-# Antenna Solver MoM
+# HarmoLab
 
 :::{only} not lang_fr
 ```{raw} html

@@ -27,7 +27,7 @@ from interface.gui.mesh_view import to_polydata
 from interface.gui.theme import THEMES, apply_theme, view3d_colours
 
 
-APP_TITLE = "Antenna Solver MoM"
+APP_TITLE = "HarmoLab"
 
 # Console message levels: the prefix keeps the level readable without colour.
 _LOG_PREFIX = {"info": "", "warning": "Warning: ", "error": "Error: "}

@@ -1,5 +1,5 @@
 /*
- * Resizable sidebars for the Antenna Solver MoM documentation.
+ * Resizable sidebars for the HarmoLab documentation.
  *
  * A thin handle is inserted between each sidebar and the page content:
  *   - drag it (mouse, pen or touch) to resize the column;
