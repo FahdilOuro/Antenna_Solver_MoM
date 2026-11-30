@@ -17,7 +17,7 @@ authors:
 version: "0.0.1"
 # doi: TODO (to add once a DOI is minted, for example by a Zenodo release)
 license: MIT
-repository-code: "https://github.com/FahdilOuro/Antenna_Solver_MoM"
+repository-code: "https://github.com/FahdilOuro/harmolab"
 keywords:
   - method of moments
   - characteristic mode analysis

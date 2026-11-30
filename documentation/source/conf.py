@@ -25,7 +25,7 @@ release = "0.0.1"            # same as pyproject.toml
 version = release
 
 GITHUB_USER = "FahdilOuro"
-GITHUB_REPO = "Antenna_Solver_MoM"
+GITHUB_REPO = "harmolab"
 GITHUB_URL = f"https://github.com/{GITHUB_USER}/{GITHUB_REPO}"
 
 # -- Extensions ------------------------------------------------------------

@@ -4,7 +4,7 @@ Source of the documentation site (Sphinx + Markdown/MyST + PyData theme). The si
 solver works (theory) and how to use and extend it (user and developer guides), and includes an API
 reference generated from the solver's docstrings.
 
-Once published: <https://fahdilouro.github.io/Antenna_Solver_MoM/>
+Once published: <https://fahdilouro.github.io/harmolab/>
 
 ## Build it locally
 

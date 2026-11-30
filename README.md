@@ -58,8 +58,8 @@ enhanced-gap ports the radiated power is not yet checked against the input power
 HarmoLab needs Python 3.12 or later. It is not on PyPI yet: install it from a clone.
 
 ```bash
-git clone https://github.com/FahdilOuro/Antenna_Solver_MoM.git
-cd Antenna_Solver_MoM
+git clone https://github.com/FahdilOuro/harmolab.git
+cd harmolab
 conda create --name harmolab python=3.12     # or any Python >= 3.12 environment
 conda activate harmolab
 python -m pip install -e .
@@ -142,8 +142,8 @@ Figures from the example notebooks.
 surface current and RHCP gain pattern.
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/FahdilOuro/Antenna_Solver_MoM/main/harmolab/antenna_simulation/plot_figures/nice_cube_surface_current.png" width="48%">
-<img src="https://raw.githubusercontent.com/FahdilOuro/Antenna_Solver_MoM/main/harmolab/antenna_simulation/plot_figures/nice_cube_rhcp_gain_3d.png" width="48%">
+<img src="https://raw.githubusercontent.com/FahdilOuro/harmolab/main/harmolab/antenna_simulation/plot_figures/nice_cube_surface_current.png" width="48%">
+<img src="https://raw.githubusercontent.com/FahdilOuro/harmolab/main/harmolab/antenna_simulation/plot_figures/nice_cube_rhcp_gain_3d.png" width="48%">
 </p>
 
 Characteristic modes of a 480 × 240 mm rectangular loop
@@ -151,8 +151,8 @@ Characteristic modes of a 480 × 240 mm rectangular loop
 current and far field of mode 1.
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/FahdilOuro/Antenna_Solver_MoM/main/harmolab/antenna_simulation/plot_figures/cma_loop_mode1_current.png" width="48%">
-<img src="https://raw.githubusercontent.com/FahdilOuro/Antenna_Solver_MoM/main/harmolab/antenna_simulation/plot_figures/cma_loop_mode1_farfield.png" width="48%">
+<img src="https://raw.githubusercontent.com/FahdilOuro/harmolab/main/harmolab/antenna_simulation/plot_figures/cma_loop_mode1_current.png" width="48%">
+<img src="https://raw.githubusercontent.com/FahdilOuro/harmolab/main/harmolab/antenna_simulation/plot_figures/cma_loop_mode1_farfield.png" width="48%">
 </p>
 
 Some notebooks contain interactive Plotly figures that GitHub does not display; open them with

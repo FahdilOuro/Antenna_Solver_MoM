@@ -50,7 +50,7 @@ gpu = ["cupy-cuda12x>=13.0"]
 test = ["pytest>=7.0"]
 
 [project.urls]
-Repository = "https://github.com/FahdilOuro/Antenna_Solver_MoM"
+Repository = "https://github.com/FahdilOuro/harmolab"
 
 [tool.setuptools.packages.find]
 # harmolab/ has no __init__.py (namespace package). The example notebooks and

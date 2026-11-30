@@ -11,8 +11,8 @@ The solver is a Python package, `harmolab`, installed from a clone of the reposi
 With [Conda](https://docs.conda.io/) (as the developers do):
 
 ```bash
-git clone https://github.com/FahdilOuro/Antenna_Solver_MoM.git
-cd Antenna_Solver_MoM
+git clone https://github.com/FahdilOuro/harmolab.git
+cd harmolab
 
 conda create --name harmolab python=3.12
 conda activate harmolab

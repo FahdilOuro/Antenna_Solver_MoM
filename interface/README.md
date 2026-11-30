@@ -12,7 +12,7 @@ its physics.
 Repository layout:
 
 ```
-Antenna_Solver_MoM/
+harmolab/
 ├── harmolab/      ← MoM solver (Python package, imported as `harmolab.*`)
 ├── interface/   ← front end (this folder)
 ├── test/        ← test suite
