@@ -2,6 +2,7 @@ import os
 from matplotlib import pyplot as plt
 import numpy as np
 import plotly.graph_objects as go
+from harmolab.utils.console import console_print
 
 def plot_smith_chart(impedances, frequencies, fC=None, save_image=False, Z0=50):
     """
@@ -156,8 +157,8 @@ def calculate_Q(frequencies, s11_db, f_resonance):
     Q = f_resonance / bandwidth
 
     print(f"\nCalculation of Q:")
-    print(f"→ Bandwidth (-3 dB) : {(bandwidth / 1e6):.2f} MHz")
-    print(f"→ Quality factor Q  : {Q:.2f}")
+    console_print(f"→ Bandwidth (-3 dB) : {(bandwidth / 1e6):.2f} MHz")
+    console_print(f"→ Quality factor Q  : {Q:.2f}")
 
     return Q
 
@@ -178,7 +179,7 @@ def calculate_bandwidth(frequencies, s11_db, threshold=-10):
         
         # Display results
         print("\n" + "=" * 50)
-        print(f"🔹 Bandwidth: {bw:.2f} MHz")
+        console_print(f"🔹 Bandwidth: {bw:.2f} MHz")
         print(f"   - f_min = {f_min/1e9:.3f} GHz")
         print(f"   - f_max = {f_max/1e9:.3f} GHz")
         print(f"   - Threshold = {threshold} dB")
@@ -187,7 +188,7 @@ def calculate_bandwidth(frequencies, s11_db, threshold=-10):
         return bw, f_min, f_max
     else:
         print("\n" + "=" * 50)
-        print(f"⚠️  No frequencies found where S11 < {threshold} dB.")
+        console_print(f"⚠️  No frequencies found where S11 < {threshold} dB.")
         print("=" * 50 + "\n")
         return 0, None, None
 

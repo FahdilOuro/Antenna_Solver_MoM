@@ -8,6 +8,7 @@ import numpy as np
 from harmolab.rwg.rwg2 import DataManager_rwg2
 from harmolab.rwg.rwg4 import DataManager_rwg4
 from harmolab.utils.fields.dipole_parameters import *
+from harmolab.utils.console import console_print
 
 
 def compute_rcs(e_scattered, distance, polarization):
@@ -194,7 +195,7 @@ def analyze_point_fields_polarization(path, observation_point, mode='radiation')
     
     print(f"\n[Location]")
     print(f"  Cartesian (X, Y, Z) : ({x:.3f}, {y:.3f}, {z:.3f}) m")
-    print(f"  Spherical (r, θ, φ) : ({r:.3f} m, {theta_deg:.2f}°, {phi_deg:.2f}°)")
+    console_print(f"  Spherical (r, θ, φ) : ({r:.3f} m, {theta_deg:.2f}°, {phi_deg:.2f}°)")
 
     print(f"\n[Cartesian E-Field (V/m)]")
     for i, label in enumerate(['Ex', 'Ey', 'Ez']):

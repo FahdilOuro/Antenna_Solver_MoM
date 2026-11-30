@@ -16,6 +16,7 @@ from harmolab.rwg.rwg4 import DataManager_rwg4
 from harmolab.utils.fields.dipole_parameters import *
 from harmolab.utils.mesh.gmsh_function import create_hollow_sphere, extract_msh_to_mat
 from harmolab.efield.radiation_gif import create_rotating_gif
+from harmolab.utils.console import console_print
 
 def compute_aspect_ratios(points_data):
     """
@@ -325,7 +326,7 @@ def compute_antenna_efficiency_metrics(total_power, feed_powers, impedances):
     print(f"  P_rad (sphere integ.) = {total_power:.6e} W")
 
     if P_in <= 1e-20:
-        print("  Warning: P_in ≈ 0 — cannot compute efficiency (check mesh and gap geometry).")
+        console_print("  Warning: P_in ≈ 0 — cannot compute efficiency (check mesh and gap geometry).")
         return 0.0
 
     efficiency_rad = total_power / P_in
@@ -334,12 +335,12 @@ def compute_antenna_efficiency_metrics(total_power, feed_powers, impedances):
     impedances = np.atleast_1d(impedances)
     for idx, z_in in enumerate(impedances):
         if np.isfinite(z_in):
-            print(f"  Port {idx}: Z_in = {z_in:.4f} Ω  |  R_in = {np.real(z_in):.4f} Ω")
+            console_print(f"  Port {idx}: Z_in = {z_in:.4f} Ω  |  R_in = {np.real(z_in):.4f} Ω")
 
     # For a PEC, η should be 1.0 ± numerical noise.
     # Values significantly > 1 indicate a problem upstream (wrong P_in or P_rad).
     if efficiency_rad > 1.01:
-        print(f"  WARNING: η = {efficiency_rad*100:.2f}% > 100% — energy conservation violated."
+        console_print(f"  WARNING: η = {efficiency_rad*100:.2f}% > 100% — energy conservation violated."
               f"  Check: (1) gap_width vs mesh size, (2) sphere radius vs λ.")
 
     efficiency_rad = min(efficiency_rad, 1.0)

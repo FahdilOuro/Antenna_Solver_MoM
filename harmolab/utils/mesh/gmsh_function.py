@@ -5,6 +5,7 @@ import numpy as np
 import scipy.io as sio
 
 from typing import Sequence
+from harmolab.utils.console import console_print
 
 
 def run():
@@ -85,24 +86,24 @@ def mesh_and_gap_parameters(frequency, resolution=20, gap_fraction=0.15, n_edges
         mesh_size       = mesh_size_max
         eff_res         = wavelength / mesh_size
         res_min_needed  = n_edges_min / gap_fraction
-        print(f"[mesh_and_gap] WARNING: resolution=λ/{resolution:.0f} too coarse "
+        console_print(f"[mesh_and_gap] WARNING: resolution=λ/{resolution:.0f} too coarse "
               f"(minimum needed: λ/{res_min_needed:.0f} for gap_fraction={gap_fraction}).")
-        print(f"  → Auto-adjusted to λ/{eff_res:.0f} (mesh_size = {mesh_size:.4f} m)")
+        console_print(f"  → Auto-adjusted to λ/{eff_res:.0f} (mesh_size = {mesh_size:.4f} m)")
     else:
         mesh_size = desired_mesh
 
     # Guardrail: mesh not finer than λ/100 (risk of Z-matrix ill-conditioning)
     if mesh_size < wavelength / 100:
-        print(f"[mesh_and_gap] WARNING: mesh_size = λ/{wavelength/mesh_size:.0f} < λ/100 "
+        console_print(f"[mesh_and_gap] WARNING: mesh_size = λ/{wavelength/mesh_size:.0f} < λ/100 "
               f"— Z-matrix may be ill-conditioned. Consider reducing resolution.")
 
     # Guardrail: gap not too large (non-local excitation distorts the current pattern)
     if gap_fraction > 0.20:
-        print(f"[mesh_and_gap] WARNING: gap_fraction={gap_fraction:.2f} → "
+        console_print(f"[mesh_and_gap] WARNING: gap_fraction={gap_fraction:.2f} → "
               f"gap = {gap_width:.3f} m = {gap_fraction:.2f}λ > 0.20λ — physically non-local.")
 
     n_edges = gap_width / mesh_size
-    print(f"λ = {wavelength:.4f} m  |  mesh_size = λ/{wavelength/mesh_size:.0f} = {mesh_size:.4f} m  "
+    console_print(f"λ = {wavelength:.4f} m  |  mesh_size = λ/{wavelength/mesh_size:.0f} = {mesh_size:.4f} m  "
           f"|  gap = {gap_fraction:.2f}λ = {gap_width:.4f} m  |  N_edges_in_gap ≈ {n_edges:.1f}")
 
     return mesh_size, gap_width, wavelength
@@ -144,7 +145,7 @@ def check_simulation_stability(Z_in, frequency, mesh_size, gap_width, c=3e8,
         R, X = np.real(z), np.imag(z)
 
         if not (np.isfinite(R) and np.isfinite(X)):
-            print(f"  {tag}: Z_in = {z} — INFINITE/NaN → simulation failed"); ok = False
+            console_print(f"  {tag}: Z_in = {z} — INFINITE/NaN → simulation failed"); ok = False
             continue
 
         status = "✓ OK"
@@ -154,7 +155,7 @@ def check_simulation_stability(Z_in, frequency, mesh_size, gap_width, c=3e8,
             status = f"✗ R_in > {R_max} Ω — likely divergence (gap too large or wrong excitation)"; ok = False
 
         sign = "+" if X >= 0 else ""
-        print(f"  {tag}: Z_in = {R:.2f}{sign}{X:.2f}j Ω  — {status}")
+        console_print(f"  {tag}: Z_in = {R:.2f}{sign}{X:.2f}j Ω  — {status}")
 
     # --- Gap geometry check ---
     ratio = gap_width / mesh_size
@@ -163,18 +164,18 @@ def check_simulation_stability(Z_in, frequency, mesh_size, gap_width, c=3e8,
     elif ratio < 3.0:
         print(f"  Gap check: gap/mesh = {ratio:.2f} — borderline (< 3). Results may be unstable.")
     else:
-        print(f"  Gap check: gap/mesh = {ratio:.1f} ≥ 3 — ✓ OK")
+        console_print(f"  Gap check: gap/mesh = {ratio:.1f} ≥ 3 — ✓ OK")
 
     # --- Mesh resolution check ---
     lam_over_mesh = wavelength / mesh_size
     if mesh_size > wavelength / 10:
-        print(f"  Mesh check: λ/{lam_over_mesh:.0f} > λ/10 — too coarse for accurate MoM."); ok = False
+        console_print(f"  Mesh check: λ/{lam_over_mesh:.0f} > λ/10 — too coarse for accurate MoM."); ok = False
     elif mesh_size < wavelength / 100:
-        print(f"  Mesh check: λ/{lam_over_mesh:.0f} < λ/100 — ill-conditioning risk.")
+        console_print(f"  Mesh check: λ/{lam_over_mesh:.0f} < λ/100 — ill-conditioning risk.")
     else:
-        print(f"  Mesh check: λ/{lam_over_mesh:.0f} — ✓ in recommended range [λ/10, λ/100]")
+        console_print(f"  Mesh check: λ/{lam_over_mesh:.0f} — ✓ in recommended range [λ/10, λ/100]")
 
-    print(f"  Overall: {'✓ PASS' if ok else '✗ FAIL — review warnings above'}")
+    console_print(f"  Overall: {'✓ PASS' if ok else '✗ FAIL — review warnings above'}")
     return ok
 
 
@@ -257,7 +258,7 @@ def write_scaled_geometry(save_folder: str, geometry_name: str, scale_factor: fl
 
     # Write STEP file
     gmsh.write(output_path)
-    print(f"[OK] Geometry exported (scaled by ×{scale_factor}) → {output_path}")
+    console_print(f"[OK] Geometry exported (scaled by ×{scale_factor}) → {output_path}")
 
 def rectangle_surface(x_rect: Sequence[float], y_rect: Sequence[float], z_pos: float = 0.0) -> int:
     """
