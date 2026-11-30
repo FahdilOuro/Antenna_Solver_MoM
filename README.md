@@ -1,5 +1,8 @@
 # HarmoLab
 
+[![PyPI](https://img.shields.io/pypi/v/harmolab)](https://pypi.org/project/harmolab/)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24685950.svg)](https://doi.org/10.5281/zenodo.24685950)
+
 **HarmoLab — a Python MoM/CMA electromagnetic solver.**
 
 HarmoLab computes the currents, input impedance and radiated fields of antennas and scatterers made
@@ -55,14 +58,10 @@ enhanced-gap ports the radiated power is not yet checked against the input power
 
 ## Installation
 
-HarmoLab needs Python 3.12 or later. It is not on PyPI yet: install it from a clone.
+HarmoLab needs Python 3.12 or later. Install it from [PyPI](https://pypi.org/project/harmolab/):
 
 ```bash
-git clone https://github.com/FahdilOuro/harmolab.git
-cd harmolab
-conda create --name harmolab python=3.12     # or any Python >= 3.12 environment
-conda activate harmolab
-python -m pip install -e .
+python -m pip install harmolab
 ```
 
 The required dependencies (NumPy, SciPy, Matplotlib, Plotly, Gmsh, Pillow) are installed with it.
@@ -76,6 +75,17 @@ Optional extras:
 | `test` | pytest | the test suite |
 
 ```bash
+python -m pip install "harmolab[export,optim]"
+```
+
+To work on the code, or to run the example notebooks, the test suite or the graphical interface,
+install it from a clone instead, in editable mode:
+
+```bash
+git clone https://github.com/FahdilOuro/harmolab.git
+cd harmolab
+conda create --name harmolab python=3.12     # or any Python >= 3.12 environment
+conda activate harmolab
 python -m pip install -e ".[export,optim,test]"
 ```
 
@@ -169,8 +179,21 @@ Some notebooks contain interactive Plotly figures that GitHub does not display; 
 
 ## Citing HarmoLab
 
-If you use HarmoLab in your work, please cite it with the metadata in [`CITATION.cff`](CITATION.cff)
-(GitHub shows it under "Cite this repository").
+If you use HarmoLab in your work, please cite it. Every release is archived on Zenodo; the DOI
+[10.5281/zenodo.24685950](https://doi.org/10.5281/zenodo.24685950) always resolves to the latest
+version, and each version also has its own DOI, listed on that page. The full metadata is in
+[`CITATION.cff`](CITATION.cff) (GitHub shows it under "Cite this repository").
+
+```bibtex
+@software{harmolab,
+  author    = {Ouro-Yendou, Fahdilou},
+  title     = {{HarmoLab}: a Python MoM/CMA electromagnetic solver},
+  publisher = {Zenodo},
+  year      = {2026},
+  doi       = {10.5281/zenodo.24685950},
+  url       = {https://doi.org/10.5281/zenodo.24685950}
+}
+```
 
 ## Origins and acknowledgments
 

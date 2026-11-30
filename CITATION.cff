@@ -13,9 +13,11 @@ authors:
     given-names: "Fahdilou"
     email: "fahdilou.ouro-yendou@univ-cotedazur.fr"
     affiliation: "Université Côte d'Azur, LEAT"
-    # orcid: "https://orcid.org/TODO"
+    orcid: "https://orcid.org/0009-0002-5934-0707"
 version: "0.0.1"
-# doi: TODO (to add once a DOI is minted, for example by a Zenodo release)
+date-released: "2026-11-30"
+# Zenodo concept DOI: always resolves to the latest version (each release also has its own DOI).
+doi: "10.5281/zenodo.24685950"
 license: MIT
 repository-code: "https://github.com/FahdilOuro/harmolab"
 keywords:
