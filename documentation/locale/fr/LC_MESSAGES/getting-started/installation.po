@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HarmoLab 0.0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 12:49+0100\n"
+"POT-Creation-Date: 2026-11-30 15:14+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: fr\n"
@@ -23,30 +23,106 @@ msgid "Installation"
 msgstr "Installation"
 
 #, python-brace-format
-msgid "{bdg-info}`Draft` Checked on 2026-11-11 by a fresh install in a new virtual environment (Python 3.12, Windows 11, no GPU), at solver commit `4282bf8`. Awaiting review."
-msgstr "{bdg-info}`Brouillon` Vérifié le 2026-11-11 par une installation neuve dans un nouvel environnement virtuel (Python 3.12, Windows 11, sans GPU), au commit du solveur `4282bf8`. En attente de relecture."
+msgid "{bdg-info}`Draft` Checked on 2026-11-30 on Windows 11 (Python 3.12.9, no GPU), each time in a new virtual environment: `pip install harmolab` (version 0.0.1, from PyPI), then the code of the {doc}`first-simulation` run from an empty folder; and `pip install -e \".[export,optim,test]\"` in a fresh clone (commit `a1fdf70`), then the test suite. Awaiting review."
+msgstr "{bdg-info}`Brouillon` Vérifié le 2026-11-30 sous Windows 11 (Python 3.12.9, sans GPU), chaque fois dans un nouvel environnement virtuel : `pip install harmolab` (version 0.0.1, depuis PyPI), puis le code de la {doc}`first-simulation` exécuté depuis un dossier vide ; et `pip install -e \".[export,optim,test]\"` dans un clone neuf (commit `a1fdf70`), puis la suite de tests. En attente de relecture."
 
-msgid "The solver is a Python package, `harmolab`, installed from a clone of the repository. It needs Python 3.12; a new virtual environment with its dependencies takes about 750 MB on disk. A GPU is optional."
-msgstr "Le solveur est un paquet Python, `harmolab`, installé à partir d'un clone du dépôt. Il demande Python 3.12 ; un nouvel environnement virtuel avec ses dépendances occupe environ 750 Mo sur le disque. Un GPU est facultatif."
+msgid "HarmoLab is a Python package, `harmolab`, published on [PyPI](https://pypi.org/project/harmolab/). It needs Python 3.12 or later. A GPU is optional. There are two ways to install it:"
+msgstr "HarmoLab est un paquet Python, `harmolab`, publié sur [PyPI](https://pypi.org/project/harmolab/). Il demande Python 3.12 ou plus récent. Un GPU est facultatif. Il y a deux façons de l'installer :"
 
-msgid "Install"
-msgstr "Installer"
+msgid "**from PyPI**, to use the solver in your own scripts and notebooks;"
+msgstr "**depuis PyPI**, pour utiliser le solveur dans vos propres scripts et notebooks ;"
 
-msgid "With [Conda](https://docs.conda.io/) (as the developers do):"
-msgstr "Avec [Conda](https://docs.conda.io/) (comme le font les développeurs) :"
+msgid "**from a clone** of the repository, to work on the code, or to run the example notebooks, the test suite or the graphical interface, which are not part of the package."
+msgstr "**depuis un clone** du dépôt, pour travailler sur le code, ou pour exécuter les notebooks d'exemple, la suite de tests ou l'interface graphique, qui ne font pas partie du paquet."
 
-msgid "Or with a plain virtual environment, from any Python 3.12:"
-msgstr "Ou avec un simple environnement virtuel, à partir de n'importe quel Python 3.12 :"
+msgid "Install from PyPI"
+msgstr "Installer depuis PyPI"
 
-msgid "The last line installs the `harmolab` package itself in *editable* mode: `import harmolab` then works from any folder (the example notebooks, which live in subfolders, need it), and changes to the code in the repository take effect without reinstalling. On the checking machine the two `pip` commands took about two minutes."
-msgstr "La dernière ligne installe le paquet `harmolab` lui-même en mode *éditable* : `import harmolab` fonctionne alors depuis n'importe quel dossier (les notebooks d'exemple, rangés dans des sous-dossiers, en ont besoin), et les modifications du code du dépôt sont prises en compte sans réinstallation. Sur la machine de vérification, les deux commandes `pip` ont pris environ deux minutes."
+msgid "In a new virtual environment:"
+msgstr "Dans un nouvel environnement virtuel :"
+
+msgid "Or with [Conda](https://docs.conda.io/):"
+msgstr "Ou avec [Conda](https://docs.conda.io/) :"
+
+msgid "`import harmolab` then works from any folder. On the checking machine the install took less than two minutes, with nothing in pip's cache, and the virtual environment takes about 470 MB on disk."
+msgstr "`import harmolab` fonctionne alors depuis n'importe quel dossier. Sur la machine de vérification, l'installation a pris moins de deux minutes, sans rien dans le cache de pip, et l'environnement virtuel occupe environ 470 Mo sur le disque."
 
 #, python-brace-format
-msgid "`requirements.txt` includes Jupyter (`notebook`), to run the example notebooks of `harmolab/antenna_simulation/` and the {doc}`first-simulation`: start it with `jupyter notebook` from the folder you want to work in."
-msgstr "`requirements.txt` comprend Jupyter (`notebook`), pour exécuter les notebooks d'exemple de `harmolab/antenna_simulation/` et la {doc}`first-simulation` : lancez-le avec `jupyter notebook` depuis le dossier dans lequel vous voulez travailler."
+msgid "Jupyter is not installed with the solver: to run the {doc}`first-simulation` in a notebook, add it with `python -m pip install notebook`."
+msgstr "Jupyter n'est pas installé avec le solveur : pour exécuter la {doc}`first-simulation` dans un notebook, ajoutez-le avec `python -m pip install notebook`."
+
+msgid "Optional extras are installed with the package, in any combination, for example `python -m pip install \"harmolab[export,optim]\"`:"
+msgstr "Des options (*extras*) s'installent avec le paquet, dans n'importe quelle combinaison, par exemple `python -m pip install \"harmolab[export,optim]\"` :"
+
+msgid "Extra"
+msgstr "Option"
+
+msgid "Installs"
+msgstr "Installe"
+
+msgid "Needed for"
+msgstr "Nécessaire pour"
+
+msgid "`export`"
+msgstr "`export`"
+
+msgid "`kaleido`"
+msgstr "`kaleido`"
+
+msgid "saving the Plotly figures as images (`save_image=True`, rotating GIFs)"
+msgstr "enregistrer les figures Plotly en images (`save_image=True`, GIF en rotation)"
+
+msgid "`optim`"
+msgstr "`optim`"
+
+msgid "`scikit-learn`, `threadpoolctl`"
+msgstr "`scikit-learn`, `threadpoolctl`"
+
+msgid "the Bayesian outer loop of the optimiser (`harmolab/optim/outer.py`) and its BLAS thread control"
+msgstr "la boucle externe bayésienne de l'optimiseur (`harmolab/optim/outer.py`) et le contrôle des threads BLAS"
+
+msgid "`gpu`"
+msgstr "`gpu`"
+
+msgid "`cupy-cuda12x`"
+msgstr "`cupy-cuda12x`"
+
+#, python-brace-format
+msgid "the GPU assembly of the impedance matrix, with a CUDA 12.x driver (see {doc}`../user-guide/gpu`)"
+msgstr "l'assemblage de la matrice d'impédance sur GPU, avec un pilote CUDA 12.x (voir {doc}`../user-guide/gpu`)"
+
+msgid "`test`"
+msgstr "`test`"
+
+msgid "`pytest`"
+msgstr "`pytest`"
+
+msgid "the test suite, which is only in a clone"
+msgstr "la suite de tests, qui n'est que dans un clone"
+
+msgid "Install from a clone"
+msgstr "Installer depuis un clone"
+
+msgid "The last line installs the `harmolab` package in *editable* mode, with three of its extras: `import harmolab` works from any folder (the example notebooks, which live in subfolders, need it), and changes to the code in the repository take effect without reinstalling. On the checking machine it took about a minute and a half."
+msgstr "La dernière ligne installe le paquet `harmolab` en mode *éditable*, avec trois de ses options : `import harmolab` fonctionne depuis n'importe quel dossier (les notebooks d'exemple, rangés dans des sous-dossiers, en ont besoin), et les modifications du code du dépôt sont prises en compte sans réinstallation. Sur la machine de vérification, elle a pris environ une minute et demie."
+
+msgid "Then, as needed:"
+msgstr "Puis, selon les besoins :"
+
+msgid "Jupyter, for the example notebooks of `harmolab/antenna_simulation/`: `python -m pip install notebook`, then `jupyter notebook` from the folder you want to work in;"
+msgstr "Jupyter, pour les notebooks d'exemple de `harmolab/antenna_simulation/` : `python -m pip install notebook`, puis `jupyter notebook` depuis le dossier dans lequel vous voulez travailler ;"
+
+msgid "the graphical interface (`python -m interface.gui`): `python -m pip install PySide6 pyvista pyvistaqt`, see [`interface/README.md`](https://github.com/FahdilOuro/harmolab/blob/main/interface/README.md)."
+msgstr "l'interface graphique (`python -m interface.gui`) : `python -m pip install PySide6 pyvista pyvistaqt`, voir [`interface/README.md`](https://github.com/FahdilOuro/harmolab/blob/main/interface/README.md)."
+
+msgid "`requirements.txt` lists all of these packages at once, for `python -m pip install -r requirements.txt` followed by `python -m pip install -e .`. It also lists `numba` and `scikit-rf`, kept for planned work: no code of the solver imports them at the moment."
+msgstr "`requirements.txt` regroupe tous ces paquets, pour `python -m pip install -r requirements.txt` suivi de `python -m pip install -e .`. Il contient aussi `numba` et `scikit-rf`, gardés pour des travaux prévus : aucun code du solveur ne les importe pour l'instant."
 
 msgid "What is installed"
 msgstr "Ce qui est installé"
+
+msgid "`pip install harmolab` installs:"
+msgstr "`pip install harmolab` installe :"
 
 msgid "Package"
 msgstr "Paquet"
@@ -58,7 +134,7 @@ msgid "`numpy`, `scipy`"
 msgstr "`numpy`, `scipy`"
 
 msgid "everything numerical: assembly, linear algebra, quadrature, optimisation"
-msgstr "tout le calcul numérique : assemblage, algèbre linéaire, quadrature, optimisation"
+msgstr "tout le calcul numérique : assemblage, algèbre linéaire, quadrature, optimisation"
 
 msgid "`gmsh`"
 msgstr "`gmsh`"
@@ -66,70 +142,60 @@ msgstr "`gmsh`"
 msgid "drawing geometries and meshing them (`harmolab/utils/mesh/gmsh_function.py`)"
 msgstr "dessiner les géométries et les mailler (`harmolab/utils/mesh/gmsh_function.py`)"
 
-msgid "`plotly`, `kaleido`"
-msgstr "`plotly`, `kaleido`"
+msgid "`plotly`"
+msgstr "`plotly`"
 
-msgid "interactive 3D views (surface currents, patterns); `kaleido` exports them as images (`save_image=True`, rotating GIFs). To do so, `kaleido` 1.x drives a Chromium-based browser installed on the machine (Chrome, Chromium, Edge, Brave or Vivaldi) and raises `ChromeNotFoundError` if it finds none"
-msgstr "les vues 3D interactives (courants de surface, diagrammes) ; `kaleido` les exporte en images (`save_image=True`, GIF en rotation). Pour cela, `kaleido` 1.x pilote un navigateur basé sur Chromium installé sur la machine (Chrome, Chromium, Edge, Brave ou Vivaldi) et lève `ChromeNotFoundError` s'il n'en trouve aucun"
+msgid "interactive 3D views: surface currents, patterns"
+msgstr "les vues 3D interactives : courants de surface, diagrammes"
 
 msgid "`matplotlib`"
 msgstr "`matplotlib`"
 
 msgid "2D plots: polar cuts, sweeps, Smith chart, CMA plots"
-msgstr "les tracés 2D : coupes polaires, balayages, abaque de Smith, tracés de CMA"
+msgstr "les tracés 2D : coupes polaires, balayages, abaque de Smith, tracés de CMA"
 
-msgid "`scikit-learn`"
-msgstr "`scikit-learn`"
+msgid "`pillow`"
+msgstr "`pillow`"
 
-msgid "the Bayesian outer loop of the optimisation module (`harmolab/optim/outer.py`)"
-msgstr "la boucle externe bayésienne du module d'optimisation (`harmolab/optim/outer.py`)"
+msgid "assembling the rotating GIFs of the patterns (`harmolab/efield/radiation_gif.py`)"
+msgstr "assembler les GIF en rotation des diagrammes (`harmolab/efield/radiation_gif.py`)"
 
-msgid "`notebook`"
-msgstr "`notebook`"
+msgid "About the optional packages:"
+msgstr "À propos des paquets facultatifs :"
 
-msgid "Jupyter, for the example notebooks"
-msgstr "Jupyter, pour les notebooks d'exemple"
+msgid "**kaleido** (`export`) exports the Plotly figures as images. To do so, `kaleido` 1.x drives a Chromium-based browser installed on the machine (Chrome, Chromium, Edge, Brave or Vivaldi) and raises `ChromeNotFoundError` if it finds none."
+msgstr "**kaleido** (`export`) exporte les figures Plotly en images. Pour cela, `kaleido` 1.x pilote un navigateur basé sur Chromium installé sur la machine (Chrome, Chromium, Edge, Brave ou Vivaldi) et lève `ChromeNotFoundError` s'il n'en trouve aucun."
 
-msgid "`pytest`"
-msgstr "`pytest`"
+msgid "**CuPy** (`gpu`) must match the CUDA version of your driver, shown by `nvidia-smi`: the `gpu` extra installs `cupy-cuda12x`, for CUDA 12.x; for another version, install the matching CuPy wheel instead. Without CuPy, or without a usable NVIDIA GPU, everything runs on the CPU."
+msgstr "**CuPy** (`gpu`) doit correspondre à la version CUDA de votre pilote, affichée par `nvidia-smi` : l'option `gpu` installe `cupy-cuda12x`, pour CUDA 12.x ; pour une autre version, installez plutôt la roue (*wheel*) CuPy correspondante. Sans CuPy, ou sans GPU NVIDIA utilisable, tout s'exécute sur le CPU."
 
-msgid "the test suite"
-msgstr "la suite de tests"
-
-msgid "`numba`, `scikit-rf`"
-msgstr "`numba`, `scikit-rf`"
-
-msgid "listed for planned work; no code of the solver imports them at the moment"
-msgstr "listés pour des travaux prévus ; aucun code du solveur ne les importe pour l'instant"
-
-msgid "Optional, not in `requirements.txt`:"
-msgstr "Facultatifs, absents de `requirements.txt` :"
-
-#, python-brace-format
-msgid "**CuPy**, for the GPU assembly of the impedance matrix (see {doc}`../user-guide/gpu`). Install the wheel that matches the CUDA version of your driver (shown by `nvidia-smi`), for example `pip install cupy-cuda12x`. Without it, or without a usable NVIDIA GPU, everything runs on the CPU."
-msgstr "**CuPy**, pour l'assemblage de la matrice d'impédance sur GPU (voir {doc}`../user-guide/gpu`). Installez la roue (*wheel*) qui correspond à la version CUDA de votre pilote (affichée par `nvidia-smi`), par exemple `pip install cupy-cuda12x`. Sans CuPy, ou sans GPU NVIDIA utilisable, tout s'exécute sur le CPU."
-
-msgid "**threadpoolctl**, used by the optimisation loops to run the BLAS on one thread (`harmolab/optim/threads.py`); without it they work and print a warning once."
-msgstr "**threadpoolctl**, utilisé par les boucles d'optimisation pour faire tourner les BLAS sur un seul thread (`harmolab/optim/threads.py`) ; sans lui, elles fonctionnent et affichent un avertissement une fois."
+msgid "**threadpoolctl** (`optim`) runs the BLAS on one thread in the optimisation loops (`harmolab/optim/threads.py`); without it they work and print a warning once."
+msgstr "**threadpoolctl** (`optim`) fait tourner les BLAS sur un seul thread dans les boucles d'optimisation (`harmolab/optim/threads.py`) ; sans lui, elles fonctionnent et affichent un avertissement une fois."
 
 msgid "Check the installation"
 msgstr "Vérifier l'installation"
 
-msgid "The first line prints the compute backend the solver found: `GPU (NVIDIA ..., CuPy ...)`, or `CPU (no usable CUDA GPU detected: ...)` followed by the reason. The second runs the test suite (a few minutes; meshes are built inside the tests, no data files needed). On the fresh install of 2026-11-11, without CuPy, 218 tests passed and 2 were skipped."
-msgstr "La première ligne affiche le moteur de calcul trouvé par le solveur : `GPU (NVIDIA ..., CuPy ...)`, ou `CPU (no usable CUDA GPU detected: ...)` suivi de la raison. La seconde lance la suite de tests (quelques minutes ; les maillages sont construits dans les tests, aucun fichier de données n'est nécessaire). Sur l'installation neuve du 2026-11-11, sans CuPy, 218 tests sont passés et 2 ont été ignorés."
+msgid "prints the compute backend the solver found: `GPU (NVIDIA ..., CuPy ...)`, or `CPU (no usable CUDA GPU detected: ...)` followed by the reason. On the checking machine, without CuPy: `CPU (no usable CUDA GPU detected: ModuleNotFoundError(\"No module named 'cupy'\"))`."
+msgstr "affiche le moteur de calcul trouvé par le solveur : `GPU (NVIDIA ..., CuPy ...)`, ou `CPU (no usable CUDA GPU detected: ...)` suivi de la raison. Sur la machine de vérification, sans CuPy : `CPU (no usable CUDA GPU detected: ModuleNotFoundError(\"No module named 'cupy'\"))`."
+
+msgid "From a clone, run the test suite as well:"
+msgstr "Depuis un clone, lancez aussi la suite de tests :"
+
+msgid "On the fresh clone of 2026-11-30 (without PySide6), 378 tests passed and 4 were skipped, in three and a half minutes. The 11 tests of `test/interface/test_project.py` stopped with an error: they read a mesh, `data/gmsh_files/phase7_plate_baseline.msh`, that is not in the repository. This is a fault of these tests, not of the installation."
+msgstr "Sur le clone neuf du 2026-11-30 (sans PySide6), 378 tests sont passés et 4 ont été ignorés, en trois minutes et demie. Les 11 tests de `test/interface/test_project.py` se sont arrêtés sur une erreur : ils lisent un maillage, `data/gmsh_files/phase7_plate_baseline.msh`, qui n'est pas dans le dépôt. C'est un défaut de ces tests, pas de l'installation."
 
 msgid "Platforms"
 msgstr "Plateformes"
 
-msgid "The solver is developed and tested on Windows 11. Nothing in it is specific to Windows, but no other platform has been tested by the maintainers."
-msgstr "Le solveur est développé et testé sous Windows 11. Rien n'y est propre à Windows, mais aucune autre plateforme n'a été testée par les mainteneurs."
+msgid "The solver is developed and tested on Windows 11. The package from PyPI also installs and imports on Ubuntu 24.04 under WSL 2 (checked on 2026-11-30: imports only, no simulation run). On recent Ubuntu and Debian, `pip` refuses to install into the system Python (`error: externally-managed-environment`, PEP 668): use a virtual environment as above, created with `python3 -m venv .venv` (install the `python3-venv` package first if that command is missing)."
+msgstr "Le solveur est développé et testé sous Windows 11. Le paquet de PyPI s'installe et s'importe aussi sous Ubuntu 24.04 dans WSL 2 (vérifié le 2026-11-30 : imports seulement, aucune simulation lancée). Sur les Ubuntu et Debian récentes, `pip` refuse d'installer dans le Python du système (`error: externally-managed-environment`, PEP 668) : utilisez un environnement virtuel comme ci-dessus, créé avec `python3 -m venv .venv` (installez d'abord le paquet `python3-venv` si cette commande manque)."
 
-msgid "**Long paths on Windows.** Windows limits file paths to 260 characters unless long-path support is enabled, and some files of JupyterLab (installed with `notebook`) are deep. With an environment created in a deeply nested folder, `pip install -r requirements.txt` then stops with `OSError: [Errno 2] No such file or directory` and a hint about long paths; this happened on the checking machine with a virtual environment in a temporary folder. Create the environment in a short path (the Conda default, or `.venv` in the clone), or enable long-path support as the hint explains."
-msgstr "**Chemins longs sous Windows.** Windows limite les chemins de fichiers à 260 caractères tant que la prise en charge des chemins longs n'est pas activée, et certains fichiers de JupyterLab (installé avec `notebook`) sont profonds. Avec un environnement créé dans un dossier très imbriqué, `pip install -r requirements.txt` s'arrête alors avec `OSError: [Errno 2] No such file or directory` et une indication sur les chemins longs ; c'est arrivé sur la machine de vérification avec un environnement virtuel dans un dossier temporaire. Créez l'environnement dans un chemin court (l'emplacement par défaut de Conda, ou `.venv` dans le clone), ou activez la prise en charge des chemins longs comme l'indique le message."
+msgid "**Long paths on Windows.** Windows limits file paths to 260 characters unless long-path support is enabled, and some files of JupyterLab (installed with `notebook`) are deep. With an environment created in a deeply nested folder, installing Jupyter then stops with `OSError: [Errno 2] No such file or directory` and a hint about long paths; this happened on 2026-11-11 on the checking machine with a virtual environment in a temporary folder. Create the environment in a short path (the Conda default, or `.venv` in your working folder), or enable long-path support as the hint explains."
+msgstr "**Chemins longs sous Windows.** Windows limite les chemins de fichiers à 260 caractères tant que la prise en charge des chemins longs n'est pas activée, et certains fichiers de JupyterLab (installé avec `notebook`) sont profonds. Avec un environnement créé dans un dossier très imbriqué, l'installation de Jupyter s'arrête alors avec `OSError: [Errno 2] No such file or directory` et une indication sur les chemins longs ; c'est arrivé le 2026-11-11 sur la machine de vérification avec un environnement virtuel dans un dossier temporaire. Créez l'environnement dans un chemin court (l'emplacement par défaut de Conda, ou `.venv` dans votre dossier de travail), ou activez la prise en charge des chemins longs comme l'indique le message."
 
 #, python-brace-format
-msgid "On a Windows console with a legacy code page, printing some results can fail with a `UnicodeEncodeError` on Greek letters (λ, Ω); running Python with `-X utf8`, or setting the environment variable `PYTHONUTF8=1`, avoids it (see {doc}`../user-guide/troubleshooting`)."
-msgstr "Dans une console Windows utilisant une ancienne page de codes, l'affichage de certains résultats peut échouer avec une `UnicodeEncodeError` sur les lettres grecques (λ, Ω) ; lancer Python avec `-X utf8`, ou définir la variable d'environnement `PYTHONUTF8=1`, l'évite (voir {doc}`../user-guide/troubleshooting`)."
+msgid "On Windows, when the output of Python is redirected to a file or a pipe, it is encoded in the legacy code page (cp1252), which has no λ, Ω or ✓. The solver's own messages then fall back to ASCII (λ → `lambda`, Ω → `Ohm`), but a `print()` of your own with such characters fails with a `UnicodeEncodeError`; running Python with `-X utf8`, or setting the environment variable `PYTHONUTF8=1`, avoids it (see {doc}`../user-guide/troubleshooting`)."
+msgstr "Sous Windows, quand la sortie de Python est redirigée vers un fichier ou un tube (*pipe*), elle est encodée dans l'ancienne page de codes (cp1252), qui n'a ni λ, ni Ω, ni ✓. Les messages du solveur passent alors en ASCII (λ → `lambda`, Ω → `Ohm`), mais un `print()` de votre propre code contenant ces caractères échoue avec une `UnicodeEncodeError` ; lancer Python avec `-X utf8`, ou définir la variable d'environnement `PYTHONUTF8=1`, l'évite (voir {doc}`../user-guide/troubleshooting`)."
 
 msgid "Next"
 msgstr "Ensuite"
@@ -145,4 +211,3 @@ msgstr "GPU"
 
 msgid "Installing CuPy and choosing `use_gpu`"
 msgstr "Installer CuPy et choisir `use_gpu`"
-
