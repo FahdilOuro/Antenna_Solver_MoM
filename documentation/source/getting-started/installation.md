@@ -1,7 +1,7 @@
 # Installation
 
 {.mom-status}
-{bdg-info}`Draft` Checked on 2026-11-30 on Windows 11 (Python 3.12.9, no GPU), each time in a new virtual environment: `pip install harmolab` (version 0.0.1, from PyPI), then the code of the {doc}`first-simulation` run from an empty folder; and `pip install -e ".[export,optim,test]"` in a fresh clone (commit `a1fdf70`), then the test suite. Awaiting review.
+{bdg-info}`Draft` Checked on 2026-11-30 on Windows 11 (Python 3.12.9, no GPU), each time in a new virtual environment: `pip install harmolab` (version 0.0.1, from PyPI), then the code of the {doc}`first-simulation` run from an empty folder; and `pip install -e ".[export,optim,test]"` in a fresh clone (commit `a1fdf70`), then the test suite, with `test/interface/test_project.py` of commit `c19a44f`. Awaiting review.
 
 HarmoLab is a Python package, `harmolab`, published on [PyPI](https://pypi.org/project/harmolab/). It
 needs Python 3.12 or later. A GPU is optional. There are two ways to install it:
@@ -136,10 +136,8 @@ From a clone, run the test suite as well:
 python -m pytest test/
 ```
 
-On the fresh clone of 2026-11-30 (without PySide6), 378 tests passed and 4 were skipped, in three and a
-half minutes. The 11 tests of `test/interface/test_project.py` stopped with an error: they read a mesh,
-`data/gmsh_files/phase7_plate_baseline.msh`, that is not in the repository. This is a fault of these
-tests, not of the installation.
+On the fresh clone of 2026-11-30 (without PySide6), 389 tests passed and 4 were skipped, in a few
+minutes.
 
 ## Platforms
 
