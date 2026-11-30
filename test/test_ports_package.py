@@ -1,10 +1,10 @@
 """
-solver.utils.ports is the only path to the port models, and port
+harmolab.utils.ports is the only path to the port models, and port
 specifications are the only way to feed the high-level solvers.
 
 Removed on purpose, and kept from coming back unnoticed by these tests:
-  * the modules solver.optim.ports and solver.utils.gap_source, and the
-    re-export of the port names by solver.optim (R1);
+  * the modules harmolab.optim.ports and harmolab.utils.gap_source, and the
+    re-export of the port names by harmolab.optim (R1);
   * multiple_gap_sources and rwg4.compute_port_results, and the feed
     arguments feed_point / voltage_amplitude / excitation_unit_vector /
     gap_width / voltage_phase of the solvers (R3).
@@ -15,14 +15,14 @@ import inspect
 
 import pytest
 
-import solver.optim as optim
-import solver.rwg.rwg4 as rwg4
-import solver.utils.ports as ports
-from solver.src.radiation_algorithm.radiation_algorithm import radiation_algorithm
-from solver.src.scattering_algorithm.scattering_algorithm import scattering_algorithm
-from solver.utils.frequency_sweep import frequency_sweep
-from solver.utils.refinement.h_refinement_loop import run_radiation_refinement, run_refinement_cycle
-from solver.utils.ports import core, delta_gap, enhanced_gap, specs
+import harmolab.optim as optim
+import harmolab.rwg.rwg4 as rwg4
+import harmolab.utils.ports as ports
+from harmolab.src.radiation_algorithm.radiation_algorithm import radiation_algorithm
+from harmolab.src.scattering_algorithm.scattering_algorithm import scattering_algorithm
+from harmolab.utils.frequency_sweep import frequency_sweep
+from harmolab.utils.refinement.h_refinement_loop import run_radiation_refinement, run_refinement_cycle
+from harmolab.utils.ports import core, delta_gap, enhanced_gap, specs
 
 PUBLIC = [
     "EnhancedGap", "DeltaGapCut", "DeltaGapEdge", "PortSpec",
@@ -47,7 +47,7 @@ def test_package_exports():
     assert ports.EnhancedGap is specs.EnhancedGap
 
 
-@pytest.mark.parametrize("old_module", ["solver.optim.ports", "solver.utils.gap_source"])
+@pytest.mark.parametrize("old_module", ["harmolab.optim.ports", "harmolab.utils.gap_source"])
 def test_former_modules_are_gone(old_module):
     with pytest.raises(ModuleNotFoundError):
         importlib.import_module(old_module)
@@ -55,14 +55,14 @@ def test_former_modules_are_gone(old_module):
 
 def test_optim_does_not_reexport_ports():
     for name in PUBLIC:
-        assert not hasattr(optim, name), f"solver.optim.{name} should not exist"
+        assert not hasattr(optim, name), f"harmolab.optim.{name} should not exist"
 
 
 def test_former_functions_are_gone():
     for module in (ports, enhanced_gap):
         assert not hasattr(module, "multiple_gap_sources")
     for name in ("multiple_gap_sources", "compute_port_results"):
-        assert not hasattr(rwg4, name), f"solver.rwg.rwg4.{name} should not exist"
+        assert not hasattr(rwg4, name), f"harmolab.rwg.rwg4.{name} should not exist"
 
 
 @pytest.mark.parametrize("function", [

@@ -1,7 +1,7 @@
 # Reduced multiport model and load optimisation
 
 {.mom-status}
-{bdg-info}`Draft` Written from `solver/optim/` (`ports.py`, `reduced_model.py`, `farfield.py`, `objectives.py`, `inner.py`, `outer.py`, `loss_model.py`, `components.py`, `matching.py`) and `solver/optim/README.md` at commit `5e8d892`; the ports, moved from `solver/optim/ports.py` to `solver/utils/ports/`, updated at commit `72fb8c6`. Awaiting review.
+{bdg-info}`Draft` Written from `harmolab/optim/` (`ports.py`, `reduced_model.py`, `farfield.py`, `objectives.py`, `inner.py`, `outer.py`, `loss_model.py`, `components.py`, `matching.py`) and `harmolab/optim/README.md` at commit `5e8d892`; the ports, moved from `harmolab/optim/ports.py` to `harmolab/utils/ports/`, updated at commit `72fb8c6`. Awaiting review.
 
 When the geometry is fixed and only the loads change (parasitic elements closed on capacitors,
 inductors, PIN diodes or varactors), the full MoM system does not need to be solved again for each
@@ -136,7 +136,7 @@ small antenna and the bound is not meaningful.
 :::{admonition} Theory vs. implementation
 :class: theory
 
-Everything on this page is in `solver/optim/`, except the ports, which come from `solver.utils.ports`
+Everything on this page is in `harmolab/optim/`, except the ports, which come from `harmolab.utils.ports`
 and are the same as those of `radiation_algorithm` ({doc}`ports`). The rest is separate from the
 `radiation_algorithm` path: its own reduction, exact powers.
 :::
@@ -147,7 +147,7 @@ and are the same as those of `radiation_algorithm` ({doc}`ports`). The rest is s
 
 * - Module, object
   - Role
-* - `solver.utils.ports.port_from_cut`, `port_from_edge`, `incidence_matrix`
+* - `harmolab.utils.ports.port_from_cut`, `port_from_edge`, `incidence_matrix`
   - {eq}`eq-rm-incidence`: a port from all the edges on a segment, or from one edge (the edge
     `rwg3.calculate_z_matrice_lumped_elements` would pick); checks that the cut is covered and
     oriented, and raises `PortDefinitionError` saying what to change
@@ -186,7 +186,7 @@ singular at the strip edges and the computed loss keeps growing as the edge cell
 that domain `alpha_calibrated` raises an error rather than extrapolate.
 
 **Dependencies.** `outer.BayesianOptimizer` imports scikit-learn (listed in `requirements.txt`); the
-rest of `solver/optim/` needs only NumPy and SciPy (`threadpoolctl` is optional).
+rest of `harmolab/optim/` needs only NumPy and SciPy (`threadpoolctl` is optional).
 
 ## A check: one parasite, one load
 
@@ -226,7 +226,7 @@ integral), and residual of the power balance {eq}`eq-rm-balance`.
 
 ## Assumptions and limits
 
-These are stated in `solver/optim/README.md` and the module docstrings:
+These are stated in `harmolab/optim/README.md` and the module docstrings:
 
 - **No open circuit** at a port. To model an open gap, cut it in the mesh, or use a large finite
   impedance.
@@ -241,7 +241,7 @@ These are stated in `solver/optim/README.md` and the module docstrings:
 
 **Tests**: `python -m pytest test/optim -v -s`. The meshes are built inside the tests, with neither
 `.mat` files nor Gmsh. The comparisons with CST are scripts and notebooks in
-`solver/antenna_simulation/euraap_challenge/`.
+`harmolab/antenna_simulation/euraap_challenge/`.
 
 ## Continue
 

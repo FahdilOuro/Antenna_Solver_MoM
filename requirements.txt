@@ -14,30 +14,30 @@ kaleido>=0.2.0        # Static plotly exports (PNG, PDF) used by radiation_algor
 # =============================================
 # Meshing and EM utilities
 # =============================================
-gmsh>=4.8.0            # Mesh generation / .msh <-> .mat conversion (solver/utils/mesh/gmsh_function.py)
+gmsh>=4.8.0            # Mesh generation / .msh <-> .mat conversion (harmolab/utils/mesh/gmsh_function.py)
 
 # =============================================
 # Optimisation
 # =============================================
 scikit-learn>=1.0      # Gaussian-process regression of the Bayesian outer loop
-                       # (solver/optim/outer.py, BayesianOptimizer); tested with 1.9.1
+                       # (harmolab/optim/outer.py, BayesianOptimizer); tested with 1.9.1
 
 # =============================================
 # Notebooks
 # =============================================
-notebook>=7.0           # Jupyter, to run the example notebooks of solver/antenna_simulation/;
+notebook>=7.0           # Jupyter, to run the example notebooks of harmolab/antenna_simulation/;
                         # tested with 7.5.5
 
 # =============================================
 # Testing
 # =============================================
-pytest>=7.0.0           # Test suite: `python -m pytest test/` and solver/**/tests/ (see CLAUDE.md)
+pytest>=7.0.0           # Test suite: `python -m pytest test/` and harmolab/**/tests/ (see CLAUDE.md)
 
 # =============================================
 # Performance optimization
 # =============================================
 numba>=0.56.0           # Not yet used by any current code path; reserved for parallelising the
-                         # O(E^2) impedance-matrix fill (solver/utils/impedance/impmet.py) via numba.prange,
+                         # O(E^2) impedance-matrix fill (harmolab/utils/impedance/impmet.py) via numba.prange,
                          # see CLAUDE.md "Planned Extensions -> Optimization algorithms".
 
 # =============================================
@@ -50,15 +50,15 @@ scikit-rf>=0.22.0        # Not yet imported by any current code path; listed for
 # Optional: local Cython acceleration layer
 # =============================================
 # Only needed to run `python setup.py build_ext --inplace` (see CLAUDE.md "Setup").
-# solver/rwg/cython_rwg/ does not exist yet -- nothing to build until that
+# harmolab/rwg/cython_rwg/ does not exist yet -- nothing to build until that
 # extension module is actually written; installing Cython is a no-op until then.
 # Cython>=3.0.0
 
 # =============================================
 # Optional: GPU acceleration (CuPy)
 # =============================================
-# impedance_matrix_z_sweep_gpu (solver/utils/impedance/impmet.py) auto-detects a usable
-# CUDA GPU via solver/utils/impedance/compute_backend.py and falls back to NumPy/CPU if
+# impedance_matrix_z_sweep_gpu (harmolab/utils/impedance/impmet.py) auto-detects a usable
+# CUDA GPU via harmolab/utils/impedance/compute_backend.py and falls back to NumPy/CPU if
 # this package is missing or no GPU is present -- it is NOT a hard requirement.
 # Install the wheel matching your driver's CUDA version (see `nvidia-smi`,
 # "CUDA Version" in the header): cupy-cuda12x for CUDA 12.x, cupy-cuda11x for
@@ -68,9 +68,9 @@ scikit-rf>=0.22.0        # Not yet imported by any current code path; listed for
 # cupy-cuda12x[ctk]>=13.0.0
 
 # =============================================
-# Optional: profiling tools (solver/performance/)
+# Optional: profiling tools (harmolab/performance/)
 # =============================================
-# Both are imported inside try/except in solver/performance/profile_simulate_plate.py
+# Both are imported inside try/except in harmolab/performance/profile_simulate_plate.py
 # and silently disable the corresponding profiling mode if missing -- optional,
 # not required to run or test the solver itself.
 # line_profiler>=4.0.0

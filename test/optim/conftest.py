@@ -1,5 +1,5 @@
 """
-Shared fixtures for the solver.optim tests.
+Shared fixtures for the harmolab.optim tests.
 
 Z assembly dominates the run time (~5 s for the wide strip), so each mesh's
 model is built once per session and the tests derive what they need from it
@@ -9,8 +9,8 @@ model is built once per session and the tests derive what they need from it
 import numpy as np
 import pytest
 
-from solver.optim import ReducedMultiport
-from solver.utils.ports import port_from_cut
+from harmolab.optim import ReducedMultiport
+from harmolab.utils.ports import port_from_cut
 from optim_strip_mesh import make_strip_mesh
 
 FREQUENCY = 3e8           # Hz -- the 0.5 m strip is a half-wave dipole

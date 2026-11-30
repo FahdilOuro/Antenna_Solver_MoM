@@ -29,6 +29,6 @@ msgid "Docstrings written in NumPy style are formatted; the others are shown ver
 msgstr "Les docstrings écrites au format NumPy sont mises en forme ; les autres sont affichées telles quelles, comme les affiche `help()`. Les docstrings sont en anglais, la langue du code."
 
 #, python-brace-format
-msgid "{bdg-secondary-line}`Planned` Next modules to add: the rest of `solver.utils` (`impedance/`, `quadrature/`, `mesh/`, `fields/`, `refinement/`, `frequency_sweep.py`), `solver.efield`, `solver.optim`, `solver.src`."
-msgstr "{bdg-secondary-line}`Prévu` Prochains modules à ajouter : le reste de `solver.utils` (`impedance/`, `quadrature/`, `mesh/`, `fields/`, `refinement/`, `frequency_sweep.py`), `solver.efield`, `solver.optim`, `solver.src`."
+msgid "{bdg-secondary-line}`Planned` Next modules to add: the rest of `harmolab.utils` (`impedance/`, `quadrature/`, `mesh/`, `fields/`, `refinement/`, `frequency_sweep.py`), `harmolab.efield`, `harmolab.optim`, `harmolab.src`."
+msgstr "{bdg-secondary-line}`Prévu` Prochains modules à ajouter : le reste de `harmolab.utils` (`impedance/`, `quadrature/`, `mesh/`, `fields/`, `refinement/`, `frequency_sweep.py`), `harmolab.efield`, `harmolab.optim`, `harmolab.src`."
 

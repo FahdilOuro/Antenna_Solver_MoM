@@ -230,5 +230,5 @@ introductions of the API pages are translated.
 ## Publication
 
 `.github/workflows/docs.yml` builds the English and French sites with `-W` on every push and pull
-request that touches `documentation/` or `solver/`. On the `main` branch it also publishes the result
+request that touches `documentation/` or `harmolab/`. On the `main` branch it also publishes the result
 to GitHub Pages.

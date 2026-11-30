@@ -1,7 +1,7 @@
 # Choosing the mesh size
 
 {.mom-status}
-{bdg-info}`Draft` Every number on this page comes from `documentation/figure_notebooks/guide_mesh_size.ipynb` (solver commit `72fb8c6`: the ports of `solver.utils.ports`, with the exact integration of the gap of commit `52b5eb6`), which runs the solver on the meshes described. Awaiting review.
+{bdg-info}`Draft` Every number on this page comes from `documentation/figure_notebooks/guide_mesh_size.ipynb` (solver commit `72fb8c6`: the ports of `harmolab.utils.ports`, with the exact integration of the gap of commit `52b5eb6`), which runs the solver on the meshes described. Awaiting review.
 
 How fine the mesh must be depends on what varies where: the current along the antenna, the current
 across a wide conductor, the field in the feed gap, and the coupling between conductors that are
@@ -96,7 +96,7 @@ about that much. This is also why halving the cells is a usable check.
 The current on a strip is largest at its edges. For the input impedance of a 40 mm strip fed over its
 whole width (panel b), the number of cells across matters little: 80.3 + 3.8j Ω with 1 cell,
 81.0 + 2.5j Ω with 8 cells graded towards the edges (`edge_grading="cosine"` in
-`solver.optim.geometries.planar`). 2 uniform cells are the worst case (82.9 + 8.0j Ω). Use 4 cells,
+`harmolab.optim.geometries.planar`). 2 uniform cells are the worst case (82.9 + 8.0j Ω). Use 4 cells,
 graded. Losses are a different matter: the loss in the metal concentrates at the edges and keeps
 changing as the edge cells shrink, which is why the reduced multiport model calibrates its loss factor
 for one fixed rule, 4 graded cells ({doc}`../theory/reduced-multiport`).
@@ -183,7 +183,7 @@ between these gmsh meshes: it depends on how the triangles are laid across the 1
 single size does not control.
 
 The solver also has an adaptive refinement loop that refines where the solution asks for it
-({bdg-warning-line}`Experimental`, `solver/utils/refinement/h_refinement_loop.py`); see
+({bdg-warning-line}`Experimental`, `harmolab/utils/refinement/h_refinement_loop.py`); see
 {doc}`geometry-and-meshing`.
 
 ## The helpers

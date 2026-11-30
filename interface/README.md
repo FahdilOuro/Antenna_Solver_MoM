@@ -6,14 +6,14 @@ Milestone 1 is done: a main window (`gui/`) that imports a Gmsh `.msh` file (`co
 in a 3-D view, with a light/dark theme. Milestone 2 adds projects (format below).
 
 The electromagnetic solver itself (MoM / RWG pipeline, characteristic modes, optimisation tools)
-lives in [`../solver/`](../solver/); the front end calls the solver and does not reimplement any of
+lives in [`../harmolab/`](../harmolab/); the front end calls the solver and does not reimplement any of
 its physics.
 
 Repository layout:
 
 ```
 Antenna_Solver_MoM/
-├── solver/      ← MoM solver (Python package, imported as `solver.*`)
+├── harmolab/      ← MoM solver (Python package, imported as `harmolab.*`)
 ├── interface/   ← front end (this folder)
 ├── test/        ← test suite
 └── data/        ← meshes and intermediate results

@@ -1,7 +1,7 @@
 # Method of Moments and the impedance matrix
 
 {.mom-status}
-{bdg-info}`Draft` Written from `solver/utils/impedance/impmet.py`, `solver/rwg/rwg3.py` and `solver/rwg/rwg4.py` at commit `1b6a6e2`; right-hand side and module paths updated at commit `72fb8c6`. Awaiting review.
+{bdg-info}`Draft` Written from `harmolab/utils/impedance/impmet.py`, `harmolab/rwg/rwg3.py` and `harmolab/rwg/rwg4.py` at commit `1b6a6e2`; right-hand side and module paths updated at commit `72fb8c6`. Awaiting review.
 
 How the integral equation of {doc}`efie` becomes a linear system $Z\,I = V$ of size $N\times N$,
 what each entry of $Z$ contains, and how the solver fills and solves it.
@@ -138,7 +138,7 @@ V_m \approx \frac{\ell_m}{2}\Big[\mathbf E^i(\mathbf r_m^{c+})\cdot\boldsymbol\r
 
 - **plane wave** (`rwg4.calculate_current_scattering`): {eq}`eq-vm-centroid` with the plane wave of
   {doc}`efie`;
-- **enhanced gap source** (`solver.utils.ports.EnhancedGap`): the field $V/W$ of the gap is
+- **enhanced gap source** (`harmolab.utils.ports.EnhancedGap`): the field $V/W$ of the gap is
   constant and $\mathbf f_m$ linear, so the integral over the part of each triangle inside the gap
   window is computed exactly, with one point at the centroid of that part; for a triangle entirely
   inside, this is {eq}`eq-vm-centroid`;
@@ -224,7 +224,7 @@ What the code implements, its entry points and the parameters you can change.
 (`quad_order`, `near_order`, `self_outer_order`, `duffy_order`) are arguments of the `impmet`
 assemblers only: `calculate_z_matrice` always uses their defaults. See {doc}`numerical-integration`.
 
-**Tests.** `solver/utils/quadrature/tests/test_impedance_matrix_regression.py`,
+**Tests.** `harmolab/utils/quadrature/tests/test_impedance_matrix_regression.py`,
 `test_impedance_sweep_regression.py`, `test_impedance_sweep_gpu_regression.py`,
 `test_impedance_fill_mode.py`, `test_impedance_quadrature_normalisation.py`, and
 `test/test_rwg3_gpu_dispatch.py`.

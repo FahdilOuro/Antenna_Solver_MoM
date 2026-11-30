@@ -29,8 +29,8 @@ msgstr "{bdg-secondary-line}`Prévu` Plan d'une future page."
 msgid "**This page will cover**"
 msgstr "**Cette page traitera de**"
 
-msgid "Installing CuPy for your CUDA version, and how the solver detects it (`solver/utils/impedance/compute_backend.py`)."
-msgstr "L'installation de CuPy pour votre version de CUDA, et la façon dont le solveur la détecte (`solver/utils/impedance/compute_backend.py`)."
+msgid "Installing CuPy for your CUDA version, and how the solver detects it (`harmolab/utils/impedance/compute_backend.py`)."
+msgstr "L'installation de CuPy pour votre version de CUDA, et la façon dont le solveur la détecte (`harmolab/utils/impedance/compute_backend.py`)."
 
 msgid "The `use_gpu` argument: `None` (automatic, GPU only above `DEFAULT_GPU_EDGE_THRESHOLD = 100` edges), `True`, `False`."
 msgstr "L'argument `use_gpu` : `None` (automatique, GPU seulement au-delà de `DEFAULT_GPU_EDGE_THRESHOLD = 100` arêtes), `True`, `False`."

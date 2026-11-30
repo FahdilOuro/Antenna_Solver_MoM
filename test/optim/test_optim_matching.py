@@ -1,6 +1,6 @@
 """
-Step 6b: lumped matching network (solver.optim.matching) and the 0402 kits / inductor
-model of solver.optim.components.
+Step 6b: lumped matching network (harmolab.optim.matching) and the 0402 kits / inductor
+model of harmolab.optim.components.
 
   - lossless network: power conserved through the network (all topologies);
   - lossy network: the network loss is the ESR dissipation;
@@ -14,11 +14,11 @@ model of solver.optim.components.
 import numpy as np
 import pytest
 
-from solver.optim.components import (
+from harmolab.optim.components import (
     CAPACITOR_KITS, IDEAL, INDUCTOR_KIT, JOHANSON_CHIP_L0402, JOHANSON_L402W, JOHANSON_S402,
     JOHANSON_S603DS, ComponentModel, Inductor, InductorModel, inductor_impedance, series_impedance,
 )
-from solver.optim.matching import (
+from harmolab.optim.matching import (
     TOPOLOGIES, AntennaOnePort, Network, abcd_cascade, band_10db, electrical_parts, evaluate_solution,
     network_response, search, tolerance_draws, two_port_response,
 )
@@ -144,7 +144,7 @@ def test_band_against_series_resonance():
     f = F0 * (1 + np.linspace(-0.1, 0.1, 81))
     ant = AntennaOnePort(f, 50 + 1j * 2 * np.pi * f * la, np.ones_like(f), F0)
     c = 1 / ((2 * np.pi * F0) ** 2 * la)
-    from solver.optim.components import Capacitor
+    from harmolab.optim.components import Capacitor
     net = Network("a", tuple(electrical_parts([Capacitor(c, 0.0, "c0")])))
     b = band_10db(net, ant, IDEAL, LOSSLESS_L, n=20001)
     x = 100 / 3

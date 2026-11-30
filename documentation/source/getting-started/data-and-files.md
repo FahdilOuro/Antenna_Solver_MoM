@@ -1,7 +1,7 @@
 # Data and files
 
 {.mom-status}
-{bdg-info}`Draft` Written from `solver/utils/file_path.py`, `solver/rwg/rwg1.py` to `rwg4.py`, `solver/utils/mesh/gmsh_function.py`, `solver/utils/mesh/mesh_io.py` and `solver/utils/frequency_sweep.py` at commit `72fb8c6`; the file listing and the reloading example are outputs of `documentation/figure_notebooks/guide_first_simulation.ipynb`. Awaiting review.
+{bdg-info}`Draft` Written from `harmolab/utils/file_path.py`, `harmolab/rwg/rwg1.py` to `rwg4.py`, `harmolab/utils/mesh/gmsh_function.py`, `harmolab/utils/mesh/mesh_io.py` and `harmolab/utils/frequency_sweep.py` at commit `72fb8c6`; the file listing and the reloading example are outputs of `documentation/figure_notebooks/guide_first_simulation.ipynb`. Awaiting review.
 
 The solver is a pipeline of stages, and each stage saves its result to a `.mat` file (MATLAB format,
 read and written with `scipy.io`) before the next one reads it. This page says where those files are,
@@ -47,7 +47,7 @@ returns a `path` object with the name of every file of the antenna `name`:
   - `frequency_sweep`
 * - `data/antennas_cma/`
   - `name_cma.mat`, `name_cma_sweep.mat`, Markdown reports
-  - `solver/cma/` (this folder is created by the CMA functions themselves)
+  - `harmolab/cma/` (this folder is created by the CMA functions themselves)
 * - `data/fig_image/`
   - PDF and GIF figures
   - the plotting functions, with `save_image=True` or `save_gif=True`
@@ -102,9 +102,9 @@ Each stage has a `DataManager` that reads its file back, so a result can be used
 recomputing it. Continuing {doc}`first-simulation` (where `path` and `np` are defined):
 
 ```python
-from solver.rwg.rwg2 import DataManager_rwg2
-from solver.rwg.rwg3 import DataManager_rwg3
-from solver.rwg.rwg4 import DataManager_rwg4
+from harmolab.rwg.rwg2 import DataManager_rwg2
+from harmolab.rwg.rwg3 import DataManager_rwg3
+from harmolab.rwg.rwg4 import DataManager_rwg4
 
 points, triangles, edges, vecteurs_rho = DataManager_rwg2.load_data(path.mat_mesh2)
 frequency, omega, mu, epsilon, light_speed_c, eta, Z = DataManager_rwg3.load_data(path.mat_impedance)

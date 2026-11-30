@@ -1,7 +1,7 @@
 # RWG basis functions
 
 {.mom-status}
-{bdg-info}`Draft` Written from `solver/rwg/rwg1.py`, `solver/rwg/rwg2.py` and `solver/rwg/rwg5.py` at commit `7c348a7`; module paths updated at commit `72fb8c6`. Awaiting review.
+{bdg-info}`Draft` Written from `harmolab/rwg/rwg1.py`, `harmolab/rwg/rwg2.py` and `harmolab/rwg/rwg5.py` at commit `7c348a7`; module paths updated at commit `72fb8c6`. Awaiting review.
 
 The Rao–Wilton–Glisson (RWG) functions {footcite:p}`rao1982` are the building blocks in which the
 solver writes the unknown surface current. Every other stage (the impedance matrix, the excitation
@@ -154,7 +154,7 @@ including its own conventions and choices.
 
 ### Building the basis
 
-`Triangles.get_edges()` ({mod}`solver.rwg.rwg1`) lists every edge of every triangle and groups the
+`Triangles.get_edges()` ({mod}`harmolab.rwg.rwg1`) lists every edge of every triangle and groups the
 triangles that share it.
 
 - **One basis function per pair of triangles sharing an edge.** An edge shared by $k$ triangles
@@ -167,7 +167,7 @@ triangles that share it.
 - **Junction filter.** `filter_complexes_jonctions()` then looks at edges shared by exactly three
   triangles (three pairs). It removes the pairs whose two triangles carry the same label in the
   fourth row of the triangle array (`t[3]`, the surface tag written by
-  `solver.utils.mesh.gmsh_function.extract_msh_to_mat`). Edges shared by four triangles or more are left
+  `harmolab.utils.mesh.gmsh_function.extract_msh_to_mat`). Edges shared by four triangles or more are left
   as they are.
 
 The lengths and areas come from `Edges.compute_edges_length()` and
@@ -176,7 +176,7 @@ The lengths and areas come from `Edges.compute_edges_length()` and
 
 ### The ρ vectors at the centroids
 
-{py:class}`solver.rwg.rwg2.Vecteurs_Rho` stores, for every edge, $\boldsymbol\rho$ at the centroids:
+{py:class}`harmolab.rwg.rwg2.Vecteurs_Rho` stores, for every edge, $\boldsymbol\rho$ at the centroids:
 
 ```python
 vecteur_rho_plus  = triangles_center[:, triangles_plus] - free_vertex_plus    # ρ_n^{c+} = r_n^{c+} − v_n^+
@@ -205,11 +205,11 @@ These centroid values are used wherever a one-point rule per triangle is enough:
     {doc}`excitations`)
 ```
 
-The **impedance matrix does not use the centroid values.** `solver.utils.impedance.impmet` evaluates
+The **impedance matrix does not use the centroid values.** `harmolab.utils.impedance.impmet` evaluates
 $\mathbf r - \mathbf v_n^\pm$ at every Gauss–Dunavant node of every triangle, with the sign of
 $T_n^-$ carried by the product of edge signs (see {doc}`numerical-integration`).
 
-For the fields, `solver.utils.fields.dipole_parameters.compute_dipole_center_moment` replaces each basis
+For the fields, `harmolab.utils.fields.dipole_parameters.compute_dipole_center_moment` replaces each basis
 function by a small dipole at the middle of its two centroids, with moment
 $\mathbf m_n = \ell_n I_n\,(\mathbf r_n^{c-} - \mathbf r_n^{c+})$ (see {doc}`radiated-fields`).
 
@@ -236,12 +236,12 @@ translated.
 
 ## Where to look in the code
 
-- {py:class}`solver.rwg.rwg1.Triangles` (`get_edges`, `calculate_triangles_area_and_center`),
-  {py:class}`solver.rwg.rwg1.Edges`, {py:func}`solver.rwg.rwg1.filter_complexes_jonctions`
-- {py:class}`solver.rwg.rwg2.Vecteurs_Rho`
-- {py:func}`solver.rwg.rwg5.calculate_current_density`
+- {py:class}`harmolab.rwg.rwg1.Triangles` (`get_edges`, `calculate_triangles_area_and_center`),
+  {py:class}`harmolab.rwg.rwg1.Edges`, {py:func}`harmolab.rwg.rwg1.filter_complexes_jonctions`
+- {py:class}`harmolab.rwg.rwg2.Vecteurs_Rho`
+- {py:func}`harmolab.rwg.rwg5.calculate_current_density`
 - Tests that build RWG data on synthetic meshes: `test/test_mesh_io.py`,
-  `test/test_scattering_algorithm.py`, `solver/utils/quadrature/tests/`
+  `test/test_scattering_algorithm.py`, `harmolab/utils/quadrature/tests/`
 
 ## Continue
 
@@ -255,7 +255,7 @@ translated.
 How the RWG functions turn the EFIE into the linear system $Z\,I = V$
 :::
 
-:::{grid-item-card} {fas}`code` API of `solver.rwg`
+:::{grid-item-card} {fas}`code` API of `harmolab.rwg`
 :link: ../api/rwg
 :link-type: doc
 

@@ -1,5 +1,5 @@
 """
-Johanson R14S manufacturer data (jtisoft, 1 GHz) in solver.optim.components (step 9, part A).
+Johanson R14S manufacturer data (jtisoft, 1 GHz) in harmolab.optim.components (step 9, part A).
 """
 
 from pathlib import Path
@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from solver.optim.components import (
+from harmolab.optim.components import (
     CAPACITOR_KITS, JOHANSON_R14S_EXTRAPOLATED, JOHANSON_R14S_RF_1GHZ, ComponentModel, TabulatedCapacitorModel,
     capacitor_impedance, johanson_r14s_model,
 )

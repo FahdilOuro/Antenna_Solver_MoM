@@ -1,5 +1,5 @@
 """
-Every port model is a real vector b_p on the RWG edges (solver.utils.ports).
+Every port model is a real vector b_p on the RWG edges (harmolab.utils.ports).
 
   * the excitation of several ports is the superposition V = sum_p v_p b_p;
   * port_results: Z_in = v / b^T I, and the port powers add up to the total
@@ -20,8 +20,8 @@ import warnings
 import numpy as np
 import pytest
 
-from solver.optim.geometries.planar import tensor_grid_mesh
-from solver.utils.ports import (
+from harmolab.optim.geometries.planar import tensor_grid_mesh
+from harmolab.utils.ports import (
     EnhancedGapPort, GapSourceError, GapSourceWarning, PortDefinitionError, enhanced_gap_port,
     excitation_vector, incidence_matrix, port_from_cut, port_results,
 )

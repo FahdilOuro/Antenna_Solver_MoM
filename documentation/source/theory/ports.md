@@ -1,7 +1,7 @@
 # Ports
 
 {.mom-status}
-{bdg-info}`Draft` Written from `solver/utils/ports/` (`specs.py`, `core.py`, `delta_gap.py`, `enhanced_gap.py`) and its tests at commit `72fb8c6`; every number comes from `documentation/figure_notebooks/theory_ports.ipynb` (`ports.json`). Awaiting review.
+{bdg-info}`Draft` Written from `harmolab/utils/ports/` (`specs.py`, `core.py`, `delta_gap.py`, `enhanced_gap.py`) and its tests at commit `72fb8c6`; every number comes from `documentation/figure_notebooks/theory_ports.ipynb` (`ports.json`). Awaiting review.
 
 A **port** is where and how an antenna is fed: a voltage applied across a gap, and the current that
 crosses it. The solver has three port models, an enhanced gap of finite width and two delta gaps,
@@ -299,8 +299,8 @@ Where each part of this page lives.
 
 * - Function or class
   - Role
-* - `solver.utils.ports`
-  - the only import point of the port models (`from solver.utils.ports import ...`)
+* - `harmolab.utils.ports`
+  - the only import point of the port models (`from harmolab.utils.ports import ...`)
 * - `EnhancedGap`, `DeltaGapCut`, `DeltaGapEdge`, `resolve_ports`, `check_ports_and_voltages` (`specs.py`)
   - specifications, placement on the mesh, early checks
 * - `Port`, `incidence_matrix`, `excitation_vector`, `port_results`, `PortResult`, `PortDefinitionError` (`core.py`)

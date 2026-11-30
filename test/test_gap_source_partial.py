@@ -6,7 +6,7 @@ With the one-point (centroid) rule a triangle is fed wholly or not at all, so
 when the gap edges are not mesh lines the applied voltage jumps from one mesh
 to the next. enhanced_gap_port integrates f_m . e over the part of each
 triangle inside the window instead. These tests use structured strips
-(solver.optim.geometries.planar), whose grid lines can be placed on or off the
+(harmolab.optim.geometries.planar), whose grid lines can be placed on or off the
 gap edges at will.
 
 The centroid rule was removed from the solver; `centroid_rule_voltage` below
@@ -18,8 +18,8 @@ import warnings
 import numpy as np
 import pytest
 
-from solver.optim.geometries.planar import tensor_grid_mesh
-from solver.utils.ports import GapSourceError, GapSourceWarning, enhanced_gap_port
+from harmolab.optim.geometries.planar import tensor_grid_mesh
+from harmolab.utils.ports import GapSourceError, GapSourceWarning, enhanced_gap_port
 
 
 def strip(xs, width, n_width=1):

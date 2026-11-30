@@ -52,8 +52,8 @@ msgstr "Topologie du maillage, paires RWG, jonctions"
 msgid "{bdg-success-line}`Stable`"
 msgstr "{bdg-success-line}`Stable`"
 
-msgid "`solver/rwg/rwg1.py`, `rwg2.py`"
-msgstr "`solver/rwg/rwg1.py`, `rwg2.py`"
+msgid "`harmolab/rwg/rwg1.py`, `rwg2.py`"
+msgstr "`harmolab/rwg/rwg1.py`, `rwg2.py`"
 
 #, python-brace-format
 msgid "See {doc}`../theory/rwg-basis-functions`."
@@ -62,8 +62,8 @@ msgstr "Voir {doc}`../theory/rwg-basis-functions`."
 msgid "Impedance matrix (EFIE, singular quadrature)"
 msgstr "Matrice d'impédance (EFIE, quadrature singulière)"
 
-msgid "`solver/utils/impedance/impmet.py`, `solver/utils/quadrature/`, `solver/rwg/rwg3.py`"
-msgstr "`solver/utils/impedance/impmet.py`, `solver/utils/quadrature/`, `solver/rwg/rwg3.py`"
+msgid "`harmolab/utils/impedance/impmet.py`, `harmolab/utils/quadrature/`, `harmolab/rwg/rwg3.py`"
+msgstr "`harmolab/utils/impedance/impmet.py`, `harmolab/utils/quadrature/`, `harmolab/rwg/rwg3.py`"
 
 msgid "Regression, normalisation, reciprocity and CPU/GPU tests."
 msgstr "Tests de régression, de normalisation, de réciprocité et de cohérence CPU/GPU."
@@ -71,8 +71,8 @@ msgstr "Tests de régression, de normalisation, de réciprocité et de cohérenc
 msgid "GPU assembly (CuPy)"
 msgstr "Assemblage sur GPU (CuPy)"
 
-msgid "`solver/utils/impedance/compute_backend.py`, `impmet.impedance_matrix_z_sweep_gpu`"
-msgstr "`solver/utils/impedance/compute_backend.py`, `impmet.impedance_matrix_z_sweep_gpu`"
+msgid "`harmolab/utils/impedance/compute_backend.py`, `impmet.impedance_matrix_z_sweep_gpu`"
+msgstr "`harmolab/utils/impedance/compute_backend.py`, `impmet.impedance_matrix_z_sweep_gpu`"
 
 msgid "Automatic above 100 edges when a CUDA GPU is usable."
 msgstr "Automatique au-delà de 100 arêtes quand un GPU CUDA est utilisable."
@@ -80,8 +80,8 @@ msgstr "Automatique au-delà de 100 arêtes quand un GPU CUDA est utilisable."
 msgid "Ports: enhanced gap, delta gap on a cut, delta gap on one edge"
 msgstr "Ports : gap amélioré, delta-gap sur une coupe, delta-gap sur une arête"
 
-msgid "`solver/utils/ports/`"
-msgstr "`solver/utils/ports/`"
+msgid "`harmolab/utils/ports/`"
+msgstr "`harmolab/utils/ports/`"
 
 #, python-brace-format
 msgid "`test/test_ports_package.py`, `test_ports_specs.py`, `test_ports_unified.py`, `test_gap_source.py`, `test_gap_source_partial.py`. See {doc}`../theory/ports`."
@@ -90,8 +90,8 @@ msgstr "`test/test_ports_package.py`, `test_ports_specs.py`, `test_ports_unified
 msgid "Radiation (one or several ports)"
 msgstr "Rayonnement (un ou plusieurs ports)"
 
-msgid "`solver/src/radiation_algorithm/`, `rwg4.py`"
-msgstr "`solver/src/radiation_algorithm/`, `rwg4.py`"
+msgid "`harmolab/src/radiation_algorithm/`, `rwg4.py`"
+msgstr "`harmolab/src/radiation_algorithm/`, `rwg4.py`"
 
 msgid "Multi-port power budget: see known issues."
 msgstr "Bilan de puissance multiport : voir les problèmes connus."
@@ -99,8 +99,8 @@ msgstr "Bilan de puissance multiport : voir les problèmes connus."
 msgid "Frequency sweep, port impedance and reflection"
 msgstr "Balayage en fréquence, impédance et réflexion des ports"
 
-msgid "`solver/utils/frequency_sweep.py`"
-msgstr "`solver/utils/frequency_sweep.py`"
+msgid "`harmolab/utils/frequency_sweep.py`"
+msgstr "`harmolab/utils/frequency_sweep.py`"
 
 msgid "Reflection coefficients are active values (all ports driven together), not the full S-matrix."
 msgstr "Les coefficients de réflexion sont des valeurs actives (tous les ports alimentés ensemble), pas la matrice S complète."
@@ -125,8 +125,8 @@ msgstr "Conducteurs à pertes (impédance de surface)"
 msgid "{bdg-danger-line}`Known issue`"
 msgstr "{bdg-danger-line}`Problème connu`"
 
-msgid "`solver/utils/impedance/lossy_electric_conductor.py`, `impmet.rwg_gram_matrix`"
-msgstr "`solver/utils/impedance/lossy_electric_conductor.py`, `impmet.rwg_gram_matrix`"
+msgid "`harmolab/utils/impedance/lossy_electric_conductor.py`, `impmet.rwg_gram_matrix`"
+msgstr "`harmolab/utils/impedance/lossy_electric_conductor.py`, `impmet.rwg_gram_matrix`"
 
 msgid "Radiation efficiency incorrect (`lossy_antenna/copper_antenna.ipynb`)."
 msgstr "Rendement de rayonnement incorrect (`lossy_antenna/copper_antenna.ipynb`)."
@@ -134,8 +134,8 @@ msgstr "Rendement de rayonnement incorrect (`lossy_antenna/copper_antenna.ipynb`
 msgid "Scattering by a plane wave"
 msgstr "Diffraction par une onde plane"
 
-msgid "`solver/src/scattering_algorithm/scattering_algorithm.py`"
-msgstr "`solver/src/scattering_algorithm/scattering_algorithm.py`"
+msgid "`harmolab/src/scattering_algorithm/scattering_algorithm.py`"
+msgstr "`harmolab/src/scattering_algorithm/scattering_algorithm.py`"
 
 msgid "Restored on 2026-11-11 (it raised a `TypeError` before), covered by `test/test_scattering_algorithm.py`."
 msgstr "Rétablie le 2026-11-11 (elle levait auparavant une `TypeError`), couverte par `test/test_scattering_algorithm.py`."
@@ -143,8 +143,8 @@ msgstr "Rétablie le 2026-11-11 (elle levait auparavant une `TypeError`), couver
 msgid "Fields, patterns, polarisation, RCS"
 msgstr "Champs, diagrammes, polarisation, SER"
 
-msgid "`solver/efield/`, `solver/utils/fields/dipole_parameters.py`"
-msgstr "`solver/efield/`, `solver/utils/fields/dipole_parameters.py`"
+msgid "`harmolab/efield/`, `harmolab/utils/fields/dipole_parameters.py`"
+msgstr "`harmolab/efield/`, `harmolab/utils/fields/dipole_parameters.py`"
 
 msgid "Used by the example notebooks; the old tests (`test_efield1-3`) no longer run. The printed \"Gain\" of `efield2` is a directivity."
 msgstr "Utilisés par les notebooks d'exemple ; les anciens tests (`test_efield1-3`) ne s'exécutent plus. Le « Gain » affiché par `efield2` est une directivité."
@@ -152,8 +152,8 @@ msgstr "Utilisés par les notebooks d'exemple ; les anciens tests (`test_efiel
 msgid "Characteristic modes (one frequency and sweep, tracking, reports)"
 msgstr "Modes caractéristiques (une fréquence et balayage, suivi, rapports)"
 
-msgid "`solver/cma/`"
-msgstr "`solver/cma/`"
+msgid "`harmolab/cma/`"
+msgstr "`harmolab/cma/`"
 
 msgid "`TECACorrection` is registered but deliberately not implemented."
 msgstr "`TECACorrection` est enregistrée mais volontairement non implémentée."
@@ -161,17 +161,17 @@ msgstr "`TECACorrection` est enregistrée mais volontairement non implémentée.
 msgid "Reduced multiport and optimisation"
 msgstr "Multiport réduit et optimisation"
 
-msgid "`solver/optim/`"
-msgstr "`solver/optim/`"
+msgid "`harmolab/optim/`"
+msgstr "`harmolab/optim/`"
 
-msgid "86 tests in `test/optim/`. Limits listed in `solver/optim/README.md`."
-msgstr "86 tests dans `test/optim/`. Limites listées dans `solver/optim/README.md`."
+msgid "86 tests in `test/optim/`. Limits listed in `harmolab/optim/README.md`."
+msgstr "86 tests dans `test/optim/`. Limites listées dans `harmolab/optim/README.md`."
 
 msgid "Adaptive mesh refinement"
 msgstr "Raffinement adaptatif du maillage"
 
-msgid "`solver/utils/refinement/` (`error_estimator.py`, `h_refinement_func.py`, `h_refinement_loop.py`)"
-msgstr "`solver/utils/refinement/` (`error_estimator.py`, `h_refinement_func.py`, `h_refinement_loop.py`)"
+msgid "`harmolab/utils/refinement/` (`error_estimator.py`, `h_refinement_func.py`, `h_refinement_loop.py`)"
+msgstr "`harmolab/utils/refinement/` (`error_estimator.py`, `h_refinement_func.py`, `h_refinement_loop.py`)"
 
 msgid "Not covered by tests."
 msgstr "Non couvert par les tests."
@@ -193,18 +193,18 @@ msgid "Known issues"
 msgstr "Problèmes connus"
 
 #, python-brace-format
-msgid "**Multi-port gap sources: power budget.** With several ports excited by the enhanced gap source, the radiated power does not equal the input power. Reference notebook: `solver/antenna_simulation/gap_voltage_implementation/strip_gap_radiation.ipynb`. (The issue was reported with the former `multiple_gap_sources`. The new ports satisfy the input-side identity exactly, $\\sum_p P_p = \\tfrac12\\mathrm{Re}\\{V^\\mathsf T I^*\\}$ for non-overlapping ports, see {doc}`../theory/ports`; the radiated side has not been re-examined.)"
-msgstr "**Sources à gap multiports : bilan de puissance.** Avec plusieurs ports excités par la source à gap amélioré, la puissance rayonnée n'est pas égale à la puissance d'entrée. Notebook de référence : `solver/antenna_simulation/gap_voltage_implementation/strip_gap_radiation.ipynb`. (Le problème a été signalé avec l'ancienne `multiple_gap_sources`. Les nouveaux ports vérifient exactement l'identité côté entrée, $\\sum_p P_p = \\tfrac12\\mathrm{Re}\\{V^\\mathsf T I^*\\}$ pour des ports sans recouvrement, voir {doc}`../theory/ports` ; le côté rayonné n'a pas été réexaminé.)"
+msgid "**Multi-port gap sources: power budget.** With several ports excited by the enhanced gap source, the radiated power does not equal the input power. Reference notebook: `harmolab/antenna_simulation/gap_voltage_implementation/strip_gap_radiation.ipynb`. (The issue was reported with the former `multiple_gap_sources`. The new ports satisfy the input-side identity exactly, $\\sum_p P_p = \\tfrac12\\mathrm{Re}\\{V^\\mathsf T I^*\\}$ for non-overlapping ports, see {doc}`../theory/ports`; the radiated side has not been re-examined.)"
+msgstr "**Sources à gap multiports : bilan de puissance.** Avec plusieurs ports excités par la source à gap amélioré, la puissance rayonnée n'est pas égale à la puissance d'entrée. Notebook de référence : `harmolab/antenna_simulation/gap_voltage_implementation/strip_gap_radiation.ipynb`. (Le problème a été signalé avec l'ancienne `multiple_gap_sources`. Les nouveaux ports vérifient exactement l'identité côté entrée, $\\sum_p P_p = \\tfrac12\\mathrm{Re}\\{V^\\mathsf T I^*\\}$ pour des ports sans recouvrement, voir {doc}`../theory/ports` ; le côté rayonné n'a pas été réexaminé.)"
 
 #, python-brace-format
 msgid "**Enhanced gap narrower than the conductor.** When the gap window (a cube of side $W$) is narrower than the conductor, only the part of the gap cross-section inside the cube is fed. Since the exact integration of commit `52b5eb6`, a cell that spans the whole width is fed in proportion, so on a strip one cell wide $Z_\\mathrm{in}$ is multiplied by about $(w/W)^2$: 355 + 180j Ω instead of about 90 Ω for the 5 cm strip of Ding et al. with $W$ = 25 mm. `GapSourceWarning` is emitted. Keep $W$ at least as wide as the conductor ({doc}`../theory/excitations`, {doc}`../user-guide/ports`)."
 msgstr "**Gap amélioré plus étroit que le conducteur.** Quand la fenêtre du gap (un cube de côté $W$) est plus étroite que le conducteur, seule la partie de la section du gap située dans le cube est alimentée. Depuis l'intégration exacte du commit `52b5eb6`, une maille qui couvre toute la largeur est alimentée en proportion, si bien que sur un ruban large d'une seule maille $Z_\\mathrm{in}$ est multiplié par environ $(w/W)^2$ : 355 + 180j Ω au lieu d'environ 90 Ω pour le ruban de 5 cm de Ding et al. avec $W$ = 25 mm. `GapSourceWarning` est émis. Gardez $W$ au moins aussi large que le conducteur ({doc}`../theory/excitations`, {doc}`../user-guide/ports`)."
 
-msgid "**Removed.** `solver/src/scattering_algorithm/scattering_from_E_field_antenna.py` (not functional) and `solver/utils/efield_1_sweep.py` were removed with the port refactoring, as were 14 example notebooks of `solver/antenna_simulation/radiation_antenna/` built on Makarov's meshes."
-msgstr "**Supprimés.** `solver/src/scattering_algorithm/scattering_from_E_field_antenna.py` (non fonctionnel) et `solver/utils/efield_1_sweep.py` ont été supprimés avec la refonte des ports, ainsi que 14 notebooks d'exemple de `solver/antenna_simulation/radiation_antenna/` construits sur les maillages de Makarov."
+msgid "**Removed.** `harmolab/src/scattering_algorithm/scattering_from_E_field_antenna.py` (not functional) and `harmolab/utils/efield_1_sweep.py` were removed with the port refactoring, as were 14 example notebooks of `harmolab/antenna_simulation/radiation_antenna/` built on Makarov's meshes."
+msgstr "**Supprimés.** `harmolab/src/scattering_algorithm/scattering_from_E_field_antenna.py` (non fonctionnel) et `harmolab/utils/efield_1_sweep.py` ont été supprimés avec la refonte des ports, ainsi que 14 notebooks d'exemple de `harmolab/antenna_simulation/radiation_antenna/` construits sur les maillages de Makarov."
 
-msgid "**Lossy conductors: efficiency.** The radiation efficiency computed for lossy antennas is wrong. Reference notebook: `solver/antenna_simulation/lossy_antenna/copper_antenna.ipynb`."
-msgstr "**Conducteurs à pertes : rendement.** Le rendement de rayonnement calculé pour les antennes à pertes est faux. Notebook de référence : `solver/antenna_simulation/lossy_antenna/copper_antenna.ipynb`."
+msgid "**Lossy conductors: efficiency.** The radiation efficiency computed for lossy antennas is wrong. Reference notebook: `harmolab/antenna_simulation/lossy_antenna/copper_antenna.ipynb`."
+msgstr "**Conducteurs à pertes : rendement.** Le rendement de rayonnement calculé pour les antennes à pertes est faux. Notebook de référence : `harmolab/antenna_simulation/lossy_antenna/copper_antenna.ipynb`."
 
 #, python-brace-format
 msgid "**Free-space constant.** $\\mu_0$ is taken as $1.257\\times10^{-6}$ H/m instead of $4\\pi\\times10^{-7}$ H/m, a relative difference of about $3\\times10^{-4}$, the same value in every module."

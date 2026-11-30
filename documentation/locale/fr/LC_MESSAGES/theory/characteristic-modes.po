@@ -23,8 +23,8 @@ msgid "Characteristic modes"
 msgstr "Modes caractéristiques"
 
 #, python-brace-format
-msgid "{bdg-info}`Draft` Written from `solver/cma/` at commit `2106e70`, awaiting review."
-msgstr "{bdg-info}`Brouillon` Rédigé à partir de `solver/cma/` au commit `2106e70`, en attente de relecture."
+msgid "{bdg-info}`Draft` Written from `harmolab/cma/` at commit `2106e70`, awaiting review."
+msgstr "{bdg-info}`Brouillon` Rédigé à partir de `harmolab/cma/` au commit `2106e70`, en attente de relecture."
 
 msgid "Characteristic modes are the currents a conducting structure \"naturally\" supports, computed from its impedance matrix alone, before any feed is chosen. They tell how a shape wants to radiate, which is what makes characteristic mode analysis (CMA) a design tool rather than only an analysis tool."
 msgstr "Les modes caractéristiques sont les courants qu'une structure conductrice supporte « naturellement », calculés à partir de sa seule matrice d'impédance, avant tout choix d'alimentation. Ils indiquent comment une forme veut rayonner, ce qui fait de l'analyse en modes caractéristiques (CMA) un outil de conception et pas seulement d'analyse."
@@ -205,8 +205,8 @@ msgstr "Dans ce solveur"
 msgid "Theory vs. implementation"
 msgstr "Théorie et implémentation"
 
-msgid "What `solver/cma/` implements, and what it does not."
-msgstr "Ce que `solver/cma/` implémente, et ce qu'il n'implémente pas."
+msgid "What `harmolab/cma/` implements, and what it does not."
+msgstr "Ce que `harmolab/cma/` implémente, et ce qu'il n'implémente pas."
 
 msgid "Function"
 msgstr "Fonction"
@@ -314,8 +314,8 @@ msgid "**Checks done by the code.** Before symmetrising $R$ and $X$, `Generalize
 msgstr "**Vérifications faites par le code.** Avant de symétriser $R$ et $X$, `GeneralizedEigenSolver.solve` refuse une matrice dont l'asymétrie $\\max|M - M^\\mathsf T|/\\max|M|$ dépasse `RECIPROCITY_TOL` $= 10^{-3}$ : une matrice de Galerkin est symétrique, une asymétrie plus grande est donc un défaut d'assemblage que la symétrisation masquerait."
 
 #, python-brace-format
-msgid "**Not implemented.** The modal excitation coefficients $\\mathbf J_n^\\mathsf{T} V$ and the modal decomposition of a driven current are not computed by `solver/cma/`; they follow from {eq}`eq-cma-orthogonality` and the eigenvectors it returns."
-msgstr "**Non implémenté.** Les coefficients d'excitation modale $\\mathbf J_n^\\mathsf{T} V$ et la décomposition modale d'un courant alimenté ne sont pas calculés par `solver/cma/` ; ils découlent de {eq}`eq-cma-orthogonality` et des vecteurs propres qu'il renvoie."
+msgid "**Not implemented.** The modal excitation coefficients $\\mathbf J_n^\\mathsf{T} V$ and the modal decomposition of a driven current are not computed by `harmolab/cma/`; they follow from {eq}`eq-cma-orthogonality` and the eigenvectors it returns."
+msgstr "**Non implémenté.** Les coefficients d'excitation modale $\\mathbf J_n^\\mathsf{T} V$ et la décomposition modale d'un courant alimenté ne sont pas calculés par `harmolab/cma/` ; ils découlent de {eq}`eq-cma-orthogonality` et des vecteurs propres qu'il renvoie."
 
 #, python-brace-format
 msgid "**Side effects to know.** `cma_algorithm` and `cma_frequency_sweep` write their results and reports under `data/antennas_cma/` (relative to the working directory). `compute_modal_farfield` evaluates the field with the dipole model of {doc}`radiated-fields` and returns a **directivity** (a mode has no input power); it reads, and creates if missing, the sphere mesh `data/gmsh_files/hollow_sphere.msh`."
@@ -328,8 +328,8 @@ msgid "**Rectangular loop against AToM.** As reported in the repository's README
 msgstr "**Boucle rectangulaire comparée à AToM.** Comme l'indique le README du dépôt, sur une boucle de 480 mm × 240 mm, la matrice $R$ concorde à 0.02 % près avec un calcul MATLAB/AToM sur le même maillage, et les deux résonances tombent à 247.0 et 266.7 MHz contre 247.5 et 266.1 MHz."
 
 #, python-brace-format
-msgid "**PEC sphere against the analytic modes.** The characteristic numbers of a spherical shell are known in closed form {footcite:p}`capek2017`. The study in `solver/antenna_simulation/cma_implementation/sphere_validation/` (report of 2026-08-26, commit `be8036f`, before `fill_mode=\"full_sym\"` became the default) found:"
-msgstr "**Sphère PEC comparée aux modes analytiques.** Les nombres caractéristiques d'une coque sphérique sont connus sous forme analytique {footcite:p}`capek2017`. L'étude de `solver/antenna_simulation/cma_implementation/sphere_validation/` (rapport du 2026-08-26, commit `be8036f`, avant que `fill_mode=\"full_sym\"` ne devienne la valeur par défaut) a constaté que :"
+msgid "**PEC sphere against the analytic modes.** The characteristic numbers of a spherical shell are known in closed form {footcite:p}`capek2017`. The study in `harmolab/antenna_simulation/cma_implementation/sphere_validation/` (report of 2026-08-26, commit `be8036f`, before `fill_mode=\"full_sym\"` became the default) found:"
+msgstr "**Sphère PEC comparée aux modes analytiques.** Les nombres caractéristiques d'une coque sphérique sont connus sous forme analytique {footcite:p}`capek2017`. L'étude de `harmolab/antenna_simulation/cma_implementation/sphere_validation/` (rapport du 2026-08-26, commit `be8036f`, avant que `fill_mode=\"full_sym\"` ne devienne la valeur par défaut) a constaté que :"
 
 #, python-brace-format
 msgid "on a regular (geodesic) mesh of 750 RWG functions, the degeneracies $2p+1$ of the TM and TE families are reproduced exactly (multiplets of 3, 3, 5, 5, internal spread $3\\times10^{-5}$ to $1.3\\times10^{-3}$), with the right signs; on the gmsh mesh of the same sphere, whose triangles are less regular, they are not;"
@@ -372,8 +372,8 @@ msgstr "La matrice d'impédance"
 msgid "Where $R$ and $X$ come from, and why $Z$ is symmetric"
 msgstr "D'où viennent $R$ et $X$, et pourquoi $Z$ est symétrique"
 
-msgid "API of solver.cma"
-msgstr "API de solver.cma"
+msgid "API of harmolab.cma"
+msgstr "API de harmolab.cma"
 
 msgid "Every function and class of the CMA package"
 msgstr "Toutes les fonctions et classes du paquet CMA"

@@ -1,7 +1,7 @@
 # Excitations and input impedance
 
 {.mom-status}
-{bdg-info}`Draft` Written from `solver/utils/ports/enhanced_gap.py`, `solver/utils/ports/core.py`, `solver/rwg/rwg4.py`, `solver/rwg/rwg3.py` and `solver/utils/mesh/gmsh_function.py` at commit `72fb8c6`. Awaiting review.
+{bdg-info}`Draft` Written from `harmolab/utils/ports/enhanced_gap.py`, `harmolab/utils/ports/core.py`, `harmolab/rwg/rwg4.py`, `harmolab/rwg/rwg3.py` and `harmolab/utils/mesh/gmsh_function.py` at commit `72fb8c6`. Awaiting review.
 
 The right-hand side $V$ of $Z\,I = V$ is the incident field tested by the RWG functions,
 $V_m = \int_S \mathbf f_m\cdot\mathbf E^i\,dS$ ({eq}`eq-vm`). This page describes the field model of

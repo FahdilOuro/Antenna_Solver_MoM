@@ -1,13 +1,13 @@
 """
-Port specifications (solver.utils.ports.specs): geometry only, checked when
+Port specifications (harmolab.utils.ports.specs): geometry only, checked when
 created, placed on a mesh by resolve_ports.
 """
 
 import numpy as np
 import pytest
 
-from solver.optim.geometries.planar import tensor_grid_mesh
-from solver.utils.ports import (
+from harmolab.optim.geometries.planar import tensor_grid_mesh
+from harmolab.utils.ports import (
     DeltaGapCut, DeltaGapEdge, EnhancedGap, EnhancedGapPort, GapSourceError, Port,
     PortDefinitionError, check_ports_and_voltages, enhanced_gap_port, port_from_cut, resolve_ports,
 )

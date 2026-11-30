@@ -23,8 +23,8 @@ msgid "Radiated fields, directivity and gain"
 msgstr "Champs rayonnés, directivité et gain"
 
 #, python-brace-format
-msgid "{bdg-info}`Draft` Written from `solver/utils/fields/dipole_parameters.py`, `solver/utils/fields/point_field.py`, `solver/efield/efield1.py` to `efield3.py`, `solver/optim/farfield.py` and `solver/cma/modal_farfield.py` at commit `5e8d892`; module paths updated at commit `72fb8c6`. Awaiting review."
-msgstr "{bdg-info}`Brouillon` Rédigé à partir de `solver/utils/fields/dipole_parameters.py`, `solver/utils/fields/point_field.py`, de `solver/efield/efield1.py` à `efield3.py`, de `solver/optim/farfield.py` et `solver/cma/modal_farfield.py` au commit `5e8d892` ; chemins des modules mis à jour au commit `72fb8c6`. En attente de relecture."
+msgid "{bdg-info}`Draft` Written from `harmolab/utils/fields/dipole_parameters.py`, `harmolab/utils/fields/point_field.py`, `harmolab/efield/efield1.py` to `efield3.py`, `harmolab/optim/farfield.py` and `harmolab/cma/modal_farfield.py` at commit `5e8d892`; module paths updated at commit `72fb8c6`. Awaiting review."
+msgstr "{bdg-info}`Brouillon` Rédigé à partir de `harmolab/utils/fields/dipole_parameters.py`, `harmolab/utils/fields/point_field.py`, de `harmolab/efield/efield1.py` à `efield3.py`, de `harmolab/optim/farfield.py` et `harmolab/cma/modal_farfield.py` au commit `5e8d892` ; chemins des modules mis à jour au commit `72fb8c6`. En attente de relecture."
 
 msgid "Once the edge currents $I$ are known, every field quantity follows from them: the field at any point, the radiated power, the pattern, the directivity, the polarisation and the radar cross section. This page defines those quantities and says how the solver computes them. It has two ways of doing it, which agree closely but not exactly."
 msgstr "Une fois les courants d'arêtes $I$ connus, toutes les grandeurs de champ en découlent : le champ en tout point, la puissance rayonnée, le diagramme, la directivité, la polarisation et la surface équivalente radar. Cette page définit ces grandeurs et indique comment le solveur les calcule. Il dispose pour cela de deux méthodes, qui concordent de près mais pas exactement."
@@ -180,11 +180,11 @@ msgid "Theory vs. implementation"
 msgstr "Théorie et implémentation"
 
 #, python-brace-format
-msgid "The post-processing in `solver/efield/` does not evaluate {eq}`eq-rf-farfield`: it uses a **dipole model** of the currents and integrates the power over a meshed sphere. The exact radiation vector is implemented separately, in `solver/optim/farfield.py`."
-msgstr "Le post-traitement de `solver/efield/` n'évalue pas {eq}`eq-rf-farfield` : il utilise un **modèle dipolaire** des courants et intègre la puissance sur une sphère maillée. Le vecteur de rayonnement exact est implémenté à part, dans `solver/optim/farfield.py`."
+msgid "The post-processing in `harmolab/efield/` does not evaluate {eq}`eq-rf-farfield`: it uses a **dipole model** of the currents and integrates the power over a meshed sphere. The exact radiation vector is implemented separately, in `harmolab/optim/farfield.py`."
+msgstr "Le post-traitement de `harmolab/efield/` n'évalue pas {eq}`eq-rf-farfield` : il utilise un **modèle dipolaire** des courants et intègre la puissance sur une sphère maillée. Le vecteur de rayonnement exact est implémenté à part, dans `harmolab/optim/farfield.py`."
 
-msgid "The dipole model (`solver/efield/`)"
-msgstr "Le modèle dipolaire (`solver/efield/`)"
+msgid "The dipole model (`harmolab/efield/`)"
+msgstr "Le modèle dipolaire (`harmolab/efield/`)"
 
 #, python-brace-format
 msgid "This part of the solver comes from the MATLAB code of {footcite:t}`makarov2002`. `dipole_parameters.compute_dipole_center_moment` replaces each RWG function by a point dipole, placed at the middle of the two centroids, with a moment equal to the integral of $I_n\\mathbf f_n$:"
@@ -258,8 +258,8 @@ msgstr "**`efield3`** trace deux coupes à $r$ = 100 m, normalisées par la $P_\
 msgid "**Characteristic modes.** `cma.modal_farfield.compute_modal_farfield` uses the same dipole model and the same sphere for the directivity of one mode."
 msgstr "**Modes caractéristiques.** `cma.modal_farfield.compute_modal_farfield` utilise le même modèle dipolaire et la même sphère pour la directivité d'un mode."
 
-msgid "The exact radiation integral (`solver/optim/farfield.py`)"
-msgstr "L'intégrale de rayonnement exacte (`solver/optim/farfield.py`)"
+msgid "The exact radiation integral (`harmolab/optim/farfield.py`)"
+msgstr "L'intégrale de rayonnement exacte (`harmolab/optim/farfield.py`)"
 
 #, python-brace-format
 msgid "`RadiationOperator(points, triangles, edges, frequency, quad_order=7)` evaluates $\\mathbf n_n$ in {eq}`eq-rf-farfield` with a Gauss–Dunavant rule on each triangle ({doc}`numerical-integration`), so the phase is integrated instead of being sampled at one point. `intensity` gives $U_\\theta$ and $U_\\phi$ of {eq}`eq-rf-intensity`. `radiated_power_sphere` integrates $U$ with Gauss–Legendre nodes in $\\cos\\theta$ and the trapezoid rule in $\\phi$, on a grid sized from $ka$ ($a$ the radius of the mesh about its centroid): enough to integrate $|\\mathbf N|^2$ to rounding error. It uses the constants $\\varepsilon_0$, $\\mu_0$ of `calculate_z_matrice`, so its $P_\\mathrm{rad}$ can be compared with {eq}`eq-rf-prad-r` to machine precision. The reduced multiport model uses it for its far-field objectives ({doc}`reduced-multiport`)."
@@ -319,8 +319,8 @@ msgid "**Origin.** The sphere is centred at the coordinate origin: the antenna s
 msgstr "**Origine.** La sphère est centrée à l'origine des coordonnées : l'antenne doit être maillée autour de celle-ci."
 
 #, python-brace-format
-msgid "**Naming.** \"Gain\" in `efield2` and \"Gain (dBic)\" are directivities; neither realised gain nor $G = \\eta_\\mathrm{rad}D$ with a computed $P_\\mathrm{cond}$ is reported by `solver/efield/`."
-msgstr "**Nommage.** Le « Gain » d'`efield2` et le « Gain (dBic) » sont des directivités ; ni le gain réalisé, ni $G = \\eta_\\mathrm{rad}D$ avec une $P_\\mathrm{cond}$ calculée ne sont fournis par `solver/efield/`."
+msgid "**Naming.** \"Gain\" in `efield2` and \"Gain (dBic)\" are directivities; neither realised gain nor $G = \\eta_\\mathrm{rad}D$ with a computed $P_\\mathrm{cond}$ is reported by `harmolab/efield/`."
+msgstr "**Nommage.** Le « Gain » d'`efield2` et le « Gain (dBic) » sont des directivités ; ni le gain réalisé, ni $G = \\eta_\\mathrm{rad}D$ avec une $P_\\mathrm{cond}$ calculée ne sont fournis par `harmolab/efield/`."
 
 msgid "**RCS** is evaluated at a finite distance (the observation point given to `efield1`), not in the limit $r\\to\\infty$."
 msgstr "**La SER** est évaluée à distance finie (le point d'observation donné à `efield1`), pas dans la limite $r\\to\\infty$."

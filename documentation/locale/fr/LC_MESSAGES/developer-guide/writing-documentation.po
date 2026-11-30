@@ -217,6 +217,6 @@ msgstr "Les docstrings de la référence de l'API restent en anglais, la langue 
 msgid "Publication"
 msgstr "Publication"
 
-msgid "`.github/workflows/docs.yml` builds the English and French sites with `-W` on every push and pull request that touches `documentation/` or `solver/`. On the `main` branch it also publishes the result to GitHub Pages."
-msgstr "`.github/workflows/docs.yml` construit les sites anglais et français avec `-W` à chaque push et à chaque pull request qui touche `documentation/` ou `solver/`. Sur la branche `main`, il publie aussi le résultat sur GitHub Pages."
+msgid "`.github/workflows/docs.yml` builds the English and French sites with `-W` on every push and pull request that touches `documentation/` or `harmolab/`. On the `main` branch it also publishes the result to GitHub Pages."
+msgstr "`.github/workflows/docs.yml` construit les sites anglais et français avec `-W` à chaque push et à chaque pull request qui touche `documentation/` ou `harmolab/`. Sur la branche `main`, il publie aussi le résultat sur GitHub Pages."
 

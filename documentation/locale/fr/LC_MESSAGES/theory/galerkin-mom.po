@@ -23,8 +23,8 @@ msgid "Method of Moments and the impedance matrix"
 msgstr "Méthode des moments et matrice d'impédance"
 
 #, python-brace-format
-msgid "{bdg-info}`Draft` Written from `solver/utils/impedance/impmet.py`, `solver/rwg/rwg3.py` and `solver/rwg/rwg4.py` at commit `1b6a6e2`; right-hand side and module paths updated at commit `72fb8c6`. Awaiting review."
-msgstr "{bdg-info}`Brouillon` Rédigé à partir de `solver/utils/impedance/impmet.py`, `solver/rwg/rwg3.py` et `solver/rwg/rwg4.py` au commit `1b6a6e2` ; second membre et chemins des modules mis à jour au commit `72fb8c6`. En attente de relecture."
+msgid "{bdg-info}`Draft` Written from `harmolab/utils/impedance/impmet.py`, `harmolab/rwg/rwg3.py` and `harmolab/rwg/rwg4.py` at commit `1b6a6e2`; right-hand side and module paths updated at commit `72fb8c6`. Awaiting review."
+msgstr "{bdg-info}`Brouillon` Rédigé à partir de `harmolab/utils/impedance/impmet.py`, `harmolab/rwg/rwg3.py` et `harmolab/rwg/rwg4.py` au commit `1b6a6e2` ; second membre et chemins des modules mis à jour au commit `72fb8c6`. En attente de relecture."
 
 #, python-brace-format
 msgid "How the integral equation of {doc}`efie` becomes a linear system $Z\\,I = V$ of size $N\\times N$, what each entry of $Z$ contains, and how the solver fills and solves it."
@@ -190,8 +190,8 @@ msgid "**plane wave** (`rwg4.calculate_current_scattering`): {eq}`eq-vm-centroid
 msgstr "**onde plane** (`rwg4.calculate_current_scattering`) : {eq}`eq-vm-centroid` avec l'onde plane de {doc}`efie` ;"
 
 #, python-brace-format
-msgid "**enhanced gap source** (`solver.utils.ports.EnhancedGap`): the field $V/W$ of the gap is constant and $\\mathbf f_m$ linear, so the integral over the part of each triangle inside the gap window is computed exactly, with one point at the centroid of that part; for a triangle entirely inside, this is {eq}`eq-vm-centroid`;"
-msgstr "**source à gap amélioré** (`solver.utils.ports.EnhancedGap`) : le champ $V/W$ du gap est constant et $\\mathbf f_m$ linéaire, donc l'intégrale sur la partie de chaque triangle située dans la fenêtre du gap est calculée exactement, avec un point au centroïde de cette partie ; pour un triangle entièrement à l'intérieur, c'est {eq}`eq-vm-centroid` ;"
+msgid "**enhanced gap source** (`harmolab.utils.ports.EnhancedGap`): the field $V/W$ of the gap is constant and $\\mathbf f_m$ linear, so the integral over the part of each triangle inside the gap window is computed exactly, with one point at the centroid of that part; for a triangle entirely inside, this is {eq}`eq-vm-centroid`;"
+msgstr "**source à gap amélioré** (`harmolab.utils.ports.EnhancedGap`) : le champ $V/W$ du gap est constant et $\\mathbf f_m$ linéaire, donc l'intégrale sur la partie de chaque triangle située dans la fenêtre du gap est calculée exactement, avec un point au centroïde de cette partie ; pour un triangle entièrement à l'intérieur, c'est {eq}`eq-vm-centroid` ;"
 
 msgid "**delta gaps** (`DeltaGapEdge`, `DeltaGapCut`): $V_m = \\pm\\ell_m V$ on the edges of the port, 0 elsewhere."
 msgstr "**delta-gaps** (`DeltaGapEdge`, `DeltaGapCut`) : $V_m = \\pm\\ell_m V$ sur les arêtes du port, 0 ailleurs."
@@ -311,8 +311,8 @@ msgstr "construisent $V$ (pour le rayonnement $V = B\\,v$, à partir des ports, 
 msgid "**Parameters.** `fill_mode` and `use_gpu` are exposed by the `rwg3` functions. The quadrature orders (`quad_order`, `near_order`, `self_outer_order`, `duffy_order`) are arguments of the `impmet` assemblers only: `calculate_z_matrice` always uses their defaults. See {doc}`numerical-integration`."
 msgstr "**Paramètres.** `fill_mode` et `use_gpu` sont exposés par les fonctions de `rwg3`. Les ordres de quadrature (`quad_order`, `near_order`, `self_outer_order`, `duffy_order`) sont des arguments des seuls assembleurs de `impmet` : `calculate_z_matrice` utilise toujours leurs valeurs par défaut. Voir {doc}`numerical-integration`."
 
-msgid "**Tests.** `solver/utils/quadrature/tests/test_impedance_matrix_regression.py`, `test_impedance_sweep_regression.py`, `test_impedance_sweep_gpu_regression.py`, `test_impedance_fill_mode.py`, `test_impedance_quadrature_normalisation.py`, and `test/test_rwg3_gpu_dispatch.py`."
-msgstr "**Tests.** `solver/utils/quadrature/tests/test_impedance_matrix_regression.py`, `test_impedance_sweep_regression.py`, `test_impedance_sweep_gpu_regression.py`, `test_impedance_fill_mode.py`, `test_impedance_quadrature_normalisation.py`, and `test/test_rwg3_gpu_dispatch.py`."
+msgid "**Tests.** `harmolab/utils/quadrature/tests/test_impedance_matrix_regression.py`, `test_impedance_sweep_regression.py`, `test_impedance_sweep_gpu_regression.py`, `test_impedance_fill_mode.py`, `test_impedance_quadrature_normalisation.py`, and `test/test_rwg3_gpu_dispatch.py`."
+msgstr "**Tests.** `harmolab/utils/quadrature/tests/test_impedance_matrix_regression.py`, `test_impedance_sweep_regression.py`, `test_impedance_sweep_gpu_regression.py`, `test_impedance_fill_mode.py`, `test_impedance_quadrature_normalisation.py`, and `test/test_rwg3_gpu_dispatch.py`."
 
 msgid "Assumptions and limits"
 msgstr "Hypothèses et limites"

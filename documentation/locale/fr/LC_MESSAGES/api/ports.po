@@ -19,12 +19,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
 
-msgid "`solver.utils.ports` — ports"
-msgstr "`solver.utils.ports` — ports"
+msgid "`harmolab.utils.ports` — ports"
+msgstr "`harmolab.utils.ports` — ports"
 
 #, python-brace-format
-msgid "Every port model of the solver, imported from one place: `from solver.utils.ports import ...`. Theory: {doc}`../theory/ports`; use: {doc}`../user-guide/ports`."
-msgstr "Tous les modèles de port du solveur, importés d'un seul endroit : `from solver.utils.ports import ...`. Théorie : {doc}`../theory/ports` ; utilisation : {doc}`../user-guide/ports`."
+msgid "Every port model of the solver, imported from one place: `from harmolab.utils.ports import ...`. Theory: {doc}`../theory/ports`; use: {doc}`../user-guide/ports`."
+msgstr "Tous les modèles de port du solveur, importés d'un seul endroit : `from harmolab.utils.ports import ...`. Théorie : {doc}`../theory/ports` ; utilisation : {doc}`../user-guide/ports`."
 
 msgid "Package"
 msgstr "Paquet"
@@ -80,7 +80,7 @@ msgstr ""
 msgid "where l_n is the edge length and c_n^+/- the centroids of the triangles T_n^+/-."
 msgstr ""
 
-msgid "Why this is the right vector (conventions checked in solver.utils.impedance.impmet):"
+msgid "Why this is the right vector (conventions checked in harmolab.utils.impedance.impmet):"
 msgstr ""
 
 msgid "The RWG function f_n carries current from T_n^+ to T_n^- across edge n, and its normal component on the edge is 1, so the total current crossing edge n in the T^+ -> T^- direction is l_n * I_n. Hence the current across the port, counted positive along u_p, is"

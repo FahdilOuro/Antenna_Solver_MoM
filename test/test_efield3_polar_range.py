@@ -8,7 +8,7 @@ so that the radial axis shows the useful part of the pattern.
 import numpy as np
 import pytest
 
-from solver.efield.efield3 import DEFAULT_POLAR_DYNAMIC_RANGE_DB, clip_to_dynamic_range
+from harmolab.efield.efield3 import DEFAULT_POLAR_DYNAMIC_RANGE_DB, clip_to_dynamic_range
 
 
 def test_floor_is_common_to_all_curves():

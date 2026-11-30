@@ -19,8 +19,8 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
 
-msgid "`solver.cma` — characteristic modes"
-msgstr "`solver.cma` — modes caractéristiques"
+msgid "`harmolab.cma` — characteristic modes"
+msgstr "`harmolab.cma` — modes caractéristiques"
 
 #, python-brace-format
 msgid "High-level entry points first, then the solver, the post-processing and the diagnostics. Theory: {doc}`../theory/characteristic-modes`."
@@ -207,7 +207,7 @@ msgstr ""
 msgid "Why directivity, not gain"
 msgstr ""
 
-msgid "A characteristic mode has no associated physical excitation, so there is no input power P_in to normalize against (unlike solver.efield.efield2.radiation_intensity_distribution_over_sphere_surface, which also reports an efficiency against a real P_in -- meaningless for a mode in isolation). Directivity D(theta,phi) = 4*pi*U(theta,phi)/P_rad only needs the mode's own radiated power, and is invariant to the eigenvector's arbitrary normalization: scaling the \"current\" by any constant scales U and P_rad by the same factor, so D is unaffected."
+msgid "A characteristic mode has no associated physical excitation, so there is no input power P_in to normalize against (unlike harmolab.efield.efield2.radiation_intensity_distribution_over_sphere_surface, which also reports an efficiency against a real P_in -- meaningless for a mode in isolation). Directivity D(theta,phi) = 4*pi*U(theta,phi)/P_rad only needs the mode's own radiated power, and is invariant to the eigenvector's arbitrary normalization: scaling the \"current\" by any constant scales U and P_rad by the same factor, so D is unaffected."
 msgstr ""
 
 msgid "param triangles"
@@ -504,7 +504,7 @@ msgstr ""
 msgid "*list[plotly.graph_objects.Figure]  — one figure per mode*"
 msgstr ""
 
-msgid "Plot the 3D far-field directivity pattern radiated by a single characteristic mode, using the same deformed-sphere rendering as the physical-antenna gain patterns (solver.efield.efield2.render_and_save_pattern)."
+msgid "Plot the 3D far-field directivity pattern radiated by a single characteristic mode, using the same deformed-sphere rendering as the physical-antenna gain patterns (harmolab.efield.efield2.render_and_save_pattern)."
 msgstr ""
 
 msgid "deform_sphere_for_radiation_pattern)"
@@ -522,10 +522,10 @@ msgstr ""
 msgid "*plotly.graph_objects.Figure*"
 msgstr ""
 
-msgid "Plot characteristic eigenvalues lambda_n(f) for the first `n_modes_to_plot` modes across a CMA frequency sweep (solver.cma.cma_frequency_sweep.cma_frequency_sweep)."
+msgid "Plot characteristic eigenvalues lambda_n(f) for the first `n_modes_to_plot` modes across a CMA frequency sweep (harmolab.cma.cma_frequency_sweep.cma_frequency_sweep)."
 msgstr ""
 
-msgid "A mode is resonant where its curve crosses lambda_n = 0 (dashed reference line). Mode identity across the sweep ------------------------------ `sweep_data` straight out of cma_frequency_sweep() is in the solver's per-frequency order, so a curve here can jump from one physical mode to another where two eigenvalues cross. Pass `sweep_data.tracked()` instead -- same object type, modes followed across the sweep by the R-weighted correlation -- and read `sweep_data.tracking.events` for the bands where that identity is not decidable (see solver.cma.mode_tracking). The same applies to every plotter below."
+msgid "A mode is resonant where its curve crosses lambda_n = 0 (dashed reference line). Mode identity across the sweep ------------------------------ `sweep_data` straight out of cma_frequency_sweep() is in the solver's per-frequency order, so a curve here can jump from one physical mode to another where two eigenvalues cross. Pass `sweep_data.tracked()` instead -- same object type, modes followed across the sweep by the R-weighted correlation -- and read `sweep_data.tracking.events` for the bands where that identity is not decidable (see harmolab.cma.mode_tracking). The same applies to every plotter below."
 msgstr ""
 
 msgid "Why the default y axis is symlog"

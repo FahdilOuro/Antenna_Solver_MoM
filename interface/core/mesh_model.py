@@ -2,7 +2,7 @@
 
 Milestone 1 only needs to *display* a mesh, so this module reads the triangles
 straight from the .msh file with the Gmsh API. Unlike
-solver.utils.gmsh_function.extract_msh_to_mat, it writes nothing to disk:
+harmolab.utils.gmsh_function.extract_msh_to_mat, it writes nothing to disk:
 importing a file in the interface must never create or overwrite files.
 
 Units: the solver works in SI, so mesh coordinates are taken to be in metres.
@@ -62,7 +62,7 @@ class SurfaceMesh:
         This is only an indication of the size of the MoM problem: the solver
         builds one RWG function per pair of triangles sharing an edge, so the
         exact number of unknowns can be larger at junctions (see
-        solver/rwg/rwg1.py). The exact count will come from the solver itself
+        harmolab/rwg/rwg1.py). The exact count will come from the solver itself
         in a later milestone.
         """
         t = self.triangles

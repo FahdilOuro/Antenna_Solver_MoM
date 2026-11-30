@@ -23,8 +23,8 @@ msgid "Choosing the mesh size"
 msgstr "Choisir la taille du maillage"
 
 #, python-brace-format
-msgid "{bdg-info}`Draft` Every number on this page comes from `documentation/figure_notebooks/guide_mesh_size.ipynb` (solver commit `72fb8c6`: the ports of `solver.utils.ports`, with the exact integration of the gap of commit `52b5eb6`), which runs the solver on the meshes described. Awaiting review."
-msgstr "{bdg-info}`Brouillon` Chaque nombre de cette page vient de `documentation/figure_notebooks/guide_mesh_size.ipynb` (commit du solveur `72fb8c6` : les ports de `solver.utils.ports`, avec l'intégration exacte du gap du commit `52b5eb6`), qui exécute le solveur sur les maillages décrits. En attente de relecture."
+msgid "{bdg-info}`Draft` Every number on this page comes from `documentation/figure_notebooks/guide_mesh_size.ipynb` (solver commit `72fb8c6`: the ports of `harmolab.utils.ports`, with the exact integration of the gap of commit `52b5eb6`), which runs the solver on the meshes described. Awaiting review."
+msgstr "{bdg-info}`Brouillon` Chaque nombre de cette page vient de `documentation/figure_notebooks/guide_mesh_size.ipynb` (commit du solveur `72fb8c6` : les ports de `harmolab.utils.ports`, avec l'intégration exacte du gap du commit `52b5eb6`), qui exécute le solveur sur les maillages décrits. En attente de relecture."
 
 #, python-brace-format
 msgid "How fine the mesh must be depends on what varies where: the current along the antenna, the current across a wide conductor, the field in the feed gap, and the coupling between conductors that are close together. This page gives rules for each, measured with the solver on strip antennas, and two gmsh recipes. The quantity watched is the input impedance $Z_\\mathrm{in}$, the most mesh-sensitive result of a radiation simulation; patterns and directivity converge faster."
@@ -189,8 +189,8 @@ msgid "Across a wide conductor"
 msgstr "En travers d'un conducteur large"
 
 #, python-brace-format
-msgid "The current on a strip is largest at its edges. For the input impedance of a 40 mm strip fed over its whole width (panel b), the number of cells across matters little: 80.3 + 3.8j Ω with 1 cell, 81.0 + 2.5j Ω with 8 cells graded towards the edges (`edge_grading=\"cosine\"` in `solver.optim.geometries.planar`). 2 uniform cells are the worst case (82.9 + 8.0j Ω). Use 4 cells, graded. Losses are a different matter: the loss in the metal concentrates at the edges and keeps changing as the edge cells shrink, which is why the reduced multiport model calibrates its loss factor for one fixed rule, 4 graded cells ({doc}`../theory/reduced-multiport`)."
-msgstr "Le courant sur un ruban est maximal sur ses bords. Pour l'impédance d'entrée d'un ruban de 40 mm alimenté sur toute sa largeur (panneau b), le nombre de mailles dans la largeur compte peu : 80.3 + 3.8j Ω avec 1 maille, 81.0 + 2.5j Ω avec 8 mailles resserrées vers les bords (`edge_grading=\"cosine\"` dans `solver.optim.geometries.planar`). 2 mailles uniformes sont le pire cas (82.9 + 8.0j Ω). Utilisez 4 mailles, resserrées. Les pertes sont une autre affaire : la perte dans le métal se concentre sur les bords et continue de varier à mesure que les mailles du bord rétrécissent ; c'est pourquoi le modèle multiport réduit calibre son facteur de pertes pour une seule règle fixée, 4 mailles resserrées ({doc}`../theory/reduced-multiport`)."
+msgid "The current on a strip is largest at its edges. For the input impedance of a 40 mm strip fed over its whole width (panel b), the number of cells across matters little: 80.3 + 3.8j Ω with 1 cell, 81.0 + 2.5j Ω with 8 cells graded towards the edges (`edge_grading=\"cosine\"` in `harmolab.optim.geometries.planar`). 2 uniform cells are the worst case (82.9 + 8.0j Ω). Use 4 cells, graded. Losses are a different matter: the loss in the metal concentrates at the edges and keeps changing as the edge cells shrink, which is why the reduced multiport model calibrates its loss factor for one fixed rule, 4 graded cells ({doc}`../theory/reduced-multiport`)."
+msgstr "Le courant sur un ruban est maximal sur ses bords. Pour l'impédance d'entrée d'un ruban de 40 mm alimenté sur toute sa largeur (panneau b), le nombre de mailles dans la largeur compte peu : 80.3 + 3.8j Ω avec 1 maille, 81.0 + 2.5j Ω avec 8 mailles resserrées vers les bords (`edge_grading=\"cosine\"` dans `harmolab.optim.geometries.planar`). 2 mailles uniformes sont le pire cas (82.9 + 8.0j Ω). Utilisez 4 mailles, resserrées. Les pertes sont une autre affaire : la perte dans le métal se concentre sur les bords et continue de varier à mesure que les mailles du bord rétrécissent ; c'est pourquoi le modèle multiport réduit calibre son facteur de pertes pour une seule règle fixée, 4 mailles resserrées ({doc}`../theory/reduced-multiport`)."
 
 msgid "The feed gap"
 msgstr "Le gap d'alimentation"
@@ -299,8 +299,8 @@ msgid "With the gap aligned, λ/10 elsewhere and $W/3$ near the feed, the dipole
 msgstr "Avec le gap aligné, λ/10 ailleurs et $W/3$ près de l'alimentation, le dipôle a 44 inconnues et $Z_\\mathrm{in}$ = 70.6 − 5.2j Ω ; avec λ/20 ailleurs, 60 inconnues, 71.0 − 3.7j Ω ; avec λ/120 uniforme, 297 inconnues, 73.0 + 5.5j Ω. La résistance concorde à 2.4 Ω près. La réactance diffère jusqu'à 10 Ω entre ces maillages gmsh : elle dépend de la disposition des triangles sur les 10 mm de largeur, qu'une taille unique ne contrôle pas."
 
 #, python-brace-format
-msgid "The solver also has an adaptive refinement loop that refines where the solution asks for it ({bdg-warning-line}`Experimental`, `solver/utils/refinement/h_refinement_loop.py`); see {doc}`geometry-and-meshing`."
-msgstr "Le solveur a aussi une boucle de raffinement adaptatif qui raffine là où la solution le demande ({bdg-warning-line}`Expérimental`, `solver/utils/refinement/h_refinement_loop.py`) ; voir {doc}`geometry-and-meshing`."
+msgid "The solver also has an adaptive refinement loop that refines where the solution asks for it ({bdg-warning-line}`Experimental`, `harmolab/utils/refinement/h_refinement_loop.py`); see {doc}`geometry-and-meshing`."
+msgstr "Le solveur a aussi une boucle de raffinement adaptatif qui raffine là où la solution le demande ({bdg-warning-line}`Expérimental`, `harmolab/utils/refinement/h_refinement_loop.py`) ; voir {doc}`geometry-and-meshing`."
 
 msgid "The helpers"
 msgstr "Les fonctions utilitaires"

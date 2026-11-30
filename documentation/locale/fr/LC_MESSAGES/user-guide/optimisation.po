@@ -41,6 +41,6 @@ msgstr "`optimize_loads` (boucle interne) et `BayesianOptimizer` (boucle externe
 msgid "Snapping to real component kits and designing a matching network."
 msgstr "L'arrondi aux valeurs de kits de composants réels et la conception d'un réseau d'adaptation."
 
-msgid "The worked example in `solver/antenna_simulation/euraap_challenge/`."
-msgstr "L'exemple complet de `solver/antenna_simulation/euraap_challenge/`."
+msgid "The worked example in `harmolab/antenna_simulation/euraap_challenge/`."
+msgstr "L'exemple complet de `harmolab/antenna_simulation/euraap_challenge/`."
 

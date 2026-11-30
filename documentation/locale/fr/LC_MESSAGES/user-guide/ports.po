@@ -120,8 +120,8 @@ msgid "`frequency_sweep` takes the same ports and voltages:"
 msgstr "`frequency_sweep` prend les mêmes ports et les mêmes tensions :"
 
 #, python-brace-format
-msgid "(It also prints its configuration and progress, not shown; it needs `from solver.utils.frequency_sweep import frequency_sweep, load_freq_sweep_data`.) The value at 300 MHz is the one of `radiation_algorithm`. The saved file has a `port_names` key in the order of the ports ({doc}`../getting-started/data-and-files`)."
-msgstr "(Il affiche aussi sa configuration et son avancement, non reproduits ici ; il a besoin de `from solver.utils.frequency_sweep import frequency_sweep, load_freq_sweep_data`.) La valeur à 300 MHz est celle de `radiation_algorithm`. Le fichier enregistré a une clé `port_names` dans l'ordre des ports ({doc}`../getting-started/data-and-files`)."
+msgid "(It also prints its configuration and progress, not shown; it needs `from harmolab.utils.frequency_sweep import frequency_sweep, load_freq_sweep_data`.) The value at 300 MHz is the one of `radiation_algorithm`. The saved file has a `port_names` key in the order of the ports ({doc}`../getting-started/data-and-files`)."
+msgstr "(Il affiche aussi sa configuration et son avancement, non reproduits ici ; il a besoin de `from harmolab.utils.frequency_sweep import frequency_sweep, load_freq_sweep_data`.) La valeur à 300 MHz est celle de `radiation_algorithm`. Le fichier enregistré a une clé `port_names` dans l'ordre des ports ({doc}`../getting-started/data-and-files`)."
 
 msgid "When a port is wrong"
 msgstr "Quand un port est mal défini"
@@ -175,8 +175,8 @@ msgid "Migrating from the former feed arguments"
 msgstr "Migrer depuis les anciens arguments d'alimentation"
 
 #, python-brace-format
-msgid "The arguments `feed_point`, `voltage_amplitude`, `excitation_unit_vector`, `gap_width` and `voltage_phase` of the solvers were removed, and so were `multiple_gap_sources`, `rwg4.compute_port_results` and the modules `solver.utils.gap_source` and `solver.optim.ports`. The new call gives the same input impedances as the former one (largest relative difference $2\\times10^{-16}$, checked when the ports were refactored)."
-msgstr "Les arguments `feed_point`, `voltage_amplitude`, `excitation_unit_vector`, `gap_width` et `voltage_phase` des solveurs ont été supprimés, de même que `multiple_gap_sources`, `rwg4.compute_port_results` et les modules `solver.utils.gap_source` et `solver.optim.ports`. Le nouvel appel donne les mêmes impédances d'entrée que l'ancien (plus grand écart relatif $2\\times10^{-16}$, vérifié lors de la refonte des ports)."
+msgid "The arguments `feed_point`, `voltage_amplitude`, `excitation_unit_vector`, `gap_width` and `voltage_phase` of the solvers were removed, and so were `multiple_gap_sources`, `rwg4.compute_port_results` and the modules `harmolab.utils.gap_source` and `harmolab.optim.ports`. The new call gives the same input impedances as the former one (largest relative difference $2\\times10^{-16}$, checked when the ports were refactored)."
+msgstr "Les arguments `feed_point`, `voltage_amplitude`, `excitation_unit_vector`, `gap_width` et `voltage_phase` des solveurs ont été supprimés, de même que `multiple_gap_sources`, `rwg4.compute_port_results` et les modules `harmolab.utils.gap_source` et `harmolab.optim.ports`. Le nouvel appel donne les mêmes impédances d'entrée que l'ancien (plus grand écart relatif $2\\times10^{-16}$, vérifié lors de la refonte des ports)."
 
 msgid "Before"
 msgstr "Avant"
@@ -244,17 +244,17 @@ msgstr "`rwg4.compute_port_results(...)`"
 msgid "`port_results(ports, edges, current, voltages)`"
 msgstr "`port_results(ports, edges, current, voltages)`"
 
-msgid "`from solver.optim.ports import ...`, `from solver.optim import Port`"
-msgstr "`from solver.optim.ports import ...`, `from solver.optim import Port`"
+msgid "`from harmolab.optim.ports import ...`, `from harmolab.optim import Port`"
+msgstr "`from harmolab.optim.ports import ...`, `from harmolab.optim import Port`"
 
-msgid "`from solver.utils.ports import Port, port_from_cut, port_from_edge`"
-msgstr "`from solver.utils.ports import Port, port_from_cut, port_from_edge`"
+msgid "`from harmolab.utils.ports import Port, port_from_cut, port_from_edge`"
+msgstr "`from harmolab.utils.ports import Port, port_from_cut, port_from_edge`"
 
-msgid "`from solver.utils.gap_source import GapSourceError`"
-msgstr "`from solver.utils.gap_source import GapSourceError`"
+msgid "`from harmolab.utils.gap_source import GapSourceError`"
+msgstr "`from harmolab.utils.gap_source import GapSourceError`"
 
-msgid "`from solver.utils.ports import GapSourceError`"
-msgstr "`from solver.utils.ports import GapSourceError`"
+msgid "`from harmolab.utils.ports import GapSourceError`"
+msgstr "`from harmolab.utils.ports import GapSourceError`"
 
 #, python-brace-format
 msgid "`gap_currents` in the saved files: the current times $e^{-j\\varphi}$"

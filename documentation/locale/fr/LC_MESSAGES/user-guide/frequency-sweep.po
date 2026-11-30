@@ -37,8 +37,8 @@ msgid "Results per port: input impedance and reflection coefficient against `Z0`
 msgstr "Résultats par port : impédance d'entrée et coefficient de réflexion par rapport à `Z0`, tous les ports étant alimentés ensemble (valeurs actives, pas la matrice S complète), et puissance d'entrée."
 
 #, python-brace-format
-msgid "`plot_s_parameters`, `plot_radiation_efficiency`, and the tools of `solver/efield/efield4.py`: Smith chart, $|S_{11}|$ curve, bandwidth, quality factor, comparison with CST or measurements."
-msgstr "`plot_s_parameters`, `plot_radiation_efficiency` et les outils de `solver/efield/efield4.py` : abaque de Smith, courbe de $|S_{11}|$, bande passante, facteur de qualité, comparaison avec CST ou avec des mesures."
+msgid "`plot_s_parameters`, `plot_radiation_efficiency`, and the tools of `harmolab/efield/efield4.py`: Smith chart, $|S_{11}|$ curve, bandwidth, quality factor, comparison with CST or measurements."
+msgstr "`plot_s_parameters`, `plot_radiation_efficiency` et les outils de `harmolab/efield/efield4.py` : abaque de Smith, courbe de $|S_{11}|$, bande passante, facteur de qualité, comparaison avec CST ou avec des mesures."
 
 msgid "Lumped loads in a sweep (slower per-frequency path)."
 msgstr "Les charges localisées dans un balayage (chemin plus lent, fréquence par fréquence)."

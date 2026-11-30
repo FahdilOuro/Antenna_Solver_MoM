@@ -23,8 +23,8 @@ msgid "Numerical integration and singularities"
 msgstr "Intégration numérique et singularités"
 
 #, python-brace-format
-msgid "{bdg-info}`Draft` Written from `solver/utils/impedance/impmet.py` and `solver/utils/quadrature/` at commit `1b6a6e2`; module paths updated at commit `72fb8c6`. Awaiting review."
-msgstr "{bdg-info}`Brouillon` Rédigé à partir de `solver/utils/impedance/impmet.py` et de `solver/utils/quadrature/` au commit `1b6a6e2` ; chemins des modules mis à jour au commit `72fb8c6`. En attente de relecture."
+msgid "{bdg-info}`Draft` Written from `harmolab/utils/impedance/impmet.py` and `harmolab/utils/quadrature/` at commit `1b6a6e2`; module paths updated at commit `72fb8c6`. Awaiting review."
+msgstr "{bdg-info}`Brouillon` Rédigé à partir de `harmolab/utils/impedance/impmet.py` et de `harmolab/utils/quadrature/` au commit `1b6a6e2` ; chemins des modules mis à jour au commit `72fb8c6`. En attente de relecture."
 
 #, python-brace-format
 msgid "Every entry of the impedance matrix is a sum of double surface integrals over pairs of triangles (see {eq}`eq-zmn-discrete`). Their kernel $e^{-jkR}/R$ becomes infinite when the two points meet, which happens only when the two triangles touch. The solver therefore sorts the pairs and integrates each kind with a dedicated scheme."
@@ -309,8 +309,8 @@ msgid "1.3e-4"
 msgstr "1.3e-4"
 
 #, python-brace-format
-msgid "Degree 16 is the lowest that brings it under $10^{-3}$, the tolerance `RECIPROCITY_TOL` of `solver/cma/z_matrix_diagnostics.py`. On that mesh the extra cost was measured as negligible (13.3 s against 13.0 s for the GPU fill), because EDGE/VERTEX pairs are few. The production default `\"full_sym\"` then symmetrises the matrix (see {doc}`galerkin-mom`)."
-msgstr "Le degré 16 est le plus bas qui le ramène sous $10^{-3}$, la tolérance `RECIPROCITY_TOL` de `solver/cma/z_matrix_diagnostics.py`. Sur ce maillage, le surcoût a été mesuré comme négligeable (13.3 s contre 13.0 s pour le remplissage sur GPU), car les paires EDGE/VERTEX sont peu nombreuses. La valeur par défaut de production `\"full_sym\"` symétrise ensuite la matrice (voir {doc}`galerkin-mom`)."
+msgid "Degree 16 is the lowest that brings it under $10^{-3}$, the tolerance `RECIPROCITY_TOL` of `harmolab/cma/z_matrix_diagnostics.py`. On that mesh the extra cost was measured as negligible (13.3 s against 13.0 s for the GPU fill), because EDGE/VERTEX pairs are few. The production default `\"full_sym\"` then symmetrises the matrix (see {doc}`galerkin-mom`)."
+msgstr "Le degré 16 est le plus bas qui le ramène sous $10^{-3}$, la tolérance `RECIPROCITY_TOL` de `harmolab/cma/z_matrix_diagnostics.py`. Sur ce maillage, le surcoût a été mesuré comme négligeable (13.3 s contre 13.0 s pour le remplissage sur GPU), car les paires EDGE/VERTEX sont peu nombreuses. La valeur par défaut de production `\"full_sym\"` symétrise ensuite la matrice (voir {doc}`galerkin-mom`)."
 
 msgid "In this solver"
 msgstr "Dans ce solveur"
@@ -379,15 +379,15 @@ msgstr "`None`"
 msgid "diagnostic: keep only some categories, to attribute an error to one scheme"
 msgstr "diagnostic : ne garder que certaines catégories, pour attribuer une erreur à un schéma"
 
-msgid "`rwg3.calculate_z_matrice` and the high-level algorithms use these defaults; changing an order means calling the `impmet` assemblers directly. The same arguments exist on `impedance_matrix_z_sweep` and `impedance_matrix_z_sweep_gpu`, which must stay consistent with `impedance_matrix_z` (their regression tests check it). The script `solver/antenna_simulation/numerical_studies/outer_order_study.py` (`python -m solver.antenna_simulation.numerical_studies.outer_order_study`) reproduces the convergence measurements behind the defaults."
-msgstr "`rwg3.calculate_z_matrice` et les algorithmes de haut niveau utilisent ces valeurs par défaut ; changer un ordre suppose d'appeler directement les assembleurs de `impmet`. Les mêmes arguments existent sur `impedance_matrix_z_sweep` et `impedance_matrix_z_sweep_gpu`, qui doivent rester cohérents avec `impedance_matrix_z` (leurs tests de régression le vérifient). Le script `solver/antenna_simulation/numerical_studies/outer_order_study.py` (`python -m solver.antenna_simulation.numerical_studies.outer_order_study`) reproduit les mesures de convergence sur lesquelles reposent ces valeurs par défaut."
+msgid "`rwg3.calculate_z_matrice` and the high-level algorithms use these defaults; changing an order means calling the `impmet` assemblers directly. The same arguments exist on `impedance_matrix_z_sweep` and `impedance_matrix_z_sweep_gpu`, which must stay consistent with `impedance_matrix_z` (their regression tests check it). The script `harmolab/antenna_simulation/numerical_studies/outer_order_study.py` (`python -m harmolab.antenna_simulation.numerical_studies.outer_order_study`) reproduces the convergence measurements behind the defaults."
+msgstr "`rwg3.calculate_z_matrice` et les algorithmes de haut niveau utilisent ces valeurs par défaut ; changer un ordre suppose d'appeler directement les assembleurs de `impmet`. Les mêmes arguments existent sur `impedance_matrix_z_sweep` et `impedance_matrix_z_sweep_gpu`, qui doivent rester cohérents avec `impedance_matrix_z` (leurs tests de régression le vérifient). Le script `harmolab/antenna_simulation/numerical_studies/outer_order_study.py` (`python -m harmolab.antenna_simulation.numerical_studies.outer_order_study`) reproduit les mesures de convergence sur lesquelles reposent ces valeurs par défaut."
 
 #, python-brace-format
 msgid "**Modules.** `quadrature/singularity_classifier.py` (categories), `quadrature/gauss_dunavant.py` (rules and mapping), `quadrature/duffy.py` (Duffy nodes), `quadrature/analytic_singular.py` ({eq}`eq-wilton`, scalar and batched versions)."
 msgstr "**Modules.** `quadrature/singularity_classifier.py` (catégories), `quadrature/gauss_dunavant.py` (règles et transformation), `quadrature/duffy.py` (nœuds de Duffy), `quadrature/analytic_singular.py` ({eq}`eq-wilton`, versions scalaire et vectorisée)."
 
-msgid "**Tests.** `solver/utils/quadrature/tests/`: `test_gauss_dunavant.py`, `test_duffy.py`, `test_analytic_singular.py`, `test_singularity_classifier.py`, `test_impedance_outer_order.py`, `test_impedance_quadrature_normalisation.py`; and `test/test_impedance_non_coplanar.py`."
-msgstr "**Tests.** `solver/utils/quadrature/tests/`: `test_gauss_dunavant.py`, `test_duffy.py`, `test_analytic_singular.py`, `test_singularity_classifier.py`, `test_impedance_outer_order.py`, `test_impedance_quadrature_normalisation.py`; and `test/test_impedance_non_coplanar.py`."
+msgid "**Tests.** `harmolab/utils/quadrature/tests/`: `test_gauss_dunavant.py`, `test_duffy.py`, `test_analytic_singular.py`, `test_singularity_classifier.py`, `test_impedance_outer_order.py`, `test_impedance_quadrature_normalisation.py`; and `test/test_impedance_non_coplanar.py`."
+msgstr "**Tests.** `harmolab/utils/quadrature/tests/`: `test_gauss_dunavant.py`, `test_duffy.py`, `test_analytic_singular.py`, `test_singularity_classifier.py`, `test_impedance_outer_order.py`, `test_impedance_quadrature_normalisation.py`; and `test/test_impedance_non_coplanar.py`."
 
 msgid "Assumptions and limits"
 msgstr "Hypothèses et limites"
@@ -421,8 +421,8 @@ msgstr "Suite : les excitations"
 msgid "How the gap source and the plane wave build the vector $V$"
 msgstr "Comment la source à gap et l'onde plane construisent le vecteur $V$"
 
-msgid "API of solver.rwg"
-msgstr "API de solver.rwg"
+msgid "API of harmolab.rwg"
+msgstr "API de harmolab.rwg"
 
 msgid "`calculate_z_matrice` and the other entry points."
 msgstr "`calculate_z_matrice` et les autres points d'entrée."

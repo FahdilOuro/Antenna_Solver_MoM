@@ -1,6 +1,6 @@
 """
 End-to-end regression test for the fast frequency_sweep() path
-(solver/utils/frequency_sweep.py).
+(harmolab/utils/frequency_sweep.py).
 
 Context
 -------
@@ -27,11 +27,11 @@ import numpy as np
 import pytest
 from scipy.io import loadmat
 
-from solver.utils.file_path import setup_save_file_paths
-from solver.utils.mesh.gmsh_function import setup_performance_config, generate_and_save_mesh
-from solver.src.radiation_algorithm.radiation_algorithm import radiation_algorithm
-from solver.utils.frequency_sweep import frequency_sweep, load_freq_sweep_data, generate_freq_points
-from solver.utils.ports import DeltaGapEdge, EnhancedGap, GapSourceError, PortDefinitionError
+from harmolab.utils.file_path import setup_save_file_paths
+from harmolab.utils.mesh.gmsh_function import setup_performance_config, generate_and_save_mesh
+from harmolab.src.radiation_algorithm.radiation_algorithm import radiation_algorithm
+from harmolab.utils.frequency_sweep import frequency_sweep, load_freq_sweep_data, generate_freq_points
+from harmolab.utils.ports import DeltaGapEdge, EnhancedGap, GapSourceError, PortDefinitionError
 
 ANTENNA_NAME = "unittest_freq_sweep_strip"
 
@@ -73,7 +73,7 @@ def test_generate_freq_points_rejects_invalid_input(freq_start, freq_stop, n_poi
 
 def test_frequency_sweep_rejects_invalid_input_before_mesh_generation(monkeypatch):
     """Validation must happen before any expensive mesh/gmsh work starts."""
-    import solver.utils.frequency_sweep as fs
+    import harmolab.utils.frequency_sweep as fs
 
     def _boom(*args, **kwargs):
         raise AssertionError("mesh generation must not run when inputs are invalid")
@@ -98,7 +98,7 @@ def test_frequency_sweep_rejects_lossy_without_conductivity():
 
 
 def test_radiation_algorithm_checks_ports_before_meshing(monkeypatch):
-    import solver.src.radiation_algorithm.radiation_algorithm as ra
+    import harmolab.src.radiation_algorithm.radiation_algorithm as ra
 
     def _boom(*args, **kwargs):
         raise AssertionError("mesh generation must not run when ports are invalid")
@@ -164,7 +164,7 @@ def test_radiation_algorithm_delta_gap_edge(strip_path):
 
 
 def test_port_without_edge_fails_before_the_z_assembly(strip_path, monkeypatch):
-    import solver.src.radiation_algorithm.radiation_algorithm as ra
+    import harmolab.src.radiation_algorithm.radiation_algorithm as ra
 
     def _boom(*args, **kwargs):
         raise AssertionError("Z must not be assembled when a port finds no edge")

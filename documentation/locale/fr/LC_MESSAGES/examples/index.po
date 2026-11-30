@@ -26,11 +26,11 @@ msgstr "Exemples"
 msgid "{bdg-secondary-line}`Planned` Outline of a future page."
 msgstr "{bdg-secondary-line}`Prévu` Plan d'une future page."
 
-msgid "A gallery of the example notebooks of `solver/antenna_simulation/`, one card per antenna, each with a figure regenerated from the current solver and a link to read the notebook online (Plotly figures do not render on GitHub; [nbviewer](https://nbviewer.org/) shows them)."
-msgstr "Une galerie des notebooks d'exemple de `solver/antenna_simulation/`, une carte par antenne, chacune avec une figure régénérée à partir du solveur actuel et un lien pour lire le notebook en ligne (les figures Plotly ne s'affichent pas sur GitHub ; [nbviewer](https://nbviewer.org/) les affiche)."
+msgid "A gallery of the example notebooks of `harmolab/antenna_simulation/`, one card per antenna, each with a figure regenerated from the current solver and a link to read the notebook online (Plotly figures do not render on GitHub; [nbviewer](https://nbviewer.org/) shows them)."
+msgstr "Une galerie des notebooks d'exemple de `harmolab/antenna_simulation/`, une carte par antenne, chacune avec une figure régénérée à partir du solveur actuel et un lien pour lire le notebook en ligne (les figures Plotly ne s'affichent pas sur GitHub ; [nbviewer](https://nbviewer.org/) les affiche)."
 
-msgid "Planned groups, following the folders of `solver/antenna_simulation/`:"
-msgstr "Groupes prévus, suivant les dossiers de `solver/antenna_simulation/` :"
+msgid "Planned groups, following the folders of `harmolab/antenna_simulation/`:"
+msgstr "Groupes prévus, suivant les dossiers de `harmolab/antenna_simulation/` :"
 
 msgid "radiation: dipoles, bowtie, loops, IFA, monopole, arrays, lumped elements;"
 msgstr "rayonnement : dipôles, bowtie, boucles, IFA, monopôle, réseaux, éléments localisés ;"

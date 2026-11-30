@@ -12,7 +12,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 _spec = importlib.util.spec_from_file_location(
-    "substrate_scaling", ROOT / "solver/antenna_simulation/euraap_challenge/substrate_scaling.py")
+    "substrate_scaling", ROOT / "harmolab/antenna_simulation/euraap_challenge/substrate_scaling.py")
 ss = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(ss)
 

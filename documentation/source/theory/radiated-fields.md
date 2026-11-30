@@ -1,7 +1,7 @@
 # Radiated fields, directivity and gain
 
 {.mom-status}
-{bdg-info}`Draft` Written from `solver/utils/fields/dipole_parameters.py`, `solver/utils/fields/point_field.py`, `solver/efield/efield1.py` to `efield3.py`, `solver/optim/farfield.py` and `solver/cma/modal_farfield.py` at commit `5e8d892`; module paths updated at commit `72fb8c6`. Awaiting review.
+{bdg-info}`Draft` Written from `harmolab/utils/fields/dipole_parameters.py`, `harmolab/utils/fields/point_field.py`, `harmolab/efield/efield1.py` to `efield3.py`, `harmolab/optim/farfield.py` and `harmolab/cma/modal_farfield.py` at commit `5e8d892`; module paths updated at commit `72fb8c6`. Awaiting review.
 
 Once the edge currents $I$ are known, every field quantity follows from them: the field at any point,
 the radiated power, the pattern, the directivity, the polarisation and the radar cross section. This
@@ -119,12 +119,12 @@ incident wave:
 :::{admonition} Theory vs. implementation
 :class: theory
 
-The post-processing in `solver/efield/` does not evaluate {eq}`eq-rf-farfield`: it uses a **dipole
+The post-processing in `harmolab/efield/` does not evaluate {eq}`eq-rf-farfield`: it uses a **dipole
 model** of the currents and integrates the power over a meshed sphere. The exact radiation vector is
-implemented separately, in `solver/optim/farfield.py`.
+implemented separately, in `harmolab/optim/farfield.py`.
 :::
 
-### The dipole model (`solver/efield/`)
+### The dipole model (`harmolab/efield/`)
 
 This part of the solver comes from the MATLAB code of {footcite:t}`makarov2002`.
 `dipole_parameters.compute_dipole_center_moment` replaces each RWG
@@ -207,7 +207,7 @@ the angle from the $+y$ axis, and the $xy$ plane ($\theta = 90°$), against $\ph
 **Characteristic modes.** `cma.modal_farfield.compute_modal_farfield` uses the same dipole model and
 the same sphere for the directivity of one mode.
 
-### The exact radiation integral (`solver/optim/farfield.py`)
+### The exact radiation integral (`harmolab/optim/farfield.py`)
 
 `RadiationOperator(points, triangles, edges, frequency, quad_order=7)` evaluates $\mathbf n_n$ in
 {eq}`eq-rf-farfield` with a Gauss–Dunavant rule on each triangle ({doc}`numerical-integration`), so
@@ -273,7 +273,7 @@ Use {eq}`eq-rf-prad-r` or `RadiationOperator` there.
   is not small compared with 100 m, the observation sphere is no longer in the far field.
 - **Origin.** The sphere is centred at the coordinate origin: the antenna should be meshed around it.
 - **Naming.** "Gain" in `efield2` and "Gain (dBic)" are directivities; neither realised gain nor
-  $G = \eta_\mathrm{rad}D$ with a computed $P_\mathrm{cond}$ is reported by `solver/efield/`.
+  $G = \eta_\mathrm{rad}D$ with a computed $P_\mathrm{cond}$ is reported by `harmolab/efield/`.
 - **RCS** is evaluated at a finite distance (the observation point given to `efield1`), not in the
   limit $r\to\infty$.
 

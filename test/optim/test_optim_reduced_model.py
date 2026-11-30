@@ -1,5 +1,5 @@
 """
-Tests for solver.optim.reduced_model.ReducedMultiport.
+Tests for harmolab.optim.reduced_model.ReducedMultiport.
 
   V3  test_reduction_exact       reduced model == full MoM solve with the loads in Z
   V1  test_power_balance         P_in = P_rad + P_cond + P_loads ; P_avail (1-|Gamma|^2) = P_in
@@ -13,12 +13,12 @@ import time
 import numpy as np
 import pytest
 
-from solver.optim import ReducedMultiport
-from solver.utils.ports import port_from_edge
-from solver.optim.threads import limit_blas_threads
-from solver.rwg.rwg3 import calculate_z_matrice_lumped_elements, compute_lumped_impedance
-from solver.utils.impedance.impmet import impedance_matrix_z
-from solver.utils.impedance.lossy_electric_conductor import calculate_normal_surface_impedance
+from harmolab.optim import ReducedMultiport
+from harmolab.utils.ports import port_from_edge
+from harmolab.optim.threads import limit_blas_threads
+from harmolab.rwg.rwg3 import calculate_z_matrice_lumped_elements, compute_lumped_impedance
+from harmolab.utils.impedance.impmet import impedance_matrix_z
+from harmolab.utils.impedance.lossy_electric_conductor import calculate_normal_surface_impedance
 from conftest import FREQUENCY, X_HAT, rel_err
 
 Z0 = 50.0

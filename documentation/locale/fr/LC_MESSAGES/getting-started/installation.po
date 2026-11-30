@@ -26,8 +26,8 @@ msgstr "Installation"
 msgid "{bdg-info}`Draft` Checked on 2026-11-11 by a fresh install in a new virtual environment (Python 3.12, Windows 11, no GPU), at solver commit `4282bf8`. Awaiting review."
 msgstr "{bdg-info}`Brouillon` Vérifié le 2026-11-11 par une installation neuve dans un nouvel environnement virtuel (Python 3.12, Windows 11, sans GPU), au commit du solveur `4282bf8`. En attente de relecture."
 
-msgid "The solver is a Python package, `solver`, installed from a clone of the repository. It needs Python 3.12; a new virtual environment with its dependencies takes about 750 MB on disk. A GPU is optional."
-msgstr "Le solveur est un paquet Python, `solver`, installé à partir d'un clone du dépôt. Il demande Python 3.12 ; un nouvel environnement virtuel avec ses dépendances occupe environ 750 Mo sur le disque. Un GPU est facultatif."
+msgid "The solver is a Python package, `harmolab`, installed from a clone of the repository. It needs Python 3.12; a new virtual environment with its dependencies takes about 750 MB on disk. A GPU is optional."
+msgstr "Le solveur est un paquet Python, `harmolab`, installé à partir d'un clone du dépôt. Il demande Python 3.12 ; un nouvel environnement virtuel avec ses dépendances occupe environ 750 Mo sur le disque. Un GPU est facultatif."
 
 msgid "Install"
 msgstr "Installer"
@@ -38,12 +38,12 @@ msgstr "Avec [Conda](https://docs.conda.io/) (comme le font les développeurs) 
 msgid "Or with a plain virtual environment, from any Python 3.12:"
 msgstr "Ou avec un simple environnement virtuel, à partir de n'importe quel Python 3.12 :"
 
-msgid "The last line installs the `solver` package itself in *editable* mode: `import solver` then works from any folder (the example notebooks, which live in subfolders, need it), and changes to the code in the repository take effect without reinstalling. On the checking machine the two `pip` commands took about two minutes."
-msgstr "La dernière ligne installe le paquet `solver` lui-même en mode *éditable* : `import solver` fonctionne alors depuis n'importe quel dossier (les notebooks d'exemple, rangés dans des sous-dossiers, en ont besoin), et les modifications du code du dépôt sont prises en compte sans réinstallation. Sur la machine de vérification, les deux commandes `pip` ont pris environ deux minutes."
+msgid "The last line installs the `harmolab` package itself in *editable* mode: `import harmolab` then works from any folder (the example notebooks, which live in subfolders, need it), and changes to the code in the repository take effect without reinstalling. On the checking machine the two `pip` commands took about two minutes."
+msgstr "La dernière ligne installe le paquet `harmolab` lui-même en mode *éditable* : `import harmolab` fonctionne alors depuis n'importe quel dossier (les notebooks d'exemple, rangés dans des sous-dossiers, en ont besoin), et les modifications du code du dépôt sont prises en compte sans réinstallation. Sur la machine de vérification, les deux commandes `pip` ont pris environ deux minutes."
 
 #, python-brace-format
-msgid "`requirements.txt` includes Jupyter (`notebook`), to run the example notebooks of `solver/antenna_simulation/` and the {doc}`first-simulation`: start it with `jupyter notebook` from the folder you want to work in."
-msgstr "`requirements.txt` comprend Jupyter (`notebook`), pour exécuter les notebooks d'exemple de `solver/antenna_simulation/` et la {doc}`first-simulation` : lancez-le avec `jupyter notebook` depuis le dossier dans lequel vous voulez travailler."
+msgid "`requirements.txt` includes Jupyter (`notebook`), to run the example notebooks of `harmolab/antenna_simulation/` and the {doc}`first-simulation`: start it with `jupyter notebook` from the folder you want to work in."
+msgstr "`requirements.txt` comprend Jupyter (`notebook`), pour exécuter les notebooks d'exemple de `harmolab/antenna_simulation/` et la {doc}`first-simulation` : lancez-le avec `jupyter notebook` depuis le dossier dans lequel vous voulez travailler."
 
 msgid "What is installed"
 msgstr "Ce qui est installé"
@@ -63,8 +63,8 @@ msgstr "tout le calcul numérique : assemblage, algèbre linéaire, quadrature,
 msgid "`gmsh`"
 msgstr "`gmsh`"
 
-msgid "drawing geometries and meshing them (`solver/utils/mesh/gmsh_function.py`)"
-msgstr "dessiner les géométries et les mailler (`solver/utils/mesh/gmsh_function.py`)"
+msgid "drawing geometries and meshing them (`harmolab/utils/mesh/gmsh_function.py`)"
+msgstr "dessiner les géométries et les mailler (`harmolab/utils/mesh/gmsh_function.py`)"
 
 msgid "`plotly`, `kaleido`"
 msgstr "`plotly`, `kaleido`"
@@ -81,8 +81,8 @@ msgstr "les tracés 2D : coupes polaires, balayages, abaque de Smith, tracés d
 msgid "`scikit-learn`"
 msgstr "`scikit-learn`"
 
-msgid "the Bayesian outer loop of the optimisation module (`solver/optim/outer.py`)"
-msgstr "la boucle externe bayésienne du module d'optimisation (`solver/optim/outer.py`)"
+msgid "the Bayesian outer loop of the optimisation module (`harmolab/optim/outer.py`)"
+msgstr "la boucle externe bayésienne du module d'optimisation (`harmolab/optim/outer.py`)"
 
 msgid "`notebook`"
 msgstr "`notebook`"
@@ -109,8 +109,8 @@ msgstr "Facultatifs, absents de `requirements.txt` :"
 msgid "**CuPy**, for the GPU assembly of the impedance matrix (see {doc}`../user-guide/gpu`). Install the wheel that matches the CUDA version of your driver (shown by `nvidia-smi`), for example `pip install cupy-cuda12x`. Without it, or without a usable NVIDIA GPU, everything runs on the CPU."
 msgstr "**CuPy**, pour l'assemblage de la matrice d'impédance sur GPU (voir {doc}`../user-guide/gpu`). Installez la roue (*wheel*) qui correspond à la version CUDA de votre pilote (affichée par `nvidia-smi`), par exemple `pip install cupy-cuda12x`. Sans CuPy, ou sans GPU NVIDIA utilisable, tout s'exécute sur le CPU."
 
-msgid "**threadpoolctl**, used by the optimisation loops to run the BLAS on one thread (`solver/optim/threads.py`); without it they work and print a warning once."
-msgstr "**threadpoolctl**, utilisé par les boucles d'optimisation pour faire tourner les BLAS sur un seul thread (`solver/optim/threads.py`) ; sans lui, elles fonctionnent et affichent un avertissement une fois."
+msgid "**threadpoolctl**, used by the optimisation loops to run the BLAS on one thread (`harmolab/optim/threads.py`); without it they work and print a warning once."
+msgstr "**threadpoolctl**, utilisé par les boucles d'optimisation pour faire tourner les BLAS sur un seul thread (`harmolab/optim/threads.py`) ; sans lui, elles fonctionnent et affichent un avertissement une fois."
 
 msgid "Check the installation"
 msgstr "Vérifier l'installation"
