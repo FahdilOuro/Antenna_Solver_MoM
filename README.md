@@ -1,227 +1,188 @@
-## Antenna Solver MoM in Python
+# HarmoLab
 
-### Project Overview
+**HarmoLab — a Python MoM/CMA electromagnetic solver.**
 
-This project aims to develop a Python-based solver for the Method of Moments (MoM) to simulate antennas and their electromagnetic behavior. The initiative is inspired by the Matlab code presented in Sergey Makarov's 2002 book, *Antenna and EM Modeling with Matlab* (AEMM). By translating and enhancing this code, the project provides a modular and object-oriented framework for antenna design and analysis.
+HarmoLab computes the currents, input impedance and radiated fields of antennas and scatterers made
+of conducting surfaces, with the Method of Moments (MoM), and their characteristic modes (CMA). It
+works on triangular surface meshes, with RWG basis functions, in free space.
 
-### Goals
+## Why "HarmoLab"
 
-- **Code Translation**: Convert the Matlab code from Makarov's book into Python while maintaining accuracy and performance.
-- **Modular Design**: Structure the code using Object-Oriented Programming (OOP) principles for better modularity, readability, and reusability.
-- **Antenna Design Exploration**: Enable users to experiment with antenna designs and analyze their behavior effectively.
+**HAR**rington + **MO**M + **LAB**. The name is a tribute to Roger F. Harrington, who gave
+electromagnetics the method of moments (*Field Computation by Moment Methods*, 1968) and, with
+Joseph R. Mautz, the theory of characteristic modes for conducting bodies (*IEEE Trans. Antennas
+Propag.*, 1971). Both methods are the core of this solver.
 
-### Features
+## What it does
 
-- Translation of the Makarov AEMM algorithms into Python.
-- Modular and class-based implementation for easy extensibility.
-- Support for triangular meshing and memory-efficient computation.
-- Tools to perform antenna design, simulation, and analysis.
-- **Characteristic Mode Analysis (CMA)** — see the dedicated section below.
-- Optional GPU acceleration (CuPy) for the impedance-matrix assembly, enabled automatically when a usable CUDA device is present and the mesh is large enough to benefit.
+Status as in [`feature-status.md`](documentation/source/validation/feature-status.md):
+*stable* features are covered by the test suite, *experimental* ones work but are not.
 
-### Inspirations and References
+**Method of Moments**
+- EFIE with RWG basis functions on arbitrary triangular surface meshes (Gmsh `.msh`), including
+  junctions. Singular integrals by Duffy transform and closed-form 1/R integrals. *Stable.*
+- Optional GPU assembly of the impedance matrix with CuPy, chosen automatically when a CUDA GPU is
+  usable; otherwise NumPy on the CPU. *Stable.*
+- Ports: enhanced gap source (Ding et al., 2013), delta gap on a cut, delta gap on one edge; one or
+  several ports driven together. *Stable.*
+- Radiation (transmitting) and plane-wave scattering (receiving). *Stable.*
+- Frequency sweep of the port impedance and reflection coefficient (active values, all ports driven
+  together, not the full S-matrix). *Stable.*
+- Near and far fields, 3D patterns, polar cuts, RHCP/LHCP, RCS. *Experimental.*
+- Lumped R, L, C loads and adaptive mesh refinement. *Experimental.*
 
-- Sergey Makarov's *Antenna and EM Modeling with Matlab* (2002).
-- A Python implementation of the MoM solver previously developed by Nguyen Tran Quang Khai (@Khainguyen1349), which serves as a reference and inspiration for this project.
+**Characteristic Mode Analysis** (`harmolab/cma/`, *stable*)
+- Generalised eigenproblem `X·Jₙ = λₙ·R·Jₙ` (with `Z = R + jX`), with a regularised or a rank-truncated
+  solver, at one frequency or over a sweep, with mode tracking across frequencies.
+- Eigenvalues, modal significance, characteristic angle, modal currents and modal far fields,
+  plots and text reports.
 
-### Project Documentation
+**Optimiser** (`harmolab/optim/`, *stable*)
+- Exact reduced multiport model for a fixed geometry with changing loads (parasitic elements,
+  lumped loads): the MoM system is solved once, then every choice of generators and loads costs a
+  small P×P problem.
+- Inner loop on the loads (L-BFGS-B), outer Bayesian loop on the geometry, matching networks.
+  See [`harmolab/optim/README.md`](harmolab/optim/README.md).
 
-The solver is a sequential pipeline: each stage saves its output to disk (as `.mat` files) for the next stage to reuse.
+**Graphical interface** (`interface/`, *in progress*)
+- A Qt main window that creates and opens projects, imports a Gmsh `.msh` mesh and shows it in a
+  3D view, with a light and a dark theme. Simulations cannot be run from it yet.
 
-```mermaid
-flowchart LR
-    A["Gmsh geometry<br/>(.msh)"] --> B["rwg1<br/>Points / Triangles / Edges"]
-    B --> C["rwg2<br/>Barycentric centers, rho vectors"]
-    C --> D["rwg3<br/>Impedance matrix Z"]
-    D --> E["Gap source / port excitation<br/>Voltage vector V"]
-    E --> F["rwg4<br/>Solve Z*I = V -> current I"]
-    F --> G["rwg5<br/>Surface current density J"]
-    G --> H["efield1-4<br/>Far/near fields, gain, RCS, S-parameters"]
-    D --> I["cma<br/>Z = R + jX<br/>solve X*J = lambda*R*J"]
-    I --> J["Modal currents, characteristic angle,<br/>modal significance, modal far field"]
+**Known limitations**: perfect conductors or surface-impedance conductors in free space (no
+dielectric, no substrate); the radiation efficiency of lossy conductors is wrong; with several
+enhanced-gap ports the radiated power is not yet checked against the input power. Details in
+[`feature-status.md`](documentation/source/validation/feature-status.md).
+
+## Installation
+
+HarmoLab needs Python 3.12 or later. It is not on PyPI yet: install it from a clone.
+
+```bash
+git clone https://github.com/FahdilOuro/Antenna_Solver_MoM.git
+cd Antenna_Solver_MoM
+conda create --name harmolab python=3.12     # or any Python >= 3.12 environment
+conda activate harmolab
+python -m pip install -e .
 ```
 
-Note the CMA branch leaves the pipeline at the impedance matrix, *before* any excitation: characteristic modes depend on the geometry alone, so no feed or port is needed to compute them.
+The required dependencies (NumPy, SciPy, Matplotlib, Plotly, Gmsh, Pillow) are installed with it.
+Optional extras:
 
-### Repository Layout
+| Extra | Installs | Needed for |
+|---|---|---|
+| `export` | kaleido | saving figures as PDF or PNG |
+| `optim` | scikit-learn, threadpoolctl | the Bayesian outer loop of the optimiser |
+| `gpu` | cupy-cuda12x | GPU assembly (CUDA 12.x) |
+| `test` | pytest | the test suite |
 
-- `harmolab/` — the MoM solver, a Python package imported as `harmolab.*` (RWG pipeline, fields, CMA, optimisation tools, example notebooks).
-- `interface/` — the front end (user interface); see [`interface/README.md`](interface/README.md).
-- `test/` — test suite (`python -m pytest test/`).
-- `data/` — meshes and intermediate results.
+```bash
+python -m pip install -e ".[export,optim,test]"
+```
 
-### Data Files
+The graphical interface is not part of the package. From the clone:
 
-The antenna mesh data files should be placed in the data/antennas_mesh/ directory.
+```bash
+python -m pip install PySide6 pyvista pyvistaqt
+python -m interface.gui
+```
 
-### How to Get Started
+## A first simulation
 
-1. **Clone this repository**:
+A half-wave strip dipole at 300 MHz: mesh it with Gmsh, feed it at its centre, get its input
+impedance. Run it from an empty folder: HarmoLab writes every intermediate result (mesh, impedance
+matrix, currents) in a `data/` folder under the working directory.
 
-    ```bash
-    git clone https://github.com/FahdilOuro/Antenna_Solver_MoM.git
-    cd Antenna_Solver_MoM
-    ```
+```python
+import gmsh
 
-2. **Set up a virtual environment**:
+from harmolab.utils.file_path import setup_save_file_paths
+from harmolab.utils.mesh.gmsh_function import (mesh_and_gap_parameters, setup_performance_config,
+                                               generate_and_save_mesh)
+from harmolab.utils.ports import EnhancedGap
+from harmolab.src.radiation_algorithm.radiation_algorithm import radiation_algorithm
 
-    If you're using **Conda**, create an environment with Python 3.12:
+path = setup_save_file_paths("strip_dipole")   # file names under ./data/
+frequency = 300e6                              # Hz, wavelength 1 m
+length, width = 0.47, 0.01                     # m, a strip along y centred at the origin
 
-    ```bash
-    conda create --name antenna_solver python=3.12
-    ```
+# Element size lambda/60 and a feed gap of 0.05 lambda (3 elements across it).
+mesh_size, gap_width, wavelength = mesh_and_gap_parameters(frequency, resolution=60, gap_fraction=0.05)
 
-3. **Activate your virtual environment**:
+gmsh.initialize()
+gmsh.model.add(path.name)
+setup_performance_config(n_threads=1)          # one thread: the same mesh at every run
+strip = gmsh.model.occ.addRectangle(-width / 2, -length / 2, 0, width, length)
+gap = gmsh.model.occ.addRectangle(-width / 2, -gap_width / 2, 0, width, gap_width)
+gmsh.model.occ.fragment([(2, strip)], [(2, gap)])   # the gap edges become mesh lines
+gmsh.model.occ.synchronize()
+generate_and_save_mesh(path, mesh_size)
+gmsh.finalize()
 
-    - For **Conda**:
-        ```bash
-        conda activate antenna_solver
-        ```
+ports = [EnhancedGap("feed", feed_point=(0.0, 0.0, 0.0), axis="y", gap_width=gap_width)]
+result = radiation_algorithm(path, frequency, ports, voltages=[1.0], show=False)
 
-4. **Install the required dependencies**:
+feed = result.port("feed")
+print(f"Input impedance: {feed.impedance:.2f} Ohm")   # 72.74+4.09j Ohm
+```
 
-    - If you have a `requirements.txt`, run:
-        ```bash
-        pip install -r requirements.txt
-        ```
-    - Then install the `harmolab` package itself in editable mode, so that `import harmolab` works from any directory (the example notebooks need it):
-        ```bash
-        pip install -e .
-        ```
+`radiation_algorithm` assembles the impedance matrix, builds the excitation, solves `Z·I = V` and
+returns the currents and, for each port, its voltage, current, impedance and power. With
+`show=True` (the default) it also opens a 3D view of the surface current.
 
-5. **Explore the example notebooks**:
-
-    Explore the Jupyter notebooks in [`harmolab/antenna_simulation/`](harmolab/antenna_simulation/) (one folder per topic: radiation, scattering, CMA, gap sources, frequency sweeps, ...) to learn how to use the solver for different antenna designs. Paths such as `data/gmsh_files/` are relative to the working directory, so a notebook run from its own folder reads and writes the `data/` folder next to it.
+More examples, one notebook per antenna or topic (radiation, scattering, characteristic modes,
+ports, frequency sweeps, mesh refinement, optimisation), are in
+[`harmolab/antenna_simulation/`](harmolab/antenna_simulation/).
 
 ## Gallery
 
-All images below come straight out of the current solver, generated from the notebooks they're linked under (GPU-accelerated impedance assembly where the mesh is large enough — see `harmolab/utils/impedance/compute_backend.py`).
+Figures from the example notebooks.
 
-### 4-port circularly polarized CubeSat antenna
-
-Notebook: [`harmolab/antenna_simulation/Nice_Cube/Nice_Cube_radiation.ipynb`](harmolab/antenna_simulation/Nice_Cube/Nice_Cube_radiation.ipynb) — a CubeSat-shaped structure with 4 solar panels, each fed 90° out of phase to produce circular polarization (RHCP/LHCP).
-
-<p align="center">
-<img src="https://github.com/FahdilOuro/Antenna_Solver_MoM/blob/main/harmolab/antenna_simulation/plot_figures/nice_cube_surface_current.png" width=48%>
-<img src="https://github.com/FahdilOuro/Antenna_Solver_MoM/blob/main/harmolab/antenna_simulation/plot_figures/nice_cube_gain_pattern_3d.png" width=48%>
-</p>
-<p align="center">
-<img src="https://github.com/FahdilOuro/Antenna_Solver_MoM/blob/main/harmolab/antenna_simulation/plot_figures/nice_cube_rhcp_gain_3d.png" width=48%>
-<img src="https://github.com/FahdilOuro/Antenna_Solver_MoM/blob/main/harmolab/antenna_simulation/plot_figures/nice_cube_lhcp_gain_3d.png" width=48%>
-</p>
-<p align="center">
-<img src="https://github.com/FahdilOuro/Antenna_Solver_MoM/blob/main/harmolab/antenna_simulation/plot_figures/nice_cube_directivity_polar.png" width=38%>
-<img src="https://github.com/FahdilOuro/Antenna_Solver_MoM/blob/main/harmolab/antenna_simulation/plot_figures/nice_cube_s11_sweep.png" width=58%>
-</p>
-
-*Left to right, top to bottom: mesh + surface current at the 4 feed points; total 3D gain pattern; RHCP and LHCP gain patterns (the two lobes reflect the 4-port phasing); elevation/azimuth directivity cuts; S-parameters swept over the 4 ports.*
-
-### Bowtie antenna
-
-Notebook: [`harmolab/antenna_simulation/radiation_antenna/bowtie_antenna.ipynb`](harmolab/antenna_simulation/radiation_antenna/bowtie_antenna.ipynb) — a classic single-feed bowtie, resonant near 75 MHz.
+4-port circularly polarised CubeSat antenna
+([`Nice_Cube_radiation.ipynb`](harmolab/antenna_simulation/Nice_Cube/Nice_Cube_radiation.ipynb)):
+surface current and RHCP gain pattern.
 
 <p align="center">
-<img src="https://github.com/FahdilOuro/Antenna_Solver_MoM/blob/main/harmolab/antenna_simulation/plot_figures/bowtie_surface_current.png" width=48%>
-<img src="https://github.com/FahdilOuro/Antenna_Solver_MoM/blob/main/harmolab/antenna_simulation/plot_figures/bowtie_gain_pattern_3d.png" width=48%>
-</p>
-<p align="center">
-<img src="https://github.com/FahdilOuro/Antenna_Solver_MoM/blob/main/harmolab/antenna_simulation/plot_figures/bowtie_directivity_polar.png" width=38%>
-<img src="https://github.com/FahdilOuro/Antenna_Solver_MoM/blob/main/harmolab/antenna_simulation/plot_figures/bowtie_s11_sweep.png" width=58%>
+<img src="https://raw.githubusercontent.com/FahdilOuro/Antenna_Solver_MoM/main/harmolab/antenna_simulation/plot_figures/nice_cube_surface_current.png" width="48%">
+<img src="https://raw.githubusercontent.com/FahdilOuro/Antenna_Solver_MoM/main/harmolab/antenna_simulation/plot_figures/nice_cube_rhcp_gain_3d.png" width="48%">
 </p>
 
-*The S11 sweep dips below -10 dB around 65-105 MHz — a clean, well-matched resonance.*
-
-### Multi-turn loop antenna
-
-Notebook: [`harmolab/antenna_simulation/radiation_antenna/loop4_antenna.ipynb`](harmolab/antenna_simulation/radiation_antenna/loop4_antenna.ipynb) — a small multi-turn loop (mesh translated directly from Makarov's original MATLAB book examples).
+Characteristic modes of a 480 × 240 mm rectangular loop
+([`loop_antenna.ipynb`](harmolab/antenna_simulation/cma_implementation/loop_antenna.ipynb)):
+current and far field of mode 1.
 
 <p align="center">
-<img src="https://github.com/FahdilOuro/Antenna_Solver_MoM/blob/main/harmolab/antenna_simulation/plot_figures/loop4_surface_current.png" width=48%>
-<img src="https://github.com/FahdilOuro/Antenna_Solver_MoM/blob/main/harmolab/antenna_simulation/plot_figures/loop4_gain_pattern_3d.png" width=48%>
-</p>
-<p align="center">
-<img src="https://github.com/FahdilOuro/Antenna_Solver_MoM/blob/main/harmolab/antenna_simulation/plot_figures/loop4_directivity_polar.png" width=40%>
+<img src="https://raw.githubusercontent.com/FahdilOuro/Antenna_Solver_MoM/main/harmolab/antenna_simulation/plot_figures/cma_loop_mode1_current.png" width="48%">
+<img src="https://raw.githubusercontent.com/FahdilOuro/Antenna_Solver_MoM/main/harmolab/antenna_simulation/plot_figures/cma_loop_mode1_farfield.png" width="48%">
 </p>
 
-## Characteristic Mode Analysis (CMA)
+Some notebooks contain interactive Plotly figures that GitHub does not display; open them with
+[nbviewer](https://nbviewer.org/).
 
-Beyond driven simulations, the solver performs **Characteristic Mode Analysis**: it splits the impedance matrix into `Z = R + jX` and solves the generalised eigenvalue problem
+## Repository layout
 
-$$X \, J_n = \lambda_n \, R \, J_n$$
+- `harmolab/` — the solver package (`harmolab.rwg`, `harmolab.efield`, `harmolab.cma`,
+  `harmolab.optim`, `harmolab.utils`, `harmolab.src`), and the example notebooks in
+  `harmolab/antenna_simulation/` (not installed with the package).
+- `interface/` — the graphical interface, in progress; see [`interface/README.md`](interface/README.md).
+- `test/` — the test suite: `python -m pytest test/ harmolab/utils/quadrature/tests/`.
+- `documentation/` — sources of the documentation website (theory, user guide, API), in progress.
 
-The characteristic currents `J_n` are properties of the **geometry alone** — no feed, no excitation. They tell you *how a shape wants to radiate* before you decide where to put a port, which is what makes CMA a design tool rather than just an analysis one. A mode is resonant where `λ_n = 0`.
+## Citing HarmoLab
 
-Available from `harmolab/cma/`:
+If you use HarmoLab in your work, please cite it with the metadata in [`CITATION.cff`](CITATION.cff)
+(GitHub shows it under "Cite this repository").
 
-| Quantity | Function |
-|---|---|
-| Eigenvalues / eigenvectors at one frequency | `cma_algorithm()` |
-| Eigenvalues across a frequency sweep | `cma_frequency_sweep()` |
-| Characteristic angle `δ_n = 180° − arctan(λ_n)` | `characteristic_angle()` |
-| Modal significance `MS_n = 1/√(1+λ_n²)` | `modal_significance()` |
-| Modal surface currents | `ModalCurrent.reconstruct()` |
-| Modal far-field directivity | `compute_modal_farfield()` |
-| Plots for all of the above | `ModalVisualizer` |
+## Origins and acknowledgments
 
-Validation: on a rectangular loop, the eigenvalue spectrum, the PSD structure of `R` and the resonant frequencies were checked against a MATLAB/**AToM** run of the same structure — `R` matches to 0.02 %, and the two resonances land at 247.0 / 266.7 MHz versus AToM's 247.5 / 266.1 MHz.
+HarmoLab started as a Python translation of the MATLAB code of Sergey N. Makarov's book
+*Antenna and EM Modeling with MATLAB* (Wiley, 2002), and has been extended well beyond it (exact
+port models, singular quadrature, GPU assembly, characteristic modes, optimisation).
 
-### Rectangular loop antenna
+Thanks to:
 
-Notebook: [`harmolab/antenna_simulation/cma_implementation/loop_antenna.ipynb`](harmolab/antenna_simulation/cma_implementation/loop_antenna.ipynb) — a 480 × 240 mm rectangular loop (40 mm strip), analysed over 100–300 MHz.
-
-Characteristic currents of the first three modes. Black arrows show the direction the modal current flows in; colour is its magnitude.
-
-<p align="center">
-<img src="harmolab/antenna_simulation/plot_figures/cma_loop_mode1_current.png" width=32%>
-<img src="harmolab/antenna_simulation/plot_figures/cma_loop_mode2_current.png" width=32%>
-<img src="harmolab/antenna_simulation/plot_figures/cma_loop_mode3_current.png" width=32%>
-</p>
-
-The far field each of those modes radiates on its own:
-
-<p align="center">
-<img src="harmolab/antenna_simulation/plot_figures/cma_loop_mode1_farfield.png" width=32%>
-<img src="harmolab/antenna_simulation/plot_figures/cma_loop_mode2_farfield.png" width=32%>
-<img src="harmolab/antenna_simulation/plot_figures/cma_loop_mode3_farfield.png" width=32%>
-</p>
-
-### Rectangular plate
-
-Notebook: [`harmolab/antenna_simulation/cma_implementation/plate_cma.ipynb`](harmolab/antenna_simulation/cma_implementation/plate_cma.ipynb) — an 80 × 40 mm plate at 1 GHz.
-
-<p align="center">
-<img src="harmolab/antenna_simulation/plot_figures/cma_plate_mode1_current.png" width=48%>
-<img src="harmolab/antenna_simulation/plot_figures/cma_plate_mode2_current.png" width=48%>
-</p>
-<p align="center">
-<img src="harmolab/antenna_simulation/plot_figures/cma_plate_mode1_farfield.png" width=48%>
-<img src="harmolab/antenna_simulation/plot_figures/cma_plate_mode2_farfield.png" width=48%>
-</p>
-
-*Mode 1 concentrates its current along the two long edges, flowing in the same direction — the plate's dipole-like mode, and its far field is the matching donut, with the null along the current axis.*
-
-## Jupyter Notebooks
-
-Some notebooks in this project include dynamic Plotly outputs that may not render correctly on GitHub.
-To properly view them, please use [nbviewer](https://nbviewer.jupyter.org/) — for example, paste in:
-
-https://nbviewer.org/github/FahdilOuro/Antenna_Solver_MoM/blob/main/harmolab/antenna_simulation/Nice_Cube/Nice_Cube_radiation.ipynb
-
-## Tutorial
-
-**Coming Soon**
-
-## Contributing
-
-Contributions are welcome! If you find any issues or want to add new features, feel free to open an issue or submit a pull request.
+- Sergey N. Makarov, for the foundational work in antenna modelling with MATLAB;
+- Nguyen Tran Quang Khai (@Khainguyen1349), whose Python MoM implementation inspired this project.
 
 ## License
 
-This project is licensed under the MIT License. See the LICENSE file for more details.
-
-## Acknowledgments
-
-Special thanks to:
-
-- Sergey Makarov for the foundational work in antenna modeling.
-- Nguyen Tran Quang Khai (@Khainguyen1349) for the Python implementation that inspired this project.
+MIT License, © 2025 Fahdilou Ouro-Yendou. See [`LICENSE`](LICENSE).
