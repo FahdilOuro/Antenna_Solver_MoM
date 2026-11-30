@@ -1,0 +1,65 @@
+[build-system]
+# setuptools >= 77: SPDX license expression and license-files (PEP 639).
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "harmolab"
+version = "0.0.1"
+description = "HarmoLab — a Python MoM/CMA electromagnetic solver"
+readme = "README.md"
+# Python 3.12: harmolab/efield/efield1.py uses f-strings with nested quotes (PEP 701).
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+    { name = "Fahdilou Ouro-Yendou", email = "fahdilou.ouro-yendou@univ-cotedazur.fr" },
+]
+keywords = [
+    "method of moments", "MoM", "RWG", "EFIE", "characteristic modes", "CMA",
+    "antenna", "electromagnetics", "computational electromagnetics",
+]
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+# Imported at module level by the installed package. Lower bounds: first
+# releases with Python 3.12 wheels (the environment it is developed in has
+# numpy 2.1, scipy 1.14, matplotlib 3.9, plotly 6.2, gmsh 4.13).
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "matplotlib>=3.8",
+    "plotly>=5.0",
+    "gmsh>=4.8",
+    "pillow>=10.1",          # harmolab/efield/radiation_gif.py
+]
+
+[project.optional-dependencies]
+# Static figure export (fig.write_image: PDF/PNG of patterns, CMA and S11 plots).
+export = ["kaleido>=0.2.1"]
+# Bayesian outer loop (harmolab/optim/outer.py) and BLAS thread control (harmolab/optim/threads.py).
+optim = ["scikit-learn>=1.3", "threadpoolctl>=3.1"]
+# GPU impedance-matrix fill (harmolab/utils/impedance/compute_backend.py), CUDA 12.x.
+# Without it the solver falls back to NumPy on the CPU.
+gpu = ["cupy-cuda12x>=13.0"]
+test = ["pytest>=7.0"]
+
+[project.urls]
+Repository = "https://github.com/FahdilOuro/Antenna_Solver_MoM"
+
+[tool.setuptools.packages.find]
+# harmolab/ has no __init__.py (namespace package). The example notebooks and
+# their data (antenna_simulation), the profiling scripts (performance) and the
+# tests are not part of the installed package.
+include = ["harmolab", "harmolab.*"]
+exclude = [
+    "harmolab.antenna_simulation", "harmolab.antenna_simulation.*",
+    "harmolab.performance", "harmolab.performance.*",
+    "*.tests", "*.tests.*", "*.__pycache__",
+]
+namespaces = true

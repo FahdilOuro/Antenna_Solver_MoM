@@ -21,7 +21,7 @@ os.environ.setdefault("MPLBACKEND", "Agg")   # importing plotting modules must n
 project = "Antenna Solver MoM"
 author = "FahdilOuro"
 copyright = "2025-2026, FahdilOuro (MIT License)"
-release = "1.1.0"            # same as setup.py
+release = "0.0.1"            # same as pyproject.toml
 version = release
 
 GITHUB_USER = "FahdilOuro"

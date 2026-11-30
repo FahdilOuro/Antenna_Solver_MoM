@@ -1,6 +1,10 @@
 import os
 
-from setuptools import setup, find_namespace_packages, Extension
+from setuptools import setup, Extension
+
+# Metadata, dependencies and package discovery are in pyproject.toml; this file
+# only adds the optional Cython extension modules, which pyproject.toml cannot
+# declare.
 
 # Optional Cython acceleration layer.
 #
@@ -30,16 +34,4 @@ if pyx_files:
         compiler_directives={"language_level": "3"},
     )
 
-setup(
-    name='harmolab',
-    version='1.1.0',
-    # harmolab/ has no __init__.py (namespace package), hence find_namespace_packages.
-    # The example notebooks, their data and the profiling scripts are not part of
-    # the installed package.
-    packages=find_namespace_packages(
-        include=["harmolab", "harmolab.*"],
-        exclude=["harmolab.antenna_simulation", "harmolab.antenna_simulation.*",
-                 "harmolab.performance", "harmolab.performance.*", "*.__pycache__"],
-    ),
-    ext_modules=ext_modules,
-)
+setup(ext_modules=ext_modules)
