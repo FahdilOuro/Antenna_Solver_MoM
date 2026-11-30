@@ -1,7 +1,8 @@
 """Tests of interface/core/project.py against the v1 spec (interface/README.md).
 
 One test per rule of "Creating", "Opening" and "Saving a project". The mesh
-tests use a real Gmsh file of the repository (data/gmsh_files/).
+tests use real Gmsh files, written by Gmsh at the start of the session (the
+`meshes` fixture): .msh files are not in the repository (.gitignore).
 """
 
 import hashlib
@@ -14,10 +15,6 @@ import pytest
 
 from interface.core import project as project_module
 from interface.core.project import FORMAT_VERSION, MeshInfo, Project, ProjectError
-
-REPO = Path(__file__).resolve().parents[2]
-SAMPLE_MESH = REPO / "data" / "gmsh_files" / "phase7_plate_baseline.msh"
-OTHER_MESH = REPO / "data" / "gmsh_files" / "phase7_smoketest.msh"  # different content
 
 TIMESTAMP = re.compile(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}[+-]\d{2}:\d{2}")
 
@@ -60,14 +57,36 @@ def mesh_entry(path="meshes/plate.msh", size=1, sha256="a" * 64):
     return {"path": path, "size": size, "sha256": sha256}
 
 
+@pytest.fixture(scope="session")
+def meshes(tmp_path_factory):
+    """Two Gmsh meshes of the same 1 m x 0.5 m plate, with different element sizes
+    (so different contents): (sample, other)."""
+    gmsh = pytest.importorskip("gmsh")
+    folder = tmp_path_factory.mktemp("meshes")
+    files = []
+    for name, size in (("sample.msh", 0.1), ("other.msh", 0.2)):
+        gmsh.initialize()
+        try:
+            gmsh.option.setNumber("General.Terminal", 0)
+            gmsh.model.add(name)
+            gmsh.model.occ.addRectangle(-0.5, -0.25, 0, 1.0, 0.5)
+            gmsh.model.occ.synchronize()
+            gmsh.option.setNumber("Mesh.MeshSizeMax", size)
+            gmsh.model.mesh.generate(2)
+            gmsh.write(str(folder / name))
+        finally:
+            gmsh.finalize()
+        files.append(folder / name)
+    return tuple(files)
+
+
 @pytest.fixture
-def project_with_mesh(tmp_path):
-    """A valid project whose mesh is a copy of SAMPLE_MESH."""
-    pytest.importorskip("gmsh")
+def project_with_mesh(tmp_path, meshes):
+    """A valid project whose mesh is a copy of the sample mesh."""
     directory = tmp_path / "proj"
     write_project(directory, valid_dict())
     copy = directory / "meshes" / "plate.msh"
-    shutil.copyfile(SAMPLE_MESH, copy)
+    shutil.copyfile(meshes[0], copy)
     content = valid_dict(mesh=mesh_entry(
         size=copy.stat().st_size,
         sha256=hashlib.sha256(copy.read_bytes()).hexdigest(),
@@ -344,14 +363,14 @@ def new_project(tmp_path):
 
 
 @pytest.fixture
-def source_dir(tmp_path):
+def source_dir(tmp_path, meshes):
     """Two different meshes with the SAME file name, in two source folders."""
     a = tmp_path / "src_a" / "plate.msh"
     b = tmp_path / "src_b" / "plate.msh"
     a.parent.mkdir()
     b.parent.mkdir()
-    shutil.copyfile(SAMPLE_MESH, a)
-    shutil.copyfile(OTHER_MESH, b)
+    shutil.copyfile(meshes[0], a)
+    shutil.copyfile(meshes[1], b)
     assert sha256(a) != sha256(b)
     return a, b
 
@@ -416,10 +435,10 @@ def test_import_same_content_is_reused(new_project, source_dir):
     assert new_project.data.mesh.path == "meshes/plate.msh"
 
 
-def test_second_import_replaces_entry_and_keeps_old_file(new_project, source_dir, tmp_path):
+def test_second_import_replaces_entry_and_keeps_old_file(new_project, source_dir, tmp_path, meshes):
     a, _ = source_dir
     other = tmp_path / "other.msh"
-    shutil.copyfile(OTHER_MESH, other)
+    shutil.copyfile(meshes[1], other)
     new_project.import_mesh(a)
     new_project.import_mesh(other)
     assert new_project.data.mesh.path == "meshes/other.msh"
