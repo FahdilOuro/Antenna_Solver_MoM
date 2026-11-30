@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HarmoLab 0.0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 15:14+0100\n"
+"POT-Creation-Date: 2026-11-30 16:14+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: fr\n"
@@ -109,8 +109,8 @@ msgstr "La dernière ligne installe le paquet `harmolab` en mode *éditable*, av
 msgid "Then, as needed:"
 msgstr "Puis, selon les besoins :"
 
-msgid "Jupyter, for the example notebooks of `harmolab/antenna_simulation/`: `python -m pip install notebook`, then `jupyter notebook` from the folder you want to work in;"
-msgstr "Jupyter, pour les notebooks d'exemple de `harmolab/antenna_simulation/` : `python -m pip install notebook`, puis `jupyter notebook` depuis le dossier dans lequel vous voulez travailler ;"
+msgid "Jupyter, for the example notebooks of `examples/`: `python -m pip install notebook`, then `jupyter notebook` from the folder you want to work in;"
+msgstr "Jupyter, pour les notebooks d'exemple de `examples/` : `python -m pip install notebook`, puis `jupyter notebook` depuis le dossier dans lequel vous voulez travailler ;"
 
 msgid "the graphical interface (`python -m interface.gui`): `python -m pip install PySide6 pyvista pyvistaqt`, see [`interface/README.md`](https://github.com/FahdilOuro/harmolab/blob/main/interface/README.md)."
 msgstr "l'interface graphique (`python -m interface.gui`) : `python -m pip install PySide6 pyvista pyvistaqt`, voir [`interface/README.md`](https://github.com/FahdilOuro/harmolab/blob/main/interface/README.md)."
@@ -211,3 +211,4 @@ msgstr "GPU"
 
 msgid "Installing CuPy and choosing `use_gpu`"
 msgstr "Installer CuPy et choisir `use_gpu`"
+

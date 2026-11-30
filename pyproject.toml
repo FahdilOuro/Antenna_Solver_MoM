@@ -53,13 +53,12 @@ test = ["pytest>=7.0"]
 Repository = "https://github.com/FahdilOuro/harmolab"
 
 [tool.setuptools.packages.find]
-# harmolab/ has no __init__.py (namespace package). The example notebooks and
-# their data (antenna_simulation), the profiling scripts (performance) and the
-# tests are not part of the installed package.
+# harmolab/ has no __init__.py (namespace package). Not part of the installed
+# package: the tests, and harmolab/antenna_simulation/, which only holds the
+# README images the PyPI page of 0.0.1 links to.
 include = ["harmolab", "harmolab.*"]
 exclude = [
     "harmolab.antenna_simulation", "harmolab.antenna_simulation.*",
-    "harmolab.performance", "harmolab.performance.*",
     "*.tests", "*.tests.*", "*.__pycache__",
 ]
 namespaces = true

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HarmoLab 0.0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 12:49+0100\n"
+"POT-Creation-Date: 2026-11-30 16:14+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: fr\n"
@@ -23,33 +23,61 @@ msgid "Examples"
 msgstr "Exemples"
 
 #, python-brace-format
-msgid "{bdg-secondary-line}`Planned` Outline of a future page."
-msgstr "{bdg-secondary-line}`Prévu` Plan d'une future page."
+msgid "{bdg-info}`Draft` The three notebooks were run on 2026-11-30, unchanged, with the solver of commit `b7c1305` (Windows 11, Python 3.12.9, no GPU); the results quoted below are their outputs. Awaiting review."
+msgstr "{bdg-info}`Brouillon` Les trois notebooks ont été exécutés le 2026-11-30, sans modification, avec le solveur du commit `b7c1305` (Windows 11, Python 3.12.9, sans GPU) ; les résultats cités ci-dessous sont leurs sorties. En attente de relecture."
 
-msgid "A gallery of the example notebooks of `harmolab/antenna_simulation/`, one card per antenna, each with a figure regenerated from the current solver and a link to read the notebook online (Plotly figures do not render on GitHub; [nbviewer](https://nbviewer.org/) shows them)."
-msgstr "Une galerie des notebooks d'exemple de `harmolab/antenna_simulation/`, une carte par antenne, chacune avec une figure régénérée à partir du solveur actuel et un lien pour lire le notebook en ligne (les figures Plotly ne s'affichent pas sur GitHub ; [nbviewer](https://nbviewer.org/) les affiche)."
+#, python-brace-format
+msgid "The example notebooks are in the [`examples/`](https://github.com/FahdilOuro/harmolab/tree/main/examples) folder of the repository. They are stored without their outputs: run them to see the figures. Each one runs from its own folder and writes its files in a `data/` folder there; it needs HarmoLab and Jupyter ({doc}`../getting-started/installation`). On the checking machine each took about a minute and a half."
+msgstr "Les notebooks d'exemple sont dans le dossier [`examples/`](https://github.com/FahdilOuro/harmolab/tree/main/examples) du dépôt. Ils sont enregistrés sans leurs sorties : exécutez-les pour voir les figures. Chacun s'exécute depuis son propre dossier et y écrit ses fichiers dans un dossier `data/` ; il demande HarmoLab et Jupyter ({doc}`../getting-started/installation`). Sur la machine de vérification, chacun a pris environ une minute et demie."
 
-msgid "Planned groups, following the folders of `harmolab/antenna_simulation/`:"
-msgstr "Groupes prévus, suivant les dossiers de `harmolab/antenna_simulation/` :"
+msgid "Notebook"
+msgstr "Notebook"
 
-msgid "radiation: dipoles, bowtie, loops, IFA, monopole, arrays, lumped elements;"
-msgstr "rayonnement : dipôles, bowtie, boucles, IFA, monopôle, réseaux, éléments localisés ;"
+msgid "What it shows"
+msgstr "Ce qu'il montre"
 
-msgid "multi-port: the 4-port circularly polarised CubeSat (`Nice_Cube`);"
-msgstr "multiport : le CubeSat à 4 ports en polarisation circulaire (`Nice_Cube`) ;"
+msgid "Result on the checking machine"
+msgstr "Résultat sur la machine de vérification"
 
-msgid "gap-source studies (`gap_voltage_implementation`) and frequency sweeps;"
-msgstr "études de la source à gap (`gap_voltage_implementation`) et balayages en fréquence ;"
+msgid "[`strip_dipole/strip_dipole.ipynb`](https://github.com/FahdilOuro/harmolab/tree/main/examples/strip_dipole)"
+msgstr "[`strip_dipole/strip_dipole.ipynb`](https://github.com/FahdilOuro/harmolab/tree/main/examples/strip_dipole)"
 
-msgid "scattering: plate, slot, bowtie, IFA;"
-msgstr "diffraction : plaque, fente, bowtie, IFA ;"
+msgid "A strip dipole, 2 m × 20 mm, fed by a delta gap; input impedance and reflection coefficient from 60 to 90 MHz, compared with a CST simulation of the same strip."
+msgstr "Un dipôle ruban de 2 m × 20 mm alimenté par un delta gap ; impédance d'entrée et coefficient de réflexion de 60 à 90 MHz, comparés à une simulation CST du même ruban."
 
-msgid "characteristic modes: plate, rectangular loop, CubeSat;"
-msgstr "modes caractéristiques : plaque, boucle rectangulaire, CubeSat ;"
+#, python-brace-format
+msgid "Minimum of $S_{11}$: −15.1 dB at 71.0 MHz (CST: −14.8 dB at 70.6 MHz)."
+msgstr "Minimum de $S_{11}$ : −15.1 dB à 71.0 MHz (CST : −14.8 dB à 70.6 MHz)."
 
-msgid "optimisation: the parasitic-array study of `euraap_challenge`;"
-msgstr "optimisation : l'étude de réseau parasite de `euraap_challenge` ;"
+msgid "[`cma_loop/loop_cma.ipynb`](https://github.com/FahdilOuro/harmolab/tree/main/examples/cma_loop)"
+msgstr "[`cma_loop/loop_cma.ipynb`](https://github.com/FahdilOuro/harmolab/tree/main/examples/cma_loop)"
 
-msgid "meshing: refinement studies."
-msgstr "maillage : études de raffinement."
+msgid "Characteristic modes of a 480 mm × 240 mm rectangular loop: eigenvalues, characteristic angle and modal significance of six modes from 100 to 300 MHz, modal currents and far fields at 200 MHz."
+msgstr "Modes caractéristiques d'une boucle rectangulaire de 480 mm × 240 mm : valeurs propres, angle caractéristique et signification modale de six modes de 100 à 300 MHz, courants modaux et champs lointains à 200 MHz."
+
+msgid "Six modes tracked over the band, with their currents and patterns."
+msgstr "Six modes suivis sur la bande, avec leurs courants et leurs diagrammes."
+
+msgid "[`plate_scattering/plate_scattering.ipynb`](https://github.com/FahdilOuro/harmolab/tree/main/examples/plate_scattering)"
+msgstr "[`plate_scattering/plate_scattering.ipynb`](https://github.com/FahdilOuro/harmolab/tree/main/examples/plate_scattering)"
+
+msgid "A 1 m × 1 m plate lit at normal incidence by a plane wave at 600 MHz: induced current and monostatic radar cross section."
+msgstr "Une plaque de 1 m × 1 m éclairée en incidence normale par une onde plane à 600 MHz : courant induit et surface équivalente radar monostatique."
+
+msgid "16.71 dBsm, against 17.02 dBsm for physical optics ($4\\pi A^2/\\lambda^2$)."
+msgstr "16.71 dBsm, contre 17.02 dBsm en optique physique ($4\\pi A^2/\\lambda^2$)."
+
+msgid "Validation studies"
+msgstr "Études de validation"
+
+msgid "The studies the documentation relies on are in [`validation/`](https://github.com/FahdilOuro/harmolab/tree/main/validation):"
+msgstr "Les études sur lesquelles s'appuie la documentation sont dans [`validation/`](https://github.com/FahdilOuro/harmolab/tree/main/validation) :"
+
+#, python-brace-format
+msgid "`cma_sphere/`: characteristic modes of a PEC sphere against the analytical solution, see {doc}`../theory/characteristic-modes`;"
+msgstr "`cma_sphere/` : modes caractéristiques d'une sphère PEC comparés à la solution analytique, voir {doc}`../theory/characteristic-modes` ;"
+
+#, python-brace-format
+msgid "`outer_order_study.py`: convergence of the quadrature of the impedance matrix, see {doc}`../theory/numerical-integration`."
+msgstr "`outer_order_study.py` : convergence de la quadrature de la matrice d'impédance, voir {doc}`../theory/numerical-integration`."
 

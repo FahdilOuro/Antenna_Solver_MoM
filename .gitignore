@@ -161,3 +161,9 @@ profile_output/
 *.cachegrind
 *.pyprof
 *.line_profiler
+
+# =============================================
+# Files written when the examples and the validation studies are run in place
+# =============================================
+examples/**/data/
+validation/**/data/

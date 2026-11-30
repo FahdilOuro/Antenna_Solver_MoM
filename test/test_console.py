@@ -88,8 +88,6 @@ def test_no_plain_print_of_text_cp1252_cannot_encode():
     """Every print() of the package whose text cp1252 cannot encode goes through console_print."""
     offenders = []
     for f in sorted(PACKAGE.rglob("*.py")):
-        if {"antenna_simulation", "performance"} & set(f.parts):
-            continue
         src = f.read_text(encoding="utf-8")
         for node in ast.walk(ast.parse(src)):
             if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "print":

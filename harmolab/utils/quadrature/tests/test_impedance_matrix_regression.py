@@ -94,7 +94,7 @@ def _compute_z(raw_points, raw_triangles, freq=FREQ):
 #      degrees showed err_T falling cleanly from 5.2e-3 (degree 6) to 1.3e-4
 #      (degree 24) on a CubeSat mesh, i.e. plain truncation error, and 16 is
 #      the lowest degree under RECIPROCITY_TOL. See
-#      harmolab/antenna_simulation/numerical_studies/outer_order_study.py.
+#      validation/outer_order_study.py.
 #
 # Change 1 moved the imaginary parts ONLY, and that was worth stating because
 # the extracted 1/R kernel is real while its prefactor 4*pref_Phi is purely

@@ -139,17 +139,19 @@ print(f"Input impedance: {feed.impedance:.2f} Ohm")   # 72.74+4.09j Ohm
 returns the currents and, for each port, its voltage, current, impedance and power. With
 `show=True` (the default) it also opens a 3D view of the surface current.
 
-More examples, one notebook per antenna or topic (radiation, scattering, characteristic modes,
-ports, frequency sweeps, mesh refinement, optimisation), are in
-[`harmolab/antenna_simulation/`](harmolab/antenna_simulation/).
+More examples are in [`examples/`](examples/): a strip dipole swept in frequency and compared
+with CST, the characteristic modes of a rectangular loop, and a plane wave on a square plate with its
+radar cross section. The studies the documentation relies on (characteristic modes of a sphere
+against the analytical solution, convergence of the quadrature) are in [`validation/`](validation/).
 
 ## Gallery
 
-Figures from the example notebooks.
+Figures computed with HarmoLab.
 
-4-port circularly polarised CubeSat antenna
-([`Nice_Cube_radiation.ipynb`](harmolab/antenna_simulation/Nice_Cube/Nice_Cube_radiation.ipynb)):
-surface current and RHCP gain pattern.
+<!-- These four images stay in harmolab/antenna_simulation/plot_figures/ because the PyPI page of
+     version 0.0.1 links to that path; move them with the next release. -->
+
+4-port circularly polarised CubeSat antenna: surface current and RHCP gain pattern.
 
 <p align="center">
 <img src="https://raw.githubusercontent.com/FahdilOuro/harmolab/main/harmolab/antenna_simulation/plot_figures/nice_cube_surface_current.png" width="48%">
@@ -157,22 +159,19 @@ surface current and RHCP gain pattern.
 </p>
 
 Characteristic modes of a 480 × 240 mm rectangular loop
-([`loop_antenna.ipynb`](harmolab/antenna_simulation/cma_implementation/loop_antenna.ipynb)):
-current and far field of mode 1.
+([`examples/cma_loop/`](examples/cma_loop/)): current and far field of mode 1.
 
 <p align="center">
 <img src="https://raw.githubusercontent.com/FahdilOuro/harmolab/main/harmolab/antenna_simulation/plot_figures/cma_loop_mode1_current.png" width="48%">
 <img src="https://raw.githubusercontent.com/FahdilOuro/harmolab/main/harmolab/antenna_simulation/plot_figures/cma_loop_mode1_farfield.png" width="48%">
 </p>
 
-Some notebooks contain interactive Plotly figures that GitHub does not display; open them with
-[nbviewer](https://nbviewer.org/).
-
 ## Repository layout
 
 - `harmolab/` — the solver package (`harmolab.rwg`, `harmolab.efield`, `harmolab.cma`,
-  `harmolab.optim`, `harmolab.utils`, `harmolab.src`), and the example notebooks in
-  `harmolab/antenna_simulation/` (not installed with the package).
+  `harmolab.optim`, `harmolab.utils`, `harmolab.src`).
+- `examples/` — example notebooks, stored without their outputs: run them to see the figures.
+- `validation/` — validation studies cited by the documentation.
 - `interface/` — the graphical interface, in progress; see [`interface/README.md`](interface/README.md).
 - `test/` — the test suite: `python -m pytest test/ harmolab/utils/quadrature/tests/`.
 - `documentation/` — sources of the documentation website (theory, user guide, API), in progress.

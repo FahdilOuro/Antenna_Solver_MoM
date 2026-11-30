@@ -187,7 +187,7 @@ def _finish_fill(matrice_z, fill_mode):
 #: at 16 -- the difference is noise. Degree 24 would cost 23 s, and buys another
 #: factor 4; raise it deliberately if a mesh ever needs that.
 #:
-#: See harmolab/antenna_simulation/numerical_studies/outer_order_study.py to reproduce.
+#: See validation/outer_order_study.py to reproduce.
 NEAR_ORDER_DEFAULT = 16
 
 
@@ -273,7 +273,7 @@ def impedance_matrix_z(edges_data, triangles_data, points_data, k_complex, omega
     the SOURCE one, so their asymmetry is their own outer-quadrature error --
     which is why `near_order` and `self_outer_order` are settable separately
     from `quad_order`: they are the two knobs that error responds to. See
-    harmolab/antenna_simulation/numerical_studies/outer_order_study.py for the measured convergence.
+    validation/outer_order_study.py for the measured convergence.
 
     Parameters
     ----------

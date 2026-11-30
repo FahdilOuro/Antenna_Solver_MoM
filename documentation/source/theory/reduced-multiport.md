@@ -240,8 +240,8 @@ These are stated in `harmolab/optim/README.md` and the module docstrings:
   (`test_admittance_symmetry`).
 
 **Tests**: `python -m pytest test/optim -v -s`. The meshes are built inside the tests, with neither
-`.mat` files nor Gmsh. The comparisons with CST are scripts and notebooks in
-`harmolab/antenna_simulation/euraap_challenge/`.
+`.mat` files nor Gmsh. The comparisons with CST were made with the scripts of the study this module
+was developed for, which are not part of the repository.
 
 ## Continue
 

@@ -77,7 +77,7 @@ took about a minute and a half.
 
 Then, as needed:
 
-- Jupyter, for the example notebooks of `harmolab/antenna_simulation/`: `python -m pip install notebook`,
+- Jupyter, for the example notebooks of `examples/`: `python -m pip install notebook`,
   then `jupyter notebook` from the folder you want to work in;
 - the graphical interface (`python -m interface.gui`):
   `python -m pip install PySide6 pyvista pyvistaqt`, see

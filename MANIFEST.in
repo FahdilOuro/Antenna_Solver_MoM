@@ -1,5 +1,5 @@
 # The sdist ships what the wheel ships (pyproject.toml, setup.py, README.md and
 # LICENSE are added by setuptools). The test suite is tied to the repository
-# layout (test/conftest.py, scripts under harmolab/antenna_simulation/), so it
-# is not packaged: run it from a clone.
+# layout (test/conftest.py), so it is not packaged: run it from a clone, like the
+# examples (examples/) and the validation studies (validation/).
 prune test

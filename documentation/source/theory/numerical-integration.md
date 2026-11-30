@@ -285,10 +285,9 @@ The parameters of the scheme, where they live and how to change them.
 `rwg3.calculate_z_matrice` and the high-level algorithms use these defaults; changing an order means
 calling the `impmet` assemblers directly. The same arguments exist on `impedance_matrix_z_sweep` and
 `impedance_matrix_z_sweep_gpu`, which must stay consistent with `impedance_matrix_z` (their
-regression tests check it). The script
-`harmolab/antenna_simulation/numerical_studies/outer_order_study.py`
-(`python -m harmolab.antenna_simulation.numerical_studies.outer_order_study`) reproduces the
-convergence measurements behind the defaults.
+regression tests check it). The script `validation/outer_order_study.py`
+(`python validation/outer_order_study.py`, from a clone) reproduces the convergence measurements
+behind the defaults.
 
 **Modules.** `quadrature/singularity_classifier.py` (categories), `quadrature/gauss_dunavant.py`
 (rules and mapping), `quadrature/duffy.py` (Duffy nodes), `quadrature/analytic_singular.py`

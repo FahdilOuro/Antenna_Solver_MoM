@@ -144,6 +144,7 @@ one. Wrap inner loops in `with limit_blas_threads(1):`. This needs
   error, measured with `impedance_matrix_z(..., full_fill=True)`, is about 1e-4
   (see `test_admittance_symmetry`).
 
-Tests: `python -m pytest test/optim -v -s` (32 tests). The meshes are built
-inside the tests, with no `.mat` files and no Gmsh. The V5 scripts (CST
-comparison) are in `harmolab/antenna_simulation/euraap_challenge/`.
+Tests: `python -m pytest test/optim -v -s`. The meshes are built
+inside the tests, with no `.mat` files and no Gmsh. The scripts of the study
+this module was developed for (parasitic arrays, V5 comparison with CST) are
+not part of this repository.

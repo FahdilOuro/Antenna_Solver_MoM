@@ -80,8 +80,8 @@ wrong, {bdg-danger}`Not functional` when the code does not run.
 ## Known issues
 
 **Multi-port gap sources: power budget.** With several ports excited by the enhanced gap source, the
-radiated power does not equal the input power. Reference notebook:
-`harmolab/antenna_simulation/gap_voltage_implementation/strip_gap_radiation.ipynb`. (The issue was
+radiated power does not equal the input power. It was found with a three-port strip notebook that is
+no longer in the repository. (The issue was
 reported with the former `multiple_gap_sources`. The new ports satisfy the input-side identity
 exactly, $\sum_p P_p = \tfrac12\mathrm{Re}\{V^\mathsf T I^*\}$ for non-overlapping ports, see
 {doc}`../theory/ports`; the radiated side has not been re-examined.)
@@ -97,8 +97,8 @@ least as wide as the conductor ({doc}`../theory/excitations`, {doc}`../user-guid
 and `harmolab/utils/efield_1_sweep.py` were removed with the port refactoring, as were 14 example
 notebooks of `harmolab/antenna_simulation/radiation_antenna/` built on Makarov's meshes.
 
-**Lossy conductors: efficiency.** The radiation efficiency computed for lossy antennas is wrong.
-Reference notebook: `harmolab/antenna_simulation/lossy_antenna/copper_antenna.ipynb`.
+**Lossy conductors: efficiency.** The radiation efficiency computed for lossy antennas is wrong. It
+was found with a copper antenna notebook that is no longer in the repository.
 
 **Free-space constant.** $\mu_0$ is taken as $1.257\times10^{-6}$ H/m instead of
 $4\pi\times10^{-7}$ H/m, a relative difference of about $3\times10^{-4}$, the same value in every

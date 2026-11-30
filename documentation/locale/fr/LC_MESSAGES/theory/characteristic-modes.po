@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HarmoLab 0.0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 12:49+0100\n"
+"POT-Creation-Date: 2026-11-30 16:14+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: fr\n"
@@ -328,8 +328,8 @@ msgid "**Rectangular loop against AToM.** As reported in the repository's README
 msgstr "**Boucle rectangulaire comparée à AToM.** Comme l'indique le README du dépôt, sur une boucle de 480 mm × 240 mm, la matrice $R$ concorde à 0.02 % près avec un calcul MATLAB/AToM sur le même maillage, et les deux résonances tombent à 247.0 et 266.7 MHz contre 247.5 et 266.1 MHz."
 
 #, python-brace-format
-msgid "**PEC sphere against the analytic modes.** The characteristic numbers of a spherical shell are known in closed form {footcite:p}`capek2017`. The study in `harmolab/antenna_simulation/cma_implementation/sphere_validation/` (report of 2026-08-26, commit `be8036f`, before `fill_mode=\"full_sym\"` became the default) found:"
-msgstr "**Sphère PEC comparée aux modes analytiques.** Les nombres caractéristiques d'une coque sphérique sont connus sous forme analytique {footcite:p}`capek2017`. L'étude de `harmolab/antenna_simulation/cma_implementation/sphere_validation/` (rapport du 2026-08-26, commit `be8036f`, avant que `fill_mode=\"full_sym\"` ne devienne la valeur par défaut) a constaté que :"
+msgid "**PEC sphere against the analytic modes.** The characteristic numbers of a spherical shell are known in closed form {footcite:p}`capek2017`. The study in `validation/cma_sphere/` (report of 2026-08-26, commit `be8036f`, before `fill_mode=\"full_sym\"` became the default) found:"
+msgstr "**Sphère PEC comparée aux modes analytiques.** Les nombres caractéristiques d'une coque sphérique sont connus sous forme analytique {footcite:p}`capek2017`. L'étude de `validation/cma_sphere/` (rapport du 2026-08-26, commit `be8036f`, avant que `fill_mode=\"full_sym\"` ne devienne la valeur par défaut) a constaté que :"
 
 #, python-brace-format
 msgid "on a regular (geodesic) mesh of 750 RWG functions, the degeneracies $2p+1$ of the TM and TE families are reproduced exactly (multiplets of 3, 3, 5, 5, internal spread $3\\times10^{-5}$ to $1.3\\times10^{-3}$), with the right signs; on the gmsh mesh of the same sphere, whose triangles are less regular, they are not;"

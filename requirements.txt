@@ -25,7 +25,7 @@ scikit-learn>=1.0      # Gaussian-process regression of the Bayesian outer loop
 # =============================================
 # Notebooks
 # =============================================
-notebook>=7.0           # Jupyter, to run the example notebooks of harmolab/antenna_simulation/;
+notebook>=7.0           # Jupyter, to run the example notebooks of examples/;
                         # tested with 7.5.5
 
 # =============================================
@@ -66,15 +66,6 @@ scikit-rf>=0.22.0        # Not yet imported by any current code path; listed for
 # compiler needs, so a separate system-wide CUDA toolkit install is not
 # required (see workflow.md, "GPU acceleration (CuPy)").
 # cupy-cuda12x[ctk]>=13.0.0
-
-# =============================================
-# Optional: profiling tools (harmolab/performance/)
-# =============================================
-# Both are imported inside try/except in harmolab/performance/profile_simulate_plate.py
-# and silently disable the corresponding profiling mode if missing -- optional,
-# not required to run or test the solver itself.
-# line_profiler>=4.0.0
-# memory_profiler>=0.61.0
 
 # =============================================
 # Graphical interface (interface/, run with `python -m interface.gui`)

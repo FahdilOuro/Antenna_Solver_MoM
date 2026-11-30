@@ -266,7 +266,7 @@ input power); it reads, and creates if missing, the sphere mesh `data/gmsh_files
   resonances fall at 247.0 and 266.7 MHz against 247.5 and 266.1 MHz.
 - **PEC sphere against the analytic modes.** The characteristic numbers of a spherical shell are
   known in closed form {footcite:p}`capek2017`. The study in
-  `harmolab/antenna_simulation/cma_implementation/sphere_validation/` (report of 2026-08-26, commit
+  `validation/cma_sphere/` (report of 2026-08-26, commit
   `be8036f`, before `fill_mode="full_sym"` became the default) found:
   - on a regular (geodesic) mesh of 750 RWG functions, the degeneracies $2p+1$ of the TM and TE
     families are reproduced exactly (multiplets of 3, 3, 5, 5, internal spread $3\times10^{-5}$ to

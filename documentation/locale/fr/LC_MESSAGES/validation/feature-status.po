@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HarmoLab 0.0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 12:49+0100\n"
+"POT-Creation-Date: 2026-11-30 16:14+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: fr\n"
@@ -193,8 +193,8 @@ msgid "Known issues"
 msgstr "Problèmes connus"
 
 #, python-brace-format
-msgid "**Multi-port gap sources: power budget.** With several ports excited by the enhanced gap source, the radiated power does not equal the input power. Reference notebook: `harmolab/antenna_simulation/gap_voltage_implementation/strip_gap_radiation.ipynb`. (The issue was reported with the former `multiple_gap_sources`. The new ports satisfy the input-side identity exactly, $\\sum_p P_p = \\tfrac12\\mathrm{Re}\\{V^\\mathsf T I^*\\}$ for non-overlapping ports, see {doc}`../theory/ports`; the radiated side has not been re-examined.)"
-msgstr "**Sources à gap multiports : bilan de puissance.** Avec plusieurs ports excités par la source à gap amélioré, la puissance rayonnée n'est pas égale à la puissance d'entrée. Notebook de référence : `harmolab/antenna_simulation/gap_voltage_implementation/strip_gap_radiation.ipynb`. (Le problème a été signalé avec l'ancienne `multiple_gap_sources`. Les nouveaux ports vérifient exactement l'identité côté entrée, $\\sum_p P_p = \\tfrac12\\mathrm{Re}\\{V^\\mathsf T I^*\\}$ pour des ports sans recouvrement, voir {doc}`../theory/ports` ; le côté rayonné n'a pas été réexaminé.)"
+msgid "**Multi-port gap sources: power budget.** With several ports excited by the enhanced gap source, the radiated power does not equal the input power. It was found with a three-port strip notebook that is no longer in the repository. (The issue was reported with the former `multiple_gap_sources`. The new ports satisfy the input-side identity exactly, $\\sum_p P_p = \\tfrac12\\mathrm{Re}\\{V^\\mathsf T I^*\\}$ for non-overlapping ports, see {doc}`../theory/ports`; the radiated side has not been re-examined.)"
+msgstr "**Sources à gap multiports : bilan de puissance.** Avec plusieurs ports excités par la source à gap amélioré, la puissance rayonnée n'est pas égale à la puissance d'entrée. Le problème a été trouvé avec un notebook d'un ruban à trois ports qui n'est plus dans le dépôt. (Le problème a été signalé avec l'ancienne `multiple_gap_sources`. Les nouveaux ports vérifient exactement l'identité côté entrée, $\\sum_p P_p = \\tfrac12\\mathrm{Re}\\{V^\\mathsf T I^*\\}$ pour des ports sans recouvrement, voir {doc}`../theory/ports` ; le côté rayonné n'a pas été réexaminé.)"
 
 #, python-brace-format
 msgid "**Enhanced gap narrower than the conductor.** When the gap window (a cube of side $W$) is narrower than the conductor, only the part of the gap cross-section inside the cube is fed. Since the exact integration of commit `52b5eb6`, a cell that spans the whole width is fed in proportion, so on a strip one cell wide $Z_\\mathrm{in}$ is multiplied by about $(w/W)^2$: 355 + 180j Ω instead of about 90 Ω for the 5 cm strip of Ding et al. with $W$ = 25 mm. `GapSourceWarning` is emitted. Keep $W$ at least as wide as the conductor ({doc}`../theory/excitations`, {doc}`../user-guide/ports`)."
@@ -203,8 +203,8 @@ msgstr "**Gap amélioré plus étroit que le conducteur.** Quand la fenêtre du 
 msgid "**Removed.** `harmolab/src/scattering_algorithm/scattering_from_E_field_antenna.py` (not functional) and `harmolab/utils/efield_1_sweep.py` were removed with the port refactoring, as were 14 example notebooks of `harmolab/antenna_simulation/radiation_antenna/` built on Makarov's meshes."
 msgstr "**Supprimés.** `harmolab/src/scattering_algorithm/scattering_from_E_field_antenna.py` (non fonctionnel) et `harmolab/utils/efield_1_sweep.py` ont été supprimés avec la refonte des ports, ainsi que 14 notebooks d'exemple de `harmolab/antenna_simulation/radiation_antenna/` construits sur les maillages de Makarov."
 
-msgid "**Lossy conductors: efficiency.** The radiation efficiency computed for lossy antennas is wrong. Reference notebook: `harmolab/antenna_simulation/lossy_antenna/copper_antenna.ipynb`."
-msgstr "**Conducteurs à pertes : rendement.** Le rendement de rayonnement calculé pour les antennes à pertes est faux. Notebook de référence : `harmolab/antenna_simulation/lossy_antenna/copper_antenna.ipynb`."
+msgid "**Lossy conductors: efficiency.** The radiation efficiency computed for lossy antennas is wrong. It was found with a copper antenna notebook that is no longer in the repository."
+msgstr "**Conducteurs à pertes : rendement.** Le rendement de rayonnement calculé pour les antennes à pertes est faux. Le problème a été trouvé avec un notebook d'une antenne en cuivre qui n'est plus dans le dépôt."
 
 #, python-brace-format
 msgid "**Free-space constant.** $\\mu_0$ is taken as $1.257\\times10^{-6}$ H/m instead of $4\\pi\\times10^{-7}$ H/m, a relative difference of about $3\\times10^{-4}$, the same value in every module."

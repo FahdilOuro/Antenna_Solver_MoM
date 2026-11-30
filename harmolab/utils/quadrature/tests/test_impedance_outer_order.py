@@ -21,7 +21,7 @@ neither, because every one of them calls the assemblers at their DEFAULTS:
      that moved Re(Z) by as much as Im(Z) would mean the extraction is no
      longer doing what its derivation says.
 
-See harmolab/antenna_simulation/numerical_studies/outer_order_study.py for the convergence
+See validation/outer_order_study.py for the convergence
 measurements that motivated making these settable.
 """
 
