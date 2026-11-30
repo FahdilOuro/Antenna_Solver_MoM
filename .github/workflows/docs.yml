@@ -13,12 +13,12 @@ on:
     branches: [main, feature/interactive-documentation]
     paths:
       - "documentation/**"
-      - "solver/**"
+      - "harmolab/**"
       - ".github/workflows/docs.yml"
   pull_request:
     paths:
       - "documentation/**"
-      - "solver/**"
+      - "harmolab/**"
       - ".github/workflows/docs.yml"
   workflow_dispatch:
 

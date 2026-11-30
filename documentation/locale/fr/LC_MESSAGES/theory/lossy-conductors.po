@@ -1,12 +1,12 @@
 # SOME DESCRIPTIVE TITLE.
-# Copyright (C) 2025-2026, FahdilOuro (MIT License)
-# This file is distributed under the same license as the Antenna Solver MoM package.
+# Copyright (C) 2025-2026, Fahdilou Ouro-Yendou (MIT License)
+# This file is distributed under the same license as the HarmoLab package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
 #
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: Antenna Solver MoM 1.1.0\n"
+"Project-Id-Version: HarmoLab 0.0.1\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-27 12:49+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
@@ -23,8 +23,8 @@ msgid "Lossy conductors"
 msgstr "Conducteurs à pertes"
 
 #, python-brace-format
-msgid "{bdg-info}`Draft` Written from `solver/utils/impedance/lossy_electric_conductor.py`, `solver/utils/impedance/impmet.py`, `solver/rwg/rwg4.py`, `solver/efield/efield2.py` and `solver/optim/reduced_model.py` at commit `935470d`; module paths updated at commit `72fb8c6`. Awaiting review."
-msgstr "{bdg-info}`Brouillon` Rédigé à partir de `solver/utils/impedance/lossy_electric_conductor.py`, `solver/utils/impedance/impmet.py`, `solver/rwg/rwg4.py`, `solver/efield/efield2.py` et `solver/optim/reduced_model.py` au commit `935470d` ; chemins des modules mis à jour au commit `72fb8c6`. En attente de relecture."
+msgid "{bdg-info}`Draft` Written from `harmolab/utils/impedance/lossy_electric_conductor.py`, `harmolab/utils/impedance/impmet.py`, `harmolab/rwg/rwg4.py`, `harmolab/efield/efield2.py` and `harmolab/optim/reduced_model.py` at commit `935470d`; module paths updated at commit `72fb8c6`. Awaiting review."
+msgstr "{bdg-info}`Brouillon` Rédigé à partir de `harmolab/utils/impedance/lossy_electric_conductor.py`, `harmolab/utils/impedance/impmet.py`, `harmolab/rwg/rwg4.py`, `harmolab/efield/efield2.py` et `harmolab/optim/reduced_model.py` au commit `935470d` ; chemins des modules mis à jour au commit `72fb8c6`. En attente de relecture."
 
 msgid "How the solver models a real metal (copper, aluminium, ...) instead of a perfect conductor, and what it can and cannot say about the losses."
 msgstr "Comment le solveur modélise un métal réel (cuivre, aluminium, ...) au lieu d'un conducteur parfait, et ce qu'il peut et ne peut pas dire des pertes."
@@ -149,8 +149,8 @@ msgstr "**Le modèle multiport réduit calcule le bilan exactement.** `optim.red
 msgid "**An open question: the factor $\\alpha$.** The mesh is a sheet of zero thickness carrying the total current of a real strip that has two faces. If the current splits equally between them, each face carries $J/2$ and the loss is $2\\times\\tfrac12 R_s|J/2|^2 = \\tfrac12 (R_s/2)|J|^2$: an effective $Z_s/2$. If it crowds onto one face (above a ground plane, for instance), the factor is closer to 1. `ReducedMultiport` exposes it as `zs_scale` (default 1.0, documented as a placeholder until a comparison with CST settles it). `rwg4` has no such factor: it uses $Z_s$ as is, i.e. $\\alpha = 1$."
 msgstr "**Une question ouverte : le facteur $\\alpha$.** Le maillage est une feuille d'épaisseur nulle qui porte le courant total d'un ruban réel à deux faces. Si le courant se répartit également entre elles, chaque face porte $J/2$ et la perte vaut $2\\times\\tfrac12 R_s|J/2|^2 = \\tfrac12 (R_s/2)|J|^2$ : une $Z_s/2$ effective. S'il se concentre sur une face (au-dessus d'un plan de masse, par exemple), le facteur est plus proche de 1. `ReducedMultiport` l'expose sous le nom `zs_scale` (1.0 par défaut, documenté comme provisoire en attendant qu'une comparaison avec CST tranche). `rwg4` n'a pas ce facteur : il utilise $Z_s$ telle quelle, c'est-à-dire $\\alpha = 1$."
 
-msgid "**Tests.** `test/test_frequency_sweep.py::test_fast_sweep_lossy_conductor_matches_per_frequency_radiation_algorithm` (lossy sweep against single-frequency runs), `solver/utils/quadrature/tests/test_gram_matrix_regression.py` (Gram matrix), `test/optim/test_optim_loss_model_array.py` and the power-balance tests of `test/optim/`."
-msgstr "**Tests.** `test/test_frequency_sweep.py::test_fast_sweep_lossy_conductor_matches_per_frequency_radiation_algorithm` (balayage avec pertes comparé à des calculs à une fréquence), `solver/utils/quadrature/tests/test_gram_matrix_regression.py` (matrice de Gram), `test/optim/test_optim_loss_model_array.py` et les tests de bilan de puissance de `test/optim/`."
+msgid "**Tests.** `test/test_frequency_sweep.py::test_fast_sweep_lossy_conductor_matches_per_frequency_radiation_algorithm` (lossy sweep against single-frequency runs), `harmolab/utils/quadrature/tests/test_gram_matrix_regression.py` (Gram matrix), `test/optim/test_optim_loss_model_array.py` and the power-balance tests of `test/optim/`."
+msgstr "**Tests.** `test/test_frequency_sweep.py::test_fast_sweep_lossy_conductor_matches_per_frequency_radiation_algorithm` (balayage avec pertes comparé à des calculs à une fréquence), `harmolab/utils/quadrature/tests/test_gram_matrix_regression.py` (matrice de Gram), `test/optim/test_optim_loss_model_array.py` et les tests de bilan de puissance de `test/optim/`."
 
 msgid "Assumptions and limits"
 msgstr "Hypothèses et limites"

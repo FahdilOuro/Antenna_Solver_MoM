@@ -1,5 +1,5 @@
 /*
- * One-click light/dark switch for the Antenna Solver MoM documentation.
+ * One-click light/dark switch for the HarmoLab documentation.
  *
  * Replaces the three-entry "Color mode" dropdown of pydata-sphinx-theme:
  *   - by default the page follows the visitor's system setting ("auto");

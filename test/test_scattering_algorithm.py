@@ -1,6 +1,6 @@
 """
 Regression tests for the high-level scattering pipeline
-(solver/src/scattering_algorithm/scattering_algorithm.py).
+(harmolab/src/scattering_algorithm/scattering_algorithm.py).
 
 Context
 -------
@@ -22,8 +22,8 @@ import numpy as np
 import pytest
 from scipy.io import savemat
 
-from solver.rwg.rwg4 import DataManager_rwg4
-from solver.src.scattering_algorithm.scattering_algorithm import scattering_algorithm
+from harmolab.rwg.rwg4 import DataManager_rwg4
+from harmolab.src.scattering_algorithm.scattering_algorithm import scattering_algorithm
 
 FREQUENCY = 300e6                     # lambda = 1 m
 DIRECTION = [0.0, 0.0, -1.0]          # normal incidence from +z

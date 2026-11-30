@@ -1,5 +1,5 @@
 """
-Tests for solver.optim.geometries.planar: port cuts, conformity, closed loop.
+Tests for harmolab.optim.geometries.planar: port cuts, conformity, closed loop.
 No Z assembly -- fast.
 """
 
@@ -8,7 +8,7 @@ from collections import Counter
 import numpy as np
 import pytest
 
-from solver.optim.geometries import (
+from harmolab.optim.geometries import (
     grading_nodes, parallel_strips, square_loop, strip_dipole,
 )
 

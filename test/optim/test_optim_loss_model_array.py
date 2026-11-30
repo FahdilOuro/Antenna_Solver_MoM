@@ -7,16 +7,16 @@ direct full solve.
 import numpy as np
 import pytest
 
-from solver.optim import ReducedMultiport
-from solver.optim.farfield import RadiationOperator
-from solver.optim.geometries import (
+from harmolab.optim import ReducedMultiport
+from harmolab.optim.farfield import RadiationOperator
+from harmolab.optim.geometries import (
     BOX_WIDTH, BoxError, array_ports, parallel_strip_array,
 )
-from solver.optim.inner import optimize_loads
-from solver.optim.loss_model import (
+from harmolab.optim.inner import optimize_loads
+from harmolab.optim.loss_model import (
     ALPHA_UNCERTAINTY, CALIBRATION, MESH_RULE, alpha_band, alpha_calibrated,
 )
-from solver.utils.impedance.lossy_electric_conductor import calculate_normal_surface_impedance
+from harmolab.utils.impedance.lossy_electric_conductor import calculate_normal_surface_impedance
 from conftest import COPPER_SIGMA
 
 DEG = np.pi / 180

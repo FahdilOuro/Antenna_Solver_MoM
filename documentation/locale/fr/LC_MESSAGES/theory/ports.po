@@ -1,12 +1,12 @@
 # SOME DESCRIPTIVE TITLE.
-# Copyright (C) 2025-2026, FahdilOuro (MIT License)
-# This file is distributed under the same license as the Antenna Solver MoM package.
+# Copyright (C) 2025-2026, Fahdilou Ouro-Yendou (MIT License)
+# This file is distributed under the same license as the HarmoLab package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
 #
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: Antenna Solver MoM 1.1.0\n"
+"Project-Id-Version: HarmoLab 0.0.1\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-27 12:49+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
@@ -23,8 +23,8 @@ msgid "Ports"
 msgstr "Ports"
 
 #, python-brace-format
-msgid "{bdg-info}`Draft` Written from `solver/utils/ports/` (`specs.py`, `core.py`, `delta_gap.py`, `enhanced_gap.py`) and its tests at commit `72fb8c6`; every number comes from `documentation/figure_notebooks/theory_ports.ipynb` (`ports.json`). Awaiting review."
-msgstr "{bdg-info}`Brouillon` Rédigé à partir de `solver/utils/ports/` (`specs.py`, `core.py`, `delta_gap.py`, `enhanced_gap.py`) et de ses tests au commit `72fb8c6` ; chaque nombre vient de `documentation/figure_notebooks/theory_ports.ipynb` (`ports.json`). En attente de relecture."
+msgid "{bdg-info}`Draft` Written from `harmolab/utils/ports/` (`specs.py`, `core.py`, `delta_gap.py`, `enhanced_gap.py`) and its tests at commit `72fb8c6`; every number comes from `documentation/figure_notebooks/theory_ports.ipynb` (`ports.json`). Awaiting review."
+msgstr "{bdg-info}`Brouillon` Rédigé à partir de `harmolab/utils/ports/` (`specs.py`, `core.py`, `delta_gap.py`, `enhanced_gap.py`) et de ses tests au commit `72fb8c6` ; chaque nombre vient de `documentation/figure_notebooks/theory_ports.ipynb` (`ports.json`). En attente de relecture."
 
 #, python-brace-format
 msgid "A **port** is where and how an antenna is fed: a voltage applied across a gap, and the current that crosses it. The solver has three port models, an enhanced gap of finite width and two delta gaps, and treats all of them with the same few formulas, because each one is a **real vector on the RWG edges**. This page derives that common framework, describes the three models and their checks, and explains why a port is given by its geometry and placed on the mesh by the solver. How to choose and use them is on {doc}`../user-guide/ports`; the field model of the gap itself is on {doc}`excitations`."
@@ -334,11 +334,11 @@ msgstr "Fonction ou classe"
 msgid "Role"
 msgstr "Rôle"
 
-msgid "`solver.utils.ports`"
-msgstr "`solver.utils.ports`"
+msgid "`harmolab.utils.ports`"
+msgstr "`harmolab.utils.ports`"
 
-msgid "the only import point of the port models (`from solver.utils.ports import ...`)"
-msgstr "le seul point d'import des modèles de port (`from solver.utils.ports import ...`)"
+msgid "the only import point of the port models (`from harmolab.utils.ports import ...`)"
+msgstr "le seul point d'import des modèles de port (`from harmolab.utils.ports import ...`)"
 
 msgid "`EnhancedGap`, `DeltaGapCut`, `DeltaGapEdge`, `resolve_ports`, `check_ports_and_voltages` (`specs.py`)"
 msgstr "`EnhancedGap`, `DeltaGapCut`, `DeltaGapEdge`, `resolve_ports`, `check_ports_and_voltages` (`specs.py`)"

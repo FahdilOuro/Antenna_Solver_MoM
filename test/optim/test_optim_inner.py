@@ -1,6 +1,6 @@
 """
-Tests for solver.optim.inner (reactive-load optimisation) and the geometry
-gain bound of solver.optim.objectives.
+Tests for harmolab.optim.inner (reactive-load optimisation) and the geometry
+gain bound of harmolab.optim.objectives.
 
 Geometry for all tests: two parallel copper strips (lambda/2 along x, width
 lambda/100), spacing d = lambda/10 along y, 300 MHz, zs_scale = 0.5; element 1
@@ -20,12 +20,12 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from solver.optim import ReducedMultiport
-from solver.optim.farfield import RadiationOperator
-from solver.optim.geometries import parallel_strips
-from solver.optim.inner import optimize_loads
-from solver.optim.objectives import gain_from_currents, geometry_gain_bound, loss_matrix
-from solver.optim.threads import limit_blas_threads
+from harmolab.optim import ReducedMultiport
+from harmolab.optim.farfield import RadiationOperator
+from harmolab.optim.geometries import parallel_strips
+from harmolab.optim.inner import optimize_loads
+from harmolab.optim.objectives import gain_from_currents, geometry_gain_bound, loss_matrix
+from harmolab.optim.threads import limit_blas_threads
 from conftest import COPPER_SIGMA
 
 F0 = 3e8

@@ -4,9 +4,9 @@
   "solver_commit": "7c348a7",
   "generated": "2026-11-11",
   "solver_calls": [
-    "solver.rwg.rwg1.Triangles.get_edges",
-    "solver.rwg.rwg1.filter_complexes_jonctions",
-    "solver.rwg.rwg2.Vecteurs_Rho.calculate_vecteurs_rho"
+    "harmolab.rwg.rwg1.Triangles.get_edges",
+    "harmolab.rwg.rwg1.filter_complexes_jonctions",
+    "harmolab.rwg.rwg2.Vecteurs_Rho.calculate_vecteurs_rho"
   ],
   "mesh": {
     "plate_m": [

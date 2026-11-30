@@ -8,8 +8,8 @@ The diagonal system provides exact analytical ground-truth eigenvalues.
 import numpy as np
 import pytest
 
-from solver.cma.cma_parameters import CMAParameters
-from solver.cma.eigen_solver import GeneralizedEigenSolver
+from harmolab.cma.cma_parameters import CMAParameters
+from harmolab.cma.eigen_solver import GeneralizedEigenSolver
 
 
 class TestDiagonalSystem:

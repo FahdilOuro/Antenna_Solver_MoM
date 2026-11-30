@@ -1,12 +1,12 @@
 # SOME DESCRIPTIVE TITLE.
-# Copyright (C) 2025-2026, FahdilOuro (MIT License)
-# This file is distributed under the same license as the Antenna Solver MoM package.
+# Copyright (C) 2025-2026, Fahdilou Ouro-Yendou (MIT License)
+# This file is distributed under the same license as the HarmoLab package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
 #
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: Antenna Solver MoM 1.1.0\n"
+"Project-Id-Version: HarmoLab 0.0.1\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-27 13:09+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
@@ -23,8 +23,8 @@ msgid "Reduced multiport model and load optimisation"
 msgstr "Modèle multiport réduit et optimisation des charges"
 
 #, python-brace-format
-msgid "{bdg-info}`Draft` Written from `solver/optim/` (`ports.py`, `reduced_model.py`, `farfield.py`, `objectives.py`, `inner.py`, `outer.py`, `loss_model.py`, `components.py`, `matching.py`) and `solver/optim/README.md` at commit `5e8d892`; the ports, moved from `solver/optim/ports.py` to `solver/utils/ports/`, updated at commit `72fb8c6`. Awaiting review."
-msgstr "{bdg-info}`Brouillon` Rédigé à partir de `solver/optim/` (`ports.py`, `reduced_model.py`, `farfield.py`, `objectives.py`, `inner.py`, `outer.py`, `loss_model.py`, `components.py`, `matching.py`) et de `solver/optim/README.md` au commit `5e8d892` ; les ports, déplacés de `solver/optim/ports.py` vers `solver/utils/ports/`, mis à jour au commit `72fb8c6`. En attente de relecture."
+msgid "{bdg-info}`Draft` Written from `harmolab/optim/` (`ports.py`, `reduced_model.py`, `farfield.py`, `objectives.py`, `inner.py`, `outer.py`, `loss_model.py`, `components.py`, `matching.py`) and `harmolab/optim/README.md` at commit `5e8d892`; the ports, moved from `harmolab/optim/ports.py` to `harmolab/utils/ports/`, updated at commit `72fb8c6`. Awaiting review."
+msgstr "{bdg-info}`Brouillon` Rédigé à partir de `harmolab/optim/` (`ports.py`, `reduced_model.py`, `farfield.py`, `objectives.py`, `inner.py`, `outer.py`, `loss_model.py`, `components.py`, `matching.py`) et de `harmolab/optim/README.md` au commit `5e8d892` ; les ports, déplacés de `harmolab/optim/ports.py` vers `harmolab/utils/ports/`, mis à jour au commit `72fb8c6`. En attente de relecture."
 
 msgid "When the geometry is fixed and only the loads change (parasitic elements closed on capacitors, inductors, PIN diodes or varactors), the full MoM system does not need to be solved again for each choice of loads. It can be reduced **exactly** to its ports, after which every new set of loads costs a few operations on matrices of the size of the number of ports."
 msgstr "Quand la géométrie est fixée et que seules les charges changent (éléments parasites fermés sur des condensateurs, des inductances, des diodes PIN ou des varactors), le système MoM complet n'a pas besoin d'être résolu de nouveau pour chaque choix de charges. Il peut être réduit **exactement** à ses ports, après quoi chaque nouveau jeu de charges coûte quelques opérations sur des matrices de la taille du nombre de ports."
@@ -169,8 +169,8 @@ msgid "Theory vs. implementation"
 msgstr "Théorie et implémentation"
 
 #, python-brace-format
-msgid "Everything on this page is in `solver/optim/`, except the ports, which come from `solver.utils.ports` and are the same as those of `radiation_algorithm` ({doc}`ports`). The rest is separate from the `radiation_algorithm` path: its own reduction, exact powers."
-msgstr "Tout ce qui est sur cette page se trouve dans `solver/optim/`, sauf les ports, qui viennent de `solver.utils.ports` et sont les mêmes que ceux de `radiation_algorithm` ({doc}`ports`). Le reste est séparé du chemin de `radiation_algorithm` : sa propre réduction, des puissances exactes."
+msgid "Everything on this page is in `harmolab/optim/`, except the ports, which come from `harmolab.utils.ports` and are the same as those of `radiation_algorithm` ({doc}`ports`). The rest is separate from the `radiation_algorithm` path: its own reduction, exact powers."
+msgstr "Tout ce qui est sur cette page se trouve dans `harmolab/optim/`, sauf les ports, qui viennent de `harmolab.utils.ports` et sont les mêmes que ceux de `radiation_algorithm` ({doc}`ports`). Le reste est séparé du chemin de `radiation_algorithm` : sa propre réduction, des puissances exactes."
 
 msgid "Module, object"
 msgstr "Module, objet"
@@ -178,8 +178,8 @@ msgstr "Module, objet"
 msgid "Role"
 msgstr "Rôle"
 
-msgid "`solver.utils.ports.port_from_cut`, `port_from_edge`, `incidence_matrix`"
-msgstr "`solver.utils.ports.port_from_cut`, `port_from_edge`, `incidence_matrix`"
+msgid "`harmolab.utils.ports.port_from_cut`, `port_from_edge`, `incidence_matrix`"
+msgstr "`harmolab.utils.ports.port_from_cut`, `port_from_edge`, `incidence_matrix`"
 
 #, python-brace-format
 msgid "{eq}`eq-rm-incidence`: a port from all the edges on a segment, or from one edge (the edge `rwg3.calculate_z_matrice_lumped_elements` would pick); checks that the cut is covered and oriented, and raises `PortDefinitionError` saying what to change"
@@ -246,8 +246,8 @@ msgstr "maillages structurés construits sans Gmsh (dipôle ruban, boucle carré
 msgid "**The factor $\\alpha$** (`zs_scale`, default 1.0) is the open question of {doc}`lossy-conductors`. `loss_model` provides an **empirical** value for one meshing rule (4 cells across each strip, cosine grading towards the edges): $\\alpha$ calibrated against CST on a tuned loop, from 0.71 to 1.09 for strip widths of 1 to 4 mm, copper 35 µm thick, about 0.9 GHz, with an uncertainty of ±15 %. Its docstring explains why no mesh-independent value exists: on a zero-thickness sheet the current is singular at the strip edges and the computed loss keeps growing as the edge cells shrink. Outside that domain `alpha_calibrated` raises an error rather than extrapolate."
 msgstr "**Le facteur $\\alpha$** (`zs_scale`, 1.0 par défaut) est la question ouverte de {doc}`lossy-conductors`. `loss_model` fournit une valeur **empirique** pour une règle de maillage (4 mailles dans la largeur de chaque ruban, resserrées en cosinus vers les bords) : $\\alpha$ calibré par rapport à CST sur une boucle accordée, de 0.71 à 1.09 pour des largeurs de ruban de 1 à 4 mm, cuivre de 35 µm d'épaisseur, environ 0.9 GHz, avec une incertitude de ±15 %. Sa docstring explique pourquoi il n'existe pas de valeur indépendante du maillage : sur une feuille d'épaisseur nulle, le courant est singulier aux bords du ruban et la perte calculée continue de croître à mesure que les mailles du bord rétrécissent. En dehors de ce domaine, `alpha_calibrated` lève une erreur plutôt que d'extrapoler."
 
-msgid "**Dependencies.** `outer.BayesianOptimizer` imports scikit-learn (listed in `requirements.txt`); the rest of `solver/optim/` needs only NumPy and SciPy (`threadpoolctl` is optional)."
-msgstr "**Dépendances.** `outer.BayesianOptimizer` importe scikit-learn (listé dans `requirements.txt`) ; le reste de `solver/optim/` n'a besoin que de NumPy et SciPy (`threadpoolctl` est facultatif)."
+msgid "**Dependencies.** `outer.BayesianOptimizer` imports scikit-learn (listed in `requirements.txt`); the rest of `harmolab/optim/` needs only NumPy and SciPy (`threadpoolctl` is optional)."
+msgstr "**Dépendances.** `outer.BayesianOptimizer` importe scikit-learn (listé dans `requirements.txt`) ; le reste de `harmolab/optim/` n'a besoin que de NumPy et SciPy (`threadpoolctl` est facultatif)."
 
 msgid "A check: one parasite, one load"
 msgstr "Une vérification : un parasite, une charge"
@@ -280,8 +280,8 @@ msgstr "**L'optimum** : avec $X$ = −11.5 Ω, le parasite agit comme un direct
 msgid "Assumptions and limits"
 msgstr "Hypothèses et limites"
 
-msgid "These are stated in `solver/optim/README.md` and the module docstrings:"
-msgstr "Elles sont énoncées dans `solver/optim/README.md` et dans les docstrings des modules :"
+msgid "These are stated in `harmolab/optim/README.md` and the module docstrings:"
+msgstr "Elles sont énoncées dans `harmolab/optim/README.md` et dans les docstrings des modules :"
 
 msgid "**No open circuit** at a port. To model an open gap, cut it in the mesh, or use a large finite impedance."
 msgstr "**Pas de circuit ouvert** sur un port. Pour modéliser un gap ouvert, coupez-le dans le maillage, ou utilisez une grande impédance finie."
@@ -299,8 +299,8 @@ msgstr "**Une fréquence par instance**. Le constructeur prend des matrices asse
 msgid "$Y$ is exactly symmetric because $Z$ is assembled with `fill_mode=\"full_sym\"`; the reciprocity error of the underlying integrals, measured with a full unsymmetrised fill, is about $10^{-4}$ (`test_admittance_symmetry`)."
 msgstr "$Y$ est exactement symétrique parce que $Z$ est assemblée avec `fill_mode=\"full_sym\"` ; l'erreur de réciprocité des intégrales sous-jacentes, mesurée avec un remplissage complet non symétrisé, est d'environ $10^{-4}$ (`test_admittance_symmetry`)."
 
-msgid "**Tests**: `python -m pytest test/optim -v -s`. The meshes are built inside the tests, with neither `.mat` files nor Gmsh. The comparisons with CST are scripts and notebooks in `solver/antenna_simulation/euraap_challenge/`."
-msgstr "**Tests** : `python -m pytest test/optim -v -s`. Les maillages sont construits dans les tests, sans fichiers `.mat` ni Gmsh. Les comparaisons avec CST sont des scripts et des notebooks de `solver/antenna_simulation/euraap_challenge/`."
+msgid "**Tests**: `python -m pytest test/optim -v -s`. The meshes are built inside the tests, with neither `.mat` files nor Gmsh. The comparisons with CST are scripts and notebooks in `harmolab/antenna_simulation/euraap_challenge/`."
+msgstr "**Tests** : `python -m pytest test/optim -v -s`. Les maillages sont construits dans les tests, sans fichiers `.mat` ni Gmsh. Les comparaisons avec CST sont des scripts et des notebooks de `harmolab/antenna_simulation/euraap_challenge/`."
 
 msgid "Continue"
 msgstr "Pour continuer"

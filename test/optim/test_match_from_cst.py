@@ -16,7 +16,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 _spec = importlib.util.spec_from_file_location(
-    "match_from_cst", ROOT / "solver/antenna_simulation/euraap_challenge/match_from_cst.py")
+    "match_from_cst", ROOT / "harmolab/antenna_simulation/euraap_challenge/match_from_cst.py")
 mfc = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(mfc)
 mt = mfc.mt

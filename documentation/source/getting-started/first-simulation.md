@@ -13,13 +13,13 @@ files in a `data/` folder under the working directory (see {doc}`data-and-files`
 import gmsh
 import numpy as np
 
-from solver.utils.file_path import setup_save_file_paths
-from solver.utils.mesh.gmsh_function import (mesh_and_gap_parameters, setup_performance_config,
+from harmolab.utils.file_path import setup_save_file_paths
+from harmolab.utils.mesh.gmsh_function import (mesh_and_gap_parameters, setup_performance_config,
                                              generate_and_save_mesh, check_simulation_stability)
-from solver.utils.ports import EnhancedGap
-from solver.src.radiation_algorithm.radiation_algorithm import radiation_algorithm
-from solver.efield.efield2 import radiation_intensity_distribution_over_sphere_surface
-from solver.efield.efield3 import antenna_directivity_pattern
+from harmolab.utils.ports import EnhancedGap
+from harmolab.src.radiation_algorithm.radiation_algorithm import radiation_algorithm
+from harmolab.efield.efield2 import radiation_intensity_distribution_over_sphere_surface
+from harmolab.efield.efield3 import antenna_directivity_pattern
 
 path = setup_save_file_paths("strip_dipole")
 ```

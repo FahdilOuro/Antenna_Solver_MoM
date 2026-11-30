@@ -1,12 +1,12 @@
 # SOME DESCRIPTIVE TITLE.
-# Copyright (C) 2025-2026, FahdilOuro (MIT License)
-# This file is distributed under the same license as the Antenna Solver MoM package.
+# Copyright (C) 2025-2026, Fahdilou Ouro-Yendou (MIT License)
+# This file is distributed under the same license as the HarmoLab package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
 #
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: Antenna Solver MoM 1.1.0\n"
+"Project-Id-Version: HarmoLab 0.0.1\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-27 12:49+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
@@ -41,6 +41,6 @@ msgstr "`optimize_loads` (boucle interne) et `BayesianOptimizer` (boucle externe
 msgid "Snapping to real component kits and designing a matching network."
 msgstr "L'arrondi aux valeurs de kits de composants réels et la conception d'un réseau d'adaptation."
 
-msgid "The worked example in `solver/antenna_simulation/euraap_challenge/`."
-msgstr "L'exemple complet de `solver/antenna_simulation/euraap_challenge/`."
+msgid "The worked example in `harmolab/antenna_simulation/euraap_challenge/`."
+msgstr "L'exemple complet de `harmolab/antenna_simulation/euraap_challenge/`."
 

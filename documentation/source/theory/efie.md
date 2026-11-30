@@ -1,7 +1,7 @@
 # From Maxwell's equations to the EFIE
 
 {.mom-status}
-{bdg-info}`Draft` Written from `solver/utils/impedance/impmet.py`, `solver/rwg/rwg4.py` and the gap source at commit `181e5ad`; ports and module paths updated for `solver/utils/ports/` at commit `72fb8c6`. Awaiting review.
+{bdg-info}`Draft` Written from `harmolab/utils/impedance/impmet.py`, `harmolab/rwg/rwg4.py` and the gap source at commit `181e5ad`; ports and module paths updated for `harmolab/utils/ports/` at commit `72fb8c6`. Awaiting review.
 
 Why the solver only needs a mesh of the metal surface: the field everywhere follows from the current
 on that surface, and the current is fixed by a single condition on the metal. That condition, written
@@ -141,11 +141,11 @@ fixes.
 :::
 
 - **Medium.** Free space everywhere, with the constants of {doc}`notation`. No dielectric, no
-  substrate, no infinite ground plane and no image theory is implemented in `solver/rwg/` or
-  `solver/utils/`: a ground plane, if needed, must be meshed as metal.
+  substrate, no infinite ground plane and no image theory is implemented in `harmolab/rwg/` or
+  `harmolab/utils/`: a ground plane, if needed, must be meshed as metal.
 - **Conductors.** The surface $S$ is a triangulated sheet of zero thickness, treated as a perfect
   conductor. Losses can be added through a surface impedance (see {doc}`lossy-conductors`).
-- **Green's function and potentials.** `solver.utils.impedance.impmet` assembles the two terms of
+- **Green's function and potentials.** `harmolab.utils.impedance.impmet` assembles the two terms of
   {eq}`eq-efie` with the prefactors `pref_A = jωμ/(4π)` (vector potential) and
   `pref_Phi = 1/(jωε·4π)` (scalar potential) and the kernel $e^{-jkR}/R$.
 - **Plane wave.** `rwg4.calculate_current_scattering` evaluates
@@ -153,7 +153,7 @@ fixes.
   $\mathbf E_0$ (its magnitude is the amplitude, in V/m) and `wave_incident_direction` as
   $\hat{\mathbf k}$. **Neither vector is normalised by the code:** pass a unit vector for
   $\hat{\mathbf k}$ and a polarisation perpendicular to it.
-- **Ports.** The antenna is fed through ports (`solver.utils.ports`, see {doc}`ports`). The enhanced
+- **Ports.** The antenna is fed through ports (`harmolab.utils.ports`, see {doc}`ports`). The enhanced
   gap source (`EnhancedGap`) applies a uniform field along the axis `'x'`, `'y'` or `'z'` in a cube
   of side $W$ (`gap_width`) centred on the feed point, and feeds every RWG function according to the
   part of its triangles inside the cube, integrated exactly. This is eq. (7) of the enhanced gap
@@ -163,7 +163,7 @@ fixes.
   delta-gap models (`DeltaGapEdge`, `DeltaGapCut`) feed one RWG edge or a whole cut of edges. Several
   ports can be fed at once, each with its own complex voltage.
 - **Fields from the currents.** Once $\mathbf J$ is known, the fields in space are not computed with
-  {eq}`eq-field-of-current` directly: `solver/efield/` replaces each RWG function by a small dipole
+  {eq}`eq-field-of-current` directly: `harmolab/efield/` replaces each RWG function by a small dipole
   (see {doc}`radiated-fields`).
 
 ## Assumptions and limits

@@ -1,7 +1,7 @@
 # Lossy conductors
 
 {.mom-status}
-{bdg-info}`Draft` Written from `solver/utils/impedance/lossy_electric_conductor.py`, `solver/utils/impedance/impmet.py`, `solver/rwg/rwg4.py`, `solver/efield/efield2.py` and `solver/optim/reduced_model.py` at commit `935470d`; module paths updated at commit `72fb8c6`. Awaiting review.
+{bdg-info}`Draft` Written from `harmolab/utils/impedance/lossy_electric_conductor.py`, `harmolab/utils/impedance/impmet.py`, `harmolab/rwg/rwg4.py`, `harmolab/efield/efield2.py` and `harmolab/optim/reduced_model.py` at commit `935470d`; module paths updated at commit `72fb8c6`. Awaiting review.
 
 How the solver models a real metal (copper, aluminium, ...) instead of a perfect conductor, and what
 it can and cannot say about the losses.
@@ -113,7 +113,7 @@ $Z_s/2$. If it crowds onto one face (above a ground plane, for instance), the fa
 comparison with CST settles it). `rwg4` has no such factor: it uses $Z_s$ as is, i.e. $\alpha = 1$.
 
 **Tests.** `test/test_frequency_sweep.py::test_fast_sweep_lossy_conductor_matches_per_frequency_radiation_algorithm`
-(lossy sweep against single-frequency runs), `solver/utils/quadrature/tests/test_gram_matrix_regression.py`
+(lossy sweep against single-frequency runs), `harmolab/utils/quadrature/tests/test_gram_matrix_regression.py`
 (Gram matrix), `test/optim/test_optim_loss_model_array.py` and the power-balance tests of
 `test/optim/`.
 

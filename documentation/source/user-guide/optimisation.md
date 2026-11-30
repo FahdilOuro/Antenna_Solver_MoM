@@ -10,4 +10,4 @@
 - Far-field functionals and gain objectives; the geometry gain bound.
 - `optimize_loads` (inner loop) and `BayesianOptimizer` (outer loop), with BLAS thread control.
 - Snapping to real component kits and designing a matching network.
-- The worked example in `solver/antenna_simulation/euraap_challenge/`.
+- The worked example in `harmolab/antenna_simulation/euraap_challenge/`.

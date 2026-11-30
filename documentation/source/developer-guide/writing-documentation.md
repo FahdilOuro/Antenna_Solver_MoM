@@ -145,7 +145,7 @@ The page loads plotly.js once, then includes the fragment right before the figur
 
 ### Refreshing a figure
 
-To refresh a figure after a change in the solver, re-run its notebook with the `antenna_solver`
+To refresh a figure after a change in the solver, re-run its notebook with the `harmolab`
 environment, from the `figure_notebooks/` folder:
 
 ```bash
@@ -230,5 +230,5 @@ introductions of the API pages are translated.
 ## Publication
 
 `.github/workflows/docs.yml` builds the English and French sites with `-W` on every push and pull
-request that touches `documentation/` or `solver/`. On the `main` branch it also publishes the result
+request that touches `documentation/` or `harmolab/`. On the `main` branch it also publishes the result
 to GitHub Pages.

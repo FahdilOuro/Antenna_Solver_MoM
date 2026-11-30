@@ -1,5 +1,5 @@
 """
-Entry point of Antenna Solver MoM.
+Entry point of HarmoLab.
 
 There is no graphical interface yet: the front end will live in interface/
 (see interface/README.md). The previous Qt/QML entry point imported a
@@ -8,16 +8,16 @@ There is no graphical interface yet: the front end will live in interface/
 
 The solver is used from Python, typically in a Jupyter notebook:
 
-    from solver.utils.file_path import setup_save_file_paths
-    from solver.utils.ports import EnhancedGap
-    from solver.src.radiation_algorithm.radiation_algorithm import radiation_algorithm
+    from harmolab.utils.file_path import setup_save_file_paths
+    from harmolab.utils.ports import EnhancedGap
+    from harmolab.src.radiation_algorithm.radiation_algorithm import radiation_algorithm
 
     path = setup_save_file_paths("my_antenna")      # expects data/gmsh_files/my_antenna.msh
     ports = [EnhancedGap("feed", feed_point=(0, 0, 0), axis="y", gap_width=0.05)]
     result = radiation_algorithm(path, 75e6, ports, voltages=[1.0])
     result.ports[0].impedance
 
-Examples: solver/antenna_simulation/ (one notebook per antenna).
+Examples: harmolab/antenna_simulation/ (one notebook per antenna).
 """
 
 

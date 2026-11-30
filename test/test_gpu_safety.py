@@ -19,8 +19,8 @@ identically on a machine with or without a GPU.
 import numpy as np
 import pytest
 
-import solver.rwg.rwg3 as rwg3
-from solver.utils.impedance.compute_backend import (
+import harmolab.rwg.rwg3 as rwg3
+from harmolab.utils.impedance.compute_backend import (
     GPU_AVAILABLE, gpu_free_memory_bytes, gpu_has_headroom_for, gpu_runtime_errors,
 )
 

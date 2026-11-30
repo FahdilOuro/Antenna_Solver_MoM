@@ -1,12 +1,12 @@
 # SOME DESCRIPTIVE TITLE.
-# Copyright (C) 2025-2026, FahdilOuro (MIT License)
-# This file is distributed under the same license as the Antenna Solver MoM package.
+# Copyright (C) 2025-2026, Fahdilou Ouro-Yendou (MIT License)
+# This file is distributed under the same license as the HarmoLab package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
 #
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: Antenna Solver MoM 1.1.0\n"
+"Project-Id-Version: HarmoLab 0.0.1\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-27 12:49+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
@@ -23,8 +23,8 @@ msgid "RWG basis functions"
 msgstr "Fonctions de base RWG"
 
 #, python-brace-format
-msgid "{bdg-info}`Draft` Written from `solver/rwg/rwg1.py`, `solver/rwg/rwg2.py` and `solver/rwg/rwg5.py` at commit `7c348a7`; module paths updated at commit `72fb8c6`. Awaiting review."
-msgstr "{bdg-info}`Brouillon` Rédigé à partir de `solver/rwg/rwg1.py`, `solver/rwg/rwg2.py` et `solver/rwg/rwg5.py` au commit `7c348a7` ; chemins des modules mis à jour au commit `72fb8c6`. En attente de relecture."
+msgid "{bdg-info}`Draft` Written from `harmolab/rwg/rwg1.py`, `harmolab/rwg/rwg2.py` and `harmolab/rwg/rwg5.py` at commit `7c348a7`; module paths updated at commit `72fb8c6`. Awaiting review."
+msgstr "{bdg-info}`Brouillon` Rédigé à partir de `harmolab/rwg/rwg1.py`, `harmolab/rwg/rwg2.py` et `harmolab/rwg/rwg5.py` au commit `7c348a7` ; chemins des modules mis à jour au commit `72fb8c6`. En attente de relecture."
 
 #, python-brace-format
 msgid "The Rao–Wilton–Glisson (RWG) functions {footcite:p}`rao1982` are the building blocks in which the solver writes the unknown surface current. Every other stage (the impedance matrix, the excitation vector, the currents and the fields) is expressed in them."
@@ -238,8 +238,8 @@ msgid "Building the basis"
 msgstr "Construire la base"
 
 #, python-brace-format
-msgid "`Triangles.get_edges()` ({mod}`solver.rwg.rwg1`) lists every edge of every triangle and groups the triangles that share it."
-msgstr "`Triangles.get_edges()` ({mod}`solver.rwg.rwg1`) liste chaque arête de chaque triangle et regroupe les triangles qui la partagent."
+msgid "`Triangles.get_edges()` ({mod}`harmolab.rwg.rwg1`) lists every edge of every triangle and groups the triangles that share it."
+msgstr "`Triangles.get_edges()` ({mod}`harmolab.rwg.rwg1`) liste chaque arête de chaque triangle et regroupe les triangles qui la partagent."
 
 msgid "**One basis function per pair of triangles sharing an edge.** An edge shared by $k$ triangles produces one function for each of the $k(k-1)/2$ pairs. This is how junctions between several surfaces are represented."
 msgstr "**Une fonction de base par paire de triangles partageant une arête.** Une arête partagée par $k$ triangles produit une fonction pour chacune des $k(k-1)/2$ paires. C'est ainsi que sont représentées les jonctions entre plusieurs surfaces."
@@ -250,8 +250,8 @@ msgstr "**Orientation.** Dans chaque paire, $T_n^+$ est le triangle qui vient en
 msgid "**Boundary edges** (one triangle) carry no basis function. The normal current is zero there, which is the correct condition on the free edge of a metal sheet."
 msgstr "**Les arêtes de bord** (un seul triangle) ne portent aucune fonction de base. Le courant normal y est nul, ce qui est la bonne condition sur le bord libre d'une feuille de métal."
 
-msgid "**Junction filter.** `filter_complexes_jonctions()` then looks at edges shared by exactly three triangles (three pairs). It removes the pairs whose two triangles carry the same label in the fourth row of the triangle array (`t[3]`, the surface tag written by `solver.utils.mesh.gmsh_function.extract_msh_to_mat`). Edges shared by four triangles or more are left as they are."
-msgstr "**Filtre des jonctions.** `filter_complexes_jonctions()` examine ensuite les arêtes partagées par exactement trois triangles (trois paires). Il supprime les paires dont les deux triangles portent la même étiquette dans la quatrième ligne du tableau des triangles (`t[3]`, l'étiquette de surface écrite par `solver.utils.mesh.gmsh_function.extract_msh_to_mat`). Les arêtes partagées par quatre triangles ou plus sont laissées telles quelles."
+msgid "**Junction filter.** `filter_complexes_jonctions()` then looks at edges shared by exactly three triangles (three pairs). It removes the pairs whose two triangles carry the same label in the fourth row of the triangle array (`t[3]`, the surface tag written by `harmolab.utils.mesh.gmsh_function.extract_msh_to_mat`). Edges shared by four triangles or more are left as they are."
+msgstr "**Filtre des jonctions.** `filter_complexes_jonctions()` examine ensuite les arêtes partagées par exactement trois triangles (trois paires). Il supprime les paires dont les deux triangles portent la même étiquette dans la quatrième ligne du tableau des triangles (`t[3]`, l'étiquette de surface écrite par `harmolab.utils.mesh.gmsh_function.extract_msh_to_mat`). Les arêtes partagées par quatre triangles ou plus sont laissées telles quelles."
 
 msgid "The lengths and areas come from `Edges.compute_edges_length()` and `Triangles.calculate_triangles_area_and_center()`. `radiation_algorithm()` calls them in this order: `get_edges` → `filter_complexes_jonctions` → `compute_edges_length`."
 msgstr "Les longueurs et les aires viennent de `Edges.compute_edges_length()` et de `Triangles.calculate_triangles_area_and_center()`. `radiation_algorithm()` les appelle dans cet ordre : `get_edges` → `filter_complexes_jonctions` → `compute_edges_length`."
@@ -260,8 +260,8 @@ msgid "The ρ vectors at the centroids"
 msgstr "Les vecteurs ρ aux centroïdes"
 
 #, python-brace-format
-msgid "{py:class}`solver.rwg.rwg2.Vecteurs_Rho` stores, for every edge, $\\boldsymbol\\rho$ at the centroids:"
-msgstr "{py:class}`solver.rwg.rwg2.Vecteurs_Rho` stocke, pour chaque arête, $\\boldsymbol\\rho$ aux centroïdes :"
+msgid "{py:class}`harmolab.rwg.rwg2.Vecteurs_Rho` stores, for every edge, $\\boldsymbol\\rho$ at the centroids:"
+msgstr "{py:class}`harmolab.rwg.rwg2.Vecteurs_Rho` stocke, pour chaque arête, $\\boldsymbol\\rho$ aux centroïdes :"
 
 msgid "These centroid values are used wherever a one-point rule per triangle is enough:"
 msgstr "Ces valeurs aux centroïdes servent partout où une règle à un point par triangle suffit :"
@@ -293,12 +293,12 @@ msgid "the enhanced gap source, from the projection of $\\boldsymbol\\rho_m^{c\\
 msgstr "la source à gap amélioré, à partir de la projection de $\\boldsymbol\\rho_m^{c\\pm}$ sur l'axe d'excitation, corrigée du déplacement du centroïde quand seule une partie d'un triangle est dans le gap (voir {doc}`excitations`)"
 
 #, python-brace-format
-msgid "The **impedance matrix does not use the centroid values.** `solver.utils.impedance.impmet` evaluates $\\mathbf r - \\mathbf v_n^\\pm$ at every Gauss–Dunavant node of every triangle, with the sign of $T_n^-$ carried by the product of edge signs (see {doc}`numerical-integration`)."
-msgstr "La **matrice d'impédance n'utilise pas les valeurs aux centroïdes.** `solver.utils.impedance.impmet` évalue $\\mathbf r - \\mathbf v_n^\\pm$ en chaque nœud de Gauss–Dunavant de chaque triangle, le signe de $T_n^-$ étant porté par le produit des signes d'arêtes (voir {doc}`numerical-integration`)."
+msgid "The **impedance matrix does not use the centroid values.** `harmolab.utils.impedance.impmet` evaluates $\\mathbf r - \\mathbf v_n^\\pm$ at every Gauss–Dunavant node of every triangle, with the sign of $T_n^-$ carried by the product of edge signs (see {doc}`numerical-integration`)."
+msgstr "La **matrice d'impédance n'utilise pas les valeurs aux centroïdes.** `harmolab.utils.impedance.impmet` évalue $\\mathbf r - \\mathbf v_n^\\pm$ en chaque nœud de Gauss–Dunavant de chaque triangle, le signe de $T_n^-$ étant porté par le produit des signes d'arêtes (voir {doc}`numerical-integration`)."
 
 #, python-brace-format
-msgid "For the fields, `solver.utils.fields.dipole_parameters.compute_dipole_center_moment` replaces each basis function by a small dipole at the middle of its two centroids, with moment $\\mathbf m_n = \\ell_n I_n\\,(\\mathbf r_n^{c-} - \\mathbf r_n^{c+})$ (see {doc}`radiated-fields`)."
-msgstr "Pour les champs, `solver.utils.fields.dipole_parameters.compute_dipole_center_moment` remplace chaque fonction de base par un petit dipôle situé au milieu de ses deux centroïdes, de moment $\\mathbf m_n = \\ell_n I_n\\,(\\mathbf r_n^{c-} - \\mathbf r_n^{c+})$ (voir {doc}`radiated-fields`)."
+msgid "For the fields, `harmolab.utils.fields.dipole_parameters.compute_dipole_center_moment` replaces each basis function by a small dipole at the middle of its two centroids, with moment $\\mathbf m_n = \\ell_n I_n\\,(\\mathbf r_n^{c-} - \\mathbf r_n^{c+})$ (see {doc}`radiated-fields`)."
+msgstr "Pour les champs, `harmolab.utils.fields.dipole_parameters.compute_dipole_center_moment` remplace chaque fonction de base par un petit dipôle situé au milieu de ses deux centroïdes, de moment $\\mathbf m_n = \\ell_n I_n\\,(\\mathbf r_n^{c-} - \\mathbf r_n^{c+})$ (voir {doc}`radiated-fields`)."
 
 #, python-brace-format
 msgid "The preprocessing (edge list, search for $T_n^\\pm$, ρ vectors at the centroids) follows the MATLAB scripts of Makarov {footcite:p}`makarov2001,makarov2002`, from which `rwg1.py` and `rwg2.py` were translated."
@@ -327,19 +327,19 @@ msgid "Where to look in the code"
 msgstr "Où regarder dans le code"
 
 #, python-brace-format
-msgid "{py:class}`solver.rwg.rwg1.Triangles` (`get_edges`, `calculate_triangles_area_and_center`), {py:class}`solver.rwg.rwg1.Edges`, {py:func}`solver.rwg.rwg1.filter_complexes_jonctions`"
-msgstr "{py:class}`solver.rwg.rwg1.Triangles` (`get_edges`, `calculate_triangles_area_and_center`), {py:class}`solver.rwg.rwg1.Edges`, {py:func}`solver.rwg.rwg1.filter_complexes_jonctions`"
+msgid "{py:class}`harmolab.rwg.rwg1.Triangles` (`get_edges`, `calculate_triangles_area_and_center`), {py:class}`harmolab.rwg.rwg1.Edges`, {py:func}`harmolab.rwg.rwg1.filter_complexes_jonctions`"
+msgstr "{py:class}`harmolab.rwg.rwg1.Triangles` (`get_edges`, `calculate_triangles_area_and_center`), {py:class}`harmolab.rwg.rwg1.Edges`, {py:func}`harmolab.rwg.rwg1.filter_complexes_jonctions`"
 
 #, python-brace-format
-msgid "{py:class}`solver.rwg.rwg2.Vecteurs_Rho`"
-msgstr "{py:class}`solver.rwg.rwg2.Vecteurs_Rho`"
+msgid "{py:class}`harmolab.rwg.rwg2.Vecteurs_Rho`"
+msgstr "{py:class}`harmolab.rwg.rwg2.Vecteurs_Rho`"
 
 #, python-brace-format
-msgid "{py:func}`solver.rwg.rwg5.calculate_current_density`"
-msgstr "{py:func}`solver.rwg.rwg5.calculate_current_density`"
+msgid "{py:func}`harmolab.rwg.rwg5.calculate_current_density`"
+msgstr "{py:func}`harmolab.rwg.rwg5.calculate_current_density`"
 
-msgid "Tests that build RWG data on synthetic meshes: `test/test_mesh_io.py`, `test/test_scattering_algorithm.py`, `solver/utils/quadrature/tests/`"
-msgstr "Tests qui construisent des données RWG sur des maillages synthétiques : `test/test_mesh_io.py`, `test/test_scattering_algorithm.py`, `solver/utils/quadrature/tests/`"
+msgid "Tests that build RWG data on synthetic meshes: `test/test_mesh_io.py`, `test/test_scattering_algorithm.py`, `harmolab/utils/quadrature/tests/`"
+msgstr "Tests qui construisent des données RWG sur des maillages synthétiques : `test/test_mesh_io.py`, `test/test_scattering_algorithm.py`, `harmolab/utils/quadrature/tests/`"
 
 msgid "Continue"
 msgstr "Pour continuer"
@@ -350,8 +350,8 @@ msgstr "Suite : la matrice d'impédance"
 msgid "How the RWG functions turn the EFIE into the linear system $Z\\,I = V$"
 msgstr "Comment les fonctions RWG transforment l'EFIE en système linéaire $Z\\,I = V$"
 
-msgid "API of solver.rwg"
-msgstr "API de solver.rwg"
+msgid "API of harmolab.rwg"
+msgstr "API de harmolab.rwg"
 
 msgid "`Triangles`, `Edges`, `Vecteurs_Rho`: signatures, docstrings and links to the source."
 msgstr "`Triangles`, `Edges`, `Vecteurs_Rho` : signatures, docstrings et liens vers le code source."

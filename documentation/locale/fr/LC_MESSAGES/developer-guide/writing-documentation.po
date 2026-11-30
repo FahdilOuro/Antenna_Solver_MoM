@@ -1,12 +1,12 @@
 # SOME DESCRIPTIVE TITLE.
-# Copyright (C) 2025-2026, FahdilOuro (MIT License)
-# This file is distributed under the same license as the Antenna Solver MoM package.
+# Copyright (C) 2025-2026, Fahdilou Ouro-Yendou (MIT License)
+# This file is distributed under the same license as the HarmoLab package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
 #
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: Antenna Solver MoM 1.1.0\n"
+"Project-Id-Version: HarmoLab 0.0.1\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-27 12:59+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
@@ -149,8 +149,8 @@ msgstr "`_static/js/live-figures.js` déplace la vue interactive dans la figure,
 msgid "Refreshing a figure"
 msgstr "Actualiser une figure"
 
-msgid "To refresh a figure after a change in the solver, re-run its notebook with the `antenna_solver` environment, from the `figure_notebooks/` folder:"
-msgstr "Pour actualiser une figure après une modification du solveur, relancez son notebook avec l'environnement `antenna_solver`, depuis le dossier `figure_notebooks/` :"
+msgid "To refresh a figure after a change in the solver, re-run its notebook with the `harmolab` environment, from the `figure_notebooks/` folder:"
+msgstr "Pour actualiser une figure après une modification du solveur, relancez son notebook avec l'environnement `harmolab`, depuis le dossier `figure_notebooks/` :"
 
 msgid "Design rules"
 msgstr "Règles de présentation"
@@ -217,6 +217,6 @@ msgstr "Les docstrings de la référence de l'API restent en anglais, la langue 
 msgid "Publication"
 msgstr "Publication"
 
-msgid "`.github/workflows/docs.yml` builds the English and French sites with `-W` on every push and pull request that touches `documentation/` or `solver/`. On the `main` branch it also publishes the result to GitHub Pages."
-msgstr "`.github/workflows/docs.yml` construit les sites anglais et français avec `-W` à chaque push et à chaque pull request qui touche `documentation/` ou `solver/`. Sur la branche `main`, il publie aussi le résultat sur GitHub Pages."
+msgid "`.github/workflows/docs.yml` builds the English and French sites with `-W` on every push and pull request that touches `documentation/` or `harmolab/`. On the `main` branch it also publishes the result to GitHub Pages."
+msgstr "`.github/workflows/docs.yml` construit les sites anglais et français avec `-W` à chaque push et à chaque pull request qui touche `documentation/` ou `harmolab/`. Sur la branche `main`, il publie aussi le résultat sur GitHub Pages."
 

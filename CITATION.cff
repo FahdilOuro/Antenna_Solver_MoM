@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use HarmoLab in your work, please cite it using the metadata below."
+type: software
+title: "HarmoLab"
+abstract: >-
+  HarmoLab is a Python MoM/CMA electromagnetic solver. It computes the currents,
+  input impedance and radiated fields of antennas and scatterers made of conducting
+  surfaces with the Method of Moments (EFIE, RWG basis functions on triangular
+  meshes), their characteristic modes, and optimises their loads with an exact
+  reduced multiport model.
+authors:
+  - family-names: "Ouro-Yendou"
+    given-names: "Fahdilou"
+    email: "fahdilou.ouro-yendou@univ-cotedazur.fr"
+    affiliation: "Université Côte d'Azur, LEAT"
+    # orcid: "https://orcid.org/TODO"
+version: "0.0.1"
+# doi: TODO (to add once a DOI is minted, for example by a Zenodo release)
+license: MIT
+repository-code: "https://github.com/FahdilOuro/harmolab"
+keywords:
+  - method of moments
+  - characteristic mode analysis
+  - RWG basis functions
+  - electric field integral equation
+  - antennas
+  - computational electromagnetics
+  - Python

@@ -3,7 +3,7 @@
 {.mom-status}
 {bdg-info}`Draft` Checked on 2026-11-11 by a fresh install in a new virtual environment (Python 3.12, Windows 11, no GPU), at solver commit `4282bf8`. Awaiting review.
 
-The solver is a Python package, `solver`, installed from a clone of the repository. It needs Python
+The solver is a Python package, `harmolab`, installed from a clone of the repository. It needs Python
 3.12; a new virtual environment with its dependencies takes about 750 MB on disk. A GPU is optional.
 
 ## Install
@@ -11,11 +11,11 @@ The solver is a Python package, `solver`, installed from a clone of the reposito
 With [Conda](https://docs.conda.io/) (as the developers do):
 
 ```bash
-git clone https://github.com/FahdilOuro/Antenna_Solver_MoM.git
-cd Antenna_Solver_MoM
+git clone https://github.com/FahdilOuro/harmolab.git
+cd harmolab
 
-conda create --name antenna_solver python=3.12
-conda activate antenna_solver
+conda create --name harmolab python=3.12
+conda activate harmolab
 
 pip install -r requirements.txt
 pip install -e .
@@ -30,13 +30,13 @@ pip install -r requirements.txt
 pip install -e .
 ```
 
-The last line installs the `solver` package itself in *editable* mode: `import solver` then works
+The last line installs the `harmolab` package itself in *editable* mode: `import harmolab` then works
 from any folder (the example notebooks, which live in subfolders, need it), and changes to the code in
 the repository take effect without reinstalling. On the checking machine the two `pip` commands took
 about two minutes.
 
 `requirements.txt` includes Jupyter (`notebook`), to run the example notebooks of
-`solver/antenna_simulation/` and the {doc}`first-simulation`: start it with `jupyter notebook` from the
+`harmolab/antenna_simulation/` and the {doc}`first-simulation`: start it with `jupyter notebook` from the
 folder you want to work in.
 
 ## What is installed
@@ -50,7 +50,7 @@ folder you want to work in.
 * - `numpy`, `scipy`
   - everything numerical: assembly, linear algebra, quadrature, optimisation
 * - `gmsh`
-  - drawing geometries and meshing them (`solver/utils/mesh/gmsh_function.py`)
+  - drawing geometries and meshing them (`harmolab/utils/mesh/gmsh_function.py`)
 * - `plotly`, `kaleido`
   - interactive 3D views (surface currents, patterns); `kaleido` exports them as images
     (`save_image=True`, rotating GIFs). To do so, `kaleido` 1.x drives a Chromium-based browser
@@ -59,7 +59,7 @@ folder you want to work in.
 * - `matplotlib`
   - 2D plots: polar cuts, sweeps, Smith chart, CMA plots
 * - `scikit-learn`
-  - the Bayesian outer loop of the optimisation module (`solver/optim/outer.py`)
+  - the Bayesian outer loop of the optimisation module (`harmolab/optim/outer.py`)
 * - `notebook`
   - Jupyter, for the example notebooks
 * - `pytest`
@@ -74,12 +74,12 @@ Optional, not in `requirements.txt`:
   wheel that matches the CUDA version of your driver (shown by `nvidia-smi`), for example
   `pip install cupy-cuda12x`. Without it, or without a usable NVIDIA GPU, everything runs on the CPU.
 - **threadpoolctl**, used by the optimisation loops to run the BLAS on one thread
-  (`solver/optim/threads.py`); without it they work and print a warning once.
+  (`harmolab/optim/threads.py`); without it they work and print a warning once.
 
 ## Check the installation
 
 ```bash
-python -c "import solver.utils.impedance.compute_backend as cb; print(cb.describe_backend())"
+python -c "import harmolab.utils.impedance.compute_backend as cb; print(cb.describe_backend())"
 python -m pytest test/
 ```
 

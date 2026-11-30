@@ -1,12 +1,12 @@
 # SOME DESCRIPTIVE TITLE.
-# Copyright (C) 2025-2026, FahdilOuro (MIT License)
-# This file is distributed under the same license as the Antenna Solver MoM package.
+# Copyright (C) 2025-2026, Fahdilou Ouro-Yendou (MIT License)
+# This file is distributed under the same license as the HarmoLab package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
 #
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: Antenna Solver MoM 1.1.0\n"
+"Project-Id-Version: HarmoLab 0.0.1\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-27 12:49+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
@@ -23,8 +23,8 @@ msgid "Data and files"
 msgstr "Données et fichiers"
 
 #, python-brace-format
-msgid "{bdg-info}`Draft` Written from `solver/utils/file_path.py`, `solver/rwg/rwg1.py` to `rwg4.py`, `solver/utils/mesh/gmsh_function.py`, `solver/utils/mesh/mesh_io.py` and `solver/utils/frequency_sweep.py` at commit `72fb8c6`; the file listing and the reloading example are outputs of `documentation/figure_notebooks/guide_first_simulation.ipynb`. Awaiting review."
-msgstr "{bdg-info}`Brouillon` Rédigé à partir de `solver/utils/file_path.py`, de `solver/rwg/rwg1.py` à `rwg4.py`, de `solver/utils/mesh/gmsh_function.py`, `solver/utils/mesh/mesh_io.py` et `solver/utils/frequency_sweep.py` au commit `72fb8c6` ; la liste des fichiers et l'exemple de rechargement sont des sorties de `documentation/figure_notebooks/guide_first_simulation.ipynb`. En attente de relecture."
+msgid "{bdg-info}`Draft` Written from `harmolab/utils/file_path.py`, `harmolab/rwg/rwg1.py` to `rwg4.py`, `harmolab/utils/mesh/gmsh_function.py`, `harmolab/utils/mesh/mesh_io.py` and `harmolab/utils/frequency_sweep.py` at commit `72fb8c6`; the file listing and the reloading example are outputs of `documentation/figure_notebooks/guide_first_simulation.ipynb`. Awaiting review."
+msgstr "{bdg-info}`Brouillon` Rédigé à partir de `harmolab/utils/file_path.py`, de `harmolab/rwg/rwg1.py` à `rwg4.py`, de `harmolab/utils/mesh/gmsh_function.py`, `harmolab/utils/mesh/mesh_io.py` et `harmolab/utils/frequency_sweep.py` au commit `72fb8c6` ; la liste des fichiers et l'exemple de rechargement sont des sorties de `documentation/figure_notebooks/guide_first_simulation.ipynb`. En attente de relecture."
 
 msgid "The solver is a pipeline of stages, and each stage saves its result to a `.mat` file (MATLAB format, read and written with `scipy.io`) before the next one reads it. This page says where those files are, what they contain, and how to use them."
 msgstr "Le solveur est une chaîne d'étapes, et chaque étape enregistre son résultat dans un fichier `.mat` (format MATLAB, lu et écrit avec `scipy.io`) avant que l'étape suivante ne le lise. Cette page indique où se trouvent ces fichiers, ce qu'ils contiennent et comment s'en servir."
@@ -122,8 +122,8 @@ msgstr "`data/antennas_cma/`"
 msgid "`name_cma.mat`, `name_cma_sweep.mat`, Markdown reports"
 msgstr "`name_cma.mat`, `name_cma_sweep.mat`, rapports Markdown"
 
-msgid "`solver/cma/` (this folder is created by the CMA functions themselves)"
-msgstr "`solver/cma/` (ce dossier est créé par les fonctions de CMA elles-mêmes)"
+msgid "`harmolab/cma/` (this folder is created by the CMA functions themselves)"
+msgstr "`harmolab/cma/` (ce dossier est créé par les fonctions de CMA elles-mêmes)"
 
 msgid "`data/fig_image/`"
 msgstr "`data/fig_image/`"

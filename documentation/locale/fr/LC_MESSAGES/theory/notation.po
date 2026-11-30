@@ -1,12 +1,12 @@
 # SOME DESCRIPTIVE TITLE.
-# Copyright (C) 2025-2026, FahdilOuro (MIT License)
-# This file is distributed under the same license as the Antenna Solver MoM package.
+# Copyright (C) 2025-2026, Fahdilou Ouro-Yendou (MIT License)
+# This file is distributed under the same license as the HarmoLab package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
 #
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: Antenna Solver MoM 1.1.0\n"
+"Project-Id-Version: HarmoLab 0.0.1\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-27 12:49+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
@@ -23,8 +23,8 @@ msgid "Notation and conventions"
 msgstr "Notations et conventions"
 
 #, python-brace-format
-msgid "{bdg-info}`Draft` Written from `solver/rwg/rwg3.py`, `solver/utils/impedance/impmet.py`, `solver/rwg/rwg4.py` and `solver/utils/fields/dipole_parameters.py` at commit `181e5ad`; module paths updated at commit `72fb8c6`. Awaiting review."
-msgstr "{bdg-info}`Brouillon` Rédigé à partir de `solver/rwg/rwg3.py`, `solver/utils/impedance/impmet.py`, `solver/rwg/rwg4.py` et `solver/utils/fields/dipole_parameters.py` au commit `181e5ad` ; chemins des modules mis à jour au commit `72fb8c6`. En attente de relecture."
+msgid "{bdg-info}`Draft` Written from `harmolab/rwg/rwg3.py`, `harmolab/utils/impedance/impmet.py`, `harmolab/rwg/rwg4.py` and `harmolab/utils/fields/dipole_parameters.py` at commit `181e5ad`; module paths updated at commit `72fb8c6`. Awaiting review."
+msgstr "{bdg-info}`Brouillon` Rédigé à partir de `harmolab/rwg/rwg3.py`, `harmolab/utils/impedance/impmet.py`, `harmolab/rwg/rwg4.py` et `harmolab/utils/fields/dipole_parameters.py` au commit `181e5ad` ; chemins des modules mis à jour au commit `72fb8c6`. En attente de relecture."
 
 msgid "The symbols, units and sign conventions used on every theory page, and how they map to the code. When two pages seem to disagree, this page is the reference."
 msgstr "Les symboles, unités et conventions de signe utilisés sur toutes les pages de théorie, et leur correspondance avec le code. Quand deux pages semblent se contredire, cette page fait référence."
@@ -49,8 +49,8 @@ msgstr ""
 "\\langle\\mathbf S\\rangle = \\tfrac12\\,\\mathrm{Re}\\{\\mathbf E\\times\\mathbf H^*\\}."
 
 #, python-brace-format
-msgid "The code uses exactly these expressions: the input power of each port in `solver.utils.ports.port_results` ($P = \\tfrac12\\mathrm{Re}\\{v_p i_p^*\\}$), and the Poynting vector in `dipole_parameters.compute_e_h_field`."
-msgstr "Le code utilise exactement ces expressions : la puissance d'entrée de chaque port dans `solver.utils.ports.port_results` ($P = \\tfrac12\\mathrm{Re}\\{v_p i_p^*\\}$), et le vecteur de Poynting dans `dipole_parameters.compute_e_h_field`."
+msgid "The code uses exactly these expressions: the input power of each port in `harmolab.utils.ports.port_results` ($P = \\tfrac12\\mathrm{Re}\\{v_p i_p^*\\}$), and the Poynting vector in `dipole_parameters.compute_e_h_field`."
+msgstr "Le code utilise exactement ces expressions : la puissance d'entrée de chaque port dans `harmolab.utils.ports.port_results` ($P = \\tfrac12\\mathrm{Re}\\{v_p i_p^*\\}$), et le vecteur de Poynting dans `dipole_parameters.compute_e_h_field`."
 
 msgid "**Free-space Green's function.**"
 msgstr "**Fonction de Green de l'espace libre.**"
@@ -68,8 +68,8 @@ msgstr ""
 "\\qquad\n"
 "k = \\frac{\\omega}{c}."
 
-msgid "In `solver/utils/impedance/impmet.py` the factor $1/(4\\pi)$ is kept in the prefactors (`pref_A = 1j*omega*mu/(4*pi)`, `pref_Phi = 1/(1j*omega*epsilon*4*pi)`) and the kernel evaluated is `exp(-k_complex*R)/R` with `k_complex = 1j*k`."
-msgstr "Dans `solver/utils/impedance/impmet.py`, le facteur $1/(4\\pi)$ est conservé dans les préfacteurs (`pref_A = 1j*omega*mu/(4*pi)`, `pref_Phi = 1/(1j*omega*epsilon*4*pi)`) et le noyau évalué est `exp(-k_complex*R)/R` avec `k_complex = 1j*k`."
+msgid "In `harmolab/utils/impedance/impmet.py` the factor $1/(4\\pi)$ is kept in the prefactors (`pref_A = 1j*omega*mu/(4*pi)`, `pref_Phi = 1/(1j*omega*epsilon*4*pi)`) and the kernel evaluated is `exp(-k_complex*R)/R` with `k_complex = 1j*k`."
+msgstr "Dans `harmolab/utils/impedance/impmet.py`, le facteur $1/(4\\pi)$ est conservé dans les préfacteurs (`pref_A = 1j*omega*mu/(4*pi)`, `pref_Phi = 1/(1j*omega*epsilon*4*pi)`) et le noyau évalué est `exp(-k_complex*R)/R` avec `k_complex = 1j*k`."
 
 msgid "**Units.** SI throughout: metres, seconds, hertz, volts, amperes, ohms. Mesh coordinates are in metres; a geometry drawn in millimetres must be scaled before it is solved."
 msgstr "**Unités.** SI partout : mètres, secondes, hertz, volts, ampères, ohms. Les coordonnées du maillage sont en mètres ; une géométrie dessinée en millimètres doit être mise à l'échelle avant d'être résolue."

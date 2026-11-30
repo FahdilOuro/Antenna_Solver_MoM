@@ -1,5 +1,5 @@
 """
-Tests for the delta-gap ports (solver.utils.ports): port geometry, orientation
+Tests for the delta-gap ports (harmolab.utils.ports): port geometry, orientation
 and error handling.
 No Z assembly here -- these run in milliseconds.
 """
@@ -7,7 +7,7 @@ No Z assembly here -- these run in milliseconds.
 import numpy as np
 import pytest
 
-from solver.utils.ports import (
+from harmolab.utils.ports import (
     Port, PortDefinitionError, incidence_matrix, port_from_cut, port_from_edge,
 )
 from conftest import X_HAT

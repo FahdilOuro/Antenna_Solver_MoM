@@ -1,7 +1,7 @@
 # Numerical integration and singularities
 
 {.mom-status}
-{bdg-info}`Draft` Written from `solver/utils/impedance/impmet.py` and `solver/utils/quadrature/` at commit `1b6a6e2`; module paths updated at commit `72fb8c6`. Awaiting review.
+{bdg-info}`Draft` Written from `harmolab/utils/impedance/impmet.py` and `harmolab/utils/quadrature/` at commit `1b6a6e2`; module paths updated at commit `72fb8c6`. Awaiting review.
 
 Every entry of the impedance matrix is a sum of double surface integrals over pairs of triangles
 (see {eq}`eq-zmn-discrete`). Their kernel $e^{-jkR}/R$ becomes infinite when the two points meet,
@@ -243,7 +243,7 @@ branches. The docstring of `NEAR_ORDER_DEFAULT` gives that residual on the CubeS
 ```
 
 Degree 16 is the lowest that brings it under $10^{-3}$, the tolerance `RECIPROCITY_TOL` of
-`solver/cma/z_matrix_diagnostics.py`. On that mesh the extra cost was measured as negligible
+`harmolab/cma/z_matrix_diagnostics.py`. On that mesh the extra cost was measured as negligible
 (13.3 s against 13.0 s for the GPU fill), because EDGE/VERTEX pairs are few. The production default
 `"full_sym"` then symmetrises the matrix (see {doc}`galerkin-mom`).
 
@@ -286,15 +286,15 @@ The parameters of the scheme, where they live and how to change them.
 calling the `impmet` assemblers directly. The same arguments exist on `impedance_matrix_z_sweep` and
 `impedance_matrix_z_sweep_gpu`, which must stay consistent with `impedance_matrix_z` (their
 regression tests check it). The script
-`solver/antenna_simulation/numerical_studies/outer_order_study.py`
-(`python -m solver.antenna_simulation.numerical_studies.outer_order_study`) reproduces the
+`harmolab/antenna_simulation/numerical_studies/outer_order_study.py`
+(`python -m harmolab.antenna_simulation.numerical_studies.outer_order_study`) reproduces the
 convergence measurements behind the defaults.
 
 **Modules.** `quadrature/singularity_classifier.py` (categories), `quadrature/gauss_dunavant.py`
 (rules and mapping), `quadrature/duffy.py` (Duffy nodes), `quadrature/analytic_singular.py`
 ({eq}`eq-wilton`, scalar and batched versions).
 
-**Tests.** `solver/utils/quadrature/tests/`: `test_gauss_dunavant.py`, `test_duffy.py`,
+**Tests.** `harmolab/utils/quadrature/tests/`: `test_gauss_dunavant.py`, `test_duffy.py`,
 `test_analytic_singular.py`, `test_singularity_classifier.py`, `test_impedance_outer_order.py`,
 `test_impedance_quadrature_normalisation.py`; and `test/test_impedance_non_coplanar.py`.
 
@@ -329,7 +329,7 @@ The formula these integrals belong to, and how the system is solved.
 How the gap source and the plane wave build the vector $V$
 :::
 
-:::{grid-item-card} {fas}`code` API of `solver.rwg`
+:::{grid-item-card} {fas}`code` API of `harmolab.rwg`
 :link: ../api/rwg
 :link-type: doc
 

@@ -40,7 +40,7 @@ $y$, 300 MHz, the 50 mm gap drawn as its own surface), whose mesh, `path`, `freq
 
 ```python
 import numpy as np
-from solver.utils.ports import EnhancedGap
+from harmolab.utils.ports import EnhancedGap
 
 ports = [EnhancedGap("feed", feed_point=(0.0, 0.0, 0.0), axis="y", gap_width=gap_width)]
 result = radiation_algorithm(path, frequency, ports, voltages=[1.0], show=False)
@@ -72,7 +72,7 @@ Z_in = 72.74+4.09j Ohm, i = 13.705-0.770j mA, P = 6.852 mW
 ### The three models on the same mesh
 
 ```python
-from solver.utils.ports import DeltaGapCut, DeltaGapEdge
+from harmolab.utils.ports import DeltaGapCut, DeltaGapEdge
 
 y_cut = -gap_width / 2                     # an edge of the gap surface: a line of the mesh across the strip
 models = {
@@ -146,14 +146,14 @@ for f, z, s in zip(frequencies, np.atleast_1d(impedances), np.atleast_1d(s11_db)
 ```
 
 (It also prints its configuration and progress, not shown; it needs
-`from solver.utils.frequency_sweep import frequency_sweep, load_freq_sweep_data`.) The value at
+`from harmolab.utils.frequency_sweep import frequency_sweep, load_freq_sweep_data`.) The value at
 300 MHz is the one of `radiation_algorithm`. The saved file has a `port_names` key in the order of
 the ports ({doc}`../getting-started/data-and-files`).
 
 ### When a port is wrong
 
 ```python
-from solver.utils.ports import PortDefinitionError
+from harmolab.utils.ports import PortDefinitionError
 
 try:   # feed point 50 mm beside the 10 mm strip
     radiation_algorithm(path, frequency, [EnhancedGap("feed", feed_point=(0.05, 0.0, 0.0), axis="y",
@@ -230,7 +230,7 @@ In short:
 
 The arguments `feed_point`, `voltage_amplitude`, `excitation_unit_vector`, `gap_width` and
 `voltage_phase` of the solvers were removed, and so were `multiple_gap_sources`,
-`rwg4.compute_port_results` and the modules `solver.utils.gap_source` and `solver.optim.ports`. The
+`rwg4.compute_port_results` and the modules `harmolab.utils.gap_source` and `harmolab.optim.ports`. The
 new call gives the same input impedances as the former one (largest relative difference
 $2\times10^{-16}$, checked when the ports were refactored).
 
@@ -260,10 +260,10 @@ $2\times10^{-16}$, checked when the ports were refactored).
   - `enhanced_gap_port(points, triangles, edges, vecteurs_rho, feed_point, axis, gap_width, name)`, then `excitation_vector(ports, edges, voltages)`
 * - `rwg4.compute_port_results(...)`
   - `port_results(ports, edges, current, voltages)`
-* - `from solver.optim.ports import ...`, `from solver.optim import Port`
-  - `from solver.utils.ports import Port, port_from_cut, port_from_edge`
-* - `from solver.utils.gap_source import GapSourceError`
-  - `from solver.utils.ports import GapSourceError`
+* - `from harmolab.optim.ports import ...`, `from harmolab.optim import Port`
+  - `from harmolab.utils.ports import Port, port_from_cut, port_from_edge`
+* - `from harmolab.utils.gap_source import GapSourceError`
+  - `from harmolab.utils.ports import GapSourceError`
 * - `gap_currents` in the saved files: the current times $e^{-j\varphi}$
   - the physical current across the port, $\mathbf b_p^\mathsf T I$
 ```

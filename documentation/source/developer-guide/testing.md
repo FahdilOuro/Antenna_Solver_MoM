@@ -5,7 +5,7 @@
 
 **This page will cover**
 
-- Running the suites: `python -m pytest test/`, `python -m pytest solver/utils/quadrature/tests/`,
+- Running the suites: `python -m pytest test/`, `python -m pytest harmolab/utils/quadrature/tests/`,
   `python -m pytest test/optim -v -s`.
 - What each group of tests protects (golden values, physical invariants such as scale invariance and
   positive semi-definiteness of $R$, CPU/GPU agreement, reduced-model exactness).

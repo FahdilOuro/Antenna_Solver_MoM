@@ -1,10 +1,10 @@
-# Antenna Solver MoM — documentation website
+# HarmoLab — documentation website
 
 Source of the documentation site (Sphinx + Markdown/MyST + PyData theme). The site explains how the
 solver works (theory) and how to use and extend it (user and developer guides), and includes an API
 reference generated from the solver's docstrings.
 
-Once published: <https://fahdilouro.github.io/Antenna_Solver_MoM/>
+Once published: <https://fahdilouro.github.io/harmolab/>
 
 ## Build it locally
 
@@ -58,6 +58,6 @@ How to add a page, a figure, an equation or a reference: see the page
 ## Publication
 
 `.github/workflows/docs.yml` builds the site for every push and pull request that changes
-`documentation/` or `solver/`, and publishes it to GitHub Pages from the `main` branch. Publication
+`documentation/` or `harmolab/`, and publishes it to GitHub Pages from the `main` branch. Publication
 requires, once, in the repository settings: *Settings → Pages → Build and deployment → Source:
 GitHub Actions*.

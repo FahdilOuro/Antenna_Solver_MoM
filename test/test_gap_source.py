@@ -1,5 +1,5 @@
 """
-Localisation of the enhanced gap source (solver/utils/ports/enhanced_gap.py).
+Localisation of the enhanced gap source (harmolab/utils/ports/enhanced_gap.py).
 
 Context
 -------
@@ -28,7 +28,7 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 
-from solver.utils.ports import GapSourceError, enhanced_gap_port, incidence_matrix
+from harmolab.utils.ports import GapSourceError, enhanced_gap_port, incidence_matrix
 
 TINY = 1e-4   # half-size of the hand-made triangles (m), << every gap here
 

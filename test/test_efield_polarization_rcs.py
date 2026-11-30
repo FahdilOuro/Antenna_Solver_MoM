@@ -9,8 +9,8 @@ Checks of the circular-polarisation split and of the RCS normalisation.
 import numpy as np
 import pytest
 
-from solver.efield.efield1 import compute_rcs
-from solver.utils.fields.dipole_parameters import compute_circular_components
+from harmolab.efield.efield1 import compute_rcs
+from harmolab.utils.fields.dipole_parameters import compute_circular_components
 
 
 def test_rhcp_is_e_phi_minus_j_e_theta():
@@ -65,9 +65,9 @@ def test_efield1_rcs_does_not_depend_on_the_incident_amplitude(tmp_path, capsys)
     """End to end: a plate solved with E_0 = 1 V/m and 2 V/m along x gives the same RCS."""
     from scipy.io import savemat
     from test_scattering_algorithm import FREQUENCY, DIRECTION, _plate_mesh, _path_namespace
-    from solver.efield.efield1 import (analyze_point_fields_polarization,
+    from harmolab.efield.efield1 import (analyze_point_fields_polarization,
                                        calculate_electric_magnetic_field_at_point)
-    from solver.src.scattering_algorithm.scattering_algorithm import scattering_algorithm
+    from harmolab.src.scattering_algorithm.scattering_algorithm import scattering_algorithm
 
     observation = np.array([0.0, 0.0, 100.0])          # back-scattering direction
     rcs = {}

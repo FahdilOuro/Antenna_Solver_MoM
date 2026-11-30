@@ -1,12 +1,12 @@
 # SOME DESCRIPTIVE TITLE.
-# Copyright (C) 2025-2026, FahdilOuro (MIT License)
-# This file is distributed under the same license as the Antenna Solver MoM package.
+# Copyright (C) 2025-2026, Fahdilou Ouro-Yendou (MIT License)
+# This file is distributed under the same license as the HarmoLab package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
 #
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: Antenna Solver MoM 1.1.0\n"
+"Project-Id-Version: HarmoLab 0.0.1\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-27 12:49+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
@@ -29,6 +29,6 @@ msgid "Docstrings written in NumPy style are formatted; the others are shown ver
 msgstr "Les docstrings écrites au format NumPy sont mises en forme ; les autres sont affichées telles quelles, comme les affiche `help()`. Les docstrings sont en anglais, la langue du code."
 
 #, python-brace-format
-msgid "{bdg-secondary-line}`Planned` Next modules to add: the rest of `solver.utils` (`impedance/`, `quadrature/`, `mesh/`, `fields/`, `refinement/`, `frequency_sweep.py`), `solver.efield`, `solver.optim`, `solver.src`."
-msgstr "{bdg-secondary-line}`Prévu` Prochains modules à ajouter : le reste de `solver.utils` (`impedance/`, `quadrature/`, `mesh/`, `fields/`, `refinement/`, `frequency_sweep.py`), `solver.efield`, `solver.optim`, `solver.src`."
+msgid "{bdg-secondary-line}`Planned` Next modules to add: the rest of `harmolab.utils` (`impedance/`, `quadrature/`, `mesh/`, `fields/`, `refinement/`, `frequency_sweep.py`), `harmolab.efield`, `harmolab.optim`, `harmolab.src`."
+msgstr "{bdg-secondary-line}`Prévu` Prochains modules à ajouter : le reste de `harmolab.utils` (`impedance/`, `quadrature/`, `mesh/`, `fields/`, `refinement/`, `frequency_sweep.py`), `harmolab.efield`, `harmolab.optim`, `harmolab.src`."
 

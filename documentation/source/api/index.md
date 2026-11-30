@@ -14,6 +14,6 @@ ports
 cma
 ```
 
-{bdg-secondary-line}`Planned` Next modules to add: the rest of `solver.utils` (`impedance/`,
-`quadrature/`, `mesh/`, `fields/`, `refinement/`, `frequency_sweep.py`), `solver.efield`,
-`solver.optim`, `solver.src`.
+{bdg-secondary-line}`Planned` Next modules to add: the rest of `harmolab.utils` (`impedance/`,
+`quadrature/`, `mesh/`, `fields/`, `refinement/`, `frequency_sweep.py`), `harmolab.efield`,
+`harmolab.optim`, `harmolab.src`.

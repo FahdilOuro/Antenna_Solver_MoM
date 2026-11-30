@@ -6,7 +6,7 @@
 **This page will cover**
 
 - Installing CuPy for your CUDA version, and how the solver detects it
-  (`solver/utils/impedance/compute_backend.py`).
+  (`harmolab/utils/impedance/compute_backend.py`).
 - The `use_gpu` argument: `None` (automatic, GPU only above `DEFAULT_GPU_EDGE_THRESHOLD = 100`
   edges), `True`, `False`.
 - The memory check before a GPU assembly, and why a CUDA failure during a run raises an explicit

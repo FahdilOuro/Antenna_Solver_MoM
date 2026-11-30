@@ -1,12 +1,12 @@
 # SOME DESCRIPTIVE TITLE.
-# Copyright (C) 2025-2026, FahdilOuro (MIT License)
-# This file is distributed under the same license as the Antenna Solver MoM package.
+# Copyright (C) 2025-2026, Fahdilou Ouro-Yendou (MIT License)
+# This file is distributed under the same license as the HarmoLab package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
 #
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: Antenna Solver MoM 1.1.0\n"
+"Project-Id-Version: HarmoLab 0.0.1\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-27 13:02+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
@@ -23,8 +23,8 @@ msgid "Excitations and input impedance"
 msgstr "Excitations et impédance d'entrée"
 
 #, python-brace-format
-msgid "{bdg-info}`Draft` Written from `solver/utils/ports/enhanced_gap.py`, `solver/utils/ports/core.py`, `solver/rwg/rwg4.py`, `solver/rwg/rwg3.py` and `solver/utils/mesh/gmsh_function.py` at commit `72fb8c6`. Awaiting review."
-msgstr "{bdg-info}`Brouillon` Rédigé à partir de `solver/utils/ports/enhanced_gap.py`, `solver/utils/ports/core.py`, `solver/rwg/rwg4.py`, `solver/rwg/rwg3.py` et `solver/utils/mesh/gmsh_function.py` au commit `72fb8c6`. En attente de relecture."
+msgid "{bdg-info}`Draft` Written from `harmolab/utils/ports/enhanced_gap.py`, `harmolab/utils/ports/core.py`, `harmolab/rwg/rwg4.py`, `harmolab/rwg/rwg3.py` and `harmolab/utils/mesh/gmsh_function.py` at commit `72fb8c6`. Awaiting review."
+msgstr "{bdg-info}`Brouillon` Rédigé à partir de `harmolab/utils/ports/enhanced_gap.py`, `harmolab/utils/ports/core.py`, `harmolab/rwg/rwg4.py`, `harmolab/rwg/rwg3.py` et `harmolab/utils/mesh/gmsh_function.py` au commit `72fb8c6`. En attente de relecture."
 
 #, python-brace-format
 msgid "The right-hand side $V$ of $Z\\,I = V$ is the incident field tested by the RWG functions, $V_m = \\int_S \\mathbf f_m\\cdot\\mathbf E^i\\,dS$ ({eq}`eq-vm`). This page describes the field model of the enhanced gap source, how the input impedance and power of a port are read from the solution, the incident plane wave, and lumped loads that modify $Z$. The ports themselves (the three port models and their common framework) are on {doc}`ports`."

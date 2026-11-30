@@ -1,12 +1,12 @@
 # SOME DESCRIPTIVE TITLE.
-# Copyright (C) 2025-2026, FahdilOuro (MIT License)
-# This file is distributed under the same license as the Antenna Solver MoM package.
+# Copyright (C) 2025-2026, Fahdilou Ouro-Yendou (MIT License)
+# This file is distributed under the same license as the HarmoLab package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
 #
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: Antenna Solver MoM 1.1.0\n"
+"Project-Id-Version: HarmoLab 0.0.1\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-27 12:49+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
@@ -19,8 +19,8 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
 
-msgid "`solver.rwg` — RWG pipeline"
-msgstr "`solver.rwg` — chaîne de calcul RWG"
+msgid "`harmolab.rwg` — RWG pipeline"
+msgstr "`harmolab.rwg` — chaîne de calcul RWG"
 
 #, python-brace-format
 msgid "The six stages of the RWG pipeline: mesh topology (`rwg1`), ρ vectors (`rwg2`), impedance matrix (`rwg3`), linear solve and port results (`rwg4`), surface current density (`rwg5`, `rwg6`). Theory: {doc}`../theory/rwg-basis-functions`."
@@ -353,7 +353,7 @@ msgstr "`rwg3` — matrice d'impédance"
 msgid "Calculate the electromagnetic impedance matrix for a given mesh."
 msgstr ""
 
-msgid "For a large enough mesh, this dispatches to the batched, GPU-capable impedance_matrix_z_sweep_gpu (as a one-frequency \"sweep\") instead of the plain per-pair impedance_matrix_z: the O(E^2) fill is the dominant cost of a single simulation too once E is large, not just for a frequency sweep. Below solver.utils.impedance.compute_backend.DEFAULT_GPU_EDGE_THRESHOLD RWG edges, the batched path's fixed overhead outweighs its benefit and is measured SLOWER than the plain loop, so small meshes keep using it -- see workflow.md, \"GPU acceleration (CuPy)\" for the measured crossover (loses at E=39, wins from E=57 up through E=1007, 1.6-5.3x)."
+msgid "For a large enough mesh, this dispatches to the batched, GPU-capable impedance_matrix_z_sweep_gpu (as a one-frequency \"sweep\") instead of the plain per-pair impedance_matrix_z: the O(E^2) fill is the dominant cost of a single simulation too once E is large, not just for a frequency sweep. Below harmolab.utils.impedance.compute_backend.DEFAULT_GPU_EDGE_THRESHOLD RWG edges, the batched path's fixed overhead outweighs its benefit and is measured SLOWER than the plain loop, so small meshes keep using it -- see workflow.md, \"GPU acceleration (CuPy)\" for the measured crossover (loses at E=39, wins from E=57 up through E=1007, 1.6-5.3x)."
 msgstr ""
 
 msgid "Parameters"
@@ -362,7 +362,7 @@ msgstr ""
 msgid "AND the mesh is above the size threshold. True forces GPU regardless of size (raises if no GPU is available); False forces the plain CPU per-pair implementation regardless of size."
 msgstr ""
 
-msgid "solver.utils.impedance.impmet.FILL_MODES. The default fills every (m, n) pair and symmetrises, which keeps the scalar-potential term exactly charge-neutral on loop currents; \"mirror\" is the former behaviour, kept for comparison only."
+msgid "harmolab.utils.impedance.impmet.FILL_MODES. The default fills every (m, n) pair and symmetrises, which keeps the scalar-potential term exactly charge-neutral on loop currents; \"mirror\" is the former behaviour, kept for comparison only."
 msgstr ""
 
 msgid "Returns"
@@ -374,13 +374,13 @@ msgstr ""
 msgid "Calculate the electromagnetic impedance matrix at MULTIPLE frequencies in a single pass, for use by a frequency sweep."
 msgstr ""
 
-msgid "Unlike calling calculate_z_matrice once per frequency, this reuses every frequency-independent triangle-pair quantity (quadrature points, rho vectors, pairwise distances, Duffy nodes) across the whole sweep instead of recomputing it at each frequency -- see solver.utils.impedance.impmet.impedance_matrix_z_sweep and workflow.md, \"frequency_sweep one-time precompute\"."
+msgid "Unlike calling calculate_z_matrice once per frequency, this reuses every frequency-independent triangle-pair quantity (quadrature points, rho vectors, pairwise distances, Duffy nodes) across the whole sweep instead of recomputing it at each frequency -- see harmolab.utils.impedance.impmet.impedance_matrix_z_sweep and workflow.md, \"frequency_sweep one-time precompute\"."
 msgstr ""
 
 msgid "For a large enough mesh (same threshold and rationale as calculate_z_matrice -- a sweep only ever has MORE total work to amortise GPU overhead against, never less), the assembly runs through impedance_matrix_z_sweep_gpu, which batches the dominant FAR/EDGE/VERTEX pair categories into large tensor operations on the GPU (measured ~10x faster than CPU on the reference T600 benchmark in workflow.md, \"GPU acceleration (CuPy)\"). Below the threshold (or with use_gpu=False), this calls the plain impedance_matrix_z_sweep instead: the batched restructuring's payoff comes specifically from amortising GPU kernel- launch overhead across large batches, and was measured SLOWER than the original per-pair loop for small meshes -- so those keep using the already-optimised per-pair implementation rather than the GPU-oriented one."
 msgstr ""
 
-msgid "AND the mesh is above the size threshold (solver.utils.impedance.compute_backend.DEFAULT_GPU_EDGE_THRESHOLD). True forces GPU regardless of size (raises if unavailable); False forces CPU regardless of size."
+msgid "AND the mesh is above the size threshold (harmolab.utils.impedance.compute_backend.DEFAULT_GPU_EDGE_THRESHOLD). True forces GPU regardless of size (raises if unavailable); False forces CPU regardless of size."
 msgstr ""
 
 msgid "calculate_z_matrice."
