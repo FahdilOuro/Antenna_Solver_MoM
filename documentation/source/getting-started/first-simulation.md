@@ -10,6 +10,8 @@ files in a `data/` folder under the working directory (see {doc}`data-and-files`
 ## 1. Imports and file paths
 
 ```python
+from pathlib import Path
+
 import gmsh
 import numpy as np
 
