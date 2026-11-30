@@ -23,8 +23,8 @@ msgid "Installation"
 msgstr "Installation"
 
 #, python-brace-format
-msgid "{bdg-info}`Draft` Checked on 2026-11-30 on Windows 11 (Python 3.12.9, no GPU), each time in a new virtual environment: `pip install harmolab` (version 0.0.1, from PyPI), then the code of the {doc}`first-simulation` run from an empty folder; and `pip install -e \".[export,optim,test]\"` in a fresh clone (commit `a1fdf70`), then the test suite. Awaiting review."
-msgstr "{bdg-info}`Brouillon` Vérifié le 2026-11-30 sous Windows 11 (Python 3.12.9, sans GPU), chaque fois dans un nouvel environnement virtuel : `pip install harmolab` (version 0.0.1, depuis PyPI), puis le code de la {doc}`first-simulation` exécuté depuis un dossier vide ; et `pip install -e \".[export,optim,test]\"` dans un clone neuf (commit `a1fdf70`), puis la suite de tests. En attente de relecture."
+msgid "{bdg-info}`Draft` Checked on 2026-11-30 on Windows 11 (Python 3.12.9, no GPU), each time in a new virtual environment: `pip install harmolab` (version 0.0.1, from PyPI), then the code of the {doc}`first-simulation` run from an empty folder; and `pip install -e \".[export,optim,test]\"` in a fresh clone (commit `a1fdf70`), then the test suite, with `test/interface/test_project.py` of commit `c19a44f`. Awaiting review."
+msgstr "{bdg-info}`Brouillon` Vérifié le 2026-11-30 sous Windows 11 (Python 3.12.9, sans GPU), chaque fois dans un nouvel environnement virtuel : `pip install harmolab` (version 0.0.1, depuis PyPI), puis le code de la {doc}`first-simulation` exécuté depuis un dossier vide ; et `pip install -e \".[export,optim,test]\"` dans un clone neuf (commit `a1fdf70`), puis la suite de tests, avec le `test/interface/test_project.py` du commit `c19a44f`. En attente de relecture."
 
 msgid "HarmoLab is a Python package, `harmolab`, published on [PyPI](https://pypi.org/project/harmolab/). It needs Python 3.12 or later. A GPU is optional. There are two ways to install it:"
 msgstr "HarmoLab est un paquet Python, `harmolab`, publié sur [PyPI](https://pypi.org/project/harmolab/). Il demande Python 3.12 ou plus récent. Un GPU est facultatif. Il y a deux façons de l'installer :"
@@ -181,8 +181,8 @@ msgstr "affiche le moteur de calcul trouvé par le solveur : `GPU (NVIDIA ..., C
 msgid "From a clone, run the test suite as well:"
 msgstr "Depuis un clone, lancez aussi la suite de tests :"
 
-msgid "On the fresh clone of 2026-11-30 (without PySide6), 378 tests passed and 4 were skipped, in three and a half minutes. The 11 tests of `test/interface/test_project.py` stopped with an error: they read a mesh, `data/gmsh_files/phase7_plate_baseline.msh`, that is not in the repository. This is a fault of these tests, not of the installation."
-msgstr "Sur le clone neuf du 2026-11-30 (sans PySide6), 378 tests sont passés et 4 ont été ignorés, en trois minutes et demie. Les 11 tests de `test/interface/test_project.py` se sont arrêtés sur une erreur : ils lisent un maillage, `data/gmsh_files/phase7_plate_baseline.msh`, qui n'est pas dans le dépôt. C'est un défaut de ces tests, pas de l'installation."
+msgid "On the fresh clone of 2026-11-30 (without PySide6), 389 tests passed and 4 were skipped, in a few minutes."
+msgstr "Sur le clone neuf du 2026-11-30 (sans PySide6), 389 tests sont passés et 4 ont été ignorés, en quelques minutes."
 
 msgid "Platforms"
 msgstr "Plateformes"
