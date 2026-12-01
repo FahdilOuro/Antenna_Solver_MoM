@@ -12,7 +12,7 @@ def _hex_to_rgb(colour: str) -> tuple[int, int, int]:
 
 
 # RGB colours, one per Gmsh surface (cycled when there are more surfaces),
-# from the brand palette: the first two are the logo's T+ blue and T- amber.
+# from the brand palette: the snake's blue and cyan first, no orange (ports).
 SURFACE_COLOURS = np.array([_hex_to_rgb(c) for c in _BRAND_SURFACE_COLOURS], dtype=np.uint8)
 
 

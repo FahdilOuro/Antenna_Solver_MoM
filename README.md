@@ -1,4 +1,9 @@
-# HarmoLab
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/FahdilOuro/harmolab/main/brand/harmolab-website-dark.svg">
+    <img alt="HarmoLab, computational electromagnetics" src="https://raw.githubusercontent.com/FahdilOuro/harmolab/main/brand/harmolab-website-light.svg" width="560">
+  </picture>
+</p>
 
 [![PyPI](https://img.shields.io/pypi/v/harmolab)](https://pypi.org/project/harmolab/)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24685950.svg)](https://doi.org/10.5281/zenodo.24685950)

@@ -1,8 +1,8 @@
 """Color theme definitions for the GUI of the application.
 
 This module defines the color themes used in the GUI. Every colour is a brand
-colour or a tint of one (interface/gui/brand.py), so the interface matches the
-logo and the documentation.
+colour or a tint of one (interface/gui/brand.py, brand kit v2), so the
+interface matches the logo and the documentation.
 """
 
 from PySide6.QtGui import QColor, QPalette
@@ -18,77 +18,77 @@ from interface.gui import brand
 #-----------------------------------------------------------------------
 LIGHT_THEME = {
     # Qt standard palette colors
-    "Window":            "#F4F7FB",          # very light tint of the logo blue
-    "WindowText":        brand.INK,
+    "Window":            brand.PAPER,        # the kit's paper white, a hint of blue
+    "WindowText":        brand.NAVY,
     "Base":              "#FFFFFF",
-    "AlternateBase":     "#EEF3F9",
-    "Text":              brand.INK,
-    "Button":            brand.TPLUS_BG,
-    "ButtonText":        brand.INK,
-    "Highlight":         brand.TPLUS,        # selection, menus: logo blue
+    "AlternateBase":     "#EEF5FB",
+    "Text":              brand.NAVY,
+    "Button":            brand.BLUE_BG,
+    "ButtonText":        brand.NAVY,
+    "Highlight":         brand.BLUE_TEXT,    # selection, menus: snake blue, readable
     "HighlightedText":   "#FFFFFF",
-    "Accent":            brand.TPLUS,
-    "ToolTipBase":       brand.INK,
+    "Accent":            brand.BLUE_TEXT,
+    "ToolTipBase":       brand.NAVY,
     "ToolTipText":       "#FFFFFF",
-    "PlaceholderText":   "#56677E",
-    "Link":              brand.TPLUS,
-    "LinkVisited":       brand.TMINUS_TEXT,
+    "PlaceholderText":   brand.MUTED,
+    "Link":              brand.BLUE_TEXT,
+    "LinkVisited":       brand.ORANGE_TEXT,
     # Relief (borders and bevels drawn by the Fusion style)
     "Light":             "#FFFFFF",
-    "Midlight":          "#EEF3F9",
-    "Mid":               "#C3D2E4",
+    "Midlight":          "#EEF5FB",
+    "Mid":               "#C9D7E5",          # the kit's separator line
     "Dark":              "#8FA5BF",
-    "Shadow":            "#56677E",
+    "Shadow":            brand.MUTED,
     # Disabled colors
     "DisabledText":      "#8A9AB0",
     # Brand accents (dock titles, table headers, see style_sheet())
-    "AccentBg":          brand.TPLUS_BG,
+    "AccentBg":          brand.BLUE_BG,
     # Console messages
-    "LogMuted":          "#56677E",          # time stamps
-    "LogWarning":        brand.TMINUS_TEXT,  # logo amber, darkened for text
+    "LogMuted":          brand.MUTED,        # time stamps
+    "LogWarning":        brand.ORANGE_TEXT,  # the arrow's orange, darkened for text
     "LogError":          "#B42318",
     # 3D View colors (vertical gradient, bottom -> top)
     "View3DBackground":    "#FFFFFF",
-    "View3DBackgroundTop": brand.TPLUS_BG,
-    # Edges: a slate blue between the ink and the surface colours, soft
-    # enough that a dense mesh keeps the colour of its surfaces.
-    "View3DEdges":         "#2E5584",
+    "View3DBackgroundTop": brand.BLUE_BG,
+    # Edges: a navy between the text and the surface colours, soft enough
+    # that a dense mesh keeps the colour of its surfaces.
+    "View3DEdges":         "#24507E",
 }
 
 DARK_THEME = {
-    "Window":            brand.NIGHT,        # the arrow of the dark logo
-    "WindowText":        brand.INK_DARK,
-    "Base":              "#0B1522",
-    "AlternateBase":     "#13233A",
-    "Text":              brand.INK_DARK,
-    "Button":            "#1A2C45",
-    "ButtonText":        brand.INK_DARK,
-    "Highlight":         brand.TPLUS_DARK,
-    "HighlightedText":   brand.NIGHT,        # dark text on the light blue
-    "Accent":            brand.TPLUS_DARK,
-    "ToolTipBase":       brand.INK_DARK,
+    "Window":            brand.NIGHT,        # background of the dark logo
+    "WindowText":        brand.PAPER,
+    "Base":              brand.NIGHT_DEEP,
+    "AlternateBase":     "#0A2140",
+    "Text":              brand.PAPER,
+    "Button":            brand.BLUE_BG_DARK,
+    "ButtonText":        brand.PAPER,
+    "Highlight":         brand.LAB_CYAN,     # the wordmark's "Lab"
+    "HighlightedText":   brand.NIGHT,        # dark text on the cyan
+    "Accent":            brand.LAB_CYAN,
+    "ToolTipBase":       brand.PAPER,
     "ToolTipText":       brand.NIGHT,
     "PlaceholderText":   "#8597AE",
-    "Link":              brand.TPLUS_DARK,
-    "LinkVisited":       brand.TMINUS_DARK,
+    "Link":              brand.LAB_CYAN,
+    "LinkVisited":       brand.AMBER,
     # Relief
-    "Light":             "#3A5272",
-    "Midlight":          "#2A3F5C",
-    "Mid":               "#22354F",
-    "Dark":              "#0A1320",
-    "Shadow":            "#050A12",
+    "Light":             "#2E4D72",
+    "Midlight":          "#1D3A5E",
+    "Mid":               "#42617E",          # the kit's separator line (dark)
+    "Dark":              "#030D1D",
+    "Shadow":            "#01060F",
     # Disabled colors
-    "DisabledText":      "#5A6B82",
+    "DisabledText":      "#5E7591",
     # Brand accents
-    "AccentBg":          brand.TPLUS_BG_DARK,
+    "AccentBg":          brand.BLUE_BG_DARK,
     # Console messages
     "LogMuted":          "#8597AE",
-    "LogWarning":        brand.TMINUS_DARK,
+    "LogWarning":        brand.AMBER,
     "LogError":          "#FF8A80",
     # 3D View colors (vertical gradient, bottom -> top)
-    "View3DBackground":    "#0B1522",
-    "View3DBackgroundTop": brand.TPLUS_BG_DARK,
-    "View3DEdges":         "#1C3452",    # soft, see the light theme
+    "View3DBackground":    brand.NIGHT_DEEP,
+    "View3DBackgroundTop": brand.BLUE_BG_DARK,
+    "View3DEdges":         "#123459",    # soft, see the light theme
 }
 
 THEMES = {
