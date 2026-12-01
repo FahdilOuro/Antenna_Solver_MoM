@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HarmoLab 0.0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 16:14+0100\n"
+"POT-Creation-Date: 2026-12-01 15:38+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: fr\n"
@@ -170,18 +170,18 @@ msgstr "86 tests dans `test/optim/`. Limites listées dans `harmolab/optim/READM
 msgid "Adaptive mesh refinement"
 msgstr "Raffinement adaptatif du maillage"
 
-msgid "`harmolab/utils/refinement/` (`error_estimator.py`, `h_refinement_func.py`, `h_refinement_loop.py`)"
-msgstr "`harmolab/utils/refinement/` (`error_estimator.py`, `h_refinement_func.py`, `h_refinement_loop.py`)"
-
-msgid "Not covered by tests."
-msgstr "Non couvert par les tests."
-
-msgid "Graphical interface"
-msgstr "Interface graphique"
-
 #, python-brace-format
 msgid "{bdg-secondary-line}`Planned`"
 msgstr "{bdg-secondary-line}`Prévu`"
+
+msgid "—"
+msgstr "—"
+
+msgid "In development. Release 0.0.1 contains a first version (`harmolab/utils/refinement/`), not covered by tests."
+msgstr "En cours de développement. La version 0.0.1 en contient une première version (`harmolab/utils/refinement/`), non couverte par les tests."
+
+msgid "Graphical interface"
+msgstr "Interface graphique"
 
 msgid "`interface/`"
 msgstr "`interface/`"

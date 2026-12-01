@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HarmoLab 0.0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 12:49+0100\n"
+"POT-Creation-Date: 2026-12-01 15:38+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: fr\n"
@@ -178,8 +178,8 @@ msgstr "La source à gap amélioré de {footcite:t}`ding2013`, décrite sur {doc
 msgid "A port is geometry; the solver places it on the mesh"
 msgstr "Un port est une géométrie ; le solveur le place sur le maillage"
 
-msgid "The high-level solvers (`radiation_algorithm`, `frequency_sweep`, `run_radiation_refinement`) build the RWG mesh themselves from `path.msh`, and `calculate_current_radiation` reads the one they saved. A port given as a list of edge indices could not be written before that mesh exists, and would stop meaning anything once the mesh changes. So a port is given as a **specification**, geometry only (`specs.py`):"
-msgstr "Les solveurs de haut niveau (`radiation_algorithm`, `frequency_sweep`, `run_radiation_refinement`) construisent eux-mêmes le maillage RWG à partir de `path.msh`, et `calculate_current_radiation` lit celui qu'ils ont enregistré. Un port donné comme une liste d'indices d'arêtes ne pourrait pas être écrit avant que ce maillage existe, et n'aurait plus de sens dès que le maillage change. Un port est donc donné sous forme de **spécification**, purement géométrique (`specs.py`) :"
+msgid "The high-level solvers (`radiation_algorithm`, `frequency_sweep`) build the RWG mesh themselves from `path.msh`, and `calculate_current_radiation` reads the one they saved. A port given as a list of edge indices could not be written before that mesh exists, and would stop meaning anything once the mesh changes. So a port is given as a **specification**, geometry only (`specs.py`):"
+msgstr "Les solveurs de haut niveau (`radiation_algorithm`, `frequency_sweep`) construisent eux-mêmes le maillage RWG à partir de `path.msh`, et `calculate_current_radiation` lit celui qu'ils ont enregistré. Un port donné comme une liste d'indices d'arêtes ne pourrait pas être écrit avant que ce maillage existe, et n'aurait plus de sens dès que le maillage change. Un port est donc donné sous forme de **spécification**, purement géométrique (`specs.py`) :"
 
 msgid "Specification"
 msgstr "Spécification"
@@ -243,8 +243,8 @@ msgstr "Les surfaces perpendiculaires à l'axe d'excitation (un plan de masse so
 msgid "**Axes.** The enhanced gap is along `'x'`, `'y'` or `'z'` only. The delta gaps take any `direction`, provided it crosses the cut."
 msgstr "**Axes.** Le gap amélioré est uniquement selon `'x'`, `'y'` ou `'z'`. Les delta-gaps acceptent n'importe quelle `direction`, pourvu qu'elle traverse la coupe."
 
-msgid "**`gap_width` is required, port by port.** It has no default any more (it was 0.05 m in `radiation_algorithm` and `frequency_sweep`, 1 mm in `run_radiation_refinement`)."
-msgstr "**`gap_width` est obligatoire, port par port.** Il n'a plus de valeur par défaut (elle était de 0.05 m dans `radiation_algorithm` et `frequency_sweep`, et de 1 mm dans `run_radiation_refinement`)."
+msgid "**`gap_width` is required, port by port.** It has no default any more (it was 0.05 m in `radiation_algorithm` and `frequency_sweep`)."
+msgstr "**`gap_width` est obligatoire, port par port.** Il n'a plus de valeur par défaut (elle était de 0.05 m dans `radiation_algorithm` et `frequency_sweep`)."
 
 msgid "**No overlap, unique names, one voltage per port.**"
 msgstr "**Pas de recouvrement, des noms uniques, une tension par port.**"

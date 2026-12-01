@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HarmoLab 0.0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 12:49+0100\n"
+"POT-Creation-Date: 2026-12-01 15:38+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: fr\n"
@@ -202,8 +202,8 @@ msgstr "`excitation_unit_vector=\"x\"`"
 msgid "`axis=\"x\"`"
 msgstr "`axis=\"x\"`"
 
-msgid "`gap_width` with a default of 0.05 m (1 mm in `run_radiation_refinement`)"
-msgstr "`gap_width` avec une valeur par défaut de 0.05 m (1 mm dans `run_radiation_refinement`)"
+msgid "`gap_width` with a default of 0.05 m"
+msgstr "`gap_width` avec une valeur par défaut de 0.05 m"
 
 msgid "`gap_width` required, for each port"
 msgstr "`gap_width` obligatoire, pour chaque port"
@@ -225,12 +225,6 @@ msgstr "`calculate_current_radiation(path, feed_point, voltage_amplitude, excita
 
 msgid "`calculate_current_radiation(path, ports, voltages, ...)` → `(frequency, V, I, [PortResult])`"
 msgstr "`calculate_current_radiation(path, ports, voltages, ...)` → `(frequency, V, I, [PortResult])`"
-
-msgid "`run_radiation_refinement(config, grid_points, r_vicinity, path, frequency, feed_point, ...)`"
-msgstr "`run_radiation_refinement(config, grid_points, r_vicinity, path, frequency, feed_point, ...)`"
-
-msgid "`run_radiation_refinement(config, grid_points, r_vicinity, path, frequency, ports, voltages)`"
-msgstr "`run_radiation_refinement(config, grid_points, r_vicinity, path, frequency, ports, voltages)`"
 
 msgid "`multiple_gap_sources(...)`"
 msgstr "`multiple_gap_sources(...)`"

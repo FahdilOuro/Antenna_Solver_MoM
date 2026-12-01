@@ -182,9 +182,8 @@ unknowns, 73.0 + 5.5j Ω. The resistance agrees within 2.4 Ω. The reactance dif
 between these gmsh meshes: it depends on how the triangles are laid across the 10 mm width, which a
 single size does not control.
 
-The solver also has an adaptive refinement loop that refines where the solution asks for it
-({bdg-warning-line}`Experimental`, `harmolab/utils/refinement/h_refinement_loop.py`); see
-{doc}`geometry-and-meshing`.
+An adaptive refinement loop, which refines where the solution asks for it, is in development
+({bdg-secondary-line}`Planned`); see {doc}`geometry-and-meshing`.
 
 ## The helpers
 

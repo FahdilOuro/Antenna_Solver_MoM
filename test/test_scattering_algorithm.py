@@ -117,8 +117,9 @@ def test_legacy_mat_filename_matches_path_namespace(tmp_path, monkeypatch, plate
     assert os.path.isfile(os.path.join("data", "antennas_current", "plate_current.mat"))
 
 
-def test_h_refinement_call_signature(plate_path):
-    """run_refinement_cycle calls solver_function(path, show=..., **solver_kwargs).
+def test_keyword_call_and_no_radiation_feed_keywords(plate_path):
+    """scattering_algorithm(path, show=..., **kwargs), as a driver loop calls a solver
+    (an adaptive mesh-refinement loop does, for instance).
 
     The radiation feed keywords (excitation_unit_vector, gap_width) are gone:
     ports are now port specifications given to radiation_algorithm only.

@@ -154,7 +154,7 @@ be 0 (for instance when $\boldsymbol\rho\cdot\hat{\mathbf e} = 0$), the edge sti
 
 ## A port is geometry; the solver places it on the mesh
 
-The high-level solvers (`radiation_algorithm`, `frequency_sweep`, `run_radiation_refinement`) build
+The high-level solvers (`radiation_algorithm`, `frequency_sweep`) build
 the RWG mesh themselves from `path.msh`, and `calculate_current_radiation` reads the one they saved. A
 port given as a list of edge indices could not be written before that mesh exists, and would stop
 meaning anything once the mesh changes. So a port is given as a **specification**, geometry only (`specs.py`):
@@ -230,7 +230,7 @@ cells, and `GapSourceWarning` every time (circled). With $W$ = 50 mm, wider than
 - **Axes.** The enhanced gap is along `'x'`, `'y'` or `'z'` only. The delta gaps take any
   `direction`, provided it crosses the cut.
 - **`gap_width` is required, port by port.** It has no default any more (it was 0.05 m in
-  `radiation_algorithm` and `frequency_sweep`, 1 mm in `run_radiation_refinement`).
+  `radiation_algorithm` and `frequency_sweep`).
 - **No overlap, unique names, one voltage per port.**
 - **`DeltaGapEdge` on a conductor several cells wide** feeds one edge of the cut and is shorted by
   the others, without a warning (see above).
