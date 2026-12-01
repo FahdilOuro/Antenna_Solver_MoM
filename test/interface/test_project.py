@@ -1,4 +1,4 @@
-"""Tests of interface/core/project.py against the v1 spec (interface/README.md).
+"""Tests of interface/core/project.py against the spec (interface/README.md).
 
 One test per rule of "Creating", "Opening" and "Saving a project". The mesh
 tests use real Gmsh files, written by Gmsh at the start of the session (the
@@ -22,14 +22,17 @@ TIMESTAMP = re.compile(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}[+-]\d{2}:\d{2}")
 # ---------------------------------------------------------------- helpers
 
 def valid_dict(**changes):
-    """A valid v1 project.json content without mesh; `key=...` removes a key."""
+    """A valid project.json content of the current format, without mesh, ports
+    or study; `key=...` removes a key."""
     data = {
-        "format_version": 1,
+        "format_version": FORMAT_VERSION,
         "name": "Test",
         "created": "2026-11-17T14:32:11+01:00",
         "modified": "2026-11-17T15:07:42+01:00",
         "units": "SI",
         "mesh": None,
+        "ports": [],
+        "study": None,
     }
     for key, value in changes.items():
         if value is ...:
@@ -104,14 +107,16 @@ def refused(directory, match):
 
 def test_create_writes_spec_layout(tmp_path):
     p = Project.create(tmp_path / "new" / "deep", "  Antenne é  ")
-    assert sorted(x.name for x in p.path.iterdir()) == ["meshes", "project.json"]
+    assert sorted(x.name for x in p.path.iterdir()) == ["meshes", "project.json", "runs"]
 
     raw = json.loads(p.project_file.read_text(encoding="utf-8"))
-    assert list(raw) == ["format_version", "name", "created", "modified", "units", "mesh"]
+    assert list(raw) == ["format_version", "name", "created", "modified", "units", "mesh",
+                         "ports", "study"]
     assert raw["format_version"] == FORMAT_VERSION
     assert raw["name"] == "Antenne é"  # stripped
     assert raw["units"] == "SI"
     assert raw["mesh"] is None
+    assert raw["ports"] == [] and raw["study"] is None
     assert TIMESTAMP.fullmatch(raw["created"])
     assert raw["created"] == raw["modified"]
 
@@ -171,7 +176,7 @@ def test_save_round_trip_and_format(tmp_path):
     text = p.project_file.read_text(encoding="utf-8")
     assert "Antenne" not in text and '"Renamed"' in text
     assert text.endswith("}\n") and "\r" not in text
-    assert text.startswith('{\n  "format_version": 1,')  # 2-space indentation
+    assert text.startswith(f'{{\n  "format_version": {FORMAT_VERSION},')  # 2-space indentation
 
     again = Project.open(tmp_path / "p")
     assert again.name == "Renamed"
@@ -188,7 +193,7 @@ def test_save_writes_accents_as_they_are(tmp_path):
 def test_save_leaves_no_temp_file(tmp_path):
     p = Project.create(tmp_path / "p", "P")
     p.save()
-    assert sorted(x.name for x in p.path.iterdir()) == ["meshes", "project.json"]
+    assert sorted(x.name for x in p.path.iterdir()) == ["meshes", "project.json", "runs"]
 
 
 def test_failed_save_keeps_file_and_memory(tmp_path, monkeypatch):
@@ -203,7 +208,7 @@ def test_failed_save_keeps_file_and_memory(tmp_path, monkeypatch):
         p.save()
     assert p.project_file.read_text(encoding="utf-8") == before_text
     assert p.data.modified == before_modified
-    assert sorted(x.name for x in p.path.iterdir()) == ["meshes", "project.json"]
+    assert sorted(x.name for x in p.path.iterdir()) == ["meshes", "project.json", "runs"]
 
 
 # ---------------------------------------------------------------- open: refusals
@@ -240,7 +245,8 @@ def test_refuse_version_not_integer(tmp_path, version):
 
 
 def test_refuse_newer_version(tmp_path):
-    refused(write_project(tmp_path, valid_dict(format_version=2)), "newer version")
+    refused(write_project(tmp_path, valid_dict(format_version=FORMAT_VERSION + 1)),
+            "newer version")
 
 
 @pytest.mark.parametrize("version", [0, -1])
@@ -248,7 +254,8 @@ def test_refuse_version_below_one(tmp_path, version):
     refused(write_project(tmp_path, valid_dict(format_version=version)), "Invalid format_version")
 
 
-@pytest.mark.parametrize("key", ["name", "created", "modified", "units", "mesh"])
+@pytest.mark.parametrize("key", ["name", "created", "modified", "units", "mesh", "ports",
+                                 "study"])
 def test_refuse_missing_key(tmp_path, key):
     refused(write_project(tmp_path, valid_dict(**{key: ...})), f"missing required.*{key}")
 

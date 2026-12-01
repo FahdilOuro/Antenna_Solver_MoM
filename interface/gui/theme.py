@@ -53,6 +53,10 @@ LIGHT_THEME = {
     # Edges: a slate blue between the ink and the surface colours, soft
     # enough that a dense mesh keeps the colour of its surfaces.
     "View3DEdges":         "#2E5584",
+    # Ports (feed edge, arrow, label): the logo's arrow colour, the ink, so
+    # that a port stands out on every surface colour.
+    "View3DPort":          brand.INK,
+    "View3DText":          brand.INK,        # labels and colour bar of the view
 }
 
 DARK_THEME = {
@@ -89,6 +93,8 @@ DARK_THEME = {
     "View3DBackground":    "#0B1522",
     "View3DBackgroundTop": brand.TPLUS_BG_DARK,
     "View3DEdges":         "#1C3452",    # soft, see the light theme
+    "View3DPort":          "#FFFFFF",        # brightest: stands out on the surfaces
+    "View3DText":          brand.INK_DARK,
 }
 
 THEMES = {
@@ -199,7 +205,7 @@ def apply_theme(app: QApplication, name: str) -> dict:
 
     Returns:
         dict: The colours of the 3-D view: "background" (bottom of the
-        gradient), "background_top" and "edges".
+        gradient), "background_top", "edges", "port" and "text".
 
     Raises:
         ValueError: If the specified theme name is not found in THEMES.
@@ -229,4 +235,6 @@ def view3d_colours(name: str) -> dict:
         "background":     colors["View3DBackground"],
         "background_top": colors["View3DBackgroundTop"],
         "edges":          colors["View3DEdges"],
+        "port":           colors["View3DPort"],
+        "text":           colors["View3DText"],
     }

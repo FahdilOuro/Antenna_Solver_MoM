@@ -77,7 +77,7 @@ def test_brand_colours_are_used():
 @pytest.mark.parametrize("name", THEMES)
 def test_apply_theme(app, name):
     view3d = apply_theme(app, name)
-    assert set(view3d) == {"background", "background_top", "edges"}
+    assert set(view3d) == {"background", "background_top", "edges", "port", "text"}
     assert app.palette().highlight().color().name().upper() == THEMES[name]["Highlight"].upper()
     assert "QDockWidget::title" in app.styleSheet()
 
