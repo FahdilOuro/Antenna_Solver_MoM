@@ -12,4 +12,4 @@
 - Conversion `.msh` → `.mat` (`extract_msh_to_mat`) and importing MATLAB meshes.
 - Junctions between surfaces and what makes a mesh unusable (non-conforming edges, duplicated nodes),
   see {doc}`../theory/rwg-basis-functions`.
-- Adaptive h-refinement ({bdg-warning-line}`Experimental`, `harmolab/utils/refinement/h_refinement_*.py`).
+- Adaptive h-refinement ({bdg-secondary-line}`Planned`).

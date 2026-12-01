@@ -2,7 +2,8 @@
    HarmoLab - visual identity on top of pydata-sphinx-theme.
 
    1. Fonts            Iosevka, self-hosted (_static/fonts/iosevka, OFL 1.1)
-   2. Colours          from the logo: blue = T+, amber = T- of an RWG pair
+   2. Colours          brand kit v2 (brand/README.md): navy to cyan = the structure,
+                       orange = the excitation
    3. Interaction      large targets (>= 44 x 44 px), subtle "floating" hover
    4. Landing page     hero, pipeline diagram
    5. Content          admonitions, status line, generated figures, tables
@@ -58,31 +59,39 @@ html {
 /* --- 2. Colours (each has a light and a dark value) ------------------------ */
 
 html[data-theme="light"] {
-  --pst-color-primary: #2563a6;          /* logo blue (T+) */
-  --pst-color-primary-bg: #e4eefa;
-  --pst-color-secondary: #a85a12;        /* logo amber, darkened to stay readable as text */
-  --pst-color-secondary-bg: #fbeedf;
-  --pst-color-link: #2563a6;
-  --pst-color-link-hover: #a85a12;
-  --mom-tplus: #2563a6;
-  --mom-tminus: #e28a36;                 /* logo amber (T-), for graphics only */
+  --pst-color-primary: #0771a2;          /* brand blue #087fb5, darkened to 5.4:1 on white */
+  --pst-color-primary-bg: #e3f1fa;
+  --pst-color-secondary: #b35300;        /* brand orange #f07818, darkened to 5.1:1 on white */
+  --pst-color-secondary-bg: #fdefe2;
+  --pst-color-link: #0771a2;
+  --pst-color-link-hover: #b35300;
+  --pst-color-text-base: #0b2d5b;        /* brand navy (wordmark "Harmo") */
+  --pst-color-heading: #0b2d5b;
+  --mom-tplus: #087fb5;                  /* brand blue, for graphics */
+  --mom-tminus: #f07818;                 /* brand orange (the arrow), for graphics only */
   --mom-hover-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-  --mom-focus: #2563a6;
+  --mom-focus: #0771a2;
 }
 
 html[data-theme="dark"] {
-  --pst-color-primary: #79b5ff;
-  --pst-color-primary-bg: #15263c;
-  --pst-color-secondary: #f2aa68;
+  --pst-color-primary: #16b9dd;          /* brand cyan (wordmark "Lab") */
+  --pst-color-primary-bg: #0a2a4f;
+  --pst-color-secondary: #f6a623;        /* brand amber (start of the arrow) */
   --pst-color-secondary-bg: #33240f;
-  --pst-color-link: #79b5ff;
-  --pst-color-link-hover: #f2aa68;
-  --mom-tplus: #79b5ff;
-  --mom-tminus: #f2aa68;
+  --pst-color-link: #16b9dd;
+  --pst-color-link-hover: #f6a623;
+  --pst-color-background: #061a35;       /* brand night (background of the dark logo) */
+  --pst-color-on-background: #0a2140;
+  --pst-color-surface: #0d2747;
+  --pst-color-text-base: #f5f9ff;
+  --pst-color-heading: #f5f9ff;
+  --pst-color-text-muted: #b7c9dd;
+  --mom-tplus: #12c5e7;
+  --mom-tminus: #f6a623;
   /* A 4 % black shadow is invisible on a dark page: same offset and blur,
      more opacity, so that the elevation reads the same in both themes. */
   --mom-hover-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
-  --mom-focus: #79b5ff;
+  --mom-focus: #16b9dd;
 }
 
 
@@ -324,6 +333,25 @@ html.mom-resizing .bd-sidebar-secondary {
 
 
 /* --- 4. Landing page ------------------------------------------------------ */
+
+/* The full logo (brand/harmolab-website-*.svg) heads the landing page and
+   already reads "HarmoLab": the page title stays for the tab, the outline and
+   screen readers, but is not drawn twice. */
+section#harmolab > h1 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.mom-hero .mom-hero-logo {
+  display: block;
+  width: 100%;
+  max-width: 34rem;
+  height: auto;
+  margin: 0 0 1.6rem;
+}
 
 .mom-hero {
   padding: 2.5rem 0 1.5rem;

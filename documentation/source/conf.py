@@ -234,15 +234,15 @@ html_js_files = ["js/resizable-sidebars.js", "js/theme-toggle.js", "js/language-
                  # moves interactive Plotly views into their figures (see the file header)
                  "js/live-figures.js"]
 # The logos live outside _static/: Sphinx and the theme copy them there themselves.
-html_favicon = "_logos/harmolab_logo_light.svg"
+html_favicon = "_logos/harmolab-app-light.svg"
 html_last_updated_fmt = "%Y-%m-%d"
 html_show_sourcelink = False
 
 html_theme_options = {
     "logo": {
         "text": "HarmoLab",
-        "image_light": "_logos/harmolab_logo_light.svg",
-        "image_dark": "_logos/harmolab_logo_dark.svg",
+        "image_light": "_logos/harmolab-app-light.svg",
+        "image_dark": "_logos/harmolab-app-dark.svg",
         "alt_text": "HarmoLab - home",
     },
     "icon_links": [

@@ -157,7 +157,11 @@ def test_warning_names_the_port_and_points_at_the_caller():
     wide = strip(width=0.02, n_width=4)                  # 20 mm strip, 7 mm gap
     with pytest.warns(GapSourceWarning, match="Port 'feed'") as record:
         gap_port(wide, 0.0, "feed")
-    assert record[0].filename == __file__
+    # pytest.warns records every warning of the block: another one (a
+    # ResourceWarning of an earlier test, emitted when the garbage collector
+    # runs here) can come first. Only the GapSourceWarning is checked.
+    gap_warnings = [w for w in record if issubclass(w.category, GapSourceWarning)]
+    assert gap_warnings[0].filename == __file__
 
 
 def test_no_warning_when_the_gap_spans_the_conductor(m):

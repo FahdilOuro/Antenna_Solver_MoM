@@ -21,7 +21,6 @@ import harmolab.utils.ports as ports
 from harmolab.src.radiation_algorithm.radiation_algorithm import radiation_algorithm
 from harmolab.src.scattering_algorithm.scattering_algorithm import scattering_algorithm
 from harmolab.utils.frequency_sweep import frequency_sweep
-from harmolab.utils.refinement.h_refinement_loop import run_radiation_refinement, run_refinement_cycle
 from harmolab.utils.ports import core, delta_gap, enhanced_gap, specs
 
 PUBLIC = [
@@ -66,8 +65,7 @@ def test_former_functions_are_gone():
 
 
 @pytest.mark.parametrize("function", [
-    radiation_algorithm, frequency_sweep, rwg4.calculate_current_radiation,
-    run_radiation_refinement, run_refinement_cycle, scattering_algorithm,
+    radiation_algorithm, frequency_sweep, rwg4.calculate_current_radiation, scattering_algorithm,
 ])
 def test_no_old_feed_arguments(function):
     params = set(inspect.signature(function).parameters)
@@ -75,7 +73,7 @@ def test_no_old_feed_arguments(function):
 
 
 @pytest.mark.parametrize("function", [
-    radiation_algorithm, frequency_sweep, rwg4.calculate_current_radiation, run_radiation_refinement,
+    radiation_algorithm, frequency_sweep, rwg4.calculate_current_radiation,
 ])
 def test_solvers_take_ports_and_voltages(function):
     params = inspect.signature(function).parameters

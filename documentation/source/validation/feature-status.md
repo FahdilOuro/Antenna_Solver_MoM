@@ -68,9 +68,9 @@ wrong, {bdg-danger}`Not functional` when the code does not run.
   - `harmolab/optim/`
   - 86 tests in `test/optim/`. Limits listed in `harmolab/optim/README.md`.
 * - Adaptive mesh refinement
-  - {bdg-warning-line}`Experimental`
-  - `harmolab/utils/refinement/` (`error_estimator.py`, `h_refinement_func.py`, `h_refinement_loop.py`)
-  - Not covered by tests.
+  - {bdg-secondary-line}`Planned`
+  - —
+  - In development. Release 0.0.1 contains a first version (`harmolab/utils/refinement/`), not covered by tests.
 * - Graphical interface
   - {bdg-secondary-line}`Planned`
   - `interface/`

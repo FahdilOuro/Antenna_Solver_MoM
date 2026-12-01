@@ -15,5 +15,5 @@ cma
 ```
 
 {bdg-secondary-line}`Planned` Next modules to add: the rest of `harmolab.utils` (`impedance/`,
-`quadrature/`, `mesh/`, `fields/`, `refinement/`, `frequency_sweep.py`), `harmolab.efield`,
+`quadrature/`, `mesh/`, `fields/`, `frequency_sweep.py`), `harmolab.efield`,
 `harmolab.optim`, `harmolab.src`.

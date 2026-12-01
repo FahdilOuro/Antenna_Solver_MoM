@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="HarmoLab monochrome application icon">
+  <rect x="5" y="5" width="246" height="246" rx="48" fill="#FFFFFF"/>
+  <g transform="translate(10 13) scale(1.02)" fill="none" stroke="#0B2D5B" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M142 39 C119 15 83 22 66 48 C44 81 59 113 88 136 L151 184 C174 201 203 188 204 164 C205 148 193 136 178 125 L118 81 C99 67 91 51 101 39 C110 29 126 30 142 39" stroke-width="24"/>
+    <path d="M126 31 C140 19 164 22 176 34 C188 47 180 62 163 66 L139 69 C125 64 115 53 116 43 C117 38 121 34 126 31Z" fill="#0B2D5B" stroke="none"/>
+    <path d="M168 60 L193 76 L178 72 L190 88" stroke-width="5"/>
+    <path d="M37 145 C82 115 139 103 196 111 L181 91 L218 111 L184 130" stroke-width="10"/>
+  </g>
+</svg>

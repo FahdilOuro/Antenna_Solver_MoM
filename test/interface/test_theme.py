@@ -68,16 +68,17 @@ def test_text_is_readable(name, text, background):
 
 
 def test_brand_colours_are_used():
-    assert THEMES["Light"]["Highlight"] == brand.TPLUS
-    assert THEMES["Dark"]["Highlight"] == brand.TPLUS_DARK
-    assert THEMES["Light"]["Text"] == brand.INK
+    assert THEMES["Light"]["Highlight"] == brand.BLUE_TEXT
+    assert THEMES["Dark"]["Highlight"] == brand.LAB_CYAN
+    assert THEMES["Light"]["Text"] == brand.NAVY
     assert THEMES["Dark"]["Window"] == brand.NIGHT
 
 
 @pytest.mark.parametrize("name", THEMES)
 def test_apply_theme(app, name):
     view3d = apply_theme(app, name)
-    assert set(view3d) == {"background", "background_top", "edges", "port", "text"}
+    assert set(view3d) == {"background", "background_top", "edges", "port", "port_preview",
+                           "text"}
     assert app.palette().highlight().color().name().upper() == THEMES[name]["Highlight"].upper()
     assert "QDockWidget::title" in app.styleSheet()
 
@@ -106,6 +107,7 @@ def test_theme_switch_keeps_bundled_font(app):
 
 
 def test_logo_files_load(app):
-    for path in (brand.LOGO_LIGHT, brand.LOGO_DARK):
+    for path in (brand.LOGO_LIGHT, brand.LOGO_DARK, brand.LOGO_MONO_LIGHT, brand.LOGO_MONO_DARK,
+                 brand.LOADING_LIGHT, brand.LOADING_DARK):
         assert path.is_file()
         assert not QIcon(str(path)).pixmap(32, 32).isNull(), f"{path.name}: SVG not rendered"

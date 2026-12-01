@@ -1,4 +1,9 @@
-# HarmoLab
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/FahdilOuro/harmolab/main/brand/harmolab-website-dark.svg">
+    <img alt="HarmoLab, computational electromagnetics" src="https://raw.githubusercontent.com/FahdilOuro/harmolab/main/brand/harmolab-website-light.svg" width="560">
+  </picture>
+</p>
 
 [![PyPI](https://img.shields.io/pypi/v/harmolab)](https://pypi.org/project/harmolab/)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24685950.svg)](https://doi.org/10.5281/zenodo.24685950)
@@ -32,7 +37,7 @@ Status as in [`feature-status.md`](documentation/source/validation/feature-statu
 - Frequency sweep of the port impedance and reflection coefficient (active values, all ports driven
   together, not the full S-matrix). *Stable.*
 - Near and far fields, 3D patterns, polar cuts, RHCP/LHCP, RCS. *Experimental.*
-- Lumped R, L, C loads and adaptive mesh refinement. *Experimental.*
+- Lumped R, L, C loads. *Experimental.*
 
 **Characteristic Mode Analysis** (`harmolab/cma/`, *stable*)
 - Generalised eigenproblem `X·Jₙ = λₙ·R·Jₙ` (with `Z = R + jX`), with a regularised or a rank-truncated

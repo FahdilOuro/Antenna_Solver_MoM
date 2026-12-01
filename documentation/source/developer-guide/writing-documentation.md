@@ -160,8 +160,9 @@ All of them are in `source/_static/css/custom.css`.
   (`_static/fonts/iosevka/`, SIL Open Font License). Base size `--mom-font-size: 12pt` (16 px on
   screen); every other size scales with it. Figure notebooks load the same font files, so figures
   and pages match.
-- **Colours.** Those of the logo (`_logos/`): blue for $T^+$, amber for $T^-$. Use them with the same
-  meaning in figures.
+- **Colours.** Those of the brand kit (`brand/README.md`): navy to cyan for the structure and its
+  current, orange for what drives it (a port, an incident wave). Use them with the same meaning in
+  figures.
 - **Clickable areas.** At least 44 × 44 px. A link that leads somewhere else in the site is better
   as a card (`grid-item-card` with `:link:`) than as a short link in a sentence: the whole card is
   the target.
