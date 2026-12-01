@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" role="img" aria-labelledby="t d">
+  <title id="t">HarmoLab loading screen</title><desc id="d">Animated HarmoLab logo and loading dots.</desc>
+
+  <defs>
+    <linearGradient id="snake" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#062653"/>
+      <stop offset=".48" stop-color="#087FB5"/>
+      <stop offset="1" stop-color="#12C5E7"/>
+    </linearGradient>
+    <linearGradient id="arrow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#F6A623"/>
+      <stop offset="1" stop-color="#F07818"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="360" rx="24" fill="#061A35"/>
+  <g transform="translate(64 42) scale(1.02)">
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <!-- Continuous coiled snake body -->
+    <path d="M142 39
+      C119 15 83 22 66 48
+      C44 81 59 113 88 136
+      L151 184
+      C174 201 203 188 204 164
+      C205 148 193 136 178 125
+      L118 81
+      C99 67 91 51 101 39
+      C110 29 126 30 142 39"
+      fill="none" stroke="url(#snake)" stroke-width="24"/>
+    <!-- Snake head -->
+    <path d="M126 31 C140 19 164 22 176 34
+      C188 47 180 62 163 66
+      L139 69 C125 64 115 53 116 43
+      C117 38 121 34 126 31Z" fill="url(#snake)"/>
+    <path d="M168 60 L193 76 L178 72 L190 88"
+      fill="none" stroke="#075184" stroke-width="5"/>
+    <path d="M150 38 Q158 37 162 43" fill="none" stroke="#FFFFFF" stroke-width="4"/>
+    <!-- Forward arrow crossing the coil -->
+    <path d="M37 145 C82 115 139 103 196 111"
+      fill="none" stroke="url(#arrow)" stroke-width="10"/>
+    <path d="M181 91 L218 111 L184 130"
+      fill="none" stroke="url(#arrow)" stroke-width="10"/>
+  </g></g>
+  <text x="180" y="270" text-anchor="middle" font-family="Inter,Montserrat,Arial,sans-serif" font-size="38" font-weight="750" fill="#F5F9FF">Harmo<tspan fill="#16B9DD">Lab</tspan></text>
+  <text x="180" y="301" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="11" letter-spacing="2.8" fill="#B7C9DD">COMPUTATIONAL ELECTROMAGNETICS</text>
+  <g fill="#16B9DD">
+    <circle cx="150" cy="330" r="4"><animate attributeName="opacity" values=".2;1;.2" dur="1.2s" repeatCount="indefinite"/></circle>
+    <circle cx="180" cy="330" r="4"><animate attributeName="opacity" values=".2;1;.2" dur="1.2s" begin=".2s" repeatCount="indefinite"/></circle>
+    <circle cx="210" cy="330" r="4"><animate attributeName="opacity" values=".2;1;.2" dur="1.2s" begin=".4s" repeatCount="indefinite"/></circle>
+  </g>
+</svg>
