@@ -7,7 +7,8 @@ This folder holds the **front end** (user interface) of HarmoLab, run with
   a 3-D view, with a light/dark theme.
 - Milestone 2: projects (format below).
 - Milestone 3: delta-gap ports, the study (radiation at one frequency), a run of the solver, and
-  its result: Z_in, S11, input power, and the surface current |J| on the mesh.
+  its result: Z_in, S11, input power, and the surface current |J| on the mesh; standard views,
+  images for papers, English or French.
 
 The electromagnetic solver itself (MoM / RWG pipeline, characteristic modes, optimisation tools)
 lives in [`../harmolab/`](../harmolab/); the front end calls the solver and does not reimplement any of
@@ -27,9 +28,13 @@ interface/
 │   ├── run_worker.py    the process in which the window runs the solver
 │   └── units.py         display units (lengths, frequencies, complex values)
 └── gui/             ← Qt (PySide6) and PyVista
-    ├── main_window.py   tree, properties, console, 3-D view, menus
-    ├── dialogs.py       port and study dialogs
-    └── mesh_view.py     meshes, |J| and port glyphs as PyVista objects
+    ├── main_window.py   tree, properties, console, 3-D view, menus, image export
+    ├── dialogs.py       port, study and image-export dialogs
+    ├── mesh_view.py     meshes, |J| and port glyphs as PyVista objects; standard views; colour maps
+    ├── i18n.py          languages: tr(), English (default) and French
+    ├── translations_fr.py   the French texts
+    ├── brand.py, theme.py, fonts.py   identity (brand kit v2, brand/), themes, fonts
+    └── __main__.py      start-up: language, theme, start-up screen
 ```
 
 # Using the interface (milestone 3)
@@ -46,6 +51,34 @@ interface/
 5. The result is under *Studies* in the tree: Z_in, S11, P_in and the port current in
    *Properties*, |J| in the 3-D view (*View > Show surface current*, key J). It is marked
    **outdated** as soon as the mesh, a port or the study changes, and the next run replaces it.
+
+Ports are drawn in the orange of the logo's arrow (the excitation), the feed edge and an arrow
+along the current; the port being placed in the dialog is yellow. The colour map of |J|
+(*View > Colour map*) is HarmoLab's blue-to-cyan by default (it has no orange, so the ports stay
+visible), or Viridis, Turbo, Jet.
+
+**Views.** *View > Standard views* and the tool bar above the view, with FreeCAD's keys, on the
+main keyboard or the keypad:
+
+| Key | 0 | 1 | 2 | 3 | 4 | 5 | 6 |
+|-----|---|---|---|---|---|---|---|
+| View | isometric (default) | front | top | right | rear | bottom | left |
+
+z is up; the front view looks along +y (the camera is on the −y side). F fits the scene to the
+window, O switches the orthographic projection (no perspective), J the |J| map.
+
+**Images for a paper.** *File > Export image* (Ctrl+E) writes the view as it is framed: PNG at 1 to
+6 times the size of the view (3 gives about 300 dpi at the width of a journal column), or SVG, PDF,
+EPS (text, colour bar and lines as vectors, the surfaces as an embedded image); white background
+(dark text, for a paper), the window's, or transparent (PNG); with or without the axes, the colour
+bar and the port names. The scene is drawn again off screen at the final size, so the image is the
+view, finer. *File > Copy image* (Ctrl+Shift+C) copies the view as on screen, for slides.
+
+**Language.** *View > Language*: English (default) or Français, applied at once and remembered
+(application preference, not part of the project). The texts of the interface and of Qt's standard
+dialogs are translated; what the solver prints and the error messages of the solver and of
+`interface/core` stay in English. Input fields show numbers with the decimal separator of the
+system (`0,5` on a French Windows).
 
 # Project format — `project.json`
 

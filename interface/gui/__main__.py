@@ -14,7 +14,7 @@ from PySide6.QtCore import QSettings, Qt  # noqa: E402
 from PySide6.QtGui import QIcon, QPainter, QPixmap  # noqa: E402
 from PySide6.QtSvg import QSvgRenderer  # noqa: E402
 
-from interface.gui import brand  # noqa: E402
+from interface.gui import brand, i18n  # noqa: E402
 from interface.gui.fonts import apply_fonts  # noqa: E402
 from interface.gui.main_window import MainWindow  # noqa: E402
 from interface.gui.theme import THEMES, apply_theme  # noqa: E402
@@ -71,6 +71,10 @@ def main() -> int:
     theme_name = QSettings().value("theme", "Light", type=str)
     if theme_name not in THEMES:  # unknown or corrupted value
         theme_name = "Light"
+
+    # Language chosen at the last run (View > Language); English by default.
+    language = QSettings().value(i18n.SETTINGS_KEY, i18n.DEFAULT_LANGUAGE, type=str)
+    i18n.set_language(language if language in i18n.LANGUAGES else i18n.DEFAULT_LANGUAGE, app)
 
     # Start-up screen while the window and its 3-D view (VTK) are built.
     splash = QSplashScreen(splash_pixmap(theme_name, app.devicePixelRatio()))

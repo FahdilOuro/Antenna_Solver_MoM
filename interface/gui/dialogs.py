@@ -2,7 +2,8 @@
 
 Lengths are typed in the display unit of the window (mm by default) and
 stored in metres (interface/core/units.py); frequencies are typed in MHz and
-stored in Hz.
+stored in Hz. Every text goes through interface.gui.i18n.tr, so a dialog opens
+in the language of the window.
 """
 
 from __future__ import annotations
@@ -20,14 +21,16 @@ from PySide6.QtWidgets import (
 
 from interface.core import PortDef, StudyDef
 from interface.core.units import format_length, format_number, from_metres, to_metres
+from interface.gui.i18n import tr
 
-# Directions offered in the port dialog: label -> unit vector.
+# Directions offered in the port dialog: label -> unit vector. The labels are
+# the same in every language.
 AXIS_DIRECTIONS = {
     "+x": (1.0, 0.0, 0.0), "−x": (-1.0, 0.0, 0.0),
     "+y": (0.0, 1.0, 0.0), "−y": (0.0, -1.0, 0.0),
     "+z": (0.0, 0.0, 1.0), "−z": (0.0, 0.0, -1.0),
 }
-CUSTOM_DIRECTION = "Other…"
+CUSTOM_DIRECTION = "Other…"     # English label of the free-vector choice (key "custom")
 
 _COORDINATE_LIMIT = 1e9   # in the display unit: no practical limit
 
@@ -51,6 +54,14 @@ def _row(*widgets: QWidget) -> QWidget:
     for widget in widgets:
         layout.addWidget(widget)
     return row
+
+
+def _ok_cancel(ok_text: str | None = None) -> QDialogButtonBox:
+    buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Ok
+                               | QDialogButtonBox.StandardButton.Cancel)
+    if ok_text is not None:
+        buttons.button(QDialogButtonBox.StandardButton.Ok).setText(ok_text)
+    return buttons
 
 
 def axis_label(direction) -> str | None:
@@ -80,7 +91,7 @@ class PortDialog(QDialog):
                  port: PortDef | None = None, taken_names=(), length_unit: str = "mm",
                  default_point=(0.0, 0.0, 0.0), default_name: str = "P1"):
         super().__init__(parent)
-        self.setWindowTitle("Edit port" if port else "Add port")
+        self.setWindowTitle(tr("Edit port") if port else tr("Add port"))
         self._locate = locate
         self._preview = preview or (lambda placement: None)
         self._taken = set(taken_names)
@@ -93,12 +104,15 @@ class PortDialog(QDialog):
                                   from_metres(value, length_unit), length_unit)
                             for value in point]
 
+        # Item data: the axis label, or "custom" for a free vector.
         self.direction_combo = QComboBox()
-        self.direction_combo.addItems([*AXIS_DIRECTIONS, CUSTOM_DIRECTION])
+        for label in AXIS_DIRECTIONS:
+            self.direction_combo.addItem(label, label)
+        self.direction_combo.addItem(tr(CUSTOM_DIRECTION), "custom")
         direction = port.direction if port else (1.0, 0.0, 0.0)
         self.direction_boxes = [_spin(-1e6, 1e6, 4, value) for value in direction]
-        label = axis_label(direction)
-        self.direction_combo.setCurrentText(label or CUSTOM_DIRECTION)
+        self.direction_combo.setCurrentIndex(
+            self.direction_combo.findData(axis_label(direction) or "custom"))
         self.custom_direction = _row(*self.direction_boxes)
 
         self.amplitude_box = _spin(1e-9, 1e9, 4, port.amplitude if port else 1.0, "V")
@@ -110,18 +124,17 @@ class PortDialog(QDialog):
         self.placement_label.setMinimumWidth(420)
 
         form = QFormLayout()
-        form.addRow("Name", self.name_edit)
-        form.addRow(f"Point x, y, z ({length_unit})", _row(*self.point_boxes))
-        form.addRow("Current direction", self.direction_combo)
+        form.addRow(tr("Name"), self.name_edit)
+        form.addRow(tr("Point x, y, z ({unit})").format(unit=length_unit), _row(*self.point_boxes))
+        form.addRow(tr("Current direction"), self.direction_combo)
         form.addRow("", self.custom_direction)
-        form.addRow("Voltage (peak)", self.amplitude_box)
-        form.addRow("Phase", self.phase_box)
-        hint = QLabel("The solver feeds the mesh edge nearest to the point among the edges "
-                      "lying across the current direction (delta gap on one RWG edge).")
+        form.addRow(tr("Voltage (peak)"), self.amplitude_box)
+        form.addRow(tr("Phase"), self.phase_box)
+        hint = QLabel(tr("The solver feeds the mesh edge nearest to the point among the edges "
+                         "lying across the current direction (delta gap on one RWG edge)."))
         hint.setWordWrap(True)
 
-        self.buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Ok
-                                        | QDialogButtonBox.StandardButton.Cancel)
+        self.buttons = _ok_cancel()
         self.buttons.accepted.connect(self.accept)
         self.buttons.rejected.connect(self.reject)
 
@@ -132,15 +145,15 @@ class PortDialog(QDialog):
         layout.addWidget(self.buttons)
 
         self.name_edit.textChanged.connect(self._update)
-        self.direction_combo.currentTextChanged.connect(self._on_direction_choice)
+        self.direction_combo.currentIndexChanged.connect(self._on_direction_choice)
         for box in (*self.point_boxes, *self.direction_boxes):
             box.valueChanged.connect(self._update)
-        self._on_direction_choice(self.direction_combo.currentText())
+        self._on_direction_choice()
 
     # -- values ----------------------------------------------------------------
 
     def _direction(self) -> tuple[float, float, float]:
-        choice = self.direction_combo.currentText()
+        choice = self.direction_combo.currentData()
         if choice in AXIS_DIRECTIONS:
             return AXIS_DIRECTIONS[choice]
         return tuple(box.value() for box in self.direction_boxes)
@@ -162,8 +175,9 @@ class PortDialog(QDialog):
 
     # -- updates ---------------------------------------------------------------
 
-    def _on_direction_choice(self, choice: str):
-        custom = choice == CUSTOM_DIRECTION
+    def _on_direction_choice(self, *_):
+        choice = self.direction_combo.currentData()
+        custom = choice == "custom"
         if not custom:  # start "Other…" from the last axis chosen
             for box, value in zip(self.direction_boxes, AXIS_DIRECTIONS[choice]):
                 box.blockSignals(True)
@@ -176,22 +190,23 @@ class PortDialog(QDialog):
         name = self.name_edit.text().strip()
         problems = []
         if not name:
-            problems.append("Give the port a name.")
+            problems.append(tr("Give the port a name."))
         elif name in self._taken:
-            problems.append(f"Another port is already named '{name}'.")
+            problems.append(tr("Another port is already named '{name}'.").format(name=name))
         self._placement = None
         if not any(self._direction()):
-            problems.append("The current direction must not be the zero vector.")
+            problems.append(tr("The current direction must not be the zero vector."))
         else:
             try:
                 self._placement = self._locate(self.port())
             except Exception as error:  # the solver's message says what to change
-                problems.append(f"No feed edge: {error}")
+                problems.append(tr("No feed edge: {reason}").format(reason=error))
         if self._placement is not None:
             p = self._placement
             mid = ", ".join(format_number(from_metres(x, self._unit)) for x in p.midpoint)
-            found = (f"✓ Feed edge #{p.edge_index}: length {format_length(p.length, self._unit)}, "
-                     f"middle ({mid}) {self._unit}.")
+            found = tr("✓ Feed edge #{edge}: length {length}, middle ({middle}) {unit}.").format(
+                edge=p.edge_index, length=format_length(p.length, self._unit), middle=mid,
+                unit=self._unit)
             self.placement_label.setText("\n".join([found, *problems]))
         else:
             self.placement_label.setText("\n".join(f"✗ {text}" for text in problems))
@@ -211,7 +226,7 @@ class StudyDialog(QDialog):
     def __init__(self, parent, *, study: StudyDef | None = None,
                  longest_edge: float | None = None, length_unit: str = "mm"):
         super().__init__(parent)
-        self.setWindowTitle("Study — radiation at one frequency")
+        self.setWindowTitle(tr("Study — radiation at one frequency"))
         self._longest_edge = longest_edge
         self._unit = length_unit
 
@@ -223,10 +238,9 @@ class StudyDialog(QDialog):
         self.hint.setMinimumWidth(380)
 
         form = QFormLayout()
-        form.addRow("Frequency", self.frequency_box)
-        form.addRow("Reference impedance Z0 (for S11)", self.z0_box)
-        buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Ok
-                                   | QDialogButtonBox.StandardButton.Cancel)
+        form.addRow(tr("Frequency"), self.frequency_box)
+        form.addRow(tr("Reference impedance Z0 (for S11)"), self.z0_box)
+        buttons = _ok_cancel()
         buttons.accepted.connect(self.accept)
         buttons.rejected.connect(self.reject)
 
@@ -246,10 +260,9 @@ class StudyDialog(QDialog):
         text = f"λ = {format_length(wavelength, 'm' if wavelength >= 1 else self._unit)}"
         if self._longest_edge:
             ratio = wavelength / self._longest_edge
-            text += f"; longest mesh edge = λ/{format_number(ratio, 3)}"
+            text += tr("; longest mesh edge = λ/{ratio}").format(ratio=format_number(ratio, 3))
             if ratio < 10:
-                text += (" — coarser than λ/10: the result may be inaccurate, "
-                         "refine the mesh.")
+                text += tr(" — coarser than λ/10: the result may be inaccurate, refine the mesh.")
             text += "."
         self.hint.setText(text)
 
@@ -259,9 +272,10 @@ class StudyDialog(QDialog):
         return StudyDialog.SPEED_OF_LIGHT / frequency / longest_edge if longest_edge else math.inf
 
 
-# Image formats of File > Export image: extension -> label. PNG is a raster
-# image (its size set by the scale); SVG, PDF and EPS keep text, colour bar and
-# lines as vectors, with the 3-D surfaces embedded as a raster (VTK's GL2PS).
+# Image formats of File > Export image: extension -> label (English, shown
+# through tr). PNG is a raster image (its size set by the scale); SVG, PDF and
+# EPS keep text, colour bar and lines as vectors, with the 3-D surfaces
+# embedded as a raster (VTK's GL2PS).
 EXPORT_FORMATS = {
     ".png": "PNG image",
     ".svg": "SVG (vector text and lines)",
@@ -288,12 +302,12 @@ class ExportImageDialog(QDialog):
     def __init__(self, parent, *, view_size=(800, 600), options: dict | None = None,
                  has_colour_bar: bool = False):
         super().__init__(parent)
-        self.setWindowTitle("Export image")
+        self.setWindowTitle(tr("Export image"))
         options = options or {}
         self._view_size = view_size
 
         self.path_edit = QLineEdit(options.get("path", ""))
-        browse = QPushButton("Browse…")
+        browse = QPushButton(tr("Browse…"))
         browse.clicked.connect(self._browse)
         self.format_label = QLabel()
 
@@ -305,30 +319,28 @@ class ExportImageDialog(QDialog):
 
         self.background_combo = QComboBox()
         for key, label in EXPORT_BACKGROUNDS.items():
-            self.background_combo.addItem(label, key)
+            self.background_combo.addItem(tr(label), key)
         index = self.background_combo.findData(options.get("background", "white"))
         self.background_combo.setCurrentIndex(max(index, 0))
 
-        self.axes_box = QCheckBox("Orientation axes")
+        self.axes_box = QCheckBox(tr("Orientation axes"))
         self.axes_box.setChecked(bool(options.get("axes", False)))
-        self.colour_bar_box = QCheckBox("Colour bar of |J|")
+        self.colour_bar_box = QCheckBox(tr("Colour bar of |J|"))
         self.colour_bar_box.setChecked(bool(options.get("colour_bar", True)))
         self.colour_bar_box.setEnabled(has_colour_bar)
-        self.labels_box = QCheckBox("Port names")
+        self.labels_box = QCheckBox(tr("Port names"))
         self.labels_box.setChecked(bool(options.get("labels", True)))
 
         self.problem_label = QLabel()
         self.problem_label.setWordWrap(True)
 
         form = QFormLayout()
-        form.addRow("File", _row(self.path_edit, browse))
-        form.addRow("Format", self.format_label)
-        form.addRow("Scale (PNG)", _row(self.scale_box, self.size_label))
-        form.addRow("Background", self.background_combo)
-        form.addRow("Show", _row(self.axes_box, self.colour_bar_box, self.labels_box))
-        self.buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Ok
-                                        | QDialogButtonBox.StandardButton.Cancel)
-        self.buttons.button(QDialogButtonBox.StandardButton.Ok).setText("Export")
+        form.addRow(tr("File"), _row(self.path_edit, browse))
+        form.addRow(tr("Format"), self.format_label)
+        form.addRow(tr("Scale (PNG)"), _row(self.scale_box, self.size_label))
+        form.addRow(tr("Background"), self.background_combo)
+        form.addRow(tr("Show"), _row(self.axes_box, self.colour_bar_box, self.labels_box))
+        self.buttons = _ok_cancel(tr("Export"))
         self.buttons.accepted.connect(self.accept)
         self.buttons.rejected.connect(self.reject)
 
@@ -344,8 +356,9 @@ class ExportImageDialog(QDialog):
         self._update()
 
     def _browse(self):
-        filters = ";;".join(f"{label} (*{ext})" for ext, label in EXPORT_FORMATS.items())
-        path, _ = QFileDialog.getSaveFileName(self, "Export image", self.path_edit.text(), filters)
+        filters = ";;".join(f"{tr(label)} (*{ext})" for ext, label in EXPORT_FORMATS.items())
+        path, _ = QFileDialog.getSaveFileName(self, tr("Export image"), self.path_edit.text(),
+                                              filters)
         if path:
             self.path_edit.setText(path)
 
@@ -364,18 +377,19 @@ class ExportImageDialog(QDialog):
         options = self.options()
         suffix = Path(options["path"]).suffix.lower() if options["path"] else ""
         raster = suffix in ("", ".png")
-        self.format_label.setText(EXPORT_FORMATS.get(suffix, "—"))
+        self.format_label.setText(tr(EXPORT_FORMATS[suffix]) if suffix in EXPORT_FORMATS else "—")
         width, height = self._view_size
         scale = options["scale"]
         self.size_label.setText(f"{width * scale} × {height * scale} px" if raster
-                                else "vector: size of the view")
+                                else tr("vector: size of the view"))
         self.scale_box.setEnabled(raster)
         problems = []
         if not options["path"]:
-            problems.append("Choose a file.")
+            problems.append(tr("Choose a file."))
         elif suffix not in EXPORT_FORMATS:
-            problems.append("The file must end with " + ", ".join(EXPORT_FORMATS) + ".")
+            problems.append(tr("The file must end with {suffixes}.").format(
+                suffixes=", ".join(EXPORT_FORMATS)))
         if options["background"] == "transparent" and not raster:
-            problems.append("A transparent background is only possible in PNG.")
+            problems.append(tr("A transparent background is only possible in PNG."))
         self.problem_label.setText("\n".join(problems))
         self.buttons.button(QDialogButtonBox.StandardButton.Ok).setEnabled(not problems)

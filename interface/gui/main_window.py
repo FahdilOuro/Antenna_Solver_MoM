@@ -3,8 +3,8 @@
 Milestone 1: display a .msh file. Milestone 2: projects — create, open, and
 import a mesh into the open project (interface/README.md). Milestone 3: define
 delta-gap ports and the study (one frequency), run the solver, show Z_in, S11,
-the input power and the surface current |J|; standard views (keys 0-6), and
-images of the view for a paper (File > Export image).
+the input power and the surface current |J|; standard views (keys 0-6), images
+of the view for a paper (File > Export image), English or French (View > Language).
 
 Every action that changes the project saves it at once (Project.import_mesh,
 add_port, ..., call Project.save), so there is no "unsaved changes" state and
@@ -13,6 +13,11 @@ no Save menu.
 The solver runs in another process (interface/core/run_worker.py) started with
 QProcess: the window stays responsive, prints the solver's messages in its
 console as they come, and can stop the run.
+
+Every text goes through interface.gui.i18n.tr. The fixed texts (menus,
+actions, panels) are registered with `_translated`, so that a change of
+language rewrites them at once; the others (tree, properties, dialogs) are
+made again when they are shown.
 """
 
 import html
@@ -41,9 +46,11 @@ from interface.core.simulation import (
 from interface.core.units import (
     format_complex, format_frequency, format_length, format_number, from_metres,
 )
+from interface.gui import i18n
 from interface.gui.dialogs import (
     EXPORT_FORMATS, ExportImageDialog, PortDialog, StudyDialog, axis_label,
 )
+from interface.gui.i18n import tr
 from interface.gui.mesh_view import (
     COLORMAPS, CURRENT_SCALARS, DEFAULT_COLORMAP, DEFAULT_VIEW, STANDARD_VIEWS, colormap,
     current_polydata, port_glyphs, set_standard_view, to_polydata, view_scale,
@@ -64,6 +71,9 @@ _IMPORT_MESH_DIR_KEY = "dialogs/import_mesh_dir"
 # Data stored on the tree items (Qt.UserRole): what the item stands for.
 _ROLE = Qt.ItemDataRole.UserRole
 MESH, PORT, STUDY, RESULT = "mesh", "port", "study", "result"
+
+# Top-level items of the tree: key -> English label.
+_TREE_ROOTS = {"Geometry": "Geometry", "Mesh": "Mesh", "Ports": "Ports", "Studies": "Studies"}
 
 # Root of the repository: the solver process imports `interface` from there.
 _REPO_ROOT = Path(interface.__file__).resolve().parent.parent
@@ -103,7 +113,8 @@ class MainWindow(QMainWindow):
         theme_name: name of the theme already applied (a key of THEMES),
         checked in View > Theme.
         console_font: fixed-width font of the console, as returned by
-        interface.gui.fonts.apply_fonts (None: the application font)."""
+        interface.gui.fonts.apply_fonts (None: the application font).
+        The language is the one set with interface.gui.i18n.set_language."""
         super().__init__()
         self._console_font = console_font
         self.setWindowTitle(APP_TITLE)
@@ -123,6 +134,9 @@ class MainWindow(QMainWindow):
         self._run_dir: Path | None = None
         self._stopping = False
         self._output_buffer = ""
+        # Fixed texts: (setter, function giving the text), re-applied when the
+        # language changes (see _translated).
+        self._texts: list = []
 
         self._show_edges = True
         colormap_key = QSettings().value(_COLORMAP_KEY, DEFAULT_COLORMAP, type=str)
@@ -150,9 +164,38 @@ class MainWindow(QMainWindow):
         self._build_menus()
         self.resizeDocks([self.dock_tree], [380], Qt.Orientation.Horizontal)
         self.resizeDocks([self.dock_console], [170], Qt.Orientation.Vertical)
-        self.statusBar().showMessage("No project — File > New project… or Open project…")
+        self.statusBar().showMessage(tr("No project — File > New project… or Open project…"))
         self._update_actions()
-        self.log("Ready.")
+        self.log(tr("Ready."))
+
+    # ------------------------------------------------------------------ language
+
+    def _translated(self, setter, make):
+        """Call setter(make()) now, and again each time the language changes."""
+        self._texts.append((setter, make))
+        setter(make())
+
+    def set_language(self, code: str):
+        """Show the window in language `code` ("en" or "fr") and remember it.
+
+        The menus, panels, tree, properties and status bar change at once; the
+        messages already in the console stay as they were written.
+        """
+        app = QApplication.instance()
+        i18n.set_language(code, app)
+        QSettings().setValue(i18n.SETTINGS_KEY, code)
+        for action in self.language_group.actions():
+            action.setChecked(action.data() == code)
+        for setter, make in self._texts:
+            setter(make())
+        self._update_tree()           # also rewrites the properties
+        self.statusBar().clearMessage()
+        self._redraw_console()        # the "Warning: " / "Error: " prefixes
+        self.log(tr("Language: {name}.").format(name=i18n.LANGUAGES[code]))
+
+    def _on_language_selected(self, action):
+        if action.data() != i18n.language():
+            self.set_language(action.data())
 
     # ------------------------------------------------------------------ layout
 
@@ -165,18 +208,21 @@ class MainWindow(QMainWindow):
         self.tree.itemSelectionChanged.connect(self._on_tree_selection)
         self.tree.itemDoubleClicked.connect(self._on_tree_double_click)
         self.tree_items = {}
-        for name in ("Geometry", "Mesh", "Ports", "Studies"):
-            item = QTreeWidgetItem([name])
-            item.setDisabled(name == "Geometry")  # placeholder for a later milestone
+        for key, label in _TREE_ROOTS.items():
+            item = QTreeWidgetItem([""])
+            self._translated(lambda text, item=item: item.setText(0, text),
+                             lambda label=label: tr(label))
+            item.setDisabled(key == "Geometry")  # placeholder for a later milestone
             self.tree.addTopLevelItem(item)
-            self.tree_items[name] = item
+            self.tree_items[key] = item
         self.tree_items["Ports"].setData(0, _ROLE, (PORT, None))
         self.tree_items["Studies"].setData(0, _ROLE, (STUDY, None))
         self.dock_tree = self._add_dock("Project", self.tree, Qt.DockWidgetArea.LeftDockWidgetArea)
 
         # Properties (left, below the tree): read-only two-column table.
         self.properties = QTableWidget(0, 2)
-        self.properties.setHorizontalHeaderLabels(["Property", "Value"])
+        self._translated(self.properties.setHorizontalHeaderLabels,
+                         lambda: [tr("Property"), tr("Value")])
         self.properties.verticalHeader().setVisible(False)
         self.properties.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
         self.properties.setAlternatingRowColors(True)  # AlternateBase of the theme
@@ -193,21 +239,31 @@ class MainWindow(QMainWindow):
         self.dock_console = self._add_dock("Console", self.console, Qt.DockWidgetArea.BottomDockWidgetArea)
 
     def _add_dock(self, title, widget, area) -> QDockWidget:
-        dock = QDockWidget(title, self)
+        """A dock; `title` (English) is also its object name, the same in every language."""
+        dock = QDockWidget(self)
         dock.setObjectName(title)  # needed later to save/restore the layout
+        self._translated(dock.setWindowTitle, lambda: tr(title))
         dock.setWidget(widget)
         self.addDockWidget(area, dock)
         return dock
 
     def _action(self, text, slot, shortcut=None, **kwargs) -> QAction:
-        action = QAction(text, self, **kwargs)
+        """An action whose `text` (English) follows the language."""
+        action = QAction(self, **kwargs)
+        self._translated(action.setText, lambda: tr(text))
         if shortcut is not None:
             action.setShortcut(shortcut)
         action.triggered.connect(slot)
         return action
 
+    def _menu(self, parent, title):
+        menu = parent.addMenu("")
+        self._translated(menu.setTitle, lambda: tr(title))
+        return menu
+
     def _build_menus(self):
-        file_menu = self.menuBar().addMenu("&File")
+        bar = self.menuBar()
+        file_menu = self._menu(bar, "&File")
         self.act_new = self._action("&New project…", self._on_new_project, QKeySequence.StandardKey.New)
         self.act_open = self._action("&Open project…", self._on_open_project, QKeySequence.StandardKey.Open)
         # A mesh always lives in a project: disabled until one is open.
@@ -222,7 +278,7 @@ class MainWindow(QMainWindow):
                        self.act_export_image, self.act_copy_image, None, act_quit):
             file_menu.addSeparator() if action is None else file_menu.addAction(action)
 
-        sim_menu = self.menuBar().addMenu("&Simulation")
+        sim_menu = self._menu(bar, "&Simulation")
         self.act_add_port = self._action("&Add port…", self.add_port_dialog, QKeySequence("Ctrl+P"))
         self.act_edit_port = self._action("&Edit port…", self._on_edit_selected_port)
         self.act_remove_port = self._action("&Remove port", self._on_remove_selected_port)
@@ -233,39 +289,45 @@ class MainWindow(QMainWindow):
                        self.act_study, None, self.act_run, self.act_stop):
             sim_menu.addSeparator() if action is None else sim_menu.addAction(action)
 
-        view_menu = self.menuBar().addMenu("&View")
+        view_menu = self._menu(bar, "&View")
         # Standard views: FreeCAD's keys, 0 to 6, on the main keyboard and the keypad.
-        views_menu = view_menu.addMenu("Standard &views")
+        views_menu = self._menu(view_menu, "Standard &views")
         self.view_actions = {}
         for key, (label, digit, _, _) in STANDARD_VIEWS.items():
             action = self._action(label, lambda _=False, key=key: self.set_view(key))
             keypad = QKeyCombination(Qt.KeyboardModifier.KeypadModifier, Qt.Key(ord(digit)))
             action.setShortcuts([QKeySequence(digit), QKeySequence(keypad)])
-            action.setToolTip(f"{label} view ({digit})")
+            self._translated(action.setToolTip,
+                             lambda label=label, digit=digit:
+                             tr("{view} view ({key})").format(view=tr(label), key=digit))
             views_menu.addAction(action)
             self.view_actions[key] = action
         self.act_fit = self._action("&Fit to window", self.plotter.reset_camera, QKeySequence("F"))
-        self.act_fit.setToolTip("Fit to window (F)")
+        self._translated(self.act_fit.setToolTip, lambda: tr("Fit to window (F)"))
         view_menu.addAction(self.act_fit)
-        self.act_orthographic = QAction("&Orthographic projection", self, checkable=True,
-                                        checked=self._orthographic)
+        self.act_orthographic = self._action("&Orthographic projection",
+                                             lambda: None, checkable=True,
+                                             checked=self._orthographic)
         self.act_orthographic.setShortcut(QKeySequence("O"))
-        self.act_orthographic.setToolTip("Orthographic projection (O): no perspective")
+        self._translated(self.act_orthographic.setToolTip,
+                         lambda: tr("Orthographic projection (O): no perspective"))
         self.act_orthographic.toggled.connect(self._on_toggle_orthographic)
         view_menu.addAction(self.act_orthographic)
-        act_edges = QAction("Show mesh &edges", self, checkable=True, checked=True)
+        act_edges = self._action("Show mesh &edges", lambda: None, checkable=True,
+                                 checked=self._show_edges)
         act_edges.toggled.connect(self._on_toggle_edges)
         view_menu.addAction(act_edges)
-        self.act_current = QAction("Show surface &current |J|", self, checkable=True)
+        self.act_current = self._action("Show surface &current |J|", lambda: None, checkable=True)
         self.act_current.setShortcut(QKeySequence("J"))
         self.act_current.toggled.connect(self._on_toggle_current)
         view_menu.addAction(self.act_current)
 
         # Colour map of |J|: one checkable action per map, exclusive.
-        colormap_menu = view_menu.addMenu("Colour &map of |J|")
+        colormap_menu = self._menu(view_menu, "Colour &map of |J|")
         self.colormap_group = QActionGroup(self)
         for key, label in COLORMAPS.items():
-            action = QAction(label, self, checkable=True, checked=(key == self._colormap))
+            action = self._action(label, lambda: None, checkable=True,
+                                  checked=(key == self._colormap))
             action.setData(key)
             self.colormap_group.addAction(action)
             colormap_menu.addAction(action)
@@ -274,22 +336,34 @@ class MainWindow(QMainWindow):
         # Theme sub-menu: one checkable action per theme, only one checked at
         # a time (the group is exclusive). The group's `triggered` fires once
         # per click with the chosen action; `toggled` would fire twice.
-        theme_menu = view_menu.addMenu("&Theme")
+        theme_menu = self._menu(view_menu, "&Theme")
         self.theme_group = QActionGroup(self)  # parent keeps it alive
         for name in THEMES:
-            action = QAction(name, self, checkable=True, checked=(name == self.theme_name))
+            action = self._action(name, lambda: None, checkable=True,
+                                  checked=(name == self.theme_name))
             action.setData(name)  # the THEMES key, independent of the label
             self.theme_group.addAction(action)
             theme_menu.addAction(action)
         self.theme_group.triggered.connect(self._on_theme_selected)
+
+        # Language sub-menu: each language under its own name.
+        language_menu = self._menu(view_menu, "&Language")
+        self.language_group = QActionGroup(self)
+        for code, name in i18n.LANGUAGES.items():
+            action = QAction(name, self, checkable=True, checked=(code == i18n.language()))
+            action.setData(code)
+            self.language_group.addAction(action)
+            language_menu.addAction(action)
+        self.language_group.triggered.connect(self._on_language_selected)
 
         view_menu.addSeparator()
         for dock in (self.dock_tree, self.dock_properties, self.dock_console):
             view_menu.addAction(dock.toggleViewAction())  # show/hide each panel
 
         # Tool bar above the 3-D view: the standard views, fit, projection.
-        self.view_toolbar = QToolBar("Views", self)
+        self.view_toolbar = QToolBar(self)
         self.view_toolbar.setObjectName("Views")
+        self._translated(self.view_toolbar.setWindowTitle, lambda: tr("Views"))
         self.view_toolbar.setMovable(False)
         self.view_toolbar.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextOnly)
         for action in self.view_actions.values():
@@ -331,11 +405,11 @@ class MainWindow(QMainWindow):
 
     def _on_new_project(self):
         directory = QFileDialog.getExistingDirectory(
-            self, "New project — choose an empty folder (or create one)")
+            self, tr("New project — choose an empty folder (or create one)"))
         if not directory:
             return
         name, ok = QInputDialog.getText(
-            self, "New project", "Project name:", text=Path(directory).name)
+            self, tr("New project"), tr("Project name:"), text=Path(directory).name)
         if not ok:
             return
         self.new_project(directory, name)
@@ -346,43 +420,45 @@ class MainWindow(QMainWindow):
             with _busy():
                 project = Project.create(directory, name)
         except ProjectError as error:
-            self._report_error("New project failed", error)
+            self._report_error(tr("New project failed"), error)
             return False
-        self.log(f"Created project '{project.name}' in {project.path}")
+        self.log(tr("Created project '{name}' in {path}").format(name=project.name,
+                                                                path=project.path))
         self._set_project(project)
         return True
 
     def _on_open_project(self):
-        directory = QFileDialog.getExistingDirectory(self, "Open project — choose its folder")
+        directory = QFileDialog.getExistingDirectory(self, tr("Open project — choose its folder"))
         if directory:
             self.open_project(directory)
 
     def open_project(self, directory) -> bool:
         """Open the project in `directory` and show its mesh, if it has one."""
         if self.running:
-            self._report_error("Open project failed", "A simulation is running: stop it first.")
+            self._report_error(tr("Open project failed"),
+                               tr("A simulation is running: stop it first."))
             return False
-        self.log(f"Opening project {directory} …")
+        self.log(tr("Opening project {path} …").format(path=directory))
         try:
             with _busy():  # reads the mesh and computes its SHA-256
                 project = Project.open(directory)
         except ProjectError as error:
-            self._report_error("Open project failed", error)
+            self._report_error(tr("Open project failed"), error)
             return False
         self._set_project(project)
         if project.migrated_from is not None:
-            self.log(f"The project is in format {project.migrated_from}: it will be written "
-                     f"in the current format at the next change.")
+            self.log(tr("The project is in format {version}: it will be written in the current "
+                        "format at the next change.").format(version=project.migrated_from))
         for warning in project.warnings:
             self.log(warning, "warning")
         if project.warnings:
-            self.statusBar().showMessage("Opened with warnings — see the console")
+            self.statusBar().showMessage(tr("Opened with warnings — see the console"))
         return True
 
     def _on_import_mesh(self):
         filename, _ = QFileDialog.getOpenFileName(
-            self, "Import mesh", _last_dir(_IMPORT_MESH_DIR_KEY),
-            "Gmsh mesh (*.msh);;All files (*)")
+            self, tr("Import mesh"), _last_dir(_IMPORT_MESH_DIR_KEY),
+            tr("Gmsh mesh (*.msh);;All files (*)"))
         if filename:
             # Remembered even if the import then fails: the user navigated there.
             _remember_dir(_IMPORT_MESH_DIR_KEY, Path(filename).parent)
@@ -391,16 +467,16 @@ class MainWindow(QMainWindow):
     def import_mesh(self, filename) -> bool:
         """Copy a .msh file into the open project and display it."""
         if self.project is None:  # the menu is disabled, but the method is public
-            self._report_error("Import failed", "Open or create a project first.")
+            self._report_error(tr("Import failed"), tr("Open or create a project first."))
             return False
-        self.log(f"Importing {filename} …")
+        self.log(tr("Importing {path} …").format(path=filename))
         try:
             with _busy():
                 mesh = self.project.import_mesh(filename)
         except ProjectError as error:
-            self._report_error("Import failed", error)
+            self._report_error(tr("Import failed"), error)
             return False
-        self.log(f"Mesh of the project: {self.project.data.mesh.path}")
+        self.log(tr("Mesh of the project: {path}").format(path=self.project.data.mesh.path))
         self._show_mesh(mesh)
         return True
 
@@ -408,7 +484,7 @@ class MainWindow(QMainWindow):
         """Make `project` the open one: title, menus, mesh, ports, last result."""
         self.project = project
         self.setWindowTitle(f"{project.name} — {APP_TITLE}")
-        self.log(f"Project '{project.name}' ({project.path})")
+        self.log(tr("Project '{name}' ({path})").format(name=project.name, path=project.path))
         self.run = latest_completed_run(project)
         self._show_current = False
         if project.surface_mesh is not None:
@@ -416,8 +492,11 @@ class MainWindow(QMainWindow):
         else:
             self._clear_mesh()
         if self.run is not None:
-            state = "" if self.run.matches(project) else " (outdated: the project changed since)"
-            self.log(f"Last result: run {self.run.id}{state}.")
+            if self.run.matches(project):
+                self.log(tr("Last result: run {run}.").format(run=self.run.id))
+            else:
+                self.log(tr("Last result: run {run} (outdated: the project changed since).")
+                         .format(run=self.run.id))
 
     def _report_error(self, title: str, error):
         self.log(str(error), "error")
@@ -432,14 +511,15 @@ class MainWindow(QMainWindow):
                 with _busy():
                     self._solver_mesh = SolverMesh(self.mesh)
             except Exception as error:  # the solver cannot build the RWG mesh
-                self.log(f"The solver cannot build the RWG edges of this mesh: {error}", "error")
+                self.log(tr("The solver cannot build the RWG edges of this mesh: {reason}")
+                         .format(reason=error), "error")
                 return None
         return self._solver_mesh
 
     def _locate(self, port):
         solver_mesh = self._ensure_solver_mesh()
         if solver_mesh is None:
-            raise PortPlacementError("the RWG edges of the mesh could not be built")
+            raise PortPlacementError(tr("the RWG edges of the mesh could not be built"))
         return locate_port(solver_mesh, port)
 
     def _place_ports(self):
@@ -477,10 +557,11 @@ class MainWindow(QMainWindow):
             else:
                 self.project.replace_port(port.name, new)
         except ProjectError as error:
-            self._report_error("Port not saved", error)
+            self._report_error(tr("Port not saved"), error)
             return False
-        verb = "Added" if port is None else "Changed"
-        self.log(f"{verb} port '{new.name}' (feed edge #{dialog.placement.edge_index}).")
+        message = (tr("Added port '{name}' (feed edge #{edge}).") if port is None
+                   else tr("Changed port '{name}' (feed edge #{edge})."))
+        self.log(message.format(name=new.name, edge=dialog.placement.edge_index))
         self._after_model_change(select=(PORT, new.name))
         return True
 
@@ -496,9 +577,9 @@ class MainWindow(QMainWindow):
         try:
             self.project.remove_port(name)
         except ProjectError as error:
-            self._report_error("Port not removed", error)
+            self._report_error(tr("Port not removed"), error)
             return False
-        self.log(f"Removed port '{name}'.")
+        self.log(tr("Removed port '{name}'.").format(name=name))
         self._after_model_change(select=(PORT, None))
         return True
 
@@ -511,7 +592,8 @@ class MainWindow(QMainWindow):
         name = self._selected_port_name()
         if name is None:
             return
-        answer = QMessageBox.question(self, "Remove port", f"Remove the port '{name}'?")
+        answer = QMessageBox.question(self, tr("Remove port"),
+                                      tr("Remove the port '{name}'?").format(name=name))
         if answer == QMessageBox.StandardButton.Yes:
             self.remove_port(name)
 
@@ -527,10 +609,11 @@ class MainWindow(QMainWindow):
         try:
             self.project.set_study(study)
         except ProjectError as error:
-            self._report_error("Study not saved", error)
+            self._report_error(tr("Study not saved"), error)
             return False
-        self.log(f"Study: radiation at {format_frequency(study.frequency)}, "
-                 f"Z0 = {format_number(study.reference_impedance)} Ω.")
+        self.log(tr("Study: radiation at {frequency}, Z0 = {z0} Ω.").format(
+            frequency=format_frequency(study.frequency),
+            z0=format_number(study.reference_impedance)))
         self._after_model_change(select=(STUDY, None))
         return True
 
@@ -549,18 +632,20 @@ class MainWindow(QMainWindow):
             return False
         solver_mesh = self._ensure_solver_mesh()
         if solver_mesh is None:
-            self._report_error("Run not started", "The RWG edges of the mesh could not be built.")
+            self._report_error(tr("Run not started"),
+                               tr("The RWG edges of the mesh could not be built."))
             return False
         try:
             check_ports(solver_mesh, self.project.ports)
             run_dir = prepare_run(self.project)
         except SimulationError as error:
-            self._report_error("Run not started", error)
+            self._report_error(tr("Run not started"), error)
             return False
 
         study = self.project.study
-        self.log(f"Run {run_dir.name}: radiation at {format_frequency(study.frequency)}, "
-                 f"{len(self.project.ports)} port(s), {solver_mesh.n_unknowns} unknowns …")
+        self.log(tr("Run {run}: radiation at {frequency}, {ports} port(s), {unknowns} unknowns …")
+                 .format(run=run_dir.name, frequency=format_frequency(study.frequency),
+                         ports=len(self.project.ports), unknowns=solver_mesh.n_unknowns))
         process = QProcess(self)
         process.setProcessChannelMode(QProcess.ProcessChannelMode.MergedChannels)
         env = QProcessEnvironment.systemEnvironment()
@@ -577,14 +662,15 @@ class MainWindow(QMainWindow):
         self._process, self._run_dir = process, run_dir
         self._stopping, self._output_buffer = False, ""
         process.start(sys.executable, ["-m", "interface.core.run_worker", str(run_dir)])
-        self.statusBar().showMessage(f"Running {run_dir.name} … (Simulation > Stop to cancel)")
+        self.statusBar().showMessage(
+            tr("Running {run} … (Simulation > Stop to cancel)").format(run=run_dir.name))
         self._update_actions()
         return True
 
     def stop_simulation(self):
         if self._process is not None:
             self._stopping = True
-            self.log("Stopping the run …", "warning")
+            self.log(tr("Stopping the run …"), "warning")
             self._process.kill()
 
     def _on_run_output(self):
@@ -604,8 +690,9 @@ class MainWindow(QMainWindow):
                     mark_stopped(run_dir, f"The solver process could not start: {sys.executable}")
                 except SimulationError:
                     pass
-            self._report_error("Run not started",
-                               f"The solver process could not start ({sys.executable}).")
+            self._report_error(tr("Run not started"),
+                               tr("The solver process could not start ({python}).")
+                               .format(python=sys.executable))
             if process is not None:
                 process.deleteLater()
             self.statusBar().clearMessage()
@@ -628,32 +715,34 @@ class MainWindow(QMainWindow):
                 mark_stopped(run_dir)
             except SimulationError:
                 pass
-            self.log(f"Run {run_dir.name} stopped.", "warning")
+            self.log(tr("Run {run} stopped.").format(run=run_dir.name), "warning")
             self._update_actions()
             return
         try:
             run = load_run(run_dir)
         except SimulationError as error:
-            self._report_error("Run failed", error)
+            self._report_error(tr("Run failed"), error)
             self._update_actions()
             return
         if run.status != COMPLETED:
-            message = run.error or f"the solver process ended with code {exit_code}"
-            self._report_error("Run failed", f"Run {run.id}: {message} (see {run.path / 'solver.log'})")
+            reason = run.error or tr("the solver process ended with code {code}").format(
+                code=exit_code)
+            self._report_error(tr("Run failed"), tr("Run {run}: {reason} (see {log})").format(
+                run=run.id, reason=reason, log=run.path / "solver.log"))
             self._update_actions()
             return
         self.run = run
         for port in run.ports:
-            self.log(f"Port '{port.name}': Z_in = {format_complex(port.impedance, 'Ω')}, "
-                     f"S11 = {format_number(port.s11_db, 4)} dB, "
-                     f"P_in = {format_number(port.power, 4)} W")
+            self.log(tr("Port '{name}': Z_in = {z}, S11 = {s11} dB, P_in = {power} W").format(
+                name=port.name, z=format_complex(port.impedance, "Ω"),
+                s11=format_number(port.s11_db, 4), power=format_number(port.power, 4)))
         self._update_tree(select=(RESULT, None))
         self._update_actions()
         if self.act_current.isChecked():
             self._redraw_scene(keep_camera=True)
         elif self.act_current.isEnabled():
             self.act_current.setChecked(True)  # redraws with |J|
-        self.statusBar().showMessage(f"Run {run.id} completed")
+        self.statusBar().showMessage(tr("Run {run} completed").format(run=run.id))
 
     def _result_fits_mesh(self) -> bool:
         """True if the shown result was computed on the mesh now displayed."""
@@ -681,7 +770,8 @@ class MainWindow(QMainWindow):
         if self.project is not None:
             for port in self.project.ports:
                 placed = self._placements.get(port.name)
-                label = port.name if not isinstance(placed, str) else f"{port.name} (no feed edge)"
+                label = (port.name if not isinstance(placed, str)
+                         else tr("{name} (no feed edge)").format(name=port.name))
                 item = QTreeWidgetItem([label])
                 item.setData(0, _ROLE, (PORT, port.name))
                 if isinstance(placed, str):
@@ -689,12 +779,14 @@ class MainWindow(QMainWindow):
                 self.tree_items["Ports"].addChild(item)
             study = self.project.study
             if study is not None:
-                study_item = QTreeWidgetItem([f"Radiation at {format_frequency(study.frequency)}"])
+                study_item = QTreeWidgetItem(
+                    [tr("Radiation at {frequency}").format(frequency=format_frequency(study.frequency))])
                 study_item.setData(0, _ROLE, (STUDY, None))
                 self.tree_items["Studies"].addChild(study_item)
                 if self.run is not None:
-                    outdated = "" if self.run.matches(self.project) else " (outdated)"
-                    result = QTreeWidgetItem([f"Result {self.run.id}{outdated}"])
+                    text = (tr("Result {run}") if self.run.matches(self.project)
+                            else tr("Result {run} (outdated)"))
+                    result = QTreeWidgetItem([text.format(run=self.run.id)])
                     result.setData(0, _ROLE, (RESULT, None))
                     study_item.addChild(result)
         for item in self.tree_items.values():
@@ -745,7 +837,7 @@ class MainWindow(QMainWindow):
         if kind == PORT and key[1] is not None:
             rows = self._port_rows(key[1])
         elif kind == PORT:
-            rows = [("Ports", str(len(self.project.ports)) if self.project else "0")]
+            rows = [(tr("Ports"), str(len(self.project.ports)) if self.project else "0")]
         elif kind == STUDY:
             rows = self._study_rows()
         elif kind == RESULT:
@@ -818,13 +910,13 @@ class MainWindow(QMainWindow):
         unknowns = (f"{self._solver_mesh.n_unknowns}" if self._solver_mesh is not None
                     else f"≈ {m.n_shared_edges()}")
         return [
-            ("File", m.source.name),
-            ("Nodes", f"{m.n_points}"),
-            ("Triangles", f"{m.n_triangles}"),
-            ("Surfaces", f"{m.n_surfaces}"),
-            ("RWG unknowns", unknowns),
-            ("Size x × y × z", f"{length(size[0])} × {length(size[1])} × {length(size[2])}"),
-            ("Edge length min / max", f"{length(shortest)} / {length(longest)}"),
+            (tr("File"), m.source.name),
+            (tr("Nodes"), f"{m.n_points}"),
+            (tr("Triangles"), f"{m.n_triangles}"),
+            (tr("Surfaces"), f"{m.n_surfaces}"),
+            (tr("RWG unknowns"), unknowns),
+            (tr("Size x × y × z"), f"{length(size[0])} × {length(size[1])} × {length(size[2])}"),
+            (tr("Edge length min / max"), f"{length(shortest)} / {length(longest)}"),
         ]
 
     def _port_rows(self, name):
@@ -834,56 +926,60 @@ class MainWindow(QMainWindow):
             return []
         direction = axis_label(port.direction) or ", ".join(format_number(x) for x in port.direction)
         rows = [
-            ("Name", port.name),
-            ("Type", "Delta gap on one RWG edge"),
-            ("Point", self._point(port.point)),
-            ("Current direction", direction),
-            ("Voltage", f"{format_number(port.amplitude)} V ∠ {format_number(port.phase_deg)}°"),
+            (tr("Name"), port.name),
+            (tr("Type"), tr("Delta gap on one RWG edge")),
+            (tr("Point"), self._point(port.point)),
+            (tr("Current direction"), direction),
+            (tr("Voltage"), f"{format_number(port.amplitude)} V ∠ {format_number(port.phase_deg)}°"),
         ]
         placed = self._placements.get(name)
         if isinstance(placed, str):
-            rows.append(("Feed edge", f"none: {placed}"))
+            rows.append((tr("Feed edge"), tr("none: {reason}").format(reason=placed)))
         elif placed is not None:
-            rows.append(("Feed edge", f"#{placed.edge_index}, length {self._length(placed.length)}"))
-            rows.append(("Edge middle", self._point(placed.midpoint)))
+            rows.append((tr("Feed edge"), tr("#{edge}, length {length}").format(
+                edge=placed.edge_index, length=self._length(placed.length))))
+            rows.append((tr("Edge middle"), self._point(placed.midpoint)))
         return rows
 
     def _study_rows(self):
         study = self.project.study if self.project else None
         if study is None:
-            return [("Study", "not set up — Simulation > Study settings…")]
+            return [(tr("Study"), tr("not set up — Simulation > Study settings…"))]
         wavelength = StudyDialog.SPEED_OF_LIGHT / study.frequency
         rows = [
-            ("Type", "Radiation, one frequency"),
-            ("Frequency", format_frequency(study.frequency)),
-            ("Wavelength λ", format_length(wavelength, "m" if wavelength >= 1 else self.length_unit)),
-            ("Reference impedance Z0", f"{format_number(study.reference_impedance)} Ω"),
+            (tr("Type"), tr("Radiation, one frequency")),
+            (tr("Frequency"), format_frequency(study.frequency)),
+            (tr("Wavelength λ"), format_length(wavelength, "m" if wavelength >= 1 else self.length_unit)),
+            (tr("Reference impedance Z0"), f"{format_number(study.reference_impedance)} Ω"),
         ]
         if self.mesh is not None:
             longest = self.mesh.edge_length_range()[1]
             ratio = StudyDialog.wavelength_ratio(study.frequency, longest)
-            note = "" if ratio >= 10 else " (coarser than λ/10)"
-            rows.append(("Longest mesh edge", f"λ/{format_number(ratio, 3)}{note}"))
+            value = f"λ/{format_number(ratio, 3)}"
+            if ratio < 10:
+                value += tr(" (coarser than λ/10)")
+            rows.append((tr("Longest mesh edge"), value))
         return rows
 
     def _result_rows(self):
         run = self.run
         if run is None:
             return []
-        state = "completed" if run.matches(self.project) else \
-            "outdated: the mesh, ports or study changed since this run"
+        state = (tr("completed") if run.matches(self.project)
+                 else tr("outdated: the mesh, ports or study changed since this run"))
         solver = run.solver or {}
         version = f"{solver.get('package', 'harmolab')} {solver.get('version') or '?'}"
         if solver.get("git_commit"):
-            version += f" (commit {solver['git_commit'][:7]}"
-            version += ", with uncommitted changes)" if solver.get("git_dirty") else ")"
+            commit = solver["git_commit"][:7]
+            version += " " + (tr("(commit {commit}, with uncommitted changes)") if solver.get("git_dirty")
+                              else tr("(commit {commit})")).format(commit=commit)
         rows = [
-            ("Run", run.id),
-            ("State", state),
-            ("Frequency", format_frequency(run.frequency) if run.frequency else "?"),
-            ("RWG unknowns", f"{run.n_unknowns}"),
-            ("Duration", f"{format_number(run.duration_s, 3)} s" if run.duration_s else "?"),
-            ("Solver", version),
+            (tr("Run"), run.id),
+            (tr("State"), state),
+            (tr("Frequency"), format_frequency(run.frequency) if run.frequency else "?"),
+            (tr("RWG unknowns"), f"{run.n_unknowns}"),
+            (tr("Duration"), f"{format_number(run.duration_s, 3)} s" if run.duration_s else "?"),
+            (tr("Solver"), version),
         ]
         z0 = (run.inputs.get("study") or {}).get("reference_impedance")
         for port in run.ports:
@@ -898,7 +994,7 @@ class MainWindow(QMainWindow):
         if self._result_fits_mesh():
             density = run.surface_current()
             rows.append(("|J| max", f"{format_number(float(np.max(density)), 4)} A/m"))
-        rows.append(("Folder", str(run.path)))
+        rows.append((tr("Folder"), str(run.path)))
         return rows
 
     # ----------------------------------------------------------------- display
@@ -913,13 +1009,14 @@ class MainWindow(QMainWindow):
         self._update_actions()
         self._redraw_scene()
         self._update_tree(select=(MESH, None))
-        self.statusBar().showMessage(
-            f"{mesh.source.name} — {mesh.n_triangles} triangles, {mesh.n_points} nodes")
-        self.log(f"Loaded {mesh.n_triangles} triangles, {mesh.n_points} nodes, "
-                 f"{mesh.n_surfaces} surface(s).")
+        self.statusBar().showMessage(tr("{file} — {triangles} triangles, {nodes} nodes").format(
+            file=mesh.source.name, triangles=mesh.n_triangles, nodes=mesh.n_points))
+        self.log(tr("Loaded {triangles} triangles, {nodes} nodes, {surfaces} surface(s).").format(
+            triangles=mesh.n_triangles, nodes=mesh.n_points, surfaces=mesh.n_surfaces))
         for name, placed in self._placements.items():
             if isinstance(placed, str):
-                self.log(f"Port '{name}' finds no feed edge on this mesh: {placed}", "warning")
+                self.log(tr("Port '{name}' finds no feed edge on this mesh: {reason}").format(
+                    name=name, reason=placed), "warning")
 
     def _clear_mesh(self):
         """Show no mesh (a project without one, or before any project)."""
@@ -929,7 +1026,7 @@ class MainWindow(QMainWindow):
         self._update_actions()
         self._redraw_scene()
         self._update_tree(select=None)
-        self.statusBar().showMessage("No mesh in this project — File > Import mesh…")
+        self.statusBar().showMessage(tr("No mesh in this project — File > Import mesh…"))
 
     def _apply_view3d_background(self):
         """Vertical gradient of the theme behind the 3-D view."""
@@ -1061,10 +1158,11 @@ class MainWindow(QMainWindow):
             with _busy():
                 written = self.export_image(path, **options)
         except (OSError, ValueError, RuntimeError) as error:
-            self._report_error("Export failed", error)
+            self._report_error(tr("Export failed"), error)
             return False
-        self.log(f"Image exported: {written}")
-        self.statusBar().showMessage(f"Image exported: {written}")
+        message = tr("Image exported: {path}").format(path=written)
+        self.log(message)
+        self.statusBar().showMessage(message)
         return True
 
     def export_image(self, path, *, scale: int = 3, background: str = "white",
@@ -1136,7 +1234,7 @@ class MainWindow(QMainWindow):
         height, width = pixels.shape[:2]
         image = QImage(pixels.data, width, height, 3 * width, QImage.Format.Format_RGB888).copy()
         QApplication.clipboard().setImage(image)
-        self.statusBar().showMessage("Image of the view copied to the clipboard")
+        self.statusBar().showMessage(tr("Image of the view copied to the clipboard"))
         return True
 
     def _on_toggle_edges(self, checked):
@@ -1161,7 +1259,7 @@ class MainWindow(QMainWindow):
         self._apply_view3d_background()
         self._redraw_scene(keep_camera=True)
         self._redraw_console()  # message colours belong to the theme
-        self.log(f"Theme: {name}.")
+        self.log(tr("Theme: {name}.").format(name=tr(name)))
 
     # ----------------------------------------------------------------- console
 
@@ -1181,7 +1279,8 @@ class MainWindow(QMainWindow):
         time, level, message = entry
         colours = THEMES[self.theme_name]
         stamp = f'<span style="color:{colours["LogMuted"]}">[{time:%H:%M:%S}]</span>'
-        text = html.escape(_LOG_PREFIX[level] + message)  # paths may contain < > &
+        prefix = tr(_LOG_PREFIX[level]) if _LOG_PREFIX[level] else ""
+        text = html.escape(prefix + message)  # paths may contain < > &
         if level in _LOG_COLOUR_KEY:
             text = f'<span style="color:{colours[_LOG_COLOUR_KEY[level]]}">{text}</span>'
         return f"{stamp} {text}"
@@ -1195,7 +1294,7 @@ class MainWindow(QMainWindow):
     def closeEvent(self, event):
         if self.running:
             answer = QMessageBox.question(
-                self, "Simulation running", "A simulation is running. Stop it and quit?")
+                self, tr("Simulation running"), tr("A simulation is running. Stop it and quit?"))
             if answer != QMessageBox.StandardButton.Yes:
                 event.ignore()
                 return
