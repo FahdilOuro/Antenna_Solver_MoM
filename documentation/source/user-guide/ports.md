@@ -246,7 +246,7 @@ $2\times10^{-16}$, checked when the ports were refactored).
   - one specification per port, each with its own name, and `voltages=[a1 * np.exp(1j * phi1), ...]` (phases in radians, as before)
 * - `excitation_unit_vector="x"`
   - `axis="x"`
-* - `gap_width` with a default of 0.05 m (1 mm in `run_radiation_refinement`)
+* - `gap_width` with a default of 0.05 m
   - `gap_width` required, for each port
 * - returned tuple `(Z, V, I, J, gap_currents, gap_voltages, impedances, feed_powers)`
   - `RadiationResult`: `z_matrix`, `voltage`, `current`, `surface_current_density`, `ports[p].current`, `.voltage`, `.impedance`, `.power`, `.reactive_power`
@@ -254,8 +254,6 @@ $2\times10^{-16}$, checked when the ports were refactored).
   - `frequency_sweep(path, f1, f2, ports, voltages, n_points=41, ...)`; the `.mat` file also has `port_names`
 * - `calculate_current_radiation(path, feed_point, voltage_amplitude, excitation_unit_vector, gap_width, voltage_phase, ...)`
   - `calculate_current_radiation(path, ports, voltages, ...)` → `(frequency, V, I, [PortResult])`
-* - `run_radiation_refinement(config, grid_points, r_vicinity, path, frequency, feed_point, ...)`
-  - `run_radiation_refinement(config, grid_points, r_vicinity, path, frequency, ports, voltages)`
 * - `multiple_gap_sources(...)`
   - `enhanced_gap_port(points, triangles, edges, vecteurs_rho, feed_point, axis, gap_width, name)`, then `excitation_vector(ports, edges, voltages)`
 * - `rwg4.compute_port_results(...)`

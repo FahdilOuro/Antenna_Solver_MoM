@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HarmoLab 0.0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 16:14+0100\n"
+"POT-Creation-Date: 2026-12-01 15:38+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: fr\n"
@@ -46,6 +46,6 @@ msgid "Junctions between surfaces and what makes a mesh unusable (non-conforming
 msgstr "Les jonctions entre surfaces et ce qui rend un maillage inutilisable (arêtes non conformes, nœuds dupliqués), voir {doc}`../theory/rwg-basis-functions`."
 
 #, python-brace-format
-msgid "Adaptive h-refinement ({bdg-warning-line}`Experimental`, `harmolab/utils/refinement/h_refinement_*.py`)."
-msgstr "Le raffinement h adaptatif ({bdg-warning-line}`Expérimental`, `harmolab/utils/refinement/h_refinement_*.py`)."
+msgid "Adaptive h-refinement ({bdg-secondary-line}`Planned`)."
+msgstr "Le raffinement h adaptatif ({bdg-secondary-line}`Prévu`)."
 

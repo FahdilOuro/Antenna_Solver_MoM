@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HarmoLab 0.0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 12:49+0100\n"
+"POT-Creation-Date: 2026-12-01 15:38+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: fr\n"
@@ -29,6 +29,6 @@ msgid "Docstrings written in NumPy style are formatted; the others are shown ver
 msgstr "Les docstrings écrites au format NumPy sont mises en forme ; les autres sont affichées telles quelles, comme les affiche `help()`. Les docstrings sont en anglais, la langue du code."
 
 #, python-brace-format
-msgid "{bdg-secondary-line}`Planned` Next modules to add: the rest of `harmolab.utils` (`impedance/`, `quadrature/`, `mesh/`, `fields/`, `refinement/`, `frequency_sweep.py`), `harmolab.efield`, `harmolab.optim`, `harmolab.src`."
-msgstr "{bdg-secondary-line}`Prévu` Prochains modules à ajouter : le reste de `harmolab.utils` (`impedance/`, `quadrature/`, `mesh/`, `fields/`, `refinement/`, `frequency_sweep.py`), `harmolab.efield`, `harmolab.optim`, `harmolab.src`."
+msgid "{bdg-secondary-line}`Planned` Next modules to add: the rest of `harmolab.utils` (`impedance/`, `quadrature/`, `mesh/`, `fields/`, `frequency_sweep.py`), `harmolab.efield`, `harmolab.optim`, `harmolab.src`."
+msgstr "{bdg-secondary-line}`Prévu` Prochains modules à ajouter : le reste de `harmolab.utils` (`impedance/`, `quadrature/`, `mesh/`, `fields/`, `frequency_sweep.py`), `harmolab.efield`, `harmolab.optim`, `harmolab.src`."
 

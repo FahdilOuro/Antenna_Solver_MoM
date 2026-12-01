@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HarmoLab 0.0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 13:02+0100\n"
+"POT-Creation-Date: 2026-12-01 15:38+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: fr\n"
@@ -299,8 +299,8 @@ msgid "With the gap aligned, λ/10 elsewhere and $W/3$ near the feed, the dipole
 msgstr "Avec le gap aligné, λ/10 ailleurs et $W/3$ près de l'alimentation, le dipôle a 44 inconnues et $Z_\\mathrm{in}$ = 70.6 − 5.2j Ω ; avec λ/20 ailleurs, 60 inconnues, 71.0 − 3.7j Ω ; avec λ/120 uniforme, 297 inconnues, 73.0 + 5.5j Ω. La résistance concorde à 2.4 Ω près. La réactance diffère jusqu'à 10 Ω entre ces maillages gmsh : elle dépend de la disposition des triangles sur les 10 mm de largeur, qu'une taille unique ne contrôle pas."
 
 #, python-brace-format
-msgid "The solver also has an adaptive refinement loop that refines where the solution asks for it ({bdg-warning-line}`Experimental`, `harmolab/utils/refinement/h_refinement_loop.py`); see {doc}`geometry-and-meshing`."
-msgstr "Le solveur a aussi une boucle de raffinement adaptatif qui raffine là où la solution le demande ({bdg-warning-line}`Expérimental`, `harmolab/utils/refinement/h_refinement_loop.py`) ; voir {doc}`geometry-and-meshing`."
+msgid "An adaptive refinement loop, which refines where the solution asks for it, is in development ({bdg-secondary-line}`Planned`); see {doc}`geometry-and-meshing`."
+msgstr "Une boucle de raffinement adaptatif, qui raffine là où la solution le demande, est en cours de développement ({bdg-secondary-line}`Prévu`) ; voir {doc}`geometry-and-meshing`."
 
 msgid "The helpers"
 msgstr "Les fonctions utilitaires"
