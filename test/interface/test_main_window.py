@@ -28,7 +28,13 @@ FEED = PortDef("feed", point=(0.0, 0.0, 0.0), direction=(0.0, 1.0, 0.0))
 
 
 @pytest.fixture(scope="module")
-def app():
+def app(tmp_path_factory):
+    # Preferences (theme, colour map, last export...) go to a temporary INI
+    # file, not to the user's registry.
+    from PySide6.QtCore import QSettings
+    QSettings.setDefaultFormat(QSettings.Format.IniFormat)
+    QSettings.setPath(QSettings.Format.IniFormat, QSettings.Scope.UserScope,
+                      str(tmp_path_factory.mktemp("settings")))
     return QApplication.instance() or QApplication([])
 
 
@@ -209,3 +215,107 @@ def test_locate_without_solver_mesh_raises(window):
     window._solver_mesh = None
     with pytest.raises(PortPlacementError):
         window._locate(FEED)
+
+
+# ---------------------------------------------------------------- views, images
+
+def with_result(app, window):
+    window.project.add_port(FEED)
+    window.project.set_study(StudyDef(75e6))
+    window._after_model_change()
+    window.run_simulation()
+    wait_for_run(app, window)
+
+
+@pytest.mark.parametrize("key", ["isometric", "front", "top", "right", "rear", "bottom", "left"])
+def test_standard_views(window, key):
+    import numpy as np
+    from interface.gui.mesh_view import STANDARD_VIEWS
+
+    _, digit, direction, up = STANDARD_VIEWS[key]
+    action = window.view_actions[key]
+    assert action.shortcut().toString() == digit
+    assert len(action.shortcuts()) == 2                     # main keyboard and keypad
+    action.trigger()
+    camera = window.plotter.camera
+    to_camera = np.subtract(camera.position, camera.focal_point)
+    np.testing.assert_allclose(to_camera / np.linalg.norm(to_camera),
+                               np.array(direction) / np.linalg.norm(direction), atol=1e-9)
+    np.testing.assert_allclose(camera.up, up, atol=1e-9)
+
+
+def test_front_view_follows_freecad(window):
+    """Front looks along +y with z up: x points to the right of the screen."""
+    import numpy as np
+
+    window.set_view("front")
+    camera = window.plotter.camera
+    forward = np.subtract(camera.focal_point, camera.position)
+    right = np.cross(forward, camera.up)
+    np.testing.assert_allclose(right / np.linalg.norm(right), [1, 0, 0], atol=1e-9)
+
+
+def test_orthographic_projection(window):
+    window.act_orthographic.setChecked(True)
+    assert window.plotter.camera.parallel_projection
+    window.act_orthographic.setChecked(False)
+    assert not window.plotter.camera.parallel_projection
+
+
+def test_colour_maps(app, window):
+    from interface.gui.mesh_view import COLORMAPS, colormap
+
+    with_result(app, window)
+    for action in window.colormap_group.actions():
+        action.trigger()
+        assert window._colormap == action.data()
+    assert set(a.data() for a in window.colormap_group.actions()) == set(COLORMAPS)
+    assert colormap("harmolab").name == "harmolab"
+    with pytest.raises(ValueError):
+        colormap("rainbow")
+
+
+def test_export_png_scale_and_backgrounds(app, window, tmp_path):
+    from PIL import Image
+
+    with_result(app, window)
+    camera = window.plotter.camera_position
+    width, height = window._view_size()
+    white = window.export_image(tmp_path / "white.png", scale=2, background="white")
+    with Image.open(white) as image:
+        assert image.size == (2 * width, 2 * height)
+        assert image.convert("RGB").getpixel((2, 2)) == (255, 255, 255)
+    clear = window.export_image(tmp_path / "clear.png", scale=1, background="transparent")
+    with Image.open(clear) as image:
+        assert image.mode == "RGBA" and image.getpixel((2, 2))[3] == 0
+    assert window.plotter.camera_position == camera       # the window is not changed
+
+
+def test_export_vector_formats(app, window, tmp_path):
+    for suffix in (".svg", ".pdf"):
+        path = window.export_image(tmp_path / f"view{suffix}", background="white")
+        assert path.stat().st_size > 0
+
+
+@pytest.mark.parametrize("name, options, match", [
+    ("view.jpg", {}, "Unknown image format"),
+    ("view.pdf", {"background": "transparent"}, "only possible in PNG"),
+    ("view.png", {"background": "pink"}, "Unknown background"),
+    ("view.png", {"scale": 0}, "scale must be"),
+])
+def test_export_refusals(window, tmp_path, name, options, match):
+    with pytest.raises(ValueError, match=match):
+        window.export_image(tmp_path / name, **options)
+
+
+def test_export_dialog(app, tmp_path):
+    from interface.gui.dialogs import ExportImageDialog
+
+    dialog = ExportImageDialog(None, view_size=(800, 500), options={"path": str(tmp_path / "a.png")})
+    assert dialog.buttons.button(QDialogButtonBox.StandardButton.Ok).isEnabled()
+    assert dialog.size_label.text() == "2400 × 1500 px"     # default scale 3
+    dialog.path_edit.setText(str(tmp_path / "a.pdf"))
+    dialog.background_combo.setCurrentIndex(dialog.background_combo.findData("transparent"))
+    assert not dialog.buttons.button(QDialogButtonBox.StandardButton.Ok).isEnabled()
+    dialog.path_edit.setText(str(tmp_path / "a.bmp"))
+    assert "must end with" in dialog.problem_label.text()

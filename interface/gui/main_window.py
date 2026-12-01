@@ -3,7 +3,8 @@
 Milestone 1: display a .msh file. Milestone 2: projects — create, open, and
 import a mesh into the open project (interface/README.md). Milestone 3: define
 delta-gap ports and the study (one frequency), run the solver, show Z_in, S11,
-the input power and the surface current |J|.
+the input power and the surface current |J|; standard views (keys 0-6), and
+images of the view for a paper (File > Export image).
 
 Every action that changes the project saves it at once (Project.import_mesh,
 add_port, ..., call Project.save), so there is no "unsaved changes" state and
@@ -22,12 +23,12 @@ from datetime import datetime
 from pathlib import Path
 
 import numpy as np
-from PySide6.QtCore import QProcess, QProcessEnvironment, QSettings, Qt
-from PySide6.QtGui import QAction, QActionGroup, QFont, QKeySequence
+from PySide6.QtCore import QKeyCombination, QProcess, QProcessEnvironment, QSettings, Qt
+from PySide6.QtGui import QAction, QActionGroup, QFont, QImage, QKeySequence
 from PySide6.QtWidgets import (
     QAbstractItemView, QApplication, QDialog, QDockWidget, QFileDialog, QHeaderView,
     QInputDialog, QMainWindow, QMenu, QMessageBox, QPlainTextEdit, QTableWidget,
-    QTableWidgetItem, QTreeWidget, QTreeWidgetItem,
+    QTableWidgetItem, QToolBar, QTreeWidget, QTreeWidgetItem,
 )
 from pyvistaqt import QtInteractor
 
@@ -40,9 +41,12 @@ from interface.core.simulation import (
 from interface.core.units import (
     format_complex, format_frequency, format_length, format_number, from_metres,
 )
-from interface.gui.dialogs import PortDialog, StudyDialog, axis_label
+from interface.gui.dialogs import (
+    EXPORT_FORMATS, ExportImageDialog, PortDialog, StudyDialog, axis_label,
+)
 from interface.gui.mesh_view import (
-    CURRENT_SCALARS, current_polydata, port_glyphs, to_polydata, view_scale,
+    COLORMAPS, CURRENT_SCALARS, DEFAULT_COLORMAP, DEFAULT_VIEW, STANDARD_VIEWS, colormap,
+    current_polydata, port_glyphs, set_standard_view, to_polydata, view_scale,
 )
 from interface.gui.theme import THEMES, apply_theme, view3d_colours
 
@@ -64,8 +68,10 @@ MESH, PORT, STUDY, RESULT = "mesh", "port", "study", "result"
 # Root of the repository: the solver process imports `interface` from there.
 _REPO_ROOT = Path(interface.__file__).resolve().parent.parent
 
-# Colour map of |J|.
-_CURRENT_CMAP = "turbo"
+# QSettings keys of the view preferences (application, not project).
+_COLORMAP_KEY = "view/colormap"
+_ORTHOGRAPHIC_KEY = "view/orthographic"
+_EXPORT_KEY = "dialogs/export_image"   # last choices of File > Export image
 
 
 def _last_dir(key: str) -> str:
@@ -110,6 +116,7 @@ class MainWindow(QMainWindow):
         # Where each port is placed: name -> PortPlacement, or the error text.
         self._placements: dict = {}
         self._preview = None            # placement shown while a port dialog is open
+        self._editing_port = None       # name of the port that dialog edits (hidden meanwhile)
         self.run = None                 # interface.core.simulation.Run shown, or None
         self._show_current = False      # 3-D view: |J| instead of the surface colours
         self._process: QProcess | None = None
@@ -118,6 +125,9 @@ class MainWindow(QMainWindow):
         self._output_buffer = ""
 
         self._show_edges = True
+        colormap_key = QSettings().value(_COLORMAP_KEY, DEFAULT_COLORMAP, type=str)
+        self._colormap = colormap_key if colormap_key in COLORMAPS else DEFAULT_COLORMAP
+        self._orthographic = QSettings().value(_ORTHOGRAPHIC_KEY, False, type=bool)
         self.theme_name = theme_name
         self.view3d_theme = view3d_theme or view3d_colours(theme_name)
         # Unit used to *show* lengths (a key of interface.core.units.LENGTH_UNITS).
@@ -132,6 +142,9 @@ class MainWindow(QMainWindow):
         self._apply_view3d_background()
         self.plotter.add_axes()
         self.setCentralWidget(self.plotter.interactor)
+
+        if self._orthographic:
+            self.plotter.enable_parallel_projection()
 
         self._build_docks()
         self._build_menus()
@@ -199,8 +212,14 @@ class MainWindow(QMainWindow):
         self.act_open = self._action("&Open project…", self._on_open_project, QKeySequence.StandardKey.Open)
         # A mesh always lives in a project: disabled until one is open.
         self.act_import = self._action("&Import mesh…", self._on_import_mesh, QKeySequence("Ctrl+I"))
+        # Images of the 3-D view (a figure for a paper, a slide, ...).
+        self.act_export_image = self._action("&Export image…", self.export_image_dialog,
+                                             QKeySequence("Ctrl+E"))
+        self.act_copy_image = self._action("&Copy image", self.copy_image,
+                                           QKeySequence("Ctrl+Shift+C"))
         act_quit = self._action("&Quit", self.close, QKeySequence.StandardKey.Quit)
-        for action in (self.act_new, self.act_open, None, self.act_import, None, act_quit):
+        for action in (self.act_new, self.act_open, None, self.act_import, None,
+                       self.act_export_image, self.act_copy_image, None, act_quit):
             file_menu.addSeparator() if action is None else file_menu.addAction(action)
 
         sim_menu = self.menuBar().addMenu("&Simulation")
@@ -215,7 +234,25 @@ class MainWindow(QMainWindow):
             sim_menu.addSeparator() if action is None else sim_menu.addAction(action)
 
         view_menu = self.menuBar().addMenu("&View")
-        view_menu.addAction(self._action("&Fit to window", self.plotter.reset_camera, QKeySequence("F")))
+        # Standard views: FreeCAD's keys, 0 to 6, on the main keyboard and the keypad.
+        views_menu = view_menu.addMenu("Standard &views")
+        self.view_actions = {}
+        for key, (label, digit, _, _) in STANDARD_VIEWS.items():
+            action = self._action(label, lambda _=False, key=key: self.set_view(key))
+            keypad = QKeyCombination(Qt.KeyboardModifier.KeypadModifier, Qt.Key(ord(digit)))
+            action.setShortcuts([QKeySequence(digit), QKeySequence(keypad)])
+            action.setToolTip(f"{label} view ({digit})")
+            views_menu.addAction(action)
+            self.view_actions[key] = action
+        self.act_fit = self._action("&Fit to window", self.plotter.reset_camera, QKeySequence("F"))
+        self.act_fit.setToolTip("Fit to window (F)")
+        view_menu.addAction(self.act_fit)
+        self.act_orthographic = QAction("&Orthographic projection", self, checkable=True,
+                                        checked=self._orthographic)
+        self.act_orthographic.setShortcut(QKeySequence("O"))
+        self.act_orthographic.setToolTip("Orthographic projection (O): no perspective")
+        self.act_orthographic.toggled.connect(self._on_toggle_orthographic)
+        view_menu.addAction(self.act_orthographic)
         act_edges = QAction("Show mesh &edges", self, checkable=True, checked=True)
         act_edges.toggled.connect(self._on_toggle_edges)
         view_menu.addAction(act_edges)
@@ -223,6 +260,16 @@ class MainWindow(QMainWindow):
         self.act_current.setShortcut(QKeySequence("J"))
         self.act_current.toggled.connect(self._on_toggle_current)
         view_menu.addAction(self.act_current)
+
+        # Colour map of |J|: one checkable action per map, exclusive.
+        colormap_menu = view_menu.addMenu("Colour &map of |J|")
+        self.colormap_group = QActionGroup(self)
+        for key, label in COLORMAPS.items():
+            action = QAction(label, self, checkable=True, checked=(key == self._colormap))
+            action.setData(key)
+            self.colormap_group.addAction(action)
+            colormap_menu.addAction(action)
+        self.colormap_group.triggered.connect(self._on_colormap_selected)
 
         # Theme sub-menu: one checkable action per theme, only one checked at
         # a time (the group is exclusive). The group's `triggered` fires once
@@ -239,6 +286,19 @@ class MainWindow(QMainWindow):
         view_menu.addSeparator()
         for dock in (self.dock_tree, self.dock_properties, self.dock_console):
             view_menu.addAction(dock.toggleViewAction())  # show/hide each panel
+
+        # Tool bar above the 3-D view: the standard views, fit, projection.
+        self.view_toolbar = QToolBar("Views", self)
+        self.view_toolbar.setObjectName("Views")
+        self.view_toolbar.setMovable(False)
+        self.view_toolbar.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextOnly)
+        for action in self.view_actions.values():
+            self.view_toolbar.addAction(action)
+        self.view_toolbar.addSeparator()
+        self.view_toolbar.addAction(self.act_fit)
+        self.view_toolbar.addAction(self.act_orthographic)
+        self.addToolBar(Qt.ToolBarArea.TopToolBarArea, self.view_toolbar)
+        view_menu.addAction(self.view_toolbar.toggleViewAction())
 
     @property
     def running(self) -> bool:
@@ -260,6 +320,8 @@ class MainWindow(QMainWindow):
         self.act_run.setEnabled(has_mesh and idle and bool(self.project.ports)
                                 and self.project.study is not None)
         self.act_stop.setEnabled(self.running)
+        self.act_export_image.setEnabled(has_mesh)
+        self.act_copy_image.setEnabled(has_mesh)
         can_show = self._result_fits_mesh()
         self.act_current.setEnabled(can_show)
         if not can_show and self.act_current.isChecked():
@@ -397,12 +459,14 @@ class MainWindow(QMainWindow):
         n = 1
         while f"P{n}" in taken:
             n += 1
+        self._editing_port = port.name if port else None
         dialog = PortDialog(self, locate=self._locate, preview=self._set_preview, port=port,
                             taken_names=taken, length_unit=self.length_unit,
                             default_point=tuple(0.5 * (lo + hi)), default_name=f"P{n}")
         try:
             accepted = dialog.exec() == QDialog.DialogCode.Accepted
         finally:
+            self._editing_port = None
             self._set_preview(None)
         if not accepted:
             return False
@@ -887,50 +951,193 @@ class MainWindow(QMainWindow):
         if self.mesh is None:
             self.plotter.render()
             return
-        colours = self.view3d_theme
-        density = None
-        if self._show_current and self._result_fits_mesh():
-            try:
-                density = self.run.surface_current()
-            except SimulationError as error:
-                self.log(str(error), "error")
-        if density is not None:
-            self.plotter.add_mesh(
-                current_polydata(self.mesh, density), scalars=CURRENT_SCALARS,
-                cmap=_CURRENT_CMAP, show_edges=self._show_edges, edge_color=colours["edges"],
-                line_width=0.5,
-                scalar_bar_args={"title": CURRENT_SCALARS, "color": colours["text"],
-                                 "fmt": "%.3g", "vertical": True})
+        self._draw_scene(self.plotter, self.view3d_theme, preview=True)
+        if camera is not None:
+            self.plotter.camera_position = camera
         else:
-            self.plotter.add_mesh(
+            set_standard_view(self.plotter, DEFAULT_VIEW)  # a new mesh: the default view
+
+    def _current_density(self):
+        """|J| per triangle if the view shows the current and it can be read, else None."""
+        if not (self._show_current and self._result_fits_mesh()):
+            return None
+        try:
+            return self.run.surface_current()
+        except SimulationError as error:
+            self.log(str(error), "error")
+            return None
+
+    def _draw_scene(self, plotter, colours, *, preview=False, colour_bar=True, labels=True,
+                    factor=1.0):
+        """Add the mesh (or |J|) and the ports to `plotter`, with the `colours`
+        of a theme (interface.gui.theme.view3d_colours).
+
+        The window's view and an exported image are drawn by this one function,
+        so an image is what the window shows. `factor` multiplies line widths
+        and text sizes: an image rendered 3 times larger looks the same, finer.
+        preview: also the edge a port dialog is placing (window only).
+        """
+        density = self._current_density()
+        if density is not None:
+            plotter.add_mesh(
+                current_polydata(self.mesh, density), scalars=CURRENT_SCALARS,
+                cmap=colormap(self._colormap), show_edges=self._show_edges,
+                edge_color=colours["edges"], line_width=0.5 * factor,
+                show_scalar_bar=colour_bar,
+                scalar_bar_args={"title": CURRENT_SCALARS, "color": colours["text"],
+                                 "fmt": "%.3g", "vertical": True,
+                                 "title_font_size": round(16 * factor),
+                                 "label_font_size": round(14 * factor),
+                                 "position_x": 0.86, "position_y": 0.1, "height": 0.7})
+        else:
+            plotter.add_mesh(
                 to_polydata(self.mesh),
                 scalars="colour",           # one colour per Gmsh surface
                 rgb=True,
                 show_scalar_bar=False,
                 show_edges=self._show_edges,
                 edge_color=colours["edges"],
-                line_width=0.5,
+                line_width=0.5 * factor,
             )
         scale = view_scale(self.mesh)
         for name, placed in self._placements.items():
-            if not isinstance(placed, str) and placed is not self._preview:
-                self._draw_port(placed, scale, colours["port"], name)
-        if self._preview is not None:
-            self._draw_port(self._preview, scale, THEMES[self.theme_name]["Highlight"], None)
-        if camera is not None:
-            self.plotter.camera_position = camera
-        else:
-            self.plotter.reset_camera()
+            if isinstance(placed, str) or (preview and name == self._editing_port):
+                continue  # no feed edge; or being edited: the preview shows it
+            self._draw_port(plotter, placed, scale, colours["port"], colours["text"],
+                            name if labels else None, factor)
+        if preview and self._preview is not None:
+            self._draw_port(plotter, self._preview, scale, colours["port_preview"],
+                            colours["text"], None, factor)
 
-    def _draw_port(self, placement, scale, colour, label):
+    @staticmethod
+    def _draw_port(plotter, placement, scale, colour, text_colour, label, factor=1.0):
         edge, arrow = port_glyphs(placement, scale)
-        self.plotter.add_mesh(edge, color=colour, line_width=6, render_lines_as_tubes=True)
-        self.plotter.add_mesh(arrow, color=colour)
+        plotter.add_mesh(edge, color=colour, line_width=6 * factor, render_lines_as_tubes=True)
+        plotter.add_mesh(arrow, color=colour)
         if label:
-            self.plotter.add_point_labels(
+            plotter.add_point_labels(
                 [placement.midpoint + 0.55 * scale * placement.direction], [label],
-                text_color=self.view3d_theme["text"], font_size=14, shape=None,
+                text_color=text_colour, font_size=round(14 * factor), shape=None,
                 show_points=False, always_visible=True)
+
+    # ------------------------------------------------------------ views, images
+
+    def set_view(self, key: str):
+        """Look at the scene along a standard view (STANDARD_VIEWS) and fit it."""
+        set_standard_view(self.plotter, key)
+
+    def _on_toggle_orthographic(self, checked):
+        self._orthographic = checked
+        QSettings().setValue(_ORTHOGRAPHIC_KEY, checked)
+        if checked:
+            self.plotter.enable_parallel_projection()
+        else:
+            self.plotter.disable_parallel_projection()
+
+    def _on_colormap_selected(self, action):
+        self._colormap = action.data()
+        QSettings().setValue(_COLORMAP_KEY, self._colormap)
+        if self.mesh is not None:
+            self._redraw_scene(keep_camera=True)
+
+    def _view_size(self) -> tuple[int, int]:
+        size = self.plotter.interactor.size()
+        return size.width(), size.height()
+
+    def export_image_dialog(self) -> bool:
+        if self.mesh is None:
+            return False
+        options = QSettings().value(_EXPORT_KEY, {}, type=dict) or {}
+        if not options.get("path") and self.project is not None:
+            options["path"] = str(self.project.path / f"{self.project.path.name}.png")
+        dialog = ExportImageDialog(self, view_size=self._view_size(), options=options,
+                                   has_colour_bar=self._show_current and self._result_fits_mesh())
+        if dialog.exec() != QDialog.DialogCode.Accepted:
+            return False
+        options = dialog.options()
+        QSettings().setValue(_EXPORT_KEY, options)
+        path = options.pop("path")
+        try:
+            with _busy():
+                written = self.export_image(path, **options)
+        except (OSError, ValueError, RuntimeError) as error:
+            self._report_error("Export failed", error)
+            return False
+        self.log(f"Image exported: {written}")
+        self.statusBar().showMessage(f"Image exported: {written}")
+        return True
+
+    def export_image(self, path, *, scale: int = 3, background: str = "white",
+                     axes: bool = False, colour_bar: bool = True, labels: bool = True) -> Path:
+        """Write the 3-D view, as it is framed now, to `path` (.png, .svg, .pdf, .eps).
+
+        The scene is drawn again in an off-screen render window of the final
+        size (the view's size times `scale` for a PNG), with the same camera,
+        and with line widths and text sizes multiplied by `scale`: the image
+        is the window's view, finer. (Enlarging a screenshot by tiles, VTK's
+        usual way, loses the port names and misplaces the colour bar's text.)
+
+        scale       PNG only: 3 gives about 300 dpi at the width of a journal column.
+        background  "white" or "transparent" (PNG): text and edges in the
+                    colours of the light theme, as a figure in a paper needs;
+                    "window": as on screen.
+        axes, colour_bar, labels   show the orientation axes, the colour bar
+                    of |J| and the port names.
+        The window itself is not changed.
+        """
+        import pyvista as pv
+
+        path = Path(path)
+        suffix = path.suffix.lower()
+        if suffix not in EXPORT_FORMATS:
+            raise ValueError(f"Unknown image format {suffix!r}; use {', '.join(EXPORT_FORMATS)}")
+        if background not in ("white", "window", "transparent"):
+            raise ValueError(f"Unknown background {background!r}")
+        if background == "transparent" and suffix != ".png":
+            raise ValueError("A transparent background is only possible in PNG.")
+        if self.mesh is None:
+            raise ValueError("There is no mesh to show.")
+        factor = int(scale) if suffix == ".png" else 1
+        if factor < 1:
+            raise ValueError(f"scale must be >= 1, got {scale!r}")
+
+        width, height = self._view_size()
+        colours = self.view3d_theme if background == "window" else view3d_colours("Light")
+        plotter = pv.Plotter(off_screen=True, window_size=(width * factor, height * factor))
+        try:
+            if background == "window":
+                plotter.set_background(colours["background"], top=colours["background_top"])
+            else:
+                plotter.set_background("white")
+            self._draw_scene(plotter, colours, colour_bar=colour_bar, labels=labels,
+                             factor=factor)
+            if axes:
+                plotter.add_axes(line_width=2 * factor)
+            camera, source = plotter.camera, self.plotter.camera
+            plotter.camera_position = self.plotter.camera_position
+            camera.view_angle = source.view_angle
+            camera.parallel_projection = source.parallel_projection
+            camera.parallel_scale = source.parallel_scale
+            camera.clipping_range = source.clipping_range
+            if suffix == ".png":
+                plotter.screenshot(str(path), transparent_background=(background == "transparent"),
+                                   return_img=False)
+            else:
+                plotter.save_graphic(str(path), title="HarmoLab", raster=True, painter=True)
+        finally:
+            plotter.close()
+        return path
+
+    def copy_image(self) -> bool:
+        """Copy the 3-D view, as on screen, to the clipboard (to paste in slides)."""
+        if self.mesh is None:
+            return False
+        pixels = np.ascontiguousarray(self.plotter.screenshot(None, return_img=True))
+        height, width = pixels.shape[:2]
+        image = QImage(pixels.data, width, height, 3 * width, QImage.Format.Format_RGB888).copy()
+        QApplication.clipboard().setImage(image)
+        self.statusBar().showMessage("Image of the view copied to the clipboard")
+        return True
 
     def _on_toggle_edges(self, checked):
         self._show_edges = checked

@@ -1,4 +1,4 @@
-"""Dialogs of the main window: define a port, set up the study.
+"""Dialogs of the main window: define a port, set up the study, export an image.
 
 Lengths are typed in the display unit of the window (mm by default) and
 stored in metres (interface/core/units.py); frequencies are typed in MHz and
@@ -8,13 +8,14 @@ stored in Hz.
 from __future__ import annotations
 
 import math
+from pathlib import Path
 from typing import Callable
 
 import numpy as np
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (
-    QComboBox, QDialog, QDialogButtonBox, QDoubleSpinBox, QFormLayout, QHBoxLayout, QLabel,
-    QLineEdit, QVBoxLayout, QWidget,
+    QCheckBox, QComboBox, QDialog, QDialogButtonBox, QDoubleSpinBox, QFileDialog, QFormLayout,
+    QHBoxLayout, QLabel, QLineEdit, QPushButton, QSpinBox, QVBoxLayout, QWidget,
 )
 
 from interface.core import PortDef, StudyDef
@@ -256,3 +257,125 @@ class StudyDialog(QDialog):
     def wavelength_ratio(frequency: float, longest_edge: float) -> float:
         """λ / longest edge (the mesh is fine enough when it is >= 10)."""
         return StudyDialog.SPEED_OF_LIGHT / frequency / longest_edge if longest_edge else math.inf
+
+
+# Image formats of File > Export image: extension -> label. PNG is a raster
+# image (its size set by the scale); SVG, PDF and EPS keep text, colour bar and
+# lines as vectors, with the 3-D surfaces embedded as a raster (VTK's GL2PS).
+EXPORT_FORMATS = {
+    ".png": "PNG image",
+    ".svg": "SVG (vector text and lines)",
+    ".pdf": "PDF (vector text and lines)",
+    ".eps": "EPS (vector text and lines)",
+}
+# Backgrounds: key -> label. "white" and "transparent" also draw text and
+# edges with the colours of the light theme, as a figure in a paper needs.
+EXPORT_BACKGROUNDS = {
+    "white": "White (for a paper)",
+    "window": "As in the window",
+    "transparent": "Transparent (PNG only)",
+}
+
+
+class ExportImageDialog(QDialog):
+    """File, format, size, background and content of an image of the 3-D view.
+
+    `view_size` is the size of the 3-D view in pixels (width, height): a PNG
+    is that size times the scale. `options` pre-fills the fields (the window
+    remembers the last choices).
+    """
+
+    def __init__(self, parent, *, view_size=(800, 600), options: dict | None = None,
+                 has_colour_bar: bool = False):
+        super().__init__(parent)
+        self.setWindowTitle("Export image")
+        options = options or {}
+        self._view_size = view_size
+
+        self.path_edit = QLineEdit(options.get("path", ""))
+        browse = QPushButton("Browse…")
+        browse.clicked.connect(self._browse)
+        self.format_label = QLabel()
+
+        self.scale_box = QSpinBox()
+        self.scale_box.setRange(1, 6)
+        self.scale_box.setValue(int(options.get("scale", 3)))
+        self.scale_box.setSuffix(" ×")
+        self.size_label = QLabel()
+
+        self.background_combo = QComboBox()
+        for key, label in EXPORT_BACKGROUNDS.items():
+            self.background_combo.addItem(label, key)
+        index = self.background_combo.findData(options.get("background", "white"))
+        self.background_combo.setCurrentIndex(max(index, 0))
+
+        self.axes_box = QCheckBox("Orientation axes")
+        self.axes_box.setChecked(bool(options.get("axes", False)))
+        self.colour_bar_box = QCheckBox("Colour bar of |J|")
+        self.colour_bar_box.setChecked(bool(options.get("colour_bar", True)))
+        self.colour_bar_box.setEnabled(has_colour_bar)
+        self.labels_box = QCheckBox("Port names")
+        self.labels_box.setChecked(bool(options.get("labels", True)))
+
+        self.problem_label = QLabel()
+        self.problem_label.setWordWrap(True)
+
+        form = QFormLayout()
+        form.addRow("File", _row(self.path_edit, browse))
+        form.addRow("Format", self.format_label)
+        form.addRow("Scale (PNG)", _row(self.scale_box, self.size_label))
+        form.addRow("Background", self.background_combo)
+        form.addRow("Show", _row(self.axes_box, self.colour_bar_box, self.labels_box))
+        self.buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Ok
+                                        | QDialogButtonBox.StandardButton.Cancel)
+        self.buttons.button(QDialogButtonBox.StandardButton.Ok).setText("Export")
+        self.buttons.accepted.connect(self.accept)
+        self.buttons.rejected.connect(self.reject)
+
+        layout = QVBoxLayout(self)
+        layout.addLayout(form)
+        layout.addWidget(self.problem_label)
+        layout.addWidget(self.buttons)
+        self.setMinimumWidth(560)
+
+        self.path_edit.textChanged.connect(self._update)
+        self.scale_box.valueChanged.connect(self._update)
+        self.background_combo.currentIndexChanged.connect(self._update)
+        self._update()
+
+    def _browse(self):
+        filters = ";;".join(f"{label} (*{ext})" for ext, label in EXPORT_FORMATS.items())
+        path, _ = QFileDialog.getSaveFileName(self, "Export image", self.path_edit.text(), filters)
+        if path:
+            self.path_edit.setText(path)
+
+    def options(self) -> dict:
+        """The choices, as MainWindow.export_image takes them (plus "path")."""
+        return {
+            "path": self.path_edit.text().strip(),
+            "scale": self.scale_box.value(),
+            "background": self.background_combo.currentData(),
+            "axes": self.axes_box.isChecked(),
+            "colour_bar": self.colour_bar_box.isChecked(),
+            "labels": self.labels_box.isChecked(),
+        }
+
+    def _update(self, *_):
+        options = self.options()
+        suffix = Path(options["path"]).suffix.lower() if options["path"] else ""
+        raster = suffix in ("", ".png")
+        self.format_label.setText(EXPORT_FORMATS.get(suffix, "—"))
+        width, height = self._view_size
+        scale = options["scale"]
+        self.size_label.setText(f"{width * scale} × {height * scale} px" if raster
+                                else "vector: size of the view")
+        self.scale_box.setEnabled(raster)
+        problems = []
+        if not options["path"]:
+            problems.append("Choose a file.")
+        elif suffix not in EXPORT_FORMATS:
+            problems.append("The file must end with " + ", ".join(EXPORT_FORMATS) + ".")
+        if options["background"] == "transparent" and not raster:
+            problems.append("A transparent background is only possible in PNG.")
+        self.problem_label.setText("\n".join(problems))
+        self.buttons.button(QDialogButtonBox.StandardButton.Ok).setEnabled(not problems)

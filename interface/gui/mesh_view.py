@@ -74,3 +74,56 @@ def port_glyphs(placement, scale: float) -> tuple[pv.PolyData, pv.PolyData]:
     arrow = pv.Arrow(start=start, direction=placement.direction, scale=scale,
                      tip_length=0.3, tip_radius=0.08, shaft_radius=0.025)
     return edge, arrow
+
+
+# --- Standard views ----------------------------------------------------------------
+# FreeCAD's convention (a CAD tool, one key per face): 0 isometric, 1 front,
+# 2 top, 3 right, 4 rear, 5 bottom, 6 left; z up. "Front" looks along +y (the
+# camera is on the -y side), so x points right in front and top views.
+# key -> (label, shortcut digit, direction from the target to the camera, view-up)
+STANDARD_VIEWS = {
+    "isometric": ("Isometric", "0", (1.0, -1.0, 1.0), (0.0, 0.0, 1.0)),
+    "front":     ("Front",     "1", (0.0, -1.0, 0.0), (0.0, 0.0, 1.0)),
+    "top":       ("Top",       "2", (0.0, 0.0, 1.0),  (0.0, 1.0, 0.0)),
+    "right":     ("Right",     "3", (1.0, 0.0, 0.0),  (0.0, 0.0, 1.0)),
+    "rear":      ("Rear",      "4", (0.0, 1.0, 0.0),  (0.0, 0.0, 1.0)),
+    "bottom":    ("Bottom",    "5", (0.0, 0.0, -1.0), (0.0, -1.0, 0.0)),
+    "left":      ("Left",      "6", (-1.0, 0.0, 0.0), (0.0, 0.0, 1.0)),
+}
+DEFAULT_VIEW = "isometric"
+
+
+def set_standard_view(plotter, key: str) -> None:
+    """Point the camera of `plotter` along a standard view and fit the scene."""
+    _, _, direction, up = STANDARD_VIEWS[key]
+    plotter.view_vector(direction, viewup=up)
+    plotter.reset_camera()
+
+
+# --- Colour maps of |J| --------------------------------------------------------------
+def _harmolab_colormap():
+    """The snake of the logo: deep navy -> blue -> cyan -> near white.
+
+    Sequential (lightness increases with |J|) and without orange, so that the
+    ports, drawn in the orange of the arrow, stay visible on the map.
+    """
+    from matplotlib.colors import LinearSegmentedColormap
+    return LinearSegmentedColormap.from_list(
+        "harmolab", ["#123F73", "#087FB5", "#12C5E7", "#E6FAFF"])
+
+
+# key -> label. "harmolab" is built here; the others are matplotlib's.
+COLORMAPS = {
+    "harmolab": "HarmoLab (blue to cyan)",
+    "viridis": "Viridis",
+    "turbo": "Turbo",
+    "jet": "Jet",
+}
+DEFAULT_COLORMAP = "harmolab"
+
+
+def colormap(key: str):
+    """What PyVista's `cmap` takes for the colour map `key` of COLORMAPS."""
+    if key not in COLORMAPS:
+        raise ValueError(f"Unknown colour map {key!r}; known: {', '.join(COLORMAPS)}")
+    return _harmolab_colormap() if key == "harmolab" else key
