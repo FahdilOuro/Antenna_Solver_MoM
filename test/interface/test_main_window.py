@@ -321,6 +321,36 @@ def test_export_dialog(app, tmp_path):
     assert "must end with" in dialog.problem_label.text()
 
 
+def test_export_dialog_asks_before_replacing_a_file(app, tmp_path, monkeypatch):
+    from PySide6.QtWidgets import QMessageBox
+
+    from interface.gui.dialogs import ExportImageDialog
+
+    existing = tmp_path / "figure.png"
+    existing.write_bytes(b"old")
+    asked = []
+    answer = QMessageBox.StandardButton.No
+    monkeypatch.setattr(QMessageBox, "question",
+                        lambda *args, **kwargs: asked.append(args[2]) or answer)
+
+    dialog = ExportImageDialog(None, options={"path": str(tmp_path / "new.png")})
+    dialog.accept()                                   # a new file: no question
+    assert dialog.result() == dialog.DialogCode.Accepted and not asked
+
+    dialog = ExportImageDialog(None, options={"path": str(existing)})
+    dialog.accept()                                   # "No": the dialog stays open
+    assert dialog.result() == dialog.DialogCode.Rejected and "figure.png" in asked[0]
+    answer = QMessageBox.StandardButton.Yes
+    dialog.accept()
+    assert dialog.result() == dialog.DialogCode.Accepted
+
+    dialog = ExportImageDialog(None, options={"path": str(existing)})
+    dialog._confirmed = existing                      # Browse… already asked
+    asked.clear()
+    dialog.accept()
+    assert dialog.result() == dialog.DialogCode.Accepted and not asked
+
+
 def test_export_from_the_menu_remembers_the_choices(window, tmp_path, monkeypatch):
     """File > Export image: dialog, export, choices kept for the next time
     (QSettings cannot read a dict back: the choices are a JSON string)."""

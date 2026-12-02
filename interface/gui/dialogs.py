@@ -16,7 +16,7 @@ import numpy as np
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (
     QCheckBox, QComboBox, QDialog, QDialogButtonBox, QDoubleSpinBox, QFileDialog, QFormLayout,
-    QHBoxLayout, QLabel, QLineEdit, QPushButton, QSpinBox, QVBoxLayout, QWidget,
+    QHBoxLayout, QLabel, QLineEdit, QMessageBox, QPushButton, QSpinBox, QVBoxLayout, QWidget,
 )
 
 from interface.core import PortDef, StudyDef
@@ -361,6 +361,21 @@ class ExportImageDialog(QDialog):
                                               filters)
         if path:
             self.path_edit.setText(path)
+            self._confirmed = Path(path)   # the file dialog already asked to replace it
+
+    def accept(self):
+        """Ask before replacing an existing file, unless Browse… just asked."""
+        path = Path(self.options()["path"])
+        if path.exists() and path != getattr(self, "_confirmed", None):
+            answer = QMessageBox.question(
+                self, tr("Export image"),
+                tr("{file} already exists in {folder}.\nReplace it?").format(
+                    file=path.name, folder=path.parent),
+                QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+                QMessageBox.StandardButton.No)
+            if answer != QMessageBox.StandardButton.Yes:
+                return
+        super().accept()
 
     def options(self) -> dict:
         """The choices, as MainWindow.export_image takes them (plus "path")."""

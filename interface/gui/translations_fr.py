@@ -228,6 +228,8 @@ FRENCH = {
     "The file must end with {suffixes}.": "Le fichier doit se terminer par {suffixes}.",
     "A transparent background is only possible in PNG.":
         "Un fond transparent n'est possible qu'en PNG.",
+    "{file} already exists in {folder}.\nReplace it?":
+        "{file} existe déjà dans {folder}.\nLe remplacer ?",
     # Formats and backgrounds (dialogs.py, EXPORT_FORMATS, EXPORT_BACKGROUNDS)
     "PNG image": "Image PNG",
     "SVG (vector text and lines)": "SVG (texte et traits vectoriels)",
