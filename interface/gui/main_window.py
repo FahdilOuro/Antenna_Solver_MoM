@@ -34,9 +34,11 @@ from PySide6.QtGui import QAction, QActionGroup, QFont, QImage, QKeySequence
 from PySide6.QtWidgets import (
     QAbstractItemView, QApplication, QCheckBox, QComboBox, QDialog, QDockWidget,
     QDoubleSpinBox, QFileDialog, QHeaderView, QInputDialog, QLabel, QMainWindow, QMenu,
-    QMessageBox, QPlainTextEdit, QTableWidget, QTableWidgetItem, QToolBar, QTreeWidget,
-    QTreeWidgetItem,
+    QMessageBox, QPlainTextEdit, QStackedWidget, QTableWidget, QTableWidgetItem, QToolBar,
+    QTreeWidget, QTreeWidgetItem,
 )
+from matplotlib.backends.backend_qtagg import FigureCanvasQTAgg
+from matplotlib.figure import Figure
 from pyvistaqt import QtInteractor
 
 import interface
@@ -193,7 +195,14 @@ class MainWindow(QMainWindow):
         self.plotter = QtInteractor(self)
         self._apply_view3d_background()
         self.plotter.add_axes()
-        self.setCentralWidget(self.plotter.interactor)
+        # Results of kind "plot" (polar cuts, ...) are a Matplotlib figure shown
+        # in place of the 3-D view: both are pages of one stacked widget.
+        self.figure = Figure()
+        self.canvas = FigureCanvasQTAgg(self.figure)
+        self.central = QStackedWidget()
+        self.central.addWidget(self.plotter.interactor)
+        self.central.addWidget(self.canvas)
+        self.setCentralWidget(self.central)
 
         if self._orthographic:
             self.plotter.enable_parallel_projection()
@@ -987,6 +996,8 @@ class MainWindow(QMainWindow):
             self._update_result_controls(key)
         if self.shown_result == key and self.mesh is not None:
             self._redraw_scene(keep_camera=True)
+        if self._selected_key() == (RESULT, key):     # values that depend on the settings
+            self._fill_properties(self._result_view_rows(key))
 
     def _on_tree_double_click(self, item, _column):
         key = self._key(item)
@@ -1107,7 +1118,8 @@ class MainWindow(QMainWindow):
     def _draw_context(self, plotter_colours=None, *, colour_bar=True, factor=1.0):
         return DrawContext(mesh=self.mesh, run=self.run,
                            colours=plotter_colours or self.view3d_theme,
-                           show_edges=self._show_edges, colour_bar=colour_bar, factor=factor)
+                           show_edges=self._show_edges, colour_bar=colour_bar, factor=factor,
+                           scale=view_scale(self.mesh) if self.mesh is not None else 1.0)
 
     def _result_view_rows(self, key):
         view = RESULT_VIEWS.get(key)
@@ -1117,7 +1129,7 @@ class MainWindow(QMainWindow):
         if not self._result_fits_mesh():
             return rows + [(tr("State"), tr("Computed on another mesh"))]
         try:
-            return rows + view.rows(self._draw_context(), self._point)
+            return rows + view.rows(self._draw_context(), self._point, self.result_settings[key])
         except SimulationError as error:
             self.log(str(error), "error")
             return rows
@@ -1198,7 +1210,16 @@ class MainWindow(QMainWindow):
             self._redraw_scene(keep_camera=True)
 
     def _redraw_scene(self, keep_camera=False):
-        """Draw the mesh (surface colours or |J|), the ports and the preview."""
+        """Draw the mesh (or the result shown), the ports and the preview; or,
+        for a result of kind "plot", its figure in place of the 3-D view."""
+        view = self._shown_view()
+        plot = view is not None and view.kind == "plot"
+        self.central.setCurrentWidget(self.canvas if plot else self.plotter.interactor)
+        self.view_toolbar.setEnabled(not plot)
+        if plot:
+            self._draw_plot(self.figure, view, self.view3d_theme)
+            self.canvas.draw_idle()
+            return
         camera = self.plotter.camera_position if keep_camera else None
         for title in list(self.plotter.scalar_bars.keys()):
             self.plotter.remove_scalar_bar(title)
@@ -1212,10 +1233,19 @@ class MainWindow(QMainWindow):
         else:
             set_standard_view(self.plotter, DEFAULT_VIEW)  # a new mesh: the default view
 
+    def _draw_plot(self, figure, view, colours, factor=1.0):
+        """Draw a result of kind "plot" into a Matplotlib `figure`."""
+        figure.clear()
+        try:
+            view.plot(figure, self._draw_context(colours, factor=factor),
+                      self.result_settings[view.key])
+        except SimulationError as error:
+            self.log(str(error), "error")
+
     def _draw_result(self, plotter, colours, *, colour_bar, factor) -> bool:
-        """Draw the shown result into `plotter`; False if there is none or it fails."""
+        """Draw the shown 3-D result into `plotter`; False if there is none or it fails."""
         view = self._shown_view()
-        if view is None:
+        if view is None or view.kind != "3d":
             return False
         try:
             view.draw(plotter, self._draw_context(colours, colour_bar=colour_bar, factor=factor),
@@ -1312,7 +1342,8 @@ class MainWindow(QMainWindow):
 
     def export_image(self, path, *, scale: int = 3, background: str = "white",
                      axes: bool = False, colour_bar: bool = True, labels: bool = True) -> Path:
-        """Write the 3-D view, as it is framed now, to `path` (.png, .svg, .pdf, .eps).
+        """Write the 3-D view, as it is framed now, to `path` (.png, .svg, .pdf, .eps);
+        or, when a result of kind "plot" is shown, its figure (Matplotlib).
 
         The scene is drawn again in an off-screen render window of the final
         size (the view's size times `scale` for a PNG), with the same camera,
@@ -1346,6 +1377,14 @@ class MainWindow(QMainWindow):
 
         width, height = self._view_size()
         colours = self.view3d_theme if background == "window" else view3d_colours("Light")
+        view = self._shown_view()
+        if view is not None and view.kind == "plot":
+            # A plot: Matplotlib writes every format, vector ones included.
+            figure = Figure(figsize=(width / 100, height / 100), dpi=100)
+            self._draw_plot(figure, view, colours)
+            figure.savefig(str(path), dpi=100 * factor, facecolor=colours["plot_background"],
+                           transparent=(background == "transparent"))
+            return path
         plotter = pv.Plotter(off_screen=True, window_size=(width * factor, height * factor))
         try:
             if background == "window":
@@ -1375,6 +1414,10 @@ class MainWindow(QMainWindow):
         """Copy the 3-D view, as on screen, to the clipboard (to paste in slides)."""
         if self.mesh is None:
             return False
+        if self.central.currentWidget() is self.canvas:
+            QApplication.clipboard().setImage(self.canvas.grab().toImage())
+            self.statusBar().showMessage(tr("Image of the view copied to the clipboard"))
+            return True
         pixels = np.ascontiguousarray(self.plotter.screenshot(None, return_img=True))
         height, width = pixels.shape[:2]
         image = QImage(pixels.data, width, height, 3 * width, QImage.Format.Format_RGB888).copy()

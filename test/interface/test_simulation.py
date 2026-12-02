@@ -144,8 +144,9 @@ def test_run_folder(project):
     assert load_run(run_dir).status == "running"
     execute_run(run_dir)
     names = sorted(p.name for p in run_dir.iterdir())
-    assert names == ["mesh.mat", "mesh_current.mat", "mesh_impedance.mat", "mesh_mesh1.mat",
-                     "mesh_mesh2.mat", "run.json", "solver.log", "surface_current.npy"]
+    assert names == ["far_field.npz", "mesh.mat", "mesh_current.mat", "mesh_impedance.mat",
+                     "mesh_mesh1.mat", "mesh_mesh2.mat", "run.json", "solver.log",
+                     "surface_current.npy"]
     raw = json.loads((run_dir / "run.json").read_text(encoding="utf-8"))
     assert raw["status"] == COMPLETED and raw["error"] is None
     assert raw["inputs"]["mesh"]["sha256"] == project.data.mesh.sha256
@@ -154,6 +155,25 @@ def test_run_folder(project):
     assert "Z_in" in (run_dir / "solver.log").read_text(encoding="utf-8")
     # Nothing written outside the run folder (the solver's data/ folders).
     assert sorted(p.name for p in project.path.iterdir()) == ["meshes", "project.json", "runs"]
+
+
+def test_far_field_of_the_half_wave_dipole(project, direct_result):
+    """The 2 m strip at 75 MHz is a half-wave dipole: D = 1.64 (2.15 dBi) broadside,
+    i.e. on the whole xz plane (the strip lies along y), the null along its axis,
+    and the radiated power equal to the input power (a PEC strip has no loss)."""
+    run = execute_run(prepare_run(project))
+    pattern = run.far_field_pattern()
+    d_max, theta, phi = pattern.max_directivity()
+    assert d_max == pytest.approx(1.64, abs=0.03)
+    assert abs(np.sin(theta) * np.sin(phi)) < 1e-9          # r_hat . y = 0: broadside
+    _, broadside = pattern.cut_intensity("phi=0")             # the xz plane: flat
+    np.testing.assert_allclose(4 * np.pi * broadside / pattern.radiated_power, d_max, rtol=2e-3)
+    assert pattern.radiated_power == pytest.approx(run.accepted_power, rel=0.03)
+    assert run.far_field["max_directivity"] == pytest.approx(d_max)
+    assert run.far_field["radiated_power"] == pytest.approx(pattern.radiated_power)
+    angles, intensity = pattern.cut_intensity("phi=90")      # yz plane: the strip's axis
+    along_axis = intensity[np.isclose(np.rad2deg(angles), 90.0)]
+    assert along_axis.max() < 1e-3 * intensity.max()
 
 
 def test_result_is_outdated_when_the_project_changes(project):

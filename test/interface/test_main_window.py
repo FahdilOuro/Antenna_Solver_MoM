@@ -427,3 +427,61 @@ def test_export_from_the_menu_remembers_the_choices(window, tmp_path, monkeypatc
 
     QSettings().setValue(main_window._EXPORT_KEY, "not json")  # unreadable: start afresh
     assert main_window._load_export_options() == {}
+
+
+# ---------------------------------------------------------------- far field
+
+def test_far_field_results(app, window, tmp_path):
+    """Results > Run > the 3-D pattern in the 3-D view, the polar cuts in place
+    of it; their properties, settings and images."""
+    with_result(app, window)
+    run_item = window.tree_items["Results"].child(0)
+    assert [run_item.child(i).text(0) for i in range(run_item.childCount())] == [
+        "Surface current |J|", "Far-field pattern (3D)", "Far-field cuts (polar)"]
+
+    assert window.show_result("far_field_3d")
+    assert window.central.currentWidget() is window.plotter.interactor
+    assert window.plotter.scalar_bars.keys() == {"D (dBi)"}
+    rows = properties(window)
+    assert rows["P_rad / P_in"].endswith("%")
+    assert abs(float(rows["P_rad / P_in"].split()[0]) - 100) < 3      # a PEC strip: no loss
+    assert rows["Maximum directivity"].startswith("2.")                  # half-wave: 2.15 dBi
+    window.result_controls["quantity"].setCurrentIndex(
+        window.result_controls["quantity"].findData("realized_gain"))
+    assert window.plotter.scalar_bars.keys() == {"Gr (dBi)"}
+    window.set_result_setting("far_field_3d", "quantity", "directivity")
+
+    assert window.show_result("polar_cuts")
+    assert window.central.currentWidget() is window.canvas
+    assert not window.view_toolbar.isEnabled()                         # no camera on a plot
+    assert len(window.figure.axes) == 1 and window.figure.axes[0].name == "polar"
+    assert properties(window)["Cut"] == "φ = 0° (xz plane)"
+    window.result_controls["cut"].setCurrentIndex(window.result_controls["cut"].findData("phi=90"))
+    rows = properties(window)
+    assert rows["Cut"] == "φ = 90° (yz plane)"
+    width = float(rows["Angular width (-3 dB)"].rstrip("°"))
+    assert 75 < width < 82                                               # half-wave: 78°
+    window.result_controls["components"].setChecked(True)
+    assert len(window.figure.axes[0].lines) == 3
+    for suffix in (".png", ".svg", ".pdf"):
+        assert window.export_image(tmp_path / f"cut{suffix}", scale=2).stat().st_size > 0
+    assert window.copy_image()
+
+    window._select(("mesh", None))                                     # the model again
+    assert window.central.currentWidget() is window.plotter.interactor
+    assert window.view_toolbar.isEnabled()
+    window.set_result_setting("polar_cuts", "cut", "phi=0")
+    window.set_result_setting("polar_cuts", "components", False)
+
+
+def test_main_lobe():
+    import numpy as np
+
+    from interface.gui.results import main_lobe
+
+    angles = np.arange(0, 360.5, 0.5)
+    short_dipole = np.sin(np.radians(angles)) ** 2      # D ~ sin^2: -3 dB at 45 and 135 deg
+    peak, angle, width = main_lobe(angles, short_dipole)
+    assert peak == pytest.approx(1.0) and angle == pytest.approx(90.0)
+    assert width == pytest.approx(90.0, abs=0.01)
+    assert main_lobe(angles, np.ones_like(angles))[2] is None          # never at half power
