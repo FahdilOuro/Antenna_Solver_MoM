@@ -325,7 +325,7 @@ class ExportImageDialog(QDialog):
 
         self.axes_box = QCheckBox(tr("Orientation axes"))
         self.axes_box.setChecked(bool(options.get("axes", False)))
-        self.colour_bar_box = QCheckBox(tr("Colour bar of |J|"))
+        self.colour_bar_box = QCheckBox(tr("Colour bar"))
         self.colour_bar_box.setChecked(bool(options.get("colour_bar", True)))
         self.colour_bar_box.setEnabled(has_colour_bar)
         self.labels_box = QCheckBox(tr("Port names"))

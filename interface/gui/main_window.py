@@ -32,9 +32,10 @@ import numpy as np
 from PySide6.QtCore import QKeyCombination, QProcess, QProcessEnvironment, QSettings, Qt
 from PySide6.QtGui import QAction, QActionGroup, QFont, QImage, QKeySequence
 from PySide6.QtWidgets import (
-    QAbstractItemView, QApplication, QDialog, QDockWidget, QFileDialog, QHeaderView,
-    QInputDialog, QMainWindow, QMenu, QMessageBox, QPlainTextEdit, QTableWidget,
-    QTableWidgetItem, QToolBar, QTreeWidget, QTreeWidgetItem,
+    QAbstractItemView, QApplication, QCheckBox, QComboBox, QDialog, QDockWidget,
+    QDoubleSpinBox, QFileDialog, QHeaderView, QInputDialog, QLabel, QMainWindow, QMenu,
+    QMessageBox, QPlainTextEdit, QTableWidget, QTableWidgetItem, QToolBar, QTreeWidget,
+    QTreeWidgetItem,
 )
 from pyvistaqt import QtInteractor
 
@@ -53,8 +54,10 @@ from interface.gui.dialogs import (
 )
 from interface.gui.i18n import tr
 from interface.gui.mesh_view import (
-    COLORMAPS, CURRENT_SCALARS, DEFAULT_COLORMAP, DEFAULT_VIEW, STANDARD_VIEWS, colormap,
-    current_polydata, port_glyphs, set_standard_view, to_polydata, view_scale,
+    DEFAULT_VIEW, STANDARD_VIEWS, port_glyphs, set_standard_view, to_polydata, view_scale,
+)
+from interface.gui.results import (
+    RESULT_VIEWS, Choice, DrawContext, Toggle, available_views,
 )
 from interface.gui.theme import THEMES, apply_theme, view3d_colours
 
@@ -71,17 +74,20 @@ _IMPORT_MESH_DIR_KEY = "dialogs/import_mesh_dir"
 
 # Data stored on the tree items (Qt.UserRole): what the item stands for.
 _ROLE = Qt.ItemDataRole.UserRole
-MESH, PORT, STUDY, RESULT = "mesh", "port", "study", "result"
+# RUN: a run of the Results branch; RESULT: one of its results (name: the key
+# of interface.gui.results.RESULT_VIEWS).
+MESH, PORT, STUDY, RUN, RESULT = "mesh", "port", "study", "run", "result"
 
 # Top-level items of the tree: key -> English label.
-_TREE_ROOTS = {"Geometry": "Geometry", "Mesh": "Mesh", "Ports": "Ports", "Studies": "Studies"}
+_TREE_ROOTS = {"Geometry": "Geometry", "Mesh": "Mesh", "Ports": "Ports", "Studies": "Studies",
+               "Results": "Results"}
 
 # Root of the repository: the solver process imports `interface` from there.
 _REPO_ROOT = Path(interface.__file__).resolve().parent.parent
 
 # QSettings keys of the view preferences (application, not project).
-_COLORMAP_KEY = "view/colormap"
 _ORTHOGRAPHIC_KEY = "view/orthographic"
+_RESULT_SETTINGS_KEY = "results/{key}"   # display settings of each kind of result (JSON)
 _EXPORT_KEY = "dialogs/export_image"   # last choices of File > Export image
 
 
@@ -95,22 +101,31 @@ def _remember_dir(key: str, folder) -> None:
     QSettings().setValue(key, str(folder))
 
 
-def _load_export_options() -> dict:
-    """Last choices of File > Export image, or {} if none or unreadable.
+def _load_json_setting(key: str) -> dict:
+    """A dict stored under `key`, or {} if none or unreadable.
 
-    They are stored as one JSON string: PySide6's QSettings.value cannot
-    return a dict, and a string reads back the same on every platform.
+    Stored as one JSON string: PySide6's QSettings.value cannot return a
+    dict, and a string reads back the same on every platform.
     """
-    text = QSettings().value(_EXPORT_KEY, "", type=str)
+    text = QSettings().value(key, "", type=str)
     try:
-        options = json.loads(text) if text else {}
+        value = json.loads(text) if text else {}
     except ValueError:
         return {}
-    return options if isinstance(options, dict) else {}
+    return value if isinstance(value, dict) else {}
+
+
+def _save_json_setting(key: str, value: dict) -> None:
+    QSettings().setValue(key, json.dumps(value))
+
+
+def _load_export_options() -> dict:
+    """Last choices of File > Export image, or {}."""
+    return _load_json_setting(_EXPORT_KEY)
 
 
 def _save_export_options(options: dict) -> None:
-    QSettings().setValue(_EXPORT_KEY, json.dumps(options))
+    _save_json_setting(_EXPORT_KEY, options)
 
 
 @contextmanager
@@ -148,7 +163,13 @@ class MainWindow(QMainWindow):
         self._preview = None            # placement shown while a port dialog is open
         self._editing_port = None       # name of the port that dialog edits (hidden meanwhile)
         self.run = None                 # interface.core.simulation.Run shown, or None
-        self._show_current = False      # 3-D view: |J| instead of the surface colours
+        # Result shown in the 3-D view (a key of RESULT_VIEWS), or None: the model.
+        self.shown_result: str | None = None
+        # Display settings of each kind of result (application preference).
+        self.result_settings = {
+            key: view.values(_load_json_setting(_RESULT_SETTINGS_KEY.format(key=key)))
+            for key, view in RESULT_VIEWS.items()}
+        self.result_controls: dict = {}     # setting key -> widget of the Result tool bar
         self._process: QProcess | None = None
         self._run_dir: Path | None = None
         self._stopping = False
@@ -158,8 +179,6 @@ class MainWindow(QMainWindow):
         self._texts: list = []
 
         self._show_edges = True
-        colormap_key = QSettings().value(_COLORMAP_KEY, DEFAULT_COLORMAP, type=str)
-        self._colormap = colormap_key if colormap_key in COLORMAPS else DEFAULT_COLORMAP
         self._orthographic = QSettings().value(_ORTHOGRAPHIC_KEY, False, type=bool)
         self.theme_name = theme_name
         self.view3d_theme = view3d_theme or view3d_colours(theme_name)
@@ -336,21 +355,6 @@ class MainWindow(QMainWindow):
                                  checked=self._show_edges)
         act_edges.toggled.connect(self._on_toggle_edges)
         view_menu.addAction(act_edges)
-        self.act_current = self._action("Show surface &current |J|", lambda: None, checkable=True)
-        self.act_current.setShortcut(QKeySequence("J"))
-        self.act_current.toggled.connect(self._on_toggle_current)
-        view_menu.addAction(self.act_current)
-
-        # Colour map of |J|: one checkable action per map, exclusive.
-        colormap_menu = self._menu(view_menu, "Colour &map of |J|")
-        self.colormap_group = QActionGroup(self)
-        for key, label in COLORMAPS.items():
-            action = self._action(label, lambda: None, checkable=True,
-                                  checked=(key == self._colormap))
-            action.setData(key)
-            self.colormap_group.addAction(action)
-            colormap_menu.addAction(action)
-        self.colormap_group.triggered.connect(self._on_colormap_selected)
 
         # Theme sub-menu: one checkable action per theme, only one checked at
         # a time (the group is exclusive). The group's `triggered` fires once
@@ -393,6 +397,18 @@ class MainWindow(QMainWindow):
         self.addToolBar(Qt.ToolBarArea.TopToolBarArea, self.view_toolbar)
         view_menu.addAction(self.view_toolbar.toggleViewAction())
 
+        # Result tool bar: the display settings of the result selected in the
+        # tree (as CST's contextual tab), filled by _show_result_toolbar;
+        # hidden while no result is selected.
+        self.result_toolbar = QToolBar(self)
+        self.result_toolbar.setObjectName("Result")
+        self._translated(self.result_toolbar.setWindowTitle, lambda: tr("Result"))
+        self.result_toolbar.setMovable(False)
+        self.addToolBarBreak(Qt.ToolBarArea.TopToolBarArea)   # its own row: room for its settings
+        self.addToolBar(Qt.ToolBarArea.TopToolBarArea, self.result_toolbar)
+        self.result_toolbar.setVisible(False)
+        self.result_toolbar.toggleViewAction().setVisible(False)   # follows the selection
+
     @property
     def running(self) -> bool:
         return self._process is not None
@@ -415,10 +431,6 @@ class MainWindow(QMainWindow):
         self.act_stop.setEnabled(self.running)
         self.act_export_image.setEnabled(has_mesh)
         self.act_copy_image.setEnabled(has_mesh)
-        can_show = self._result_fits_mesh()
-        self.act_current.setEnabled(can_show)
-        if not can_show and self.act_current.isChecked():
-            self.act_current.setChecked(False)
 
     # ------------------------------------------------------------ project actions
 
@@ -505,7 +517,7 @@ class MainWindow(QMainWindow):
         self.setWindowTitle(f"{project.name} — {APP_TITLE}")
         self.log(tr("Project '{name}' ({path})").format(name=project.name, path=project.path))
         self.run = latest_completed_run(project)
-        self._show_current = False
+        self.shown_result = None
         if project.surface_mesh is not None:
             self._show_mesh(project.surface_mesh)
         else:
@@ -755,12 +767,10 @@ class MainWindow(QMainWindow):
             self.log(tr("Port '{name}': Z_in = {z}, S11 = {s11} dB, P_in = {power} W").format(
                 name=port.name, z=format_complex(port.impedance, "Ω"),
                 s11=format_number(port.s11_db, 4), power=format_number(port.power, 4)))
-        self._update_tree(select=(RESULT, None))
+        # Select the first result: it is shown at once (the surface current).
+        views = available_views(run) if self._result_fits_mesh() else []
+        self._update_tree(select=(RESULT, views[0].key) if views else (RUN, None))
         self._update_actions()
-        if self.act_current.isChecked():
-            self._redraw_scene(keep_camera=True)
-        elif self.act_current.isEnabled():
-            self.act_current.setChecked(True)  # redraws with |J|
         self.statusBar().showMessage(tr("Run {run} completed").format(run=run.id))
 
     def _result_fits_mesh(self) -> bool:
@@ -775,11 +785,11 @@ class MainWindow(QMainWindow):
     # ---------------------------------------------------------------- tree
 
     def _update_tree(self, select=None):
-        """Rebuild the children of Mesh, Ports and Studies; select `select`."""
+        """Rebuild the children of Mesh, Ports, Studies and Results; select `select`."""
         if select is None:
             select = self._selected_key()
         self.tree.blockSignals(True)
-        for name in ("Mesh", "Ports", "Studies"):
+        for name in ("Mesh", "Ports", "Studies", "Results"):
             self.tree_items[name].takeChildren()
         if self.mesh is not None:
             item = QTreeWidgetItem([self.mesh.source.name])
@@ -802,12 +812,23 @@ class MainWindow(QMainWindow):
                     [tr("Radiation at {frequency}").format(frequency=format_frequency(study.frequency))])
                 study_item.setData(0, _ROLE, (STUDY, None))
                 self.tree_items["Studies"].addChild(study_item)
-                if self.run is not None:
-                    text = (tr("Result {run}") if self.run.matches(self.project)
-                            else tr("Result {run} (outdated)"))
-                    result = QTreeWidgetItem([text.format(run=self.run.id)])
-                    result.setData(0, _ROLE, (RESULT, None))
-                    study_item.addChild(result)
+            if self.run is not None:
+                # Results > the run > one item per result it holds (as CST's tree).
+                text = (tr("Run {run}") if self.run.matches(self.project)
+                        else tr("Run {run} (outdated)"))
+                run_item = QTreeWidgetItem([text.format(run=self.run.id)])
+                run_item.setData(0, _ROLE, (RUN, None))
+                self.tree_items["Results"].addChild(run_item)
+                fits = self._result_fits_mesh()
+                for view in available_views(self.run):
+                    item = QTreeWidgetItem([tr(view.label)])
+                    item.setData(0, _ROLE, (RESULT, view.key))
+                    if not fits:   # computed on another mesh: listed, not shown
+                        item.setDisabled(True)
+                        item.setToolTip(0, tr("Computed on another mesh"))
+                    run_item.addChild(item)
+                run_item.setExpanded(True)
+        self.tree_items["Results"].setDisabled(self.run is None)
         for item in self.tree_items.values():
             item.setExpanded(True)
         self.tree.blockSignals(False)
@@ -851,20 +872,121 @@ class MainWindow(QMainWindow):
         return key[1] if key and key[0] == PORT else None
 
     def _on_tree_selection(self):
+        """Fill the properties of the selected item and choose what the view shows.
+
+        A result is shown while it is selected, with its tool bar; selecting
+        its run keeps the view as it is; anything else shows the model."""
         key = self._selected_key()
         kind = key[0] if key else MESH
+        shown = self.shown_result if kind == RUN else None
         if kind == PORT and key[1] is not None:
             rows = self._port_rows(key[1])
         elif kind == PORT:
             rows = [(tr("Ports"), str(len(self.project.ports)) if self.project else "0")]
         elif kind == STUDY:
             rows = self._study_rows()
+        elif kind == RUN:
+            rows = self._run_rows()
         elif kind == RESULT:
-            rows = self._result_rows()
+            if key[1] in RESULT_VIEWS and self._result_fits_mesh():
+                shown = key[1]
+            rows = self._result_view_rows(key[1])
         else:
             rows = self._mesh_rows()
         self._fill_properties(rows)
+        self._show_result_toolbar(key[1] if kind == RESULT and shown == key[1] else None)
+        if shown != self.shown_result:
+            self.shown_result = shown
+            if self.mesh is not None:
+                self._redraw_scene(keep_camera=True)
         self._update_actions()
+
+    def show_result(self, key: str) -> bool:
+        """Select the result `key` of RESULT_VIEWS in the tree, which shows it."""
+        self._select((RESULT, key))
+        return self.shown_result == key
+
+    # -------------------------------------------------------------- result tool bar
+
+    def _shown_view(self):
+        """The ResultView shown in the 3-D view, or None (the model)."""
+        if self.shown_result is None or not self._result_fits_mesh():
+            return None
+        return RESULT_VIEWS.get(self.shown_result)
+
+    def _show_result_toolbar(self, key: str | None):
+        """Fill the Result tool bar with the settings of result `key`, or hide it."""
+        self.result_toolbar.clear()
+        self.result_controls = {}
+        if key is None:
+            self.result_toolbar.setVisible(False)
+            return
+        view, values = RESULT_VIEWS[key], self.result_settings[key]
+        title = QLabel(f"<b>{html.escape(tr(view.label))}</b>")
+        title.setContentsMargins(6, 0, 10, 0)
+        self.result_toolbar.addWidget(title)
+        for setting in view.settings:
+            if isinstance(setting, Toggle):
+                widget = QCheckBox(tr(setting.label))
+                widget.setContentsMargins(10, 0, 0, 0)
+                widget.setChecked(values[setting.key])
+                widget.toggled.connect(
+                    lambda checked, s=setting: self.set_result_setting(key, s.key, checked))
+            else:
+                label = QLabel(tr(setting.label))
+                label.setContentsMargins(8, 0, 4, 0)
+                self.result_toolbar.addWidget(label)
+                if isinstance(setting, Choice):
+                    widget = QComboBox()
+                    for value, text in setting.options.items():
+                        widget.addItem(tr(text), value)
+                    widget.setCurrentIndex(widget.findData(values[setting.key]))
+                    widget.currentIndexChanged.connect(
+                        lambda _i, w=widget, s=setting:
+                        self.set_result_setting(key, s.key, w.currentData()))
+                else:  # Number
+                    widget = QDoubleSpinBox()
+                    widget.setRange(setting.minimum, setting.maximum)
+                    widget.setDecimals(setting.decimals)
+                    if setting.suffix:
+                        widget.setSuffix(f" {setting.suffix}")
+                    widget.setValue(values[setting.key])
+                    widget.setKeyboardTracking(False)   # redraw once the value is typed
+                    # Sized for usual values, not for the range's extremes.
+                    widget.setMaximumWidth(widget.fontMetrics().horizontalAdvance(
+                        f"000.{'0' * setting.decimals} {setting.suffix}") + 30)
+                    widget.valueChanged.connect(
+                        lambda value, s=setting: self.set_result_setting(key, s.key, value))
+                widget.setProperty("setting_label", label)
+            self.result_toolbar.addWidget(widget)
+            self.result_controls[setting.key] = widget
+        self._update_result_controls(key)
+        self.result_toolbar.setVisible(True)
+
+    def _update_result_controls(self, key):
+        """Enable each control of the tool bar when its setting applies."""
+        values = self.result_settings[key]
+        for setting in RESULT_VIEWS[key].settings:
+            enabled = setting.enabled is None or setting.enabled(values)
+            widget = self.result_controls.get(setting.key)
+            if widget is None:
+                continue
+            widget.setEnabled(enabled)
+            label = widget.property("setting_label")
+            if label is not None:
+                label.setEnabled(enabled)
+
+    def set_result_setting(self, key: str, name: str, value):
+        """Change one display setting of result `key`, remember it, redraw."""
+        view = RESULT_VIEWS[key]
+        setting = next(s for s in view.settings if s.key == name)
+        values = self.result_settings[key]
+        values[name] = setting.check(value)
+        _save_json_setting(_RESULT_SETTINGS_KEY.format(key=key), values)
+        if self.result_controls:
+            self._update_result_controls(key)
+        if self.shown_result == key and self.mesh is not None:
+            self._redraw_scene(keep_camera=True)
 
     def _on_tree_double_click(self, item, _column):
         key = self._key(item)
@@ -891,11 +1013,13 @@ class MainWindow(QMainWindow):
             if key[1] is not None:
                 menu.addAction(self.act_edit_port)
                 menu.addAction(self.act_remove_port)
-        elif key[0] in (STUDY, RESULT):
+        elif key[0] in (STUDY, RUN, RESULT):
             menu.addAction(self.act_study)
             menu.addAction(self.act_run)
             if key[0] == RESULT:
-                menu.addAction(self.act_current)
+                menu.addSeparator()
+                menu.addAction(self.act_export_image)
+                menu.addAction(self.act_copy_image)
         else:
             return
         menu.exec(self.tree.viewport().mapToGlobal(position))
@@ -980,7 +1104,25 @@ class MainWindow(QMainWindow):
             rows.append((tr("Longest mesh edge"), value))
         return rows
 
-    def _result_rows(self):
+    def _draw_context(self, plotter_colours=None, *, colour_bar=True, factor=1.0):
+        return DrawContext(mesh=self.mesh, run=self.run,
+                           colours=plotter_colours or self.view3d_theme,
+                           show_edges=self._show_edges, colour_bar=colour_bar, factor=factor)
+
+    def _result_view_rows(self, key):
+        view = RESULT_VIEWS.get(key)
+        if view is None or self.run is None:
+            return []
+        rows = [(tr("Run"), self.run.id)]
+        if not self._result_fits_mesh():
+            return rows + [(tr("State"), tr("Computed on another mesh"))]
+        try:
+            return rows + view.rows(self._draw_context(), self._point)
+        except SimulationError as error:
+            self.log(str(error), "error")
+            return rows
+
+    def _run_rows(self):
         run = self.run
         if run is None:
             return []
@@ -1010,9 +1152,6 @@ class MainWindow(QMainWindow):
                 (f"{prefix}P_in", f"{format_number(port.power, 4)} W"),
                 (f"{prefix}I_port", format_complex(port.current, "A")),
             ]
-        if self._result_fits_mesh():
-            density = run.surface_current()
-            rows.append(("|J| max", f"{format_number(float(np.max(density)), 4)} A/m"))
         rows.append((tr("Folder"), str(run.path)))
         return rows
 
@@ -1073,39 +1212,30 @@ class MainWindow(QMainWindow):
         else:
             set_standard_view(self.plotter, DEFAULT_VIEW)  # a new mesh: the default view
 
-    def _current_density(self):
-        """|J| per triangle if the view shows the current and it can be read, else None."""
-        if not (self._show_current and self._result_fits_mesh()):
-            return None
+    def _draw_result(self, plotter, colours, *, colour_bar, factor) -> bool:
+        """Draw the shown result into `plotter`; False if there is none or it fails."""
+        view = self._shown_view()
+        if view is None:
+            return False
         try:
-            return self.run.surface_current()
-        except SimulationError as error:
+            view.draw(plotter, self._draw_context(colours, colour_bar=colour_bar, factor=factor),
+                      self.result_settings[view.key])
+        except SimulationError as error:   # a result file that cannot be read
             self.log(str(error), "error")
-            return None
+            return False
+        return True
 
     def _draw_scene(self, plotter, colours, *, preview=False, colour_bar=True, labels=True,
                     factor=1.0):
-        """Add the mesh (or |J|) and the ports to `plotter`, with the `colours`
-        of a theme (interface.gui.theme.view3d_colours).
+        """Add the mesh (or the result shown) and the ports to `plotter`, with
+        the `colours` of a theme (interface.gui.theme.view3d_colours).
 
         The window's view and an exported image are drawn by this one function,
         so an image is what the window shows. `factor` multiplies line widths
         and text sizes: an image rendered 3 times larger looks the same, finer.
         preview: also the edge a port dialog is placing (window only).
         """
-        density = self._current_density()
-        if density is not None:
-            plotter.add_mesh(
-                current_polydata(self.mesh, density), scalars=CURRENT_SCALARS,
-                cmap=colormap(self._colormap), show_edges=self._show_edges,
-                edge_color=colours["edges"], line_width=0.5 * factor,
-                show_scalar_bar=colour_bar,
-                scalar_bar_args={"title": CURRENT_SCALARS, "color": colours["text"],
-                                 "fmt": "%.3g", "vertical": True,
-                                 "title_font_size": round(16 * factor),
-                                 "label_font_size": round(14 * factor),
-                                 "position_x": 0.86, "position_y": 0.1, "height": 0.7})
-        else:
+        if not self._draw_result(plotter, colours, colour_bar=colour_bar, factor=factor):
             plotter.add_mesh(
                 to_polydata(self.mesh),
                 scalars="colour",           # one colour per Gmsh surface
@@ -1150,12 +1280,6 @@ class MainWindow(QMainWindow):
         else:
             self.plotter.disable_parallel_projection()
 
-    def _on_colormap_selected(self, action):
-        self._colormap = action.data()
-        QSettings().setValue(_COLORMAP_KEY, self._colormap)
-        if self.mesh is not None:
-            self._redraw_scene(keep_camera=True)
-
     def _view_size(self) -> tuple[int, int]:
         size = self.plotter.interactor.size()
         return size.width(), size.height()
@@ -1166,8 +1290,10 @@ class MainWindow(QMainWindow):
         options = _load_export_options()
         if not options.get("path") and self.project is not None:
             options["path"] = str(self.project.path / f"{self.project.path.name}.png")
+        view = self._shown_view()
+        has_colour_bar = view is not None and view.has_colour_bar(self.result_settings[view.key])
         dialog = ExportImageDialog(self, view_size=self._view_size(), options=options,
-                                   has_colour_bar=self._show_current and self._result_fits_mesh())
+                                   has_colour_bar=has_colour_bar)
         if dialog.exec() != QDialog.DialogCode.Accepted:
             return False
         options = dialog.options()
@@ -1258,11 +1384,6 @@ class MainWindow(QMainWindow):
 
     def _on_toggle_edges(self, checked):
         self._show_edges = checked
-        if self.mesh is not None:
-            self._redraw_scene(keep_camera=True)
-
-    def _on_toggle_current(self, checked):
-        self._show_current = checked
         if self.mesh is not None:
             self._redraw_scene(keep_camera=True)
 

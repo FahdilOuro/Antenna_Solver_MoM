@@ -30,7 +30,8 @@ interface/
 └── gui/             ← Qt (PySide6) and PyVista
     ├── main_window.py   tree, properties, console, 3-D view, menus, image export
     ├── dialogs.py       port, study and image-export dialogs
-    ├── mesh_view.py     meshes, |J| and port glyphs as PyVista objects; standard views; colour maps
+    ├── results.py       the results of a run (tree items, display settings, drawing)
+    ├── mesh_view.py     meshes and port glyphs as PyVista objects; standard views; colour maps
     ├── i18n.py          languages: tr(), English (default) and French
     ├── translations_fr.py   the French texts
     ├── brand.py, theme.py, fonts.py   identity (brand kit v2, brand/), themes, fonts
@@ -48,14 +49,25 @@ interface/
    longest mesh edge with λ (rule of thumb: shorter than λ/10).
 4. *Simulation > Run* (F5). The solver runs in another process: its messages appear in the
    console, the window stays usable, and *Simulation > Stop* (Shift+F5) ends the run.
-5. The result is under *Studies* in the tree: Z_in, S11, P_in and the port current in
-   *Properties*, |J| in the 3-D view (*View > Show surface current*, key J). It is marked
-   **outdated** as soon as the mesh, a port or the study changes, and the next run replaces it.
+5. The results are under *Results* in the tree, as in CST's navigation tree: *Results > Run
+   <id>* gives Z_in, S11, P_in and the port current in *Properties*; under it, each result of
+   the run (today *Surface current |J|*) is shown in the 3-D view while it is selected, its values
+   in *Properties*, and its display settings in the **Result** tool bar, which appears above the
+   view only then. Selecting the mesh, a port or the study shows the model again. The run is
+   marked **outdated** as soon as the mesh, a port or the study changes, and the next run
+   replaces it.
+
+**Results and their settings.** The tool bar of *Surface current |J|*: colour map (HarmoLab's
+blue-to-cyan by default, which has no orange so that the ports stay visible; Viridis, Turbo,
+Jet), linear scale (automatic or fixed range, in A/m) or dB (20 log10 |J|/max, with a dynamic
+range), smooth shading (values averaged at the nodes, for figures), colour bar. The settings are
+remembered per kind of result (application preference) and exported images use them. Each kind
+of result is a `ResultView` of `gui/results.py`: its label, its settings described as data (the
+tool bar is built from them), its *Properties* rows and its drawing; a new result is one more
+class in `RESULT_VIEWS`.
 
 Ports are drawn in the orange of the logo's arrow (the excitation), the feed edge and an arrow
-along the current; the port being placed in the dialog is yellow. The colour map of |J|
-(*View > Colour map*) is HarmoLab's blue-to-cyan by default (it has no orange, so the ports stay
-visible), or Viridis, Turbo, Jet.
+along the current; the port being placed in the dialog is yellow.
 
 **Views.** *View > Standard views* and the tool bar above the view, with FreeCAD's keys, on the
 main keyboard or the keypad:
@@ -65,13 +77,13 @@ main keyboard or the keypad:
 | View | isometric (default) | front | top | right | rear | bottom | left |
 
 z is up; the front view looks along +y (the camera is on the −y side). F fits the scene to the
-window, O switches the orthographic projection (no perspective), J the |J| map.
+window, O switches the orthographic projection (no perspective).
 
 **Images for a paper.** *File > Export image* (Ctrl+E) writes the view as it is framed: PNG at 1 to
 6 times the size of the view (3 gives about 300 dpi at the width of a journal column), or SVG, PDF,
 EPS (text, colour bar and lines as vectors, the surfaces as an embedded image); white background
 (dark text, for a paper), the window's, or transparent (PNG); with or without the axes, the colour
-bar and the port names. The scene is drawn again off screen at the final size, so the image is the
+bar and the port names. Replacing an existing file is asked first. The scene is drawn again off screen at the final size, so the image is the
 view, finer. *File > Copy image* (Ctrl+Shift+C) copies the view as on screen, for slides.
 
 **Language.** *View > Language*: English (default) or Français, applied at once and remembered
