@@ -21,6 +21,7 @@ made again when they are shown.
 """
 
 import html
+import json
 import os
 import sys
 from contextlib import contextmanager
@@ -92,6 +93,24 @@ def _last_dir(key: str) -> str:
 
 def _remember_dir(key: str, folder) -> None:
     QSettings().setValue(key, str(folder))
+
+
+def _load_export_options() -> dict:
+    """Last choices of File > Export image, or {} if none or unreadable.
+
+    They are stored as one JSON string: PySide6's QSettings.value cannot
+    return a dict, and a string reads back the same on every platform.
+    """
+    text = QSettings().value(_EXPORT_KEY, "", type=str)
+    try:
+        options = json.loads(text) if text else {}
+    except ValueError:
+        return {}
+    return options if isinstance(options, dict) else {}
+
+
+def _save_export_options(options: dict) -> None:
+    QSettings().setValue(_EXPORT_KEY, json.dumps(options))
 
 
 @contextmanager
@@ -1144,7 +1163,7 @@ class MainWindow(QMainWindow):
     def export_image_dialog(self) -> bool:
         if self.mesh is None:
             return False
-        options = QSettings().value(_EXPORT_KEY, {}, type=dict) or {}
+        options = _load_export_options()
         if not options.get("path") and self.project is not None:
             options["path"] = str(self.project.path / f"{self.project.path.name}.png")
         dialog = ExportImageDialog(self, view_size=self._view_size(), options=options,
@@ -1152,7 +1171,7 @@ class MainWindow(QMainWindow):
         if dialog.exec() != QDialog.DialogCode.Accepted:
             return False
         options = dialog.options()
-        QSettings().setValue(_EXPORT_KEY, options)
+        _save_export_options(options)
         path = options.pop("path")
         try:
             with _busy():

@@ -10,6 +10,9 @@ from PySide6.QtWidgets import QApplication
 
 from interface.gui import brand
 
+# White tick of the checked boxes (style_sheet); Qt style sheets want "/".
+CHECK_ICON = (brand.LOGO_DIR.parent / "icons" / "check.svg").as_posix()
+
 #-----------------------------------------------------------------------
 # 1- Dictionary of color themes
 #
@@ -43,6 +46,10 @@ LIGHT_THEME = {
     "DisabledText":      "#8A9AB0",
     # Brand accents (dock titles, table headers, see style_sheet())
     "AccentBg":          brand.BLUE_BG,
+    # Check boxes and radio items of menus and dialogs (style_sheet()): an
+    # outline that shows without hovering, a filled box when checked.
+    "CheckBorder":       brand.MUTED,
+    "CheckFill":         brand.BLUE_TEXT,    # with a white tick (resources/icons/check.svg)
     # Console messages
     "LogMuted":          brand.MUTED,        # time stamps
     "LogWarning":        brand.ORANGE_TEXT,  # the arrow's orange, darkened for text
@@ -87,6 +94,8 @@ DARK_THEME = {
     "DisabledText":      "#5E7591",
     # Brand accents
     "AccentBg":          brand.BLUE_BG_DARK,
+    "CheckBorder":       brand.MUTED_DARK,
+    "CheckFill":         brand.BLUE,         # white tick: 4.46:1
     # Console messages
     "LogMuted":          "#8597AE",
     "LogWarning":        brand.AMBER,
@@ -193,6 +202,61 @@ def style_sheet(colors: dict) -> str:
     }}
     QStatusBar {{
         border-top: 1px solid {colors["Mid"]};
+    }}
+    QMenu {{
+        background: {colors["Base"]};
+        color: {colors["Text"]};
+        border: 1px solid {colors["Mid"]};
+        padding: 4px 0px;
+    }}
+    QMenu::item {{
+        padding: 5px 28px 5px 32px;     /* left: room for the indicator */
+        background: transparent;
+    }}
+    QMenu::item:selected {{
+        background: {colors["Highlight"]};
+        color: {colors["HighlightedText"]};
+    }}
+    QMenu::item:disabled {{
+        color: {colors["DisabledText"]};
+    }}
+    QMenu::separator {{
+        height: 1px;
+        background: {colors["Mid"]};
+        margin: 4px 8px;
+    }}
+    QMenu::icon, QMenu::indicator {{
+        left: 9px;
+    }}
+    QMenu::indicator, QCheckBox::indicator {{
+        width: 12px;
+        height: 12px;
+        border: 2px solid {colors["CheckBorder"]};
+        background: {colors["Base"]};
+    }}
+    QMenu::indicator:non-exclusive, QCheckBox::indicator {{
+        border-radius: 3px;
+    }}
+    QMenu::indicator:exclusive {{
+        border-radius: 8px;
+    }}
+    QMenu::indicator:non-exclusive:checked, QCheckBox::indicator:checked {{
+        border-color: {colors["CheckFill"]};
+        background: {colors["CheckFill"]};
+        image: url("{CHECK_ICON}");
+    }}
+    QMenu::indicator:exclusive:checked {{
+        width: 6px;           /* same outer size: 6 + 2 * 5 = 12 + 2 * 2 */
+        height: 6px;
+        border: 5px solid {colors["CheckFill"]};
+        background: #FFFFFF;
+    }}
+    QCheckBox::indicator:disabled {{
+        border-color: {colors["DisabledText"]};
+        background: {colors["Window"]};
+    }}
+    QCheckBox::indicator:checked:disabled {{
+        background: {colors["DisabledText"]};
     }}
     """
 

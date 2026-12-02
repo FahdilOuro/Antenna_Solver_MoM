@@ -111,3 +111,26 @@ def test_logo_files_load(app):
                  brand.LOADING_LIGHT, brand.LOADING_DARK):
         assert path.is_file()
         assert not QIcon(str(path)).pixmap(32, 32).isNull(), f"{path.name}: SVG not rendered"
+
+
+# Check boxes and radio items (menus, dialogs) must show without hovering:
+# WCAG 1.4.11, contrast >= 3 for the parts of a control.
+VISIBLE = [("CheckBorder", "Base"), ("CheckBorder", "Window"), ("CheckFill", "Base"),
+           ("CheckFill", "Window")]
+
+
+@pytest.mark.parametrize("name", THEMES)
+@pytest.mark.parametrize("mark, background", VISIBLE)
+def test_check_boxes_are_visible(name, mark, background):
+    colours = THEMES[name]
+    ratio = contrast(colours[mark], colours[background])
+    assert ratio >= 3, f"{name}: {mark} on {background} = {ratio:.2f}"
+
+
+@pytest.mark.parametrize("name", THEMES)
+def test_check_tick_is_drawn(app, name):
+    from interface.gui.theme import CHECK_ICON, style_sheet
+
+    assert contrast("#FFFFFF", THEMES[name]["CheckFill"]) >= 3   # the white tick
+    assert not QIcon(CHECK_ICON).pixmap(16, 16).isNull()
+    assert f'url("{CHECK_ICON}")' in style_sheet(THEMES[name])

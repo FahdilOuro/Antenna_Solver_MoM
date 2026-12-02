@@ -319,3 +319,32 @@ def test_export_dialog(app, tmp_path):
     assert not dialog.buttons.button(QDialogButtonBox.StandardButton.Ok).isEnabled()
     dialog.path_edit.setText(str(tmp_path / "a.bmp"))
     assert "must end with" in dialog.problem_label.text()
+
+
+def test_export_from_the_menu_remembers_the_choices(window, tmp_path, monkeypatch):
+    """File > Export image: dialog, export, choices kept for the next time
+    (QSettings cannot read a dict back: the choices are a JSON string)."""
+    from PySide6.QtCore import QSettings
+    from PySide6.QtWidgets import QDialog
+
+    from interface.gui import main_window
+    from interface.gui.dialogs import ExportImageDialog
+
+    seen = []
+
+    def accept(dialog):
+        seen.append(dialog.options())
+        dialog.path_edit.setText(str(tmp_path / "menu.png"))
+        dialog.scale_box.setValue(1)
+        return QDialog.DialogCode.Accepted
+
+    monkeypatch.setattr(ExportImageDialog, "exec", accept)
+    QSettings().remove(main_window._EXPORT_KEY)
+    assert window.export_image_dialog()
+    assert (tmp_path / "menu.png").stat().st_size > 0
+    assert seen[0]["path"].endswith(".png")                  # proposed in the project folder
+    assert window.export_image_dialog()
+    assert seen[1]["path"] == str(tmp_path / "menu.png") and seen[1]["scale"] == 1
+
+    QSettings().setValue(main_window._EXPORT_KEY, "not json")  # unreadable: start afresh
+    assert main_window._load_export_options() == {}
