@@ -1,0 +1,350 @@
+"""Milestone 3 in the window: port and study dialogs, a run in the solver
+process, the result in the tree, the properties and the 3-D view.
+
+Runs offscreen (no window on screen); the solver process is real.
+"""
+
+import os
+import time
+
+import pytest
+
+os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+os.environ.setdefault("QT_API", "pyside6")
+pytest.importorskip("PySide6.QtWidgets")
+pytest.importorskip("pyvistaqt")
+pytest.importorskip("gmsh")
+
+from PySide6.QtCore import QEventLoop  # noqa: E402
+from PySide6.QtWidgets import QApplication, QDialogButtonBox  # noqa: E402
+
+from interface.core import PortDef, StudyDef, load_msh  # noqa: E402
+from interface.core.simulation import (  # noqa: E402
+    COMPLETED, STOPPED, PortPlacementError, SolverMesh, list_runs, load_run, locate_port,
+)
+from interface.gui.dialogs import CUSTOM_DIRECTION, PortDialog, StudyDialog  # noqa: E402
+
+FEED = PortDef("feed", point=(0.0, 0.0, 0.0), direction=(0.0, 1.0, 0.0))
+
+
+@pytest.fixture(scope="module")
+def app(tmp_path_factory):
+    # Preferences (theme, colour map, last export...) go to a temporary INI
+    # file, not to the user's registry.
+    from PySide6.QtCore import QSettings
+    QSettings.setDefaultFormat(QSettings.Format.IniFormat)
+    QSettings.setPath(QSettings.Format.IniFormat, QSettings.Scope.UserScope,
+                      str(tmp_path_factory.mktemp("settings")))
+    return QApplication.instance() or QApplication([])
+
+
+@pytest.fixture(scope="module")
+def locate(strip_msh):
+    solver_mesh = SolverMesh(load_msh(strip_msh))
+    return lambda port: locate_port(solver_mesh, port)
+
+
+@pytest.fixture
+def window(app, tmp_path, strip_msh):
+    from interface.gui.main_window import MainWindow
+
+    w = MainWindow()
+    assert w.new_project(tmp_path / "strip", "Strip dipole")
+    assert w.import_mesh(strip_msh)
+    yield w
+    w.close()
+
+
+def wait_for_run(app, window, timeout=300):
+    start = time.monotonic()
+    while window.running and time.monotonic() - start < timeout:
+        app.processEvents(QEventLoop.ProcessEventsFlag.AllEvents, 50)
+        time.sleep(0.02)
+    assert not window.running, "the run did not finish"
+
+
+def properties(window) -> dict:
+    table = window.properties
+    return {table.item(r, 0).text(): table.item(r, 1).text() for r in range(table.rowCount())}
+
+
+def ok_button(dialog):
+    return dialog.buttons.button(QDialogButtonBox.StandardButton.Ok)
+
+
+# ---------------------------------------------------------------- dialogs
+
+def test_port_dialog_values_in_mm(app, locate):
+    previews = []
+    dialog = PortDialog(None, locate=locate, preview=previews.append, length_unit="mm")
+    dialog.point_boxes[1].setValue(300.0)   # mm
+    dialog.direction_combo.setCurrentText("+y")
+    port = dialog.port()
+    assert port.point == (0.0, 0.3, 0.0) and port.direction == (0.0, 1.0, 0.0)
+    assert ok_button(dialog).isEnabled()
+    assert "Feed edge #" in dialog.placement_label.text()
+    assert previews[-1] is not None and previews[-1].midpoint[1] == pytest.approx(0.3)
+
+
+def test_port_dialog_refuses_taken_name_and_missing_edge(app, locate):
+    dialog = PortDialog(None, locate=locate, taken_names={"feed"}, default_name="feed")
+    dialog.direction_combo.setCurrentText("+y")
+    assert not ok_button(dialog).isEnabled()
+    assert "already named 'feed'" in dialog.placement_label.text()
+    dialog.name_edit.setText("P2")
+    assert ok_button(dialog).isEnabled()
+    dialog.direction_combo.setCurrentText(CUSTOM_DIRECTION)
+    for box, value in zip(dialog.direction_boxes, (1.0, 1.0, 0.0)):
+        box.setValue(value)
+    assert not ok_button(dialog).isEnabled()
+    assert "No feed edge" in dialog.placement_label.text()
+    for box in dialog.direction_boxes:
+        box.setValue(0.0)
+    assert "zero vector" in dialog.placement_label.text()
+
+
+def test_port_dialog_edits_a_port(app, locate):
+    port = PortDef("feed", (0.0, 0.1, 0.0), (0.0, -1.0, 0.0), 2.0, 30.0)
+    dialog = PortDialog(None, locate=locate, port=port, taken_names=set())
+    assert dialog.direction_combo.currentText() == "−y"
+    assert dialog.port() == port
+
+
+def test_study_dialog(app):
+    dialog = StudyDialog(None, study=StudyDef(75e6, 75.0), longest_edge=0.1)
+    assert dialog.study() == StudyDef(75e6, 75.0)
+    assert "λ/40" in dialog.hint.text()
+    dialog.frequency_box.setValue(600.0)   # MHz: λ = 0.5 m, edge 0.1 m = λ/5
+    assert "coarser than λ/10" in dialog.hint.text()
+
+
+# ---------------------------------------------------------------- window
+
+def test_actions_follow_the_project(window):
+    assert window.act_add_port.isEnabled()
+    assert not window.act_run.isEnabled()              # no port, no study
+    window.project.add_port(FEED)
+    window.project.set_study(StudyDef(75e6))
+    window._after_model_change(select=("port", "feed"))
+    assert window.act_run.isEnabled() and window.act_edit_port.isEnabled()
+    rows = properties(window)
+    assert rows["Feed edge"] == "#20, length 20.0 mm"
+    assert rows["Current direction"] == "+y"
+
+
+def test_port_without_edge_is_shown(window):
+    window.project.add_port(PortDef("bad", (0.0, 0.0, 0.0), (1.0, 1.0, 0.0)))
+    window._after_model_change(select=("port", "bad"))
+    assert properties(window)["Feed edge"].startswith("none: ")
+    labels = [window.tree_items["Ports"].child(i).text(0)
+              for i in range(window.tree_items["Ports"].childCount())]
+    assert labels == ["bad (no feed edge)"]
+
+
+def test_run_refused_when_a_port_has_no_edge(window, monkeypatch):
+    errors = []
+    monkeypatch.setattr(window, "_report_error", lambda title, error: errors.append(str(error)))
+    window.project.add_port(PortDef("bad", (0.0, 0.0, 0.0), (1.0, 1.0, 0.0)))
+    window.project.set_study(StudyDef(75e6))
+    window._after_model_change()
+    assert not window.run_simulation()
+    assert "no RWG edge is perpendicular" in errors[0]
+    assert list_runs(window.project) == []
+
+
+def test_run_and_show_the_result(app, window):
+    window.project.add_port(FEED)
+    window.project.set_study(StudyDef(75e6))
+    window._after_model_change()
+    assert window.run_simulation()
+    assert window.running and not window.act_run.isEnabled() and window.act_stop.isEnabled()
+    wait_for_run(app, window)
+
+    assert window.run is not None and window.run.status == COMPLETED
+    rows = properties(window)                         # the result is selected
+    assert rows["State"] == "completed"
+    assert rows["Z_in"].endswith("Ω") and rows["RWG unknowns"] == "39"
+    assert window.act_current.isChecked()             # the view shows |J|
+    study = window.tree_items["Studies"].child(0)
+    assert study.child(0).text(0).startswith("Result ")
+    assert any("Z_in" in message for _, level, message in window._log_entries
+               if level == "solver")
+
+    # Changing the port makes the result outdated (shown, not hidden).
+    window.project.replace_port("feed", PortDef("feed", (0.0, 0.1, 0.0), (0.0, 1.0, 0.0)))
+    window._after_model_change(select=("result", None))
+    assert properties(window)["State"].startswith("outdated")
+    # The tree was rebuilt: read the new result item.
+    result = window.tree_items["Studies"].child(0).child(0)
+    assert result.text(0).endswith("(outdated)")
+
+
+def test_reopened_project_shows_its_last_result(app, window, tmp_path):
+    from interface.gui.main_window import MainWindow
+
+    window.project.add_port(FEED)
+    window.project.set_study(StudyDef(75e6))
+    window._after_model_change()
+    window.run_simulation()
+    wait_for_run(app, window)
+    run_id = window.run.id
+
+    other = MainWindow()
+    try:
+        assert other.open_project(tmp_path / "strip")
+        assert other.run is not None and other.run.id == run_id
+        assert other.act_current.isEnabled()
+    finally:
+        other.close()
+
+
+def test_stop_a_run(app, window):
+    window.project.add_port(FEED)
+    window.project.set_study(StudyDef(75e6))
+    window._after_model_change()
+    window.run_simulation()
+    run_dir = window._run_dir
+    window.stop_simulation()
+    wait_for_run(app, window)
+    assert load_run(run_dir).status == STOPPED
+    assert window.run is None and window.act_run.isEnabled()
+
+
+def test_locate_without_solver_mesh_raises(window):
+    window.mesh = None
+    window._solver_mesh = None
+    with pytest.raises(PortPlacementError):
+        window._locate(FEED)
+
+
+# ---------------------------------------------------------------- views, images
+
+def with_result(app, window):
+    window.project.add_port(FEED)
+    window.project.set_study(StudyDef(75e6))
+    window._after_model_change()
+    window.run_simulation()
+    wait_for_run(app, window)
+
+
+@pytest.mark.parametrize("key", ["isometric", "front", "top", "right", "rear", "bottom", "left"])
+def test_standard_views(window, key):
+    import numpy as np
+    from interface.gui.mesh_view import STANDARD_VIEWS
+
+    _, digit, direction, up = STANDARD_VIEWS[key]
+    action = window.view_actions[key]
+    assert action.shortcut().toString() == digit
+    assert len(action.shortcuts()) == 2                     # main keyboard and keypad
+    action.trigger()
+    camera = window.plotter.camera
+    to_camera = np.subtract(camera.position, camera.focal_point)
+    np.testing.assert_allclose(to_camera / np.linalg.norm(to_camera),
+                               np.array(direction) / np.linalg.norm(direction), atol=1e-9)
+    np.testing.assert_allclose(camera.up, up, atol=1e-9)
+
+
+def test_front_view_follows_freecad(window):
+    """Front looks along +y with z up: x points to the right of the screen."""
+    import numpy as np
+
+    window.set_view("front")
+    camera = window.plotter.camera
+    forward = np.subtract(camera.focal_point, camera.position)
+    right = np.cross(forward, camera.up)
+    np.testing.assert_allclose(right / np.linalg.norm(right), [1, 0, 0], atol=1e-9)
+
+
+def test_orthographic_projection(window):
+    window.act_orthographic.setChecked(True)
+    assert window.plotter.camera.parallel_projection
+    window.act_orthographic.setChecked(False)
+    assert not window.plotter.camera.parallel_projection
+
+
+def test_colour_maps(app, window):
+    from interface.gui.mesh_view import COLORMAPS, colormap
+
+    with_result(app, window)
+    for action in window.colormap_group.actions():
+        action.trigger()
+        assert window._colormap == action.data()
+    assert set(a.data() for a in window.colormap_group.actions()) == set(COLORMAPS)
+    assert colormap("harmolab").name == "harmolab"
+    with pytest.raises(ValueError):
+        colormap("rainbow")
+
+
+def test_export_png_scale_and_backgrounds(app, window, tmp_path):
+    from PIL import Image
+
+    with_result(app, window)
+    camera = window.plotter.camera_position
+    width, height = window._view_size()
+    white = window.export_image(tmp_path / "white.png", scale=2, background="white")
+    with Image.open(white) as image:
+        assert image.size == (2 * width, 2 * height)
+        assert image.convert("RGB").getpixel((2, 2)) == (255, 255, 255)
+    clear = window.export_image(tmp_path / "clear.png", scale=1, background="transparent")
+    with Image.open(clear) as image:
+        assert image.mode == "RGBA" and image.getpixel((2, 2))[3] == 0
+    assert window.plotter.camera_position == camera       # the window is not changed
+
+
+def test_export_vector_formats(app, window, tmp_path):
+    for suffix in (".svg", ".pdf"):
+        path = window.export_image(tmp_path / f"view{suffix}", background="white")
+        assert path.stat().st_size > 0
+
+
+@pytest.mark.parametrize("name, options, match", [
+    ("view.jpg", {}, "Unknown image format"),
+    ("view.pdf", {"background": "transparent"}, "only possible in PNG"),
+    ("view.png", {"background": "pink"}, "Unknown background"),
+    ("view.png", {"scale": 0}, "scale must be"),
+])
+def test_export_refusals(window, tmp_path, name, options, match):
+    with pytest.raises(ValueError, match=match):
+        window.export_image(tmp_path / name, **options)
+
+
+def test_export_dialog(app, tmp_path):
+    from interface.gui.dialogs import ExportImageDialog
+
+    dialog = ExportImageDialog(None, view_size=(800, 500), options={"path": str(tmp_path / "a.png")})
+    assert dialog.buttons.button(QDialogButtonBox.StandardButton.Ok).isEnabled()
+    assert dialog.size_label.text() == "2400 × 1500 px"     # default scale 3
+    dialog.path_edit.setText(str(tmp_path / "a.pdf"))
+    dialog.background_combo.setCurrentIndex(dialog.background_combo.findData("transparent"))
+    assert not dialog.buttons.button(QDialogButtonBox.StandardButton.Ok).isEnabled()
+    dialog.path_edit.setText(str(tmp_path / "a.bmp"))
+    assert "must end with" in dialog.problem_label.text()
+
+
+def test_export_from_the_menu_remembers_the_choices(window, tmp_path, monkeypatch):
+    """File > Export image: dialog, export, choices kept for the next time
+    (QSettings cannot read a dict back: the choices are a JSON string)."""
+    from PySide6.QtCore import QSettings
+    from PySide6.QtWidgets import QDialog
+
+    from interface.gui import main_window
+    from interface.gui.dialogs import ExportImageDialog
+
+    seen = []
+
+    def accept(dialog):
+        seen.append(dialog.options())
+        dialog.path_edit.setText(str(tmp_path / "menu.png"))
+        dialog.scale_box.setValue(1)
+        return QDialog.DialogCode.Accepted
+
+    monkeypatch.setattr(ExportImageDialog, "exec", accept)
+    QSettings().remove(main_window._EXPORT_KEY)
+    assert window.export_image_dialog()
+    assert (tmp_path / "menu.png").stat().st_size > 0
+    assert seen[0]["path"].endswith(".png")                  # proposed in the project folder
+    assert window.export_image_dialog()
+    assert seen[1]["path"] == str(tmp_path / "menu.png") and seen[1]["scale"] == 1
+
+    QSettings().setValue(main_window._EXPORT_KEY, "not json")  # unreadable: start afresh
+    assert main_window._load_export_options() == {}

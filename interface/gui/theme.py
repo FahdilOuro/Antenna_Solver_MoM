@@ -10,6 +10,9 @@ from PySide6.QtWidgets import QApplication
 
 from interface.gui import brand
 
+# White tick of the checked boxes (style_sheet); Qt style sheets want "/".
+CHECK_ICON = (brand.LOGO_DIR.parent / "icons" / "check.svg").as_posix()
+
 #-----------------------------------------------------------------------
 # 1- Dictionary of color themes
 #
@@ -43,6 +46,10 @@ LIGHT_THEME = {
     "DisabledText":      "#8A9AB0",
     # Brand accents (dock titles, table headers, see style_sheet())
     "AccentBg":          brand.BLUE_BG,
+    # Check boxes and radio items of menus and dialogs (style_sheet()): an
+    # outline that shows without hovering, a filled box when checked.
+    "CheckBorder":       brand.MUTED,
+    "CheckFill":         brand.BLUE_TEXT,    # with a white tick (resources/icons/check.svg)
     # Console messages
     "LogMuted":          brand.MUTED,        # time stamps
     "LogWarning":        brand.ORANGE_TEXT,  # the arrow's orange, darkened for text
@@ -53,6 +60,12 @@ LIGHT_THEME = {
     # Edges: a navy between the text and the surface colours, soft enough
     # that a dense mesh keeps the colour of its surfaces.
     "View3DEdges":         "#24507E",
+    # Ports (feed edge, arrow): the orange of the logo's arrow, vivid on the
+    # blue and cyan surfaces (which never use orange). The port being placed
+    # in the port dialog is drawn in a bright yellow, to stand apart.
+    "View3DPort":          brand.ORANGE,
+    "View3DPortPreview":   "#FFD21F",
+    "View3DText":          brand.NAVY,       # labels and colour bar of the view
 }
 
 DARK_THEME = {
@@ -81,6 +94,8 @@ DARK_THEME = {
     "DisabledText":      "#5E7591",
     # Brand accents
     "AccentBg":          brand.BLUE_BG_DARK,
+    "CheckBorder":       brand.MUTED_DARK,
+    "CheckFill":         brand.BLUE,         # white tick: 4.46:1
     # Console messages
     "LogMuted":          "#8597AE",
     "LogWarning":        brand.AMBER,
@@ -89,6 +104,9 @@ DARK_THEME = {
     "View3DBackground":    brand.NIGHT_DEEP,
     "View3DBackgroundTop": brand.BLUE_BG_DARK,
     "View3DEdges":         "#123459",    # soft, see the light theme
+    "View3DPort":          brand.ORANGE,     # see the light theme
+    "View3DPortPreview":   "#FFD21F",
+    "View3DText":          brand.PAPER,
 }
 
 THEMES = {
@@ -185,6 +203,61 @@ def style_sheet(colors: dict) -> str:
     QStatusBar {{
         border-top: 1px solid {colors["Mid"]};
     }}
+    QMenu {{
+        background: {colors["Base"]};
+        color: {colors["Text"]};
+        border: 1px solid {colors["Mid"]};
+        padding: 4px 0px;
+    }}
+    QMenu::item {{
+        padding: 5px 28px 5px 32px;     /* left: room for the indicator */
+        background: transparent;
+    }}
+    QMenu::item:selected {{
+        background: {colors["Highlight"]};
+        color: {colors["HighlightedText"]};
+    }}
+    QMenu::item:disabled {{
+        color: {colors["DisabledText"]};
+    }}
+    QMenu::separator {{
+        height: 1px;
+        background: {colors["Mid"]};
+        margin: 4px 8px;
+    }}
+    QMenu::icon, QMenu::indicator {{
+        left: 9px;
+    }}
+    QMenu::indicator, QCheckBox::indicator {{
+        width: 12px;
+        height: 12px;
+        border: 2px solid {colors["CheckBorder"]};
+        background: {colors["Base"]};
+    }}
+    QMenu::indicator:non-exclusive, QCheckBox::indicator {{
+        border-radius: 3px;
+    }}
+    QMenu::indicator:exclusive {{
+        border-radius: 8px;
+    }}
+    QMenu::indicator:non-exclusive:checked, QCheckBox::indicator:checked {{
+        border-color: {colors["CheckFill"]};
+        background: {colors["CheckFill"]};
+        image: url("{CHECK_ICON}");
+    }}
+    QMenu::indicator:exclusive:checked {{
+        width: 6px;           /* same outer size: 6 + 2 * 5 = 12 + 2 * 2 */
+        height: 6px;
+        border: 5px solid {colors["CheckFill"]};
+        background: #FFFFFF;
+    }}
+    QCheckBox::indicator:disabled {{
+        border-color: {colors["DisabledText"]};
+        background: {colors["Window"]};
+    }}
+    QCheckBox::indicator:checked:disabled {{
+        background: {colors["DisabledText"]};
+    }}
     """
 
 #------------------------------------------------------------------------
@@ -199,7 +272,7 @@ def apply_theme(app: QApplication, name: str) -> dict:
 
     Returns:
         dict: The colours of the 3-D view: "background" (bottom of the
-        gradient), "background_top" and "edges".
+        gradient), "background_top", "edges", "port", "port_preview" and "text".
 
     Raises:
         ValueError: If the specified theme name is not found in THEMES.
@@ -229,4 +302,7 @@ def view3d_colours(name: str) -> dict:
         "background":     colors["View3DBackground"],
         "background_top": colors["View3DBackgroundTop"],
         "edges":          colors["View3DEdges"],
+        "port":           colors["View3DPort"],
+        "port_preview":   colors["View3DPortPreview"],
+        "text":           colors["View3DText"],
     }

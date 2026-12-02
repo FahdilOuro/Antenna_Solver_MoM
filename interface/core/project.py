@@ -1,17 +1,20 @@
-"""On-disk project model: create, open, import a mesh, save.
+"""On-disk project model: create, open, import a mesh, define ports and the study, save.
 
-A "project" is a directory containing `project.json` and a `meshes/` folder.
-The file follows the v1 schema documented in `interface/README.md`, which is
-the specification: every rule checked below is listed there, in the same order
-("Opening a project"). This module is the single entry point for reading and
-writing that file.
+A "project" is a directory containing `project.json`, a `meshes/` folder and a
+`runs/` folder. The file follows the v2 schema documented in
+`interface/README.md`, which is the specification: every rule checked below is
+listed there, in the same order ("Opening a project"). This module is the
+single entry point for reading and writing that file. The runs (results) are
+written by interface/core/simulation.py.
 """
 
 from __future__ import annotations
 
+import copy
 import dataclasses
 import hashlib
 import json
+import math
 import os
 import re
 import shutil
@@ -25,7 +28,7 @@ from interface.core.mesh_model import MeshImportError, SurfaceMesh, load_msh
 
 # Current on-disk format version. Any change of the fields or of their meaning
 # means +1 (README, "Versioning").
-FORMAT_VERSION = 1
+FORMAT_VERSION = 2
 
 # Name of the metadata file inside each project directory.
 PROJECT_FILENAME = "project.json"
@@ -33,16 +36,28 @@ PROJECT_FILENAME = "project.json"
 # Folder (inside the project) that holds the copies of the imported meshes.
 MESH_DIR = "meshes"
 
+# Folder (inside the project) that holds one sub-folder per simulation run.
+RUNS_DIR = "runs"
+
 # Sub-directories created inside a new project directory. Other folders come
 # with their milestones, and with a new format version.
-PROJECT_SUBDIRS = (MESH_DIR,)
+PROJECT_SUBDIRS = (MESH_DIR, RUNS_DIR)
 
-# Only accepted value of `units` in version 1.
+# Only accepted value of `units`.
 UNITS = "SI"
 
-# Keys of project.json and of its `mesh` object, in the order they are written.
-_TOP_KEYS = ("format_version", "name", "created", "modified", "units", "mesh")
+# Only port type of version 2: harmolab.utils.ports.DeltaGapEdge.
+PORT_TYPE_DELTA_GAP_EDGE = "delta_gap_edge"
+# Only study type of version 2: radiation at one frequency (radiation_algorithm).
+STUDY_TYPE_RADIATION = "radiation"
+
+# Keys of project.json, of its `mesh` object, of each port and of the study,
+# in the order they are written.
+_TOP_KEYS_V1 = ("format_version", "name", "created", "modified", "units", "mesh")
+_TOP_KEYS = _TOP_KEYS_V1 + ("ports", "study")
 _MESH_KEYS = ("path", "size", "sha256")
+_PORT_KEYS = ("name", "type", "point", "direction", "amplitude", "phase_deg")
+_STUDY_KEYS = ("type", "frequency", "reference_impedance")
 
 _SHA256_RE = re.compile(r"[0-9a-f]{64}")
 # ISO 8601, to the second, with an explicit UTC offset: 2026-11-17T14:32:11+01:00
@@ -71,6 +86,39 @@ class MeshInfo:
     sha256: str   # hex digest of the file, for the integrity check
 
 
+@dataclass(frozen=True)
+class PortDef:
+    """A delta-gap port on one RWG edge, and the voltage source that feeds it.
+
+    Geometry as in harmolab.utils.ports.DeltaGapEdge: the solver takes, among
+    the mesh edges lying across `direction`, the one whose middle is nearest
+    to `point`. The source is the phasor amplitude * exp(j phase) (peak value,
+    the solver's convention: P = 1/2 Re(v i*)).
+    """
+
+    name: str
+    point: tuple[float, float, float]      # m
+    direction: tuple[float, float, float]  # direction of positive current, any length
+    amplitude: float = 1.0                 # V, peak, > 0
+    phase_deg: float = 0.0                 # degrees
+    type: str = PORT_TYPE_DELTA_GAP_EDGE
+
+    @property
+    def voltage(self) -> complex:
+        """The source voltage as a complex number (V)."""
+        phase = math.radians(self.phase_deg)
+        return complex(self.amplitude * math.cos(phase), self.amplitude * math.sin(phase))
+
+
+@dataclass(frozen=True)
+class StudyDef:
+    """What to compute: the radiation (transmitting) problem at one frequency."""
+
+    frequency: float                    # Hz, > 0
+    reference_impedance: float = 50.0   # Ohm, > 0: Z0 of the reflection coefficient S11
+    type: str = STUDY_TYPE_RADIATION
+
+
 @dataclass
 class ProjectData:
     """Exact contents of `project.json` for the current FORMAT_VERSION.
@@ -83,8 +131,10 @@ class ProjectData:
     name: str
     created: str   # ISO 8601 timestamp with UTC offset
     modified: str  # ISO 8601 timestamp with UTC offset
-    units: str     # always "SI" in v1
+    units: str     # always "SI"
     mesh: MeshInfo | None = None  # None until a mesh is imported
+    ports: list[PortDef] = dataclasses.field(default_factory=list)
+    study: StudyDef | None = None  # None until the study is set up
 
 
 # ---------------------------------------------------------------------------
@@ -100,11 +150,13 @@ class Project:
 
     def __init__(self, path: Path, data: ProjectData,
                  surface_mesh: SurfaceMesh | None = None,
-                 warnings: list[str] | None = None) -> None:
+                 warnings: list[str] | None = None,
+                 migrated_from: int | None = None) -> None:
         self._path = Path(path).resolve()
         self._data = data
         self._surface_mesh = surface_mesh
         self._warnings = list(warnings or [])
+        self._migrated_from = migrated_from
 
     # -- accessors -----------------------------------------------------------
 
@@ -152,6 +204,37 @@ class Project:
         caller shows these messages, e.g. in the console of the main window.
         """
         return list(self._warnings)
+
+    @property
+    def migrated_from(self) -> int | None:
+        """Format version of the file read by `open()`, if older than FORMAT_VERSION.
+
+        The file is converted in memory only; it is written in the current
+        format at the next save (the next change), never by `open()`.
+        """
+        return self._migrated_from
+
+    @property
+    def runs_dir(self) -> Path:
+        """Absolute path to the `runs/` folder (it may not exist yet)."""
+        return self._path / RUNS_DIR
+
+    @property
+    def ports(self) -> list[PortDef]:
+        """The ports, in the order of `project.json` (a copy of the list)."""
+        return list(self._data.ports)
+
+    @property
+    def study(self) -> StudyDef | None:
+        """The study, or None if it has not been set up."""
+        return self._data.study
+
+    def port(self, name: str) -> PortDef:
+        """The port called `name` (KeyError if there is none)."""
+        for port in self._data.ports:
+            if port.name == name:
+                return port
+        raise KeyError(name)
 
     # -- constructors --------------------------------------------------------
 
@@ -226,8 +309,9 @@ class Project:
         except json.JSONDecodeError as exc:
             raise ProjectError(f"Invalid JSON in {PROJECT_FILENAME}: {exc}") from exc
 
-        # 1 (top level) to 6: structure, version, keys, types.
-        data = _parse_data(raw)
+        # 1 (top level) to 6: structure, version, keys, types (older formats
+        # are converted in memory).
+        data, migrated_from = _parse_data(raw)
 
         surface_mesh = None
         warnings: list[str] = []
@@ -245,7 +329,8 @@ class Project:
             except OSError as exc:
                 raise ProjectError(f"Error reading {data.mesh.path}: {exc}") from exc
 
-        return cls(directory, data, surface_mesh=surface_mesh, warnings=warnings)
+        return cls(directory, data, surface_mesh=surface_mesh, warnings=warnings,
+                   migrated_from=migrated_from)
 
     # -- mesh ----------------------------------------------------------------
 
@@ -305,6 +390,58 @@ class Project:
         self._warnings = []  # a "mesh changed outside" warning no longer applies
         return self._surface_mesh
 
+    # -- ports and study -----------------------------------------------------
+
+    def add_port(self, port: PortDef) -> None:
+        """Append a port and save. Its name must not be taken."""
+        self._edit(lambda data: data.ports.append(port))
+
+    def replace_port(self, name: str, port: PortDef) -> None:
+        """Replace the port called `name` (in place, same position) and save.
+
+        `port` may have another name, as long as no other port has it.
+        """
+        def change(data: ProjectData) -> None:
+            names = [p.name for p in data.ports]
+            if name not in names:
+                raise ProjectError(f"No port named {name!r}")
+            data.ports[names.index(name)] = port
+        self._edit(change)
+
+    def remove_port(self, name: str) -> None:
+        """Remove the port called `name` and save."""
+        def change(data: ProjectData) -> None:
+            if not any(p.name == name for p in data.ports):
+                raise ProjectError(f"No port named {name!r}")
+            data.ports = [p for p in data.ports if p.name != name]
+        self._edit(change)
+
+    def set_study(self, study: StudyDef | None) -> None:
+        """Set (or, with None, remove) the study and save."""
+        def change(data: ProjectData) -> None:
+            data.study = study
+        self._edit(change)
+
+    def _edit(self, change) -> None:
+        """Apply `change(data)` to a copy, check it with the rules used to open
+        a file, then make it the project's data and save.
+
+        If the check or the save fails, the project is as before, in memory
+        and on disk.
+        """
+        new = copy.deepcopy(self._data)
+        change(new)
+        payload = _data_to_dict(new)
+        # The same checks as open(): what is saved can always be opened again.
+        _parse_ports(payload["ports"])
+        _parse_study(payload["study"])
+        previous, self._data = self._data, new
+        try:
+            self.save()
+        except BaseException:
+            self._data = previous
+            raise
+
     # -- persistence ---------------------------------------------------------
 
     def save(self) -> None:
@@ -356,7 +493,8 @@ def _now_iso() -> str:
     return datetime.now().astimezone().isoformat(timespec="seconds")
 
 
-def _check_keys(obj: dict, expected: tuple[str, ...], where: str) -> None:
+def _check_keys(obj: dict, expected: tuple[str, ...], where: str,
+                version: int = FORMAT_VERSION) -> None:
     """Refuse a missing key or an unknown key (README, refusal 5)."""
     missing = [key for key in expected if key not in obj]
     if missing:
@@ -365,12 +503,88 @@ def _check_keys(obj: dict, expected: tuple[str, ...], where: str) -> None:
     if unknown:
         raise ProjectError(
             f"{where}: unknown field(s): {', '.join(unknown)} "
-            f"(not part of format version {FORMAT_VERSION}; the file may be damaged)")
+            f"(not part of format version {version}; the file may be damaged)")
 
 
 def _is_int(value: Any) -> bool:
     """True for a JSON integer. bool is excluded: in Python, True is an int."""
     return isinstance(value, int) and not isinstance(value, bool)
+
+
+def _is_number(value: Any) -> bool:
+    """True for a finite JSON number (integer or not). bool is excluded.
+
+    json.loads accepts NaN and Infinity, which are not JSON: they are refused here.
+    """
+    return (isinstance(value, (int, float)) and not isinstance(value, bool)
+            and math.isfinite(value))
+
+
+def _vector3(value: Any, where: str) -> tuple[float, float, float]:
+    if not (isinstance(value, list) and len(value) == 3 and all(_is_number(x) for x in value)):
+        raise ProjectError(f"{where} must be a list of 3 finite numbers, got {value!r}")
+    return tuple(float(x) for x in value)
+
+
+def _positive(value: Any, where: str) -> float:
+    if not _is_number(value) or value <= 0:
+        raise ProjectError(f"{where} must be a finite number > 0, got {value!r}")
+    return float(value)
+
+
+def _parse_ports(raw: Any) -> list[PortDef]:
+    """Check the `ports` list (README, "Ports") and convert it into PortDef."""
+    if not isinstance(raw, list):
+        raise ProjectError(f"ports must be a list, got {raw!r}")
+    ports, names = [], set()
+    for i, item in enumerate(raw):
+        where = f"ports[{i}]"
+        if not isinstance(item, dict):
+            raise ProjectError(f"{where} must be an object, got {item!r}")
+        _check_keys(item, _PORT_KEYS, where)
+        name = item["name"]
+        if not isinstance(name, str) or not name.strip() or name != name.strip():
+            raise ProjectError(
+                f"{where}.name must be a non-empty string without surrounding spaces, got {name!r}")
+        if name in names:
+            raise ProjectError(f"Two ports are named {name!r}: port names must be unique")
+        names.add(name)
+        if item["type"] != PORT_TYPE_DELTA_GAP_EDGE:
+            raise ProjectError(
+                f"{where}.type must be {PORT_TYPE_DELTA_GAP_EDGE!r} in format version "
+                f"{FORMAT_VERSION}, got {item['type']!r}")
+        point = _vector3(item["point"], f"{where}.point")
+        direction = _vector3(item["direction"], f"{where}.direction")
+        if not any(direction):
+            raise ProjectError(f"{where}.direction must not be the zero vector")
+        amplitude = _positive(item["amplitude"], f"{where}.amplitude")
+        if not _is_number(item["phase_deg"]):
+            raise ProjectError(f"{where}.phase_deg must be a finite number, got {item['phase_deg']!r}")
+        ports.append(PortDef(name=name, point=point, direction=direction, amplitude=amplitude,
+                             phase_deg=float(item["phase_deg"]), type=item["type"]))
+    return ports
+
+
+def _parse_study(raw: Any) -> StudyDef | None:
+    """Check the `study` object (README, "Study") and convert it into a StudyDef."""
+    if raw is None:
+        return None
+    if not isinstance(raw, dict):
+        raise ProjectError(f"study must be an object or null, got {raw!r}")
+    _check_keys(raw, _STUDY_KEYS, "study")
+    if raw["type"] != STUDY_TYPE_RADIATION:
+        raise ProjectError(
+            f"study.type must be {STUDY_TYPE_RADIATION!r} in format version {FORMAT_VERSION}, "
+            f"got {raw['type']!r}")
+    return StudyDef(frequency=_positive(raw["frequency"], "study.frequency"),
+                    reference_impedance=_positive(raw["reference_impedance"],
+                                                  "study.reference_impedance"),
+                    type=raw["type"])
+
+
+def _migrate_1_to_2(raw: dict) -> dict:
+    """Format 1 -> 2: a project of format 1 has no ports and no study."""
+    return {**raw, "format_version": 2, "ports": [], "study": None}
 
 
 def _check_timestamp(value: Any, key: str) -> None:
@@ -384,10 +598,13 @@ def _check_timestamp(value: Any, key: str) -> None:
         raise ProjectError(f"{key} is not a valid date: {value!r}") from exc
 
 
-def _parse_data(raw: Any) -> ProjectData:
+def _parse_data(raw: Any) -> tuple[ProjectData, int | None]:
     """Validate a decoded JSON value and convert it into a `ProjectData`.
 
     Checks 1 (top level) to 6 of README "Opening a project", in that order.
+    A file of an older format is checked against the keys of its own version,
+    then converted (README, "Versioning"). Returns (data, version of the file
+    if it was converted, else None).
     """
     # 1. Top level is an object.
     if not isinstance(raw, dict):
@@ -406,9 +623,15 @@ def _parse_data(raw: Any) -> ProjectData:
     # 4. Below the first version.
     if version < 1:
         raise ProjectError(f"Invalid format_version {version} (versions start at 1)")
-    # (Here, a future version would convert older files: one migration per step.)
 
-    # 5. Exactly the expected keys, at the top level and in `mesh`.
+    # 5. Exactly the expected keys, at the top level and in `mesh`. An older
+    #    file is checked with the keys of its version, then converted: one
+    #    migration per version step.
+    migrated_from = None
+    if version == 1:
+        _check_keys(raw, _TOP_KEYS_V1, PROJECT_FILENAME, version=1)
+        raw = _migrate_1_to_2(raw)
+        migrated_from = 1
     _check_keys(raw, _TOP_KEYS, PROJECT_FILENAME)
     mesh_raw = raw["mesh"]
     if mesh_raw is not None and not isinstance(mesh_raw, dict):
@@ -437,14 +660,20 @@ def _parse_data(raw: Any) -> ProjectData:
                 f"mesh.sha256 must be 64 lowercase hexadecimal characters, got {sha256!r}")
         mesh = MeshInfo(path=path, size=size, sha256=sha256)
 
-    return ProjectData(
-        format_version=version,
+    ports = _parse_ports(raw["ports"])
+    study = _parse_study(raw["study"])
+
+    data = ProjectData(
+        format_version=FORMAT_VERSION,
         name=name,
         created=raw["created"],
         modified=raw["modified"],
         units=raw["units"],
         mesh=mesh,
+        ports=ports,
+        study=study,
     )
+    return data, migrated_from
 
 
 def _resolve_mesh_path(directory: Path, rel: str) -> Path:
@@ -561,7 +790,32 @@ def _data_to_dict(data: ProjectData) -> dict[str, Any]:
             "size": data.mesh.size,
             "sha256": data.mesh.sha256,
         }
+    payload["ports"] = [port_to_dict(port) for port in data.ports]
+    payload["study"] = study_to_dict(data.study)
     return payload
+
+
+def port_to_dict(port: PortDef) -> dict[str, Any]:
+    """A port as it is written in project.json (also used in the inputs of a run)."""
+    return {
+        "name": port.name,
+        "type": port.type,
+        "point": [float(x) for x in port.point],
+        "direction": [float(x) for x in port.direction],
+        "amplitude": float(port.amplitude),
+        "phase_deg": float(port.phase_deg),
+    }
+
+
+def study_to_dict(study: StudyDef | None) -> dict[str, Any] | None:
+    """The study as it is written in project.json (also used in the inputs of a run)."""
+    if study is None:
+        return None
+    return {
+        "type": study.type,
+        "frequency": float(study.frequency),
+        "reference_impedance": float(study.reference_impedance),
+    }
 
 
 def _atomic_write_json(path: Path, payload: dict[str, Any]) -> None:
