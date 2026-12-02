@@ -84,8 +84,8 @@ msgstr "la boucle externe bayésienne de l'optimiseur (`harmolab/optim/outer.py`
 msgid "`gpu`"
 msgstr "`gpu`"
 
-msgid "`cupy-cuda12x`"
-msgstr "`cupy-cuda12x`"
+msgid "`cupy-cuda12x[ctk]`"
+msgstr "`cupy-cuda12x[ctk]`"
 
 #, python-brace-format
 msgid "the GPU assembly of the impedance matrix, with a CUDA 12.x driver (see {doc}`../user-guide/gpu`)"
@@ -164,10 +164,8 @@ msgid "About the optional packages:"
 msgstr "À propos des paquets facultatifs :"
 
 msgid "**kaleido** (`export`) exports the Plotly figures as images. To do so, `kaleido` 1.x drives a Chromium-based browser installed on the machine (Chrome, Chromium, Edge, Brave or Vivaldi) and raises `ChromeNotFoundError` if it finds none."
-msgstr "**kaleido** (`export`) exporte les figures Plotly en images. Pour cela, `kaleido` 1.x pilote un navigateur basé sur Chromium installé sur la machine (Chrome, Chromium, Edge, Brave ou Vivaldi) et lève `ChromeNotFoundError` s'il n'en trouve aucun."
-
-msgid "**CuPy** (`gpu`) must match the CUDA version of your driver, shown by `nvidia-smi`: the `gpu` extra installs `cupy-cuda12x`, for CUDA 12.x; for another version, install the matching CuPy wheel instead. Without CuPy, or without a usable NVIDIA GPU, everything runs on the CPU."
-msgstr "**CuPy** (`gpu`) doit correspondre à la version CUDA de votre pilote, affichée par `nvidia-smi` : l'option `gpu` installe `cupy-cuda12x`, pour CUDA 12.x ; pour une autre version, installez plutôt la roue (*wheel*) CuPy correspondante. Sans CuPy, ou sans GPU NVIDIA utilisable, tout s'exécute sur le CPU."
+msgstr "**kaleido** (`export`) exporte les figures Plotly en images. Pour cela, `kaleido` 1.x pilote un navigateur basé sur Chromium installé sur la machine (Chrome, Chromium, Edge, Brave ou Vivaldi) et lève `ChromeNotFoundError` s'il n'en trouvemsgid "**CuPy** (`gpu`): the `gpu` extra installs `cupy-cuda12x[ctk]`, with the CUDA 12 libraries it needs (about 1.7 GB), so no CUDA Toolkit has to be installed; the NVIDIA driver must support CUDA 12, see `nvidia-smi`. Without CuPy, or without a usable NVIDIA GPU, everything runs on the CPU."
+msgstr "**CuPy** (`gpu`) : l'option `gpu` installe `cupy-cuda12x[ctk]`, avec les bibliothèques CUDA 12 dont il a besoin (environ 1,7 Go) : aucun CUDA Toolkit n'est à installer ; le pilote NVIDIA doit prendre en charge CUDA 12, voir `nvidia-smi`. Sans CuPy, ou sans GPU NVIDIA utilisable, tout s'exécute sur le CPU."r le CPU."
 
 msgid "**threadpoolctl** (`optim`) runs the BLAS on one thread in the optimisation loops (`harmolab/optim/threads.py`); without it they work and print a warning once."
 msgstr "**threadpoolctl** (`optim`) fait tourner les BLAS sur un seul thread dans les boucles d'optimisation (`harmolab/optim/threads.py`) ; sans lui, elles fonctionnent et affichent un avertissement une fois."
