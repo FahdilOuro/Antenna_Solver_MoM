@@ -9,6 +9,8 @@ This folder holds the **front end** (user interface) of HarmoLab, run with
 - Milestone 3: delta-gap ports, the study (radiation at one frequency), a run of the solver, and
   its result: Z_in, S11, input power, and the surface current |J| on the mesh; standard views,
   images for papers, English or French.
+- Milestone 4: results in the project tree with a contextual tool bar (as CST), the far field:
+  3-D pattern and polar cuts (directivity, gain, realized gain; components; main lobe).
 
 The electromagnetic solver itself (MoM / RWG pipeline, characteristic modes, optimisation tools)
 lives in [`../harmolab/`](../harmolab/); the front end calls the solver and does not reimplement any of
@@ -30,7 +32,8 @@ interface/
 └── gui/             ← Qt (PySide6) and PyVista
     ├── main_window.py   tree, properties, console, 3-D view, menus, image export
     ├── dialogs.py       port, study and image-export dialogs
-    ├── mesh_view.py     meshes, |J| and port glyphs as PyVista objects; standard views; colour maps
+    ├── results.py       the results of a run (|J|, 3-D pattern, polar cuts): tree items, settings, drawing
+    ├── mesh_view.py     meshes and port glyphs as PyVista objects; standard views; colour maps
     ├── i18n.py          languages: tr(), English (default) and French
     ├── translations_fr.py   the French texts
     ├── brand.py, theme.py, fonts.py   identity (brand kit v2, brand/), themes, fonts
@@ -48,14 +51,43 @@ interface/
    longest mesh edge with λ (rule of thumb: shorter than λ/10).
 4. *Simulation > Run* (F5). The solver runs in another process: its messages appear in the
    console, the window stays usable, and *Simulation > Stop* (Shift+F5) ends the run.
-5. The result is under *Studies* in the tree: Z_in, S11, P_in and the port current in
-   *Properties*, |J| in the 3-D view (*View > Show surface current*, key J). It is marked
-   **outdated** as soon as the mesh, a port or the study changes, and the next run replaces it.
+5. The results are under *Results* in the tree, as in CST's navigation tree: *Results > Run
+   <id>* gives Z_in, S11, P_in and the port current in *Properties*; under it, each result of
+   the run (today *Surface current |J|*) is shown in the 3-D view while it is selected, its values
+   in *Properties*, and its display settings in the **Result** tool bar, which appears above the
+   view only then. Selecting the mesh, a port or the study shows the model again. The run is
+   marked **outdated** as soon as the mesh, a port or the study changes, and the next run
+   replaces it.
+
+**Results and their settings.** The tool bar of *Surface current |J|*: colour map (HarmoLab's
+blue-to-cyan by default, which has no orange so that the ports stay visible; Viridis, Turbo,
+Jet), linear scale (automatic or fixed range, in A/m) or dB (20 log10 |J|/max, with a dynamic
+range), smooth shading (values averaged at the nodes, for figures), colour bar. The settings are
+remembered per kind of result (application preference) and exported images use them. Each kind
+of result is a `ResultView` of `gui/results.py`: its label, its settings described as data (the
+tool bar is built from them), its *Properties* rows and its drawing; a new result is one more
+class in `RESULT_VIEWS`.
+
+**Far field.** Every run also computes the far field of its currents
+(`harmolab/efield/far_field.py`: the equivalent dipoles of efield1-3, taken at r → ∞, on a θ-φ
+grid of 2° and the three principal cuts at 0.5°), with the IEEE / CST angles (θ from +z, φ from +x
+towards +y). Two results show it:
+
+- *Far-field pattern (3D)*: a surface around the antenna whose distance from the centre and
+  colour give the quantity — directivity (4πU/P_rad), gain (4πU/P_in, IEEE) or realized gain
+  (4πU over the power available from Z0 sources, which also counts the mismatch); total, θ, φ,
+  RHCP or LHCP component; dB with a dynamic range, or linear; size, opacity, the antenna or not.
+- *Far-field cuts (polar)*: one principal cut (φ = 0°, φ = 90° or θ = 90°) on polar axes,
+  in place of the 3-D view (as CST's 1-D plots); θ cuts read from −180° to 180° with 0° at the
+  top, the θ = 90° cut by φ with 0° on the right; the θ and φ components can be added. The
+  figure and *Properties* give the main lobe and its −3 dB width.
+
+Their *Properties*: P_rad, P_in, P_rad/P_in (100 % for a PEC antenna, up to the discretisation),
+the maximum directivity and its direction, the maximum gain and realized gain. *File > Export
+image* writes the cuts with Matplotlib (PNG, or SVG/PDF/EPS fully vector).
 
 Ports are drawn in the orange of the logo's arrow (the excitation), the feed edge and an arrow
-along the current; the port being placed in the dialog is yellow. The colour map of |J|
-(*View > Colour map*) is HarmoLab's blue-to-cyan by default (it has no orange, so the ports stay
-visible), or Viridis, Turbo, Jet.
+along the current; the port being placed in the dialog is yellow.
 
 **Views.** *View > Standard views* and the tool bar above the view, with FreeCAD's keys, on the
 main keyboard or the keypad:
@@ -65,13 +97,13 @@ main keyboard or the keypad:
 | View | isometric (default) | front | top | right | rear | bottom | left |
 
 z is up; the front view looks along +y (the camera is on the −y side). F fits the scene to the
-window, O switches the orthographic projection (no perspective), J the |J| map.
+window, O switches the orthographic projection (no perspective).
 
 **Images for a paper.** *File > Export image* (Ctrl+E) writes the view as it is framed: PNG at 1 to
 6 times the size of the view (3 gives about 300 dpi at the width of a journal column), or SVG, PDF,
 EPS (text, colour bar and lines as vectors, the surfaces as an embedded image); white background
 (dark text, for a paper), the window's, or transparent (PNG); with or without the axes, the colour
-bar and the port names. The scene is drawn again off screen at the final size, so the image is the
+bar and the port names. Replacing an existing file is asked first. The scene is drawn again off screen at the final size, so the image is the
 view, finer. *File > Copy image* (Ctrl+Shift+C) copies the view as on screen, for slides.
 
 **Language.** *View > Language*: English (default) or Français, applied at once and remembered
@@ -303,6 +335,8 @@ runs/2026-12-01_14-39-47/
 ├── run.json             ← what was computed, from what, by which solver, and the results
 ├── solver.log           ← everything the solver printed (and the traceback of a failure)
 ├── surface_current.npy  ← |J| per triangle (A/m), in the order of the mesh triangles
+├── far_field.npz        ← far field F_θ, F_φ (V) on a θ-φ grid (2°) and on the three principal
+│                          cuts (0.5°): harmolab.efield.far_field.FarFieldPattern.load
 └── mesh.mat, mesh_mesh1.mat, mesh_mesh2.mat, mesh_impedance.mat, mesh_current.mat
                          ← the solver's intermediate files (radiation_algorithm)
 ```
@@ -334,7 +368,9 @@ Runs are never deleted by the application.
                "current": {"re": 0.00909, "im": -0.00484},
                "impedance": {"re": 85.70, "im": 45.59},
                "power": 0.004547, "reactive_power": 0.002419,
-               "s11": {"re": 0.338, "im": 0.222}}]
+               "s11": {"re": 0.338, "im": 0.222}}],
+    "far_field": {"radiated_power": 0.004548, "max_directivity": 1.65,
+                  "theta_max_deg": 38.0, "phi_max_deg": 0.0}
   }
 }
 ```
@@ -351,7 +387,11 @@ Runs are never deleted by the application.
 - Per port: Z_in = v/i (with several ports driven together, the active impedance), the
   power P = ½ Re(v i*) and Q = ½ Im(v i*), S11 with the study's Z0. Complex values are
   `{"re": …, "im": …}`; a value that is not finite (Z_in when i = 0) is written `null`.
-- `run_format_version` changes, like `format_version`, with any change of the fields.
+- `far_field`: P_rad (W, the integral of the radiation intensity over the sphere) and the
+  maximum directivity (linear) with its direction on the 2° grid. Runs made before the far
+  field was computed have neither this entry nor `far_field.npz`: their pattern is not offered.
+- `run_format_version` changes, like `format_version`, with any change of the fields
+  (an added, optional entry such as `far_field` keeps it).
 
 ### How the window runs the solver
 

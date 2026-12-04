@@ -66,6 +66,12 @@ LIGHT_THEME = {
     "View3DPort":          brand.ORANGE,
     "View3DPortPreview":   "#FFD21F",
     "View3DText":          brand.NAVY,       # labels and colour bar of the view
+    # Plots of results (polar cuts, ...), drawn in place of the 3-D view.
+    "PlotBackground":      "#FFFFFF",
+    "PlotGrid":            "#C9D7E5",
+    "PlotLine1":           brand.BLUE_TEXT,   # main curve
+    "PlotLine2":           "#B07000",         # amber, darkened for white (4.0:1)
+    "PlotLine3":           brand.NAVY,
 }
 
 DARK_THEME = {
@@ -107,6 +113,11 @@ DARK_THEME = {
     "View3DPort":          brand.ORANGE,     # see the light theme
     "View3DPortPreview":   "#FFD21F",
     "View3DText":          brand.PAPER,
+    "PlotBackground":      brand.NIGHT_DEEP,
+    "PlotGrid":            "#42617E",
+    "PlotLine1":           brand.LAB_CYAN,
+    "PlotLine2":           brand.AMBER,
+    "PlotLine3":           brand.PAPER,
 }
 
 THEMES = {
@@ -272,7 +283,8 @@ def apply_theme(app: QApplication, name: str) -> dict:
 
     Returns:
         dict: The colours of the 3-D view: "background" (bottom of the
-        gradient), "background_top", "edges", "port", "port_preview" and "text".
+        gradient), "background_top", "edges", "port", "port_preview" and "text";
+        and of the result plots: "plot_background", "plot_grid", "plot_lines".
 
     Raises:
         ValueError: If the specified theme name is not found in THEMES.
@@ -305,4 +317,7 @@ def view3d_colours(name: str) -> dict:
         "port":           colors["View3DPort"],
         "port_preview":   colors["View3DPortPreview"],
         "text":           colors["View3DText"],
+        "plot_background": colors["PlotBackground"],
+        "plot_grid":      colors["PlotGrid"],
+        "plot_lines":     (colors["PlotLine1"], colors["PlotLine2"], colors["PlotLine3"]),
     }

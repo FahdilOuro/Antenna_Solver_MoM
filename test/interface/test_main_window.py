@@ -161,22 +161,33 @@ def test_run_and_show_the_result(app, window):
     wait_for_run(app, window)
 
     assert window.run is not None and window.run.status == COMPLETED
-    rows = properties(window)                         # the result is selected
-    assert rows["State"] == "completed"
-    assert rows["Z_in"].endswith("Ω") and rows["RWG unknowns"] == "39"
-    assert window.act_current.isChecked()             # the view shows |J|
-    study = window.tree_items["Studies"].child(0)
-    assert study.child(0).text(0).startswith("Result ")
+    # Results > Run <id> > Surface current |J|, selected and shown at once,
+    # with its tool bar.
+    run_item = window.tree_items["Results"].child(0)
+    assert run_item.text(0) == f"Run {window.run.id}"
+    assert run_item.child(0).text(0) == "Surface current |J|"
+    assert window.shown_result == "surface_current"
+    assert not window.result_toolbar.isHidden() and "colormap" in window.result_controls
+    rows = properties(window)
+    assert rows["Maximum"].endswith("A/m") and rows["Location of the maximum"].endswith("mm")
     assert any("Z_in" in message for _, level, message in window._log_entries
                if level == "solver")
 
+    window._select(("run", None))                     # the run: values, view unchanged
+    rows = properties(window)
+    assert rows["State"] == "completed"
+    assert rows["Z_in"].endswith("Ω") and rows["RWG unknowns"] == "39"
+    assert window.shown_result == "surface_current" and window.result_toolbar.isHidden()
+    window._select(("port", "feed"))                  # the model again
+    assert window.shown_result is None
+
     # Changing the port makes the result outdated (shown, not hidden).
     window.project.replace_port("feed", PortDef("feed", (0.0, 0.1, 0.0), (0.0, 1.0, 0.0)))
-    window._after_model_change(select=("result", None))
+    window._after_model_change(select=("run", None))
     assert properties(window)["State"].startswith("outdated")
-    # The tree was rebuilt: read the new result item.
-    result = window.tree_items["Studies"].child(0).child(0)
-    assert result.text(0).endswith("(outdated)")
+    # The tree was rebuilt: read the new run item.
+    assert window.tree_items["Results"].child(0).text(0).endswith("(outdated)")
+    assert window.show_result("surface_current")      # same mesh: still shown
 
 
 def test_reopened_project_shows_its_last_result(app, window, tmp_path):
@@ -193,7 +204,8 @@ def test_reopened_project_shows_its_last_result(app, window, tmp_path):
     try:
         assert other.open_project(tmp_path / "strip")
         assert other.run is not None and other.run.id == run_id
-        assert other.act_current.isEnabled()
+        assert other.shown_result is None                  # opens on the model
+        assert other.show_result("surface_current")
     finally:
         other.close()
 
@@ -262,17 +274,54 @@ def test_orthographic_projection(window):
     assert not window.plotter.camera.parallel_projection
 
 
-def test_colour_maps(app, window):
+def test_result_toolbar_settings(app, window):
+    """The tool bar of |J| changes the view at once, and is remembered."""
+    from PySide6.QtCore import QSettings
+
     from interface.gui.mesh_view import COLORMAPS, colormap
 
     with_result(app, window)
-    for action in window.colormap_group.actions():
-        action.trigger()
-        assert window._colormap == action.data()
-    assert set(a.data() for a in window.colormap_group.actions()) == set(COLORMAPS)
+    controls = window.result_controls
+    combo = controls["colormap"]
+    assert {combo.itemData(i) for i in range(combo.count())} == set(COLORMAPS)
+    combo.setCurrentIndex(combo.findData("viridis"))
+    assert window.result_settings["surface_current"]["colormap"] == "viridis"
     assert colormap("harmolab").name == "harmolab"
     with pytest.raises(ValueError):
         colormap("rainbow")
+
+    # dB: the dynamic range applies, the fixed range does not.
+    assert not controls["dynamic_range"].isEnabled() and controls["range"].isEnabled()
+    controls["scale"].setCurrentIndex(controls["scale"].findData("db"))
+    assert controls["dynamic_range"].isEnabled() and not controls["range"].isEnabled()
+    assert window.plotter.scalar_bars.keys() == {"J (dB)"}
+    controls["colour_bar"].setChecked(False)
+    assert not window.plotter.scalar_bars
+    controls["smooth"].setChecked(True)
+
+    # Remembered for the next window, as JSON.
+    stored = QSettings().value("results/surface_current", "", type=str)
+    assert '"scale": "db"' in stored and '"colormap": "viridis"' in stored
+    window.set_result_setting("surface_current", "scale", "nonsense")   # refused: default
+    assert window.result_settings["surface_current"]["scale"] == "linear"
+    for name, value in (("colormap", "harmolab"), ("colour_bar", True), ("smooth", False)):
+        window.set_result_setting("surface_current", name, value)
+
+
+def test_surface_current_scalars():
+    import numpy as np
+
+    from interface.gui.results import RESULT_VIEWS
+
+    view = RESULT_VIEWS["surface_current"]
+    density = np.array([0.0, 0.01, 0.1, 1.0])
+    values = view.values({"scale": "db", "dynamic_range": 30.0})
+    data, title, clim = view.scalars(density, values)
+    np.testing.assert_allclose(data, [-30.0, -30.0, -20.0, 0.0])
+    assert title == "J (dB)" and clim == (-30.0, 0.0)
+    data, title, clim = view.scalars(density, view.values({"range": "fixed", "maximum": 0.5}))
+    assert title == "J (A/m)" and clim == (0.0, 0.5)
+    assert view.values({"dynamic_range": "x", "smooth": 1})["dynamic_range"] == 40.0
 
 
 def test_export_png_scale_and_backgrounds(app, window, tmp_path):
@@ -321,6 +370,36 @@ def test_export_dialog(app, tmp_path):
     assert "must end with" in dialog.problem_label.text()
 
 
+def test_export_dialog_asks_before_replacing_a_file(app, tmp_path, monkeypatch):
+    from PySide6.QtWidgets import QMessageBox
+
+    from interface.gui.dialogs import ExportImageDialog
+
+    existing = tmp_path / "figure.png"
+    existing.write_bytes(b"old")
+    asked = []
+    answer = QMessageBox.StandardButton.No
+    monkeypatch.setattr(QMessageBox, "question",
+                        lambda *args, **kwargs: asked.append(args[2]) or answer)
+
+    dialog = ExportImageDialog(None, options={"path": str(tmp_path / "new.png")})
+    dialog.accept()                                   # a new file: no question
+    assert dialog.result() == dialog.DialogCode.Accepted and not asked
+
+    dialog = ExportImageDialog(None, options={"path": str(existing)})
+    dialog.accept()                                   # "No": the dialog stays open
+    assert dialog.result() == dialog.DialogCode.Rejected and "figure.png" in asked[0]
+    answer = QMessageBox.StandardButton.Yes
+    dialog.accept()
+    assert dialog.result() == dialog.DialogCode.Accepted
+
+    dialog = ExportImageDialog(None, options={"path": str(existing)})
+    dialog._confirmed = existing                      # Browse… already asked
+    asked.clear()
+    dialog.accept()
+    assert dialog.result() == dialog.DialogCode.Accepted and not asked
+
+
 def test_export_from_the_menu_remembers_the_choices(window, tmp_path, monkeypatch):
     """File > Export image: dialog, export, choices kept for the next time
     (QSettings cannot read a dict back: the choices are a JSON string)."""
@@ -348,3 +427,61 @@ def test_export_from_the_menu_remembers_the_choices(window, tmp_path, monkeypatc
 
     QSettings().setValue(main_window._EXPORT_KEY, "not json")  # unreadable: start afresh
     assert main_window._load_export_options() == {}
+
+
+# ---------------------------------------------------------------- far field
+
+def test_far_field_results(app, window, tmp_path):
+    """Results > Run > the 3-D pattern in the 3-D view, the polar cuts in place
+    of it; their properties, settings and images."""
+    with_result(app, window)
+    run_item = window.tree_items["Results"].child(0)
+    assert [run_item.child(i).text(0) for i in range(run_item.childCount())] == [
+        "Surface current |J|", "Far-field pattern (3D)", "Far-field cuts (polar)"]
+
+    assert window.show_result("far_field_3d")
+    assert window.central.currentWidget() is window.plotter.interactor
+    assert window.plotter.scalar_bars.keys() == {"D (dBi)"}
+    rows = properties(window)
+    assert rows["P_rad / P_in"].endswith("%")
+    assert abs(float(rows["P_rad / P_in"].split()[0]) - 100) < 3      # a PEC strip: no loss
+    assert rows["Maximum directivity"].startswith("2.")                  # half-wave: 2.15 dBi
+    window.result_controls["quantity"].setCurrentIndex(
+        window.result_controls["quantity"].findData("realized_gain"))
+    assert window.plotter.scalar_bars.keys() == {"Gr (dBi)"}
+    window.set_result_setting("far_field_3d", "quantity", "directivity")
+
+    assert window.show_result("polar_cuts")
+    assert window.central.currentWidget() is window.canvas
+    assert not window.view_toolbar.isEnabled()                         # no camera on a plot
+    assert len(window.figure.axes) == 1 and window.figure.axes[0].name == "polar"
+    assert properties(window)["Cut"] == "φ = 0° (xz plane)"
+    window.result_controls["cut"].setCurrentIndex(window.result_controls["cut"].findData("phi=90"))
+    rows = properties(window)
+    assert rows["Cut"] == "φ = 90° (yz plane)"
+    width = float(rows["Angular width (-3 dB)"].rstrip("°"))
+    assert 75 < width < 82                                               # half-wave: 78°
+    window.result_controls["components"].setChecked(True)
+    assert len(window.figure.axes[0].lines) == 3
+    for suffix in (".png", ".svg", ".pdf"):
+        assert window.export_image(tmp_path / f"cut{suffix}", scale=2).stat().st_size > 0
+    assert window.copy_image()
+
+    window._select(("mesh", None))                                     # the model again
+    assert window.central.currentWidget() is window.plotter.interactor
+    assert window.view_toolbar.isEnabled()
+    window.set_result_setting("polar_cuts", "cut", "phi=0")
+    window.set_result_setting("polar_cuts", "components", False)
+
+
+def test_main_lobe():
+    import numpy as np
+
+    from interface.gui.results import main_lobe
+
+    angles = np.arange(0, 360.5, 0.5)
+    short_dipole = np.sin(np.radians(angles)) ** 2      # D ~ sin^2: -3 dB at 45 and 135 deg
+    peak, angle, width = main_lobe(angles, short_dipole)
+    assert peak == pytest.approx(1.0) and angle == pytest.approx(90.0)
+    assert width == pytest.approx(90.0, abs=0.01)
+    assert main_lobe(angles, np.ones_like(angles))[2] is None          # never at half power

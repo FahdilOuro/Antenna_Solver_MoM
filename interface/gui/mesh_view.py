@@ -114,7 +114,7 @@ def _harmolab_colormap():
 
 # key -> label. "harmolab" is built here; the others are matplotlib's.
 COLORMAPS = {
-    "harmolab": "HarmoLab (blue to cyan)",
+    "harmolab": "HarmoLab",          # navy to cyan, the colours of the logo
     "viridis": "Viridis",
     "turbo": "Turbo",
     "jet": "Jet",

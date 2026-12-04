@@ -49,10 +49,11 @@ def dynamic_texts() -> set[str]:
     """Texts given to tr() through a variable: labels of tables."""
     from interface.gui.dialogs import CUSTOM_DIRECTION, EXPORT_BACKGROUNDS, EXPORT_FORMATS
     from interface.gui.main_window import _LOG_PREFIX, _TREE_ROOTS
-    from interface.gui.mesh_view import COLORMAPS, STANDARD_VIEWS
+    from interface.gui.mesh_view import STANDARD_VIEWS
+    from interface.gui.results import english_texts
     from interface.gui.theme import THEMES
 
-    return ({label for label, *_ in STANDARD_VIEWS.values()} | set(COLORMAPS.values())
+    return ({label for label, *_ in STANDARD_VIEWS.values()} | english_texts()
             | set(EXPORT_FORMATS.values()) | set(EXPORT_BACKGROUNDS.values())
             | {CUSTOM_DIRECTION} | set(THEMES) | set(_TREE_ROOTS.values())
             | {prefix for prefix in _LOG_PREFIX.values() if prefix}

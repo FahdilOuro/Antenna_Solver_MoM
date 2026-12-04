@@ -78,7 +78,7 @@ def test_brand_colours_are_used():
 def test_apply_theme(app, name):
     view3d = apply_theme(app, name)
     assert set(view3d) == {"background", "background_top", "edges", "port", "port_preview",
-                           "text"}
+                           "text", "plot_background", "plot_grid", "plot_lines"}
     assert app.palette().highlight().color().name().upper() == THEMES[name]["Highlight"].upper()
     assert "QDockWidget::title" in app.styleSheet()
 
@@ -116,7 +116,10 @@ def test_logo_files_load(app):
 # Check boxes and radio items (menus, dialogs) must show without hovering:
 # WCAG 1.4.11, contrast >= 3 for the parts of a control.
 VISIBLE = [("CheckBorder", "Base"), ("CheckBorder", "Window"), ("CheckFill", "Base"),
-           ("CheckFill", "Window")]
+           ("CheckFill", "Window"),
+           # curves of the result plots on their background
+           ("PlotLine1", "PlotBackground"), ("PlotLine2", "PlotBackground"),
+           ("PlotLine3", "PlotBackground")]
 
 
 @pytest.mark.parametrize("name", THEMES)

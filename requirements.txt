@@ -65,7 +65,7 @@ scikit-rf>=0.22.0        # Not yet imported by any current code path; listed for
 # CUDA 11.x. The [ctk] extra bundles the CUDA toolkit headers CuPy's JIT
 # compiler needs, so a separate system-wide CUDA toolkit install is not
 # required (see workflow.md, "GPU acceleration (CuPy)").
-# cupy-cuda12x[ctk]>=13.0.0
+# cupy-cuda12x[ctk]>=14.0  (the [ctk] extra exists from CuPy 14)
 
 # =============================================
 # Graphical interface (interface/, run with `python -m interface.gui`)

@@ -45,8 +45,10 @@ export = ["kaleido>=0.2.1"]
 # Bayesian outer loop (harmolab/optim/outer.py) and BLAS thread control (harmolab/optim/threads.py).
 optim = ["scikit-learn>=1.3", "threadpoolctl>=3.1"]
 # GPU impedance-matrix fill (harmolab/utils/impedance/compute_backend.py), CUDA 12.x.
+# [ctk] brings the CUDA libraries and headers CuPy's JIT compiler needs (~1.7 GB of
+# wheels), so no system-wide CUDA Toolkit is required; the extra exists from CuPy 14.
 # Without it the solver falls back to NumPy on the CPU.
-gpu = ["cupy-cuda12x>=13.0"]
+gpu = ["cupy-cuda12x[ctk]>=14.0"]
 test = ["pytest>=7.0"]
 
 [project.urls]

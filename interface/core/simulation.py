@@ -10,6 +10,8 @@ A run is a folder `runs/<id>/` of the project (format in interface/README.md, "R
                          solver version, status, results
     solver.log           everything the solver printed
     surface_current.npy  |J| per triangle (A/m), in the order of the mesh triangles
+    far_field.npz        far field F_theta, F_phi on a theta-phi grid and on the
+                         principal cuts (harmolab.efield.far_field.FarFieldPattern)
     mesh*.mat            intermediate files of radiation_algorithm (mesh, RWG
                          data, impedance matrix, currents)
 
@@ -51,6 +53,7 @@ RUN_FORMAT_VERSION = 1
 RUN_FILENAME = "run.json"
 LOG_FILENAME = "solver.log"
 CURRENT_FILENAME = "surface_current.npy"
+FAR_FIELD_FILENAME = "far_field.npz"
 # Base name of the solver's intermediate files in the run folder (mesh.mat,
 # mesh_mesh1.mat, ...). radiation_algorithm also uses it as a plot title.
 SOLVER_FILES_NAME = "mesh"
@@ -199,6 +202,7 @@ class Run:
     n_triangles: int | None
     ports: tuple[PortOutcome, ...]
     duration_s: float | None
+    far_field: dict | None = None   # radiated_power, max_directivity, theta/phi_max_deg
 
     @property
     def id(self) -> str:
@@ -218,6 +222,21 @@ class Run:
         if density.ndim != 1 or (self.n_triangles is not None and density.size != self.n_triangles):
             raise SimulationError(f"{file} does not hold one value per triangle")
         return density
+
+    @property
+    def accepted_power(self) -> float:
+        """P_in summed over the ports (W): the power the antenna accepts."""
+        return float(sum(port.power for port in self.ports))
+
+    def far_field_pattern(self):
+        """The far field (harmolab.efield.far_field.FarFieldPattern) of far_field.npz."""
+        from harmolab.efield.far_field import FarFieldPattern
+
+        file = self.path / FAR_FIELD_FILENAME
+        try:
+            return FarFieldPattern.load(file)
+        except (OSError, ValueError, KeyError) as error:
+            raise SimulationError(f"Cannot read {file}: {error}") from error
 
 
 def run_inputs(project: Project) -> dict:
@@ -322,6 +341,16 @@ def _solve(run_dir: Path, inputs: dict) -> dict:
     density = np.asarray(result.surface_current_density, dtype=float).reshape(-1)
     np.save(run_dir / CURRENT_FILENAME, density, allow_pickle=False)
 
+    # Far field, from the currents just written (radiation pattern, directivity).
+    from harmolab.efield.far_field import far_field_pattern
+    pattern = far_field_pattern(path)
+    pattern.save(run_dir / FAR_FIELD_FILENAME)
+    d_max, theta_max, phi_max = pattern.max_directivity()
+    p_in = sum(float(r.power) for r in result.ports)
+    print(f"Far field: P_rad = {pattern.radiated_power:.6e} W (P_in = {p_in:.6e} W), "
+          f"D_max = {10 * math.log10(d_max):.2f} dBi at theta = {math.degrees(theta_max):.0f} deg, "
+          f"phi = {math.degrees(phi_max):.0f} deg")
+
     outcomes = []
     for r in result.ports:
         s11 = reflection_coefficient(complex(r.impedance), study.reference_impedance)
@@ -339,6 +368,12 @@ def _solve(run_dir: Path, inputs: dict) -> dict:
         "n_unknowns": int(np.asarray(result.current).size),
         "n_triangles": int(density.size),
         "ports": outcomes,
+        "far_field": {
+            "radiated_power": _float_to_json(pattern.radiated_power),
+            "max_directivity": _float_to_json(d_max),
+            "theta_max_deg": round(math.degrees(theta_max), 6),
+            "phi_max_deg": round(math.degrees(phi_max), 6),
+        },
     }
 
 
@@ -404,6 +439,7 @@ def load_run(run_dir: Path | str) -> Run:
             n_triangles=results.get("n_triangles"),
             ports=ports,
             duration_s=raw.get("duration_s"),
+            far_field=results.get("far_field"),
         )
     except (KeyError, TypeError, ValueError) as error:
         raise SimulationError(f"{run_dir / RUN_FILENAME} is damaged: {error!r}") from error

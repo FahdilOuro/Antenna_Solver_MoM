@@ -51,7 +51,7 @@ Optional extras are installed with the package, in any combination, for example
   - `scikit-learn`, `threadpoolctl`
   - the Bayesian outer loop of the optimiser (`harmolab/optim/outer.py`) and its BLAS thread control
 * - `gpu`
-  - `cupy-cuda12x`
+  - `cupy-cuda12x[ctk]`
   - the GPU assembly of the impedance matrix, with a CUDA 12.x driver (see {doc}`../user-guide/gpu`)
 * - `test`
   - `pytest`
@@ -114,9 +114,9 @@ About the optional packages:
 - **kaleido** (`export`) exports the Plotly figures as images. To do so, `kaleido` 1.x drives a
   Chromium-based browser installed on the machine (Chrome, Chromium, Edge, Brave or Vivaldi) and raises
   `ChromeNotFoundError` if it finds none.
-- **CuPy** (`gpu`) must match the CUDA version of your driver, shown by `nvidia-smi`: the `gpu` extra
-  installs `cupy-cuda12x`, for CUDA 12.x; for another version, install the matching CuPy wheel instead.
-  Without CuPy, or without a usable NVIDIA GPU, everything runs on the CPU.
+- **CuPy** (`gpu`): the `gpu` extra installs `cupy-cuda12x[ctk]`, with the CUDA 12 libraries it
+  needs (about 1.7 GB), so no CUDA Toolkit has to be installed; the NVIDIA driver must support
+  CUDA 12, see `nvidia-smi`. Without CuPy, or without a usable NVIDIA GPU, everything runs on the CPU.
 - **threadpoolctl** (`optim`) runs the BLAS on one thread in the optimisation loops
   (`harmolab/optim/threads.py`); without it they work and print a warning once.
 

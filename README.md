@@ -76,7 +76,7 @@ Optional extras:
 |---|---|---|
 | `export` | kaleido | saving figures as PDF or PNG |
 | `optim` | scikit-learn, threadpoolctl | the Bayesian outer loop of the optimiser |
-| `gpu` | cupy-cuda12x | GPU assembly (CUDA 12.x) |
+| `gpu` | cupy-cuda12x[ctk] (CUDA 12 libraries, ~1.7 GB) | GPU assembly on an NVIDIA card |
 | `test` | pytest | the test suite |
 
 ```bash
